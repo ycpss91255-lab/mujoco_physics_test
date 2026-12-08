@@ -2721,6 +2721,21 @@ The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 k
 
 Same timing, path and clutter. The primitive forklift and 15 kg pallet are approximations of the unavailable USD.
 
+## planar-drive · Primitive chassis twist tracking
+
+Integrate a constant planar twist for four seconds at 60 Hz. The straight case uses the documented Isaac command of 0.5 m/s. The supplemental body-frame arc adds 0.5 rad/s. Isaac's scripts do not record a timed route, so both four-second durations are defined here. A 1 cm final position band allows up to one translational step (8.33 mm) for discrete integration. The 1 µrad heading and 1 µ-unit/s velocity gates test the direct drive readbacks.
+
+| Quantity | Isaac | Gazebo DART | MuJoCo | Law prediction or bound | Verdict |
+|---|---|---:|---:|---|---|
+| Straight final position error | no record | 3.34e−10 m | 0 m | ≤0.010 m | Both pass |
+| Arc final position error | no record | 3.34e−10 m | 0.007012 m | ≤0.010 m | Both pass |
+| Straight maximum heading error | no record | 0 rad | 0 rad | ≤1e−6 rad | Both pass |
+| Arc maximum heading error | no record | 3.42e−10 rad | 0 rad | ≤1e−6 rad | Both pass |
+| Maximum planar velocity error | no record | 2.05e−8 m/s | 0 m/s | ≤1e−6 m/s | Both pass |
+| Maximum angular velocity error | no record | 2.05e−8 rad/s | 5.56e−17 rad/s | ≤1e−6 rad/s | Both pass |
+
+[Isaac planar command reference](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py)
+
 ## Roll-up
 
 | Item | Isaac law | Gazebo law | MuJoCo law | Behavioral agreement with Isaac |
@@ -2741,3 +2756,4 @@ Same timing, path and clutter. The primitive forklift and 15 kg pallet are appro
 | D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
 | #209 | PASS | PASS | PASS | agrees — common measured behavior |
 | #94 | PASS | PASS | PASS | agrees — common measured behavior |
+| planar-drive | N/A (no record) | PASS | PASS | N/A (Isaac scripts supply commands but no timed trajectory) |
