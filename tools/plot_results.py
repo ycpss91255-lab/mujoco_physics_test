@@ -53,6 +53,19 @@ def sag_chart(result, isaac):
     return Chart("droop", "Stiffness (N/m)", "Droop (mm)", series, logarithmic=True)
 
 
+def pocket_chart(result):
+    samples = result["samples"]
+    times = tuple(row["t_s"] for row in samples)
+    labels = ("Single hull", "V-HACD (cap 8)", "V-HACD (cap 64)")
+    series = [
+        Series(label, times, tuple(row["probe_z_m"][index] for row in samples))
+        for index, label in enumerate(labels)
+    ]
+    threshold = result["enter_z_threshold_m"]
+    series.append(Series("Pocket entry threshold", (times[0], times[-1]), (threshold, threshold)))
+    return Chart("height", "Time (s)", "Probe center height (m)", series)
+
+
 def trace_groups(result, label):
     rows = result.get("samples", result.get("measurements", {}).get("frames", []))
     grouped = {}
@@ -75,6 +88,8 @@ def trace_value(row, key):
 def charts(result, isaac=None):
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
+    if result.get("item") == "decomp-pocket":
+        return [pocket_chart(result)]
 
     groups = list(trace_groups(result, "MuJoCo"))
     if isaac is not None:
