@@ -1,0 +1,8 @@
+load-m-novideo rc=0 3s
+planar-m-novideo rc=0 1s
+load-video rc=0 21s
+planar-video rc=0 68s
+planar-ros rc=0 2s
+demo-D1 rc=0 102s
+demo-B218 rc=0 33s
+ALLDONE

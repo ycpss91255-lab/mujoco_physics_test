@@ -1,0 +1,10 @@
+A-212 rc=0 1s
+B-218 rc=0 9s
+D1 rc=0 24s
+C-221 rc=0 12s
+C-221-artic rc=0 1s
+load-m rc=1 1s
+planar-m rc=1 0s
+load-path rc=0 3s
+planar-path rc=0 1s
+ALLDONE
