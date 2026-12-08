@@ -1,0 +1,7175 @@
+{
+  "engine": "mujoco",
+  "engine_version": "3.12.0",
+  "actions_run_id": 48113275178,
+  "results": {
+    "P0": {
+      "seconds": 0.901,
+      "pass": true,
+      "checks": [
+        {
+          "id": "payload_travel_mu_0.2_v_0.5",
+          "predicted": 0.9362895005097994,
+          "observed": 0.935587092355112,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "payload_travel_mu_0.2_v_1.8",
+          "predicted": 2.774311926605505,
+          "observed": 2.773328762611996,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "payload_travel_mu_0.5_v_0.5",
+          "predicted": 0.9745158002038734,
+          "observed": 0.9743191280995664,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "payload_travel_mu_0.5_v_1.8",
+          "predicted": 3.2697247706422026,
+          "observed": 3.270293033644163,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "teleport_mu_0.2_v_0.5",
+          "predicted": 0.05,
+          "observed": 2.6944005050778004e-06,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "teleport_mu_0.2_v_1.8",
+          "predicted": 0.05,
+          "observed": 0.025375537702766782,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "teleport_mu_0.5_v_0.5",
+          "predicted": 0.05,
+          "observed": 2.019700632372176e-05,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "teleport_mu_0.5_v_1.8",
+          "predicted": 0.05,
+          "observed": 0.02147866643550081,
+          "tolerance": "strict upper bound",
+          "pass": true
+        }
+      ]
+    },
+    "A-212": {
+      "seconds": 0.824,
+      "pass": true,
+      "checks": [
+        {
+          "id": "droop_5000",
+          "predicted": 19.62,
+          "observed": 19.619999999999138,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "drift_5000",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "droop_10000",
+          "predicted": 9.81,
+          "observed": 9.80999999999982,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "drift_10000",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "droop_100000",
+          "predicted": 0.981,
+          "observed": 0.9809999999997876,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "drift_100000",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "droop_500000",
+          "predicted": 0.1962,
+          "observed": 0.1961999999998132,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "drift_500000",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "droop_1000000",
+          "predicted": 0.0981,
+          "observed": 0.09809999999976782,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "drift_1000000",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "slope",
+          "predicted": [
+            -1.02,
+            -0.98
+          ],
+          "observed": -1.0000000000003586,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "damping_independence",
+          "predicted": 0.000981,
+          "observed": 1.1657341758564144e-12,
+          "tolerance": "upper bound and verdict",
+          "pass": true
+        }
+      ]
+    },
+    "A-227": {
+      "seconds": 0.316,
+      "pass": true,
+      "checks": [
+        {
+          "id": "accumulation_ratio",
+          "predicted": 1,
+          "observed": 0.9999999999999999,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "moved_joint_shortfall",
+          "predicted": 29.43,
+          "observed": 29.429999999998014,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "sag_joint_0",
+          "predicted": 29.43,
+          "observed": 29.43000000000001,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "drift_joint_0",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sag_joint_1",
+          "predicted": 19.62,
+          "observed": 19.620000000000015,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "drift_joint_1",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sag_joint_2",
+          "predicted": 9.81,
+          "observed": 9.809999999999967,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "drift_joint_2",
+          "predicted": [
+            0,
+            0.001
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "transient_joint_1",
+          "predicted": 1,
+          "observed": 44.21754772964227,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "residual_joint_1",
+          "predicted": 0.05,
+          "observed": 8.326672684688674e-14,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "transient_joint_2",
+          "predicted": 1,
+          "observed": 29.13179613311904,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "residual_joint_2",
+          "predicted": 0.05,
+          "observed": 8.847089727481716e-14,
+          "tolerance": "strict upper bound",
+          "pass": true
+        }
+      ]
+    },
+    "A-189": {
+      "seconds": 0.345,
+      "pass": true,
+      "checks": [
+        {
+          "id": "stored_K_0",
+          "predicted": 800,
+          "observed": 800.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_D_0",
+          "predicted": 40,
+          "observed": 40.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "bias_K_0",
+          "predicted": 800,
+          "observed": 800.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_K_1",
+          "predicted": 180,
+          "observed": 180.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_D_1",
+          "predicted": 90,
+          "observed": 90.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "bias_K_1",
+          "predicted": 180,
+          "observed": 180.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_K_2",
+          "predicted": 800,
+          "observed": 800.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_D_2",
+          "predicted": 40,
+          "observed": 40.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "bias_K_2",
+          "predicted": 800,
+          "observed": 800.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_K_3",
+          "predicted": 180,
+          "observed": 180.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "stored_D_3",
+          "predicted": 90,
+          "observed": 90.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "bias_K_3",
+          "predicted": 180,
+          "observed": 180.0,
+          "tolerance": "rel 1e-06",
+          "pass": true
+        },
+        {
+          "id": "range_0",
+          "predicted": [
+            -3.141592654589793,
+            -3.141592652589793
+          ],
+          "observed": -3.141592653589793,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "range_1",
+          "predicted": [
+            3.141592652589793,
+            3.141592654589793
+          ],
+          "observed": 3.141592653589793,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "effective_gain_0",
+          "predicted": 800,
+          "observed": 800.0000000000031,
+          "tolerance": "rel 0.01",
+          "pass": true
+        },
+        {
+          "id": "effective_gain_1",
+          "predicted": 180,
+          "observed": 180.0000000000163,
+          "tolerance": "rel 0.01",
+          "pass": true
+        },
+        {
+          "id": "effective_gain_2",
+          "predicted": 800,
+          "observed": 799.9999999999987,
+          "tolerance": "rel 0.01",
+          "pass": true
+        },
+        {
+          "id": "effective_gain_3",
+          "predicted": 180,
+          "observed": 180.00000000000867,
+          "tolerance": "rel 0.01",
+          "pass": true
+        }
+      ]
+    },
+    "A-216": {
+      "seconds": 3.075,
+      "pass": true,
+      "checks": [
+        {
+          "id": "steady_state_500",
+          "predicted": 1e-06,
+          "observed": 1.9984014443252818e-15,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "steady_state_5000",
+          "predicted": 1e-06,
+          "observed": 1.6653345369377348e-15,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "steady_state_50000",
+          "predicted": 1e-06,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "rms_decreases",
+          "predicted": true,
+          "observed": [
+            31.010101391200113,
+            9.79800649679568,
+            3.0281833607346247
+          ],
+          "tolerance": "strictly decreasing",
+          "pass": true
+        },
+        {
+          "id": "repeat_rms_spread_mrad",
+          "predicted": 1e-12,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "repeat_ss_spread_mrad",
+          "predicted": 1e-12,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "ode_rms_500",
+          "predicted": 31.063746193055184,
+          "observed": 31.010101391200113,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "ode_rms_5000",
+          "predicted": 9.853084439118236,
+          "observed": 9.79800649679568,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "ode_rms_50000",
+          "predicted": 3.0835895360354866,
+          "observed": 3.0281833607346247,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slope_0",
+          "predicted": [
+            -0.6,
+            -0.4
+          ],
+          "observed": -0.5003654631274588,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "slope_1",
+          "predicted": [
+            -0.6,
+            -0.4
+          ],
+          "observed": -0.5099555543273737,
+          "tolerance": "inclusive interval",
+          "pass": true
+        }
+      ]
+    },
+    "A-219": {
+      "seconds": 0.804,
+      "pass": true,
+      "checks": [
+        {
+          "id": "held_0",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "must hold",
+          "pass": true
+        },
+        {
+          "id": "hold_droop_0",
+          "predicted": 0.981,
+          "observed": 0.9809999999998431,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "effort_source_0",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "drive_force_0",
+          "predicted": 98.10000000000001,
+          "observed": 98.10000000000001,
+          "tolerance": "rel 0.01",
+          "pass": true
+        },
+        {
+          "id": "held_1",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "must hold",
+          "pass": true
+        },
+        {
+          "id": "hold_droop_1",
+          "predicted": 0.981,
+          "observed": 0.9809999999996766,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "effort_source_1",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "drive_force_1",
+          "predicted": 98.10000000000001,
+          "observed": 98.10000000000001,
+          "tolerance": "rel 0.01",
+          "pass": true
+        },
+        {
+          "id": "lower_limit",
+          "predicted": [
+            -2.005,
+            -1.995
+          ],
+          "observed": -2.000207234782176,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "effort_source_2",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "drive_force_2",
+          "predicted": 49.050000000000004,
+          "observed": 49.04999999999999,
+          "tolerance": "rel 0.01",
+          "pass": true
+        },
+        {
+          "id": "settled_limit",
+          "predicted": [
+            0.498,
+            0.502
+          ],
+          "observed": 0.5000061161099931,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "peak_limit",
+          "predicted": [
+            0,
+            2
+          ],
+          "observed": 0.28384880200171825,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "velocity_limit",
+          "predicted": null,
+          "observed": null,
+          "tolerance": "MuJoCo has no joint velocity limit",
+          "status": "N/A",
+          "pass": null
+        },
+        {
+          "id": "iteration_independence",
+          "predicted": [
+            0,
+            0.019620000000000002
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        }
+      ]
+    },
+    "B-215": {
+      "seconds": 2.248,
+      "pass": true,
+      "checks": [
+        {
+          "id": "velocity_leaf_link_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            3.634859522846201e-11,
+            7.818690168406706e-08,
+            5959
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "velocity_leaf_link_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "velocity_internal_link_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            3.6469210126656e-11,
+            6.329518892926429e-08,
+            5979
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "velocity_internal_link_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "velocity_base_link_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            3.665830710068687e-11,
+            5.822187031044702e-09,
+            5959
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "velocity_base_link_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "velocity_odd_shape_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            3.701637761205432e-11,
+            1.9610182819048246e-08,
+            5957
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "velocity_odd_shape_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "teleport_leaf_link_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            0.0,
+            0.0,
+            190
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "teleport_leaf_link_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "teleport_internal_link_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            0.0,
+            0.0,
+            265
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "teleport_internal_link_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "teleport_base_link_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            0.0,
+            0.0,
+            557
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "teleport_base_link_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        },
+        {
+          "id": "teleport_odd_shape_pose",
+          "predicted": [
+            1e-06,
+            0.0001,
+            0
+          ],
+          "observed": [
+            0.0,
+            0.0,
+            298
+          ],
+          "tolerance": "position and angle strictly below bounds, contact frames > 0",
+          "pass": true
+        },
+        {
+          "id": "teleport_odd_shape_finite",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "finite",
+          "pass": true
+        }
+      ]
+    },
+    "B-218": {
+      "seconds": 6.982,
+      "pass": true,
+      "checks": [
+        {
+          "id": "critical_speed_mu_0.2",
+          "predicted": 2.0775947631816942,
+          "observed": [
+            1.9217751559430671,
+            1.9737150250226094
+          ],
+          "tolerance": "bracket within 10%",
+          "pass": true
+        },
+        {
+          "id": "bracket_width_mu_0.2",
+          "predicted": 0.10387973815908472,
+          "observed": 0.05193986907954229,
+          "tolerance": "at most 5% of critical speed",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_0.6",
+          "predicted": 0.09174311926605504,
+          "observed": 0.0930705552999398,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_1.2",
+          "predicted": 0.36697247706422015,
+          "observed": 0.3716902477979849,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_1.7659555",
+          "predicted": 0.79475,
+          "observed": 0.8076598100181904,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_1.8",
+          "predicted": 0.8256880733944953,
+          "observed": 0.8389313311454405,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_1.8178954",
+          "predicted": 0.8421874999999999,
+          "observed": 0.8552878629344018,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_1.8698353",
+          "predicted": 0.8909999999999997,
+          "observed": 0.9067581920806926,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.2_v_1.9217752",
+          "predicted": 0.9411874999999998,
+          "observed": 0.9570161044769812,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "critical_speed_mu_0.5",
+          "predicted": 3.2849657532461434,
+          "observed": [
+            3.038593321752683,
+            3.1207174655838363
+          ],
+          "tolerance": "bracket within 10%",
+          "pass": true
+        },
+        {
+          "id": "bracket_width_mu_0.5",
+          "predicted": 0.16424828766230717,
+          "observed": 0.08212414383115352,
+          "tolerance": "at most 5% of critical speed",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_1.2",
+          "predicted": 0.14678899082568805,
+          "observed": 0.14734318601596819,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_1.8",
+          "predicted": 0.3302752293577982,
+          "observed": 0.3322924257360018,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_2.4",
+          "predicted": 0.5871559633027522,
+          "observed": 0.5913996503873928,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_2.7922209",
+          "predicted": 0.7947500000000001,
+          "observed": 0.8016781161013924,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_2.874345",
+          "predicted": 0.8421875000000003,
+          "observed": 0.8497421157299563,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_2.9564692",
+          "predicted": 0.8910000000000003,
+          "observed": 0.899063133160265,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_3",
+          "predicted": 0.9174311926605504,
+          "observed": 0.9259024156565516,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "slip_mu_0.5_v_3.0385933",
+          "predicted": 0.9411875000000003,
+          "observed": 0.9508996165057013,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "critical_speed_mu_1.0",
+          "predicted": null,
+          "observed": null,
+          "tolerance": "Coulomb law outside sliding regime",
+          "status": "N/A",
+          "pass": null
+        },
+        {
+          "id": "regime_mu_1.0_v_0.18",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_0.6",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_1.2",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_1.8",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_2.4",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_3",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_3.6",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_3.9487967",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.0649377",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.1810788",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.2972199",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.413361",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.5",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.529502",
+          "predicted": "slide or tip",
+          "observed": "tip",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.6456431",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.7617842",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.8779253",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_4.9940664",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_5.1102074",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_6",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "regime_mu_1.0_v_12",
+          "predicted": "slide or tip",
+          "observed": "slide",
+          "tolerance": "pitch threshold 10\u00b0",
+          "pass": true
+        },
+        {
+          "id": "friction_monotonic",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "teleport_mu_0.2_v_0.6",
+          "predicted": 0.05,
+          "observed": 2.9192585494775276e-11,
+          "tolerance": "strict upper bound",
+          "pass": true,
+          "full_travel_fraction": 0.0032271824072187694
+        },
+        {
+          "id": "teleport_mu_0.2_v_1.8",
+          "predicted": 0.05,
+          "observed": 2.3006821113039876e-12,
+          "tolerance": "strict upper bound",
+          "pass": true,
+          "full_travel_fraction": 0.0003982760996966201
+        },
+        {
+          "id": "teleport_mu_0.5_v_0.6",
+          "predicted": 0.05,
+          "observed": 1.931901348614286e-11,
+          "tolerance": "strict upper bound",
+          "pass": true,
+          "full_travel_fraction": 0.005774224809199777
+        },
+        {
+          "id": "teleport_mu_0.5_v_1.8",
+          "predicted": 0.05,
+          "observed": 2.1284387048354255e-12,
+          "tolerance": "strict upper bound",
+          "pass": true,
+          "full_travel_fraction": 0.0026950684265909888
+        },
+        {
+          "id": "teleport_mu_1.0_v_0.6",
+          "predicted": 0.05,
+          "observed": 3.562160949503146e-13,
+          "tolerance": "strict upper bound",
+          "pass": true,
+          "full_travel_fraction": 0.012237545787848013
+        },
+        {
+          "id": "teleport_mu_1.0_v_1.8",
+          "predicted": 0.05,
+          "observed": 3.9551794255167704e-14,
+          "tolerance": "strict upper bound",
+          "pass": true,
+          "full_travel_fraction": 0.0027652762575545945
+        }
+      ]
+    },
+    "B-220": {
+      "seconds": 0.717,
+      "pass": true,
+      "checks": [
+        {
+          "id": "velocity_plate_error",
+          "predicted": 1e-06,
+          "observed": 4.5184411767706933e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "velocity_contact_frames",
+          "predicted": 0,
+          "observed": 1542,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "velocity_cube_height",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.149982927524668,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "velocity_displacement",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.2159159629396652,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "velocity_peak_speed",
+          "predicted": [
+            0.36,
+            0.48
+          ],
+          "observed": 0.4580709089574005,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "velocity_fixed_axes",
+          "predicted": 0,
+          "observed": 0.0,
+          "tolerance": "rel 0",
+          "pass": true
+        },
+        {
+          "id": "teleport_plate_error",
+          "predicted": 1e-06,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "teleport_contact_frames",
+          "predicted": 0,
+          "observed": 3034,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "teleport_cube_height",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.14998292752466816,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "teleport_fixed_axes",
+          "predicted": 0,
+          "observed": 0.0,
+          "tolerance": "rel 0",
+          "pass": true
+        }
+      ]
+    },
+    "C-221": {
+      "seconds": 7.923,
+      "pass": true,
+      "checks": [
+        {
+          "id": "stable_0",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_0",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_0",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_0",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_1",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_1",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_1",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_1",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_2",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_2",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_2",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_2",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_3",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_3",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_3",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_3",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_4",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_4",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_4",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_4",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_5",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_5",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_5",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_5",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_6",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_6",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_6",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_6",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_7",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "tree_static_7",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_motion_7",
+          "predicted": 1e-06,
+          "observed": 1.1102230246251565e-16,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "tree_follow_7",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_8",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_8",
+          "predicted": 0.001,
+          "observed": 0.000369749797237362,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_8",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000012433937082,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_9",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_9",
+          "predicted": 0.001,
+          "observed": 0.00036798670886339924,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_9",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000001227261694,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_10",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_10",
+          "predicted": 0.001,
+          "observed": 0.0003680110263669656,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_10",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.000000013147836,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_11",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_11",
+          "predicted": 0.001,
+          "observed": 0.0003682573154618618,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_11",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000013117714,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_12",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_12",
+          "predicted": 0.001,
+          "observed": 0.000369749797237362,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_12",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.000001267998285,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_13",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_13",
+          "predicted": 0.001,
+          "observed": 0.00036798670886339924,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_13",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000001291920513,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_14",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_14",
+          "predicted": 0.001,
+          "observed": 0.0003680110263669656,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_14",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.000000013236107,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_15",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_15",
+          "predicted": 0.001,
+          "observed": 0.0003682573154618618,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_15",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000012492152,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_16",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_16",
+          "predicted": 0.001,
+          "observed": 4.052511503038758e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_16",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000017295345,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_17",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_17",
+          "predicted": 0.001,
+          "observed": 4.0078749397043367e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_17",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.000000000168413,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_18",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_18",
+          "predicted": 0.001,
+          "observed": 4.003767722915441e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_18",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000000173033,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_19",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_19",
+          "predicted": 0.001,
+          "observed": 4.0069236761919313e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_19",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000000016818,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_20",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_20",
+          "predicted": 0.001,
+          "observed": 4.052511503038758e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_20",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.000000001816889,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_21",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_21",
+          "predicted": 0.001,
+          "observed": 4.0078749397043367e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_21",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000001785205,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_22",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_22",
+          "predicted": 0.001,
+          "observed": 4.003767722915441e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_22",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000000182536,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_23",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "loop_static_23",
+          "predicted": 0.001,
+          "observed": 4.0069236761919313e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_follow_23",
+          "predicted": [
+            0.999,
+            1.001
+          ],
+          "observed": 1.0000000000017937,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_24",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_24",
+          "predicted": 0.000981,
+          "observed": 0.0009810000000000096,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "stable_25",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_25",
+          "predicted": 0.009810000000000001,
+          "observed": 0.009810000000000272,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "stable_26",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_26",
+          "predicted": 0.0981,
+          "observed": 0.09809093437932896,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "stable_27",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_27",
+          "predicted": 0.000981,
+          "observed": 0.0009810000000000096,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "stable_28",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_28",
+          "predicted": 0.009810000000000001,
+          "observed": 0.009810000000000272,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "stable_29",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_29",
+          "predicted": 0.0981,
+          "observed": 0.09809093437932896,
+          "tolerance": "rel 0.05",
+          "pass": true
+        },
+        {
+          "id": "loop_mass_independence_default",
+          "predicted": 2,
+          "observed": 1.0068758462230982,
+          "tolerance": "upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_mass_independence_default_ramp",
+          "predicted": 2,
+          "observed": 1.0068758462230982,
+          "tolerance": "upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_mass_independence_stiff",
+          "predicted": 1e-06,
+          "observed": 4.0507803621459e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "loop_mass_independence_stiff_ramp",
+          "predicted": 1e-06,
+          "observed": 4.0507803621459e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "spring_monotonic_default",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "spring_monotonic_default_ramp",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        }
+      ]
+    },
+    "C-221-artic": {
+      "seconds": 0.248,
+      "pass": true,
+      "checks": [
+        {
+          "id": "stable_and_follows",
+          "pass": true
+        },
+        {
+          "id": "rigid_internal_link",
+          "pass": true
+        }
+      ]
+    },
+    "C-229": {
+      "seconds": 0.433,
+      "pass": true,
+      "checks": [
+        {
+          "id": "follow_0",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ride_0",
+          "predicted": 1e-05,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "residual_0",
+          "predicted": 0.0001,
+          "observed": 5.25557238977141e-26,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "stable_0",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "peak_0",
+          "predicted": 0.0015875409783880183,
+          "observed": 0.0015875444360628835,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "follow_1",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ride_1",
+          "predicted": 1e-05,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "residual_1",
+          "predicted": 0.0001,
+          "observed": 1.3572210324033008e-25,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "stable_1",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "peak_1",
+          "predicted": 0.0039688524459700536,
+          "observed": 0.003968834919983546,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "follow_2",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ride_2",
+          "predicted": 1e-05,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "residual_2",
+          "predicted": 0.0001,
+          "observed": 1.012058959297739e-68,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "stable_2",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "peak_2",
+          "predicted": 0.00015987453046848775,
+          "observed": 0.00015994985705662792,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "follow_3",
+          "predicted": [
+            0.9999,
+            1.0001
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ride_3",
+          "predicted": 1e-05,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "residual_3",
+          "predicted": 0.0001,
+          "observed": 2.5286950500974973e-68,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "stable_3",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "peak_3",
+          "predicted": 0.00039968632617121965,
+          "observed": 0.00039987461643702213,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "acceleration_ratio_0",
+          "predicted": [
+            2.4,
+            2.6
+          ],
+          "observed": 2.4999835153126626,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "acceleration_ratio_1",
+          "predicted": [
+            2.4,
+            2.6
+          ],
+          "observed": 2.499999836170234,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "independent_follow",
+          "predicted": 0.01,
+          "observed": 0.0,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "nested_freejoint_rejected",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        }
+      ]
+    },
+    "D1": {
+      "seconds": 17.928,
+      "pass": true,
+      "checks": [
+        {
+          "id": "stable_0",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_0",
+          "predicted": 8.0,
+          "observed": 8.000000000001279,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_0",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.209037275175842,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_0",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.14998292752466819,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_0",
+          "predicted": [
+            0.423725,
+            0.573275
+          ],
+          "observed": 0.5456278546084068,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_1",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_1",
+          "predicted": 2.5298221281347035,
+          "observed": 2.529822128136582,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_1",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.2141148570872682,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_1",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.1499829275246672,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_1",
+          "predicted": [
+            0.0423725,
+            0.057327499999999997
+          ],
+          "observed": 0.05309408765772572,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_2",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_2",
+          "predicted": 0.8,
+          "observed": 0.7999999999986251,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_2",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.2150999586108508,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_2",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.1499829275249473,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_2",
+          "predicted": [
+            0.00423725,
+            0.00573275
+          ],
+          "observed": 0.005245314479257468,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_3",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_3",
+          "predicted": 0.25298221281347033,
+          "observed": 0.252982212811776,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_3",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.217292913088189,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_3",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.14998292753649908,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_3",
+          "predicted": [
+            0.00029850000000000005,
+            0.0006985
+          ],
+          "observed": 0.0006074156323408464,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_4",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_4",
+          "predicted": 0.08,
+          "observed": 1.2803772536893563e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_4",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.215706285291399,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_4",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.14998292752466816,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_4",
+          "predicted": [
+            0.423725,
+            0.573275
+          ],
+          "observed": 0.5456357819055766,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_5",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_5",
+          "predicted": 0.025298221281347035,
+          "observed": 1.8710172212594984e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_5",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.2161022200693528,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_5",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.14998292752466896,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_5",
+          "predicted": [
+            0.0423725,
+            0.057327499999999997
+          ],
+          "observed": 0.0530918463619835,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_6",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_6",
+          "predicted": 0.008,
+          "observed": 1.3639058103871398e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_6",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.2153418763533106,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_6",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.14998292752466916,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_6",
+          "predicted": [
+            0.00423725,
+            0.00573275
+          ],
+          "observed": 0.0052424287173153845,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "stable_7",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "control_lag_7",
+          "predicted": 0.0025298221281347035,
+          "observed": 1.6964643721033316e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "cube_travel_7",
+          "predicted": [
+            1.18,
+            1.22
+          ],
+          "observed": 1.2175467877089083,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "cube_height_7",
+          "predicted": [
+            0.145,
+            0.155
+          ],
+          "observed": 0.1499829275367844,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "backoff_7",
+          "predicted": [
+            0.00029850000000000005,
+            0.0006985
+          ],
+          "observed": 0.0006073646640857238,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "slope_noFF",
+          "predicted": [
+            -1.1,
+            -0.9
+          ],
+          "observed": -0.9865506336981185,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "slope_FF",
+          "predicted": [
+            -1.1,
+            -0.9
+          ],
+          "observed": -0.9865855259316751,
+          "tolerance": "inclusive interval",
+          "pass": true
+        }
+      ]
+    },
+    "D2": {
+      "seconds": 20.31,
+      "pass": true,
+      "checks": [
+        {
+          "id": "stable_0",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_0",
+          "predicted": 1,
+          "observed": 2.0312640458541864e-09,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_0",
+          "predicted": 0.45,
+          "observed": 0.799999874910241,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_0",
+          "predicted": 0.001,
+          "observed": 1.687538997430238e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_0",
+          "predicted": 37.42343331759662,
+          "observed": 37.435122481408456,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_1",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_1",
+          "predicted": 1,
+          "observed": 5.0960125008714385e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_1",
+          "predicted": 0.45,
+          "observed": 0.7999998749102406,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_1",
+          "predicted": 0.001,
+          "observed": 1.7763568394002505e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_1",
+          "predicted": 11.8511537920278,
+          "observed": 11.852041554201165,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_2",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_2",
+          "predicted": 1,
+          "observed": 4.4933834431049036e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_2",
+          "predicted": 0.45,
+          "observed": 0.7999998749102423,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_2",
+          "predicted": 0.001,
+          "observed": 7.105427357601002e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_2",
+          "predicted": 3.7492343331759614,
+          "observed": 3.7493502105760967,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_3",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_3",
+          "predicted": 1,
+          "observed": 5.1597837114059075e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_3",
+          "predicted": 0.45,
+          "observed": 0.7999998749102548,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_3",
+          "predicted": 0.001,
+          "observed": 7.993605777301127e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_3",
+          "predicted": 1.1857780708101016,
+          "observed": 1.1857891068216553,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_4",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_4",
+          "predicted": 1,
+          "observed": 1.7061907442439406e-09,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_4",
+          "predicted": 0.45,
+          "observed": 0.7999998749102412,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_4",
+          "predicted": 0.001,
+          "observed": 2.0694557179012918e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_4",
+          "predicted": 0.16296326425143776,
+          "observed": 0.15685014802802044,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_5",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_5",
+          "predicted": 1,
+          "observed": 1.81598736048727e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_5",
+          "predicted": 0.45,
+          "observed": 0.7999998749102409,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_5",
+          "predicted": 0.001,
+          "observed": 8.881784197001252e-13,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_5",
+          "predicted": 0.016296326425143795,
+          "observed": 0.015802009252219307,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_6",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_6",
+          "predicted": 1,
+          "observed": 4.511413465024816e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_6",
+          "predicted": 0.45,
+          "observed": 0.7999998749102423,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_6",
+          "predicted": 0.001,
+          "observed": 7.105427357601002e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_6",
+          "predicted": 0.001629632642514379,
+          "observed": 0.001659228495487497,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "stable_7",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "payload_lag_7",
+          "predicted": 1,
+          "observed": 5.1731952055433794e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "riding_7",
+          "predicted": 0.45,
+          "observed": 0.7999998749102548,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "settle_7",
+          "predicted": 0.001,
+          "observed": 7.993605777301127e-12,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "carrier_7",
+          "predicted": 0.00016296326425143778,
+          "observed": 0.0001783376673003545,
+          "tolerance": "rel 0.1",
+          "pass": true
+        },
+        {
+          "id": "monotonic_noFF",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "monotonic_FF",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        }
+      ]
+    },
+    "D1-viz": {
+      "seconds": 14.41,
+      "pass": true,
+      "checks": [
+        {
+          "id": "mean_lum_0",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.5958805613426,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_0",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_0",
+          "predicted": 10,
+          "observed": 56.251400450630406,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_0",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_0",
+          "predicted": 0.0,
+          "observed": 0.0,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_1",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.5699895316358,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_1",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_1",
+          "predicted": 10,
+          "observed": 56.240980843944456,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_1",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_1",
+          "predicted": 0.161,
+          "observed": 0.161,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_2",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.55789881751542,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_2",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_2",
+          "predicted": 10,
+          "observed": 56.23966829035767,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_2",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_2",
+          "predicted": 0.321,
+          "observed": 0.321,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_3",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.54620213773148,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_3",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_3",
+          "predicted": 10,
+          "observed": 56.236568581445574,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_3",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_3",
+          "predicted": 0.482,
+          "observed": 0.482,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_4",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.5337208132716,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_4",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_4",
+          "predicted": 10,
+          "observed": 56.23477037983734,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_4",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_4",
+          "predicted": 0.643,
+          "observed": 0.643,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_4",
+          "predicted": 8.0,
+          "observed": 7.999999999999952,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_4",
+          "predicted": [
+            11.779757688228914,
+            15.779757688228914
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_5",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.52241410378087,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_5",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_5",
+          "predicted": 10,
+          "observed": 56.23305339590315,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_5",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_5",
+          "predicted": 0.803,
+          "observed": 0.803,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_5",
+          "predicted": 8.0,
+          "observed": 7.99999999999973,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_5",
+          "predicted": [
+            11.779757688228532,
+            15.779757688228532
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_6",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.51103490393518,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_6",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_6",
+          "predicted": 10,
+          "observed": 56.23202414981702,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_6",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_6",
+          "predicted": 0.964,
+          "observed": 0.964,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_6",
+          "predicted": 8.0,
+          "observed": 7.999999999999674,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_6",
+          "predicted": [
+            11.779757688228436,
+            15.779757688228436
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_7",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.49849981520063,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_7",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_7",
+          "predicted": 10,
+          "observed": 56.23118488236751,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_7",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_7",
+          "predicted": 1.125,
+          "observed": 1.125,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_7",
+          "predicted": 8.0,
+          "observed": 7.99999999999973,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_7",
+          "predicted": [
+            11.779757688228532,
+            15.779757688228532
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_8",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.48721858719136,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_8",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_8",
+          "predicted": 10,
+          "observed": 56.22991060629241,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_8",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_8",
+          "predicted": 1.285,
+          "observed": 1.285,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_8",
+          "predicted": 8.0,
+          "observed": 8.000000000000341,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_8",
+          "predicted": [
+            11.779757688229584,
+            15.779757688229584
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_9",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.46840364467593,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_9",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_9",
+          "predicted": 10,
+          "observed": 56.23693860005276,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_9",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_9",
+          "predicted": 1.446,
+          "observed": 1.446,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_9",
+          "predicted": 8.0,
+          "observed": 8.00000000000023,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_9",
+          "predicted": [
+            11.779757688229392,
+            15.779757688229392
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_10",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.43702424266976,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_10",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_10",
+          "predicted": 10,
+          "observed": 56.2364262225498,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_10",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_10",
+          "predicted": 1.606,
+          "observed": 1.606,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_10",
+          "predicted": 8.0,
+          "observed": 8.000000000000341,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_10",
+          "predicted": [
+            11.779757688229584,
+            15.779757688229584
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_11",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.43943978549385,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_11",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_11",
+          "predicted": 10,
+          "observed": 56.24362897998301,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_11",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_11",
+          "predicted": 1.7670000000000001,
+          "observed": 1.7670000000000001,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_11",
+          "predicted": 8.0,
+          "observed": 8.00000000000023,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_11",
+          "predicted": [
+            11.779757688229392,
+            15.779757688229392
+          ],
+          "observed": 13.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_12",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.39872478742285,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_12",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_12",
+          "predicted": 10,
+          "observed": 56.26876491433964,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_12",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_12",
+          "predicted": 1.928,
+          "observed": 1.928,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_13",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.37887938811727,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_13",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_13",
+          "predicted": 10,
+          "observed": 56.28464019986356,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_13",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_13",
+          "predicted": 2.088,
+          "observed": 2.088,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_14",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.40560080555554,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_14",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_14",
+          "predicted": 10,
+          "observed": 56.28472468129787,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_14",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 153.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_14",
+          "predicted": 2.249,
+          "observed": 2.249,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_15",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.43122318248456,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_15",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_15",
+          "predicted": 10,
+          "observed": 56.286414659896856,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_15",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_15",
+          "predicted": 2.41,
+          "observed": 2.41,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_16",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.4387109212963,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_16",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_16",
+          "predicted": 10,
+          "observed": 56.286933264396836,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_16",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_16",
+          "predicted": 2.57,
+          "observed": 2.57,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_16",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_16",
+          "predicted": 8.4985,
+          "observed": 8.511431184559104,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_16",
+          "predicted": [
+            12.660682412907544,
+            16.660682412907544
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_17",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.42930408410493,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_17",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_17",
+          "predicted": 10,
+          "observed": 56.282947736841635,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_17",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_17",
+          "predicted": 2.731,
+          "observed": 2.731,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_17",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_17",
+          "predicted": 8.4985,
+          "observed": 8.571312339249237,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_17",
+          "predicted": [
+            12.76382588812272,
+            16.763825888122717
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_18",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.41683922492282,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_18",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_18",
+          "predicted": 10,
+          "observed": 56.28417778472063,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_18",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_18",
+          "predicted": 2.892,
+          "observed": 2.892,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_18",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_18",
+          "predicted": 8.4985,
+          "observed": 8.536373176989187,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_18",
+          "predicted": [
+            12.703644239401068,
+            16.70364423940107
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_19",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.4038589529321,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_19",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_19",
+          "predicted": 10,
+          "observed": 56.286060791249476,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_19",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_19",
+          "predicted": 3.052,
+          "observed": 3.052,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_19",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_19",
+          "predicted": 8.4985,
+          "observed": 8.55665742832401,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_19",
+          "predicted": [
+            12.738583247936193,
+            16.73858324793619
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_20",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.38760600964508,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_20",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_20",
+          "predicted": 10,
+          "observed": 56.289912006763544,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_20",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_20",
+          "predicted": 3.213,
+          "observed": 3.213,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_20",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_20",
+          "predicted": 8.4985,
+          "observed": 8.565454597784461,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_20",
+          "predicted": [
+            12.753736105874605,
+            16.753736105874605
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_21",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.37441585455247,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_21",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_21",
+          "predicted": 10,
+          "observed": 56.29875701403062,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_21",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_21",
+          "predicted": 3.374,
+          "observed": 3.374,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_21",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_21",
+          "predicted": 8.4985,
+          "observed": 8.534201467679248,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_21",
+          "predicted": [
+            12.699903535893538,
+            16.69990353589354
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_22",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.34508616628088,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_22",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_22",
+          "predicted": 10,
+          "observed": 56.30261133108497,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_22",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_22",
+          "predicted": 3.5340000000000003,
+          "observed": 3.5340000000000003,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_22",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_22",
+          "predicted": 8.4985,
+          "observed": 8.530750487942385,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_22",
+          "predicted": [
+            12.693959327823418,
+            16.693959327823418
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_23",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.3146077662037,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_23",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_23",
+          "predicted": 10,
+          "observed": 56.30395910301137,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_23",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_23",
+          "predicted": 3.6950000000000003,
+          "observed": 3.6950000000000003,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_23",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_23",
+          "predicted": 8.4985,
+          "observed": 8.532915145688547,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_23",
+          "predicted": [
+            12.697687885225927,
+            16.697687885225925
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_24",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.28912170563274,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_24",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_24",
+          "predicted": 10,
+          "observed": 56.30634440966887,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_24",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_24",
+          "predicted": 3.855,
+          "observed": 3.855,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_24",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_24",
+          "predicted": 8.4985,
+          "observed": 8.549743527112685,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_24",
+          "predicted": [
+            12.726674262514642,
+            16.726674262514642
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_25",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.26555294830248,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_25",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_25",
+          "predicted": 10,
+          "observed": 56.307509256769535,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_25",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_25",
+          "predicted": 4.016,
+          "observed": 4.016,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_25",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_25",
+          "predicted": 8.4985,
+          "observed": 8.50005335009385,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_25",
+          "predicted": [
+            12.641084437664048,
+            16.64108443766405
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_26",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.23907953973765,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_26",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_26",
+          "predicted": 10,
+          "observed": 56.30942103213322,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_26",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_26",
+          "predicted": 4.1770000000000005,
+          "observed": 4.1770000000000005,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_26",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_26",
+          "predicted": 8.4985,
+          "observed": 8.525201678895256,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_26",
+          "predicted": [
+            12.684401672307457,
+            16.68440167230746
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_27",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.20312494791665,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_27",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_27",
+          "predicted": 10,
+          "observed": 56.309669910720906,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_27",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_27",
+          "predicted": 4.337,
+          "observed": 4.337,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_27",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_27",
+          "predicted": 8.4985,
+          "observed": 8.545122297732854,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_27",
+          "predicted": [
+            12.718714334880168,
+            16.71871433488017
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_28",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.1507840131173,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_28",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_28",
+          "predicted": 10,
+          "observed": 56.30799632870284,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_28",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_28",
+          "predicted": 4.498,
+          "observed": 4.498,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_28",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_28",
+          "predicted": 8.4985,
+          "observed": 8.579122590617327,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_28",
+          "predicted": [
+            12.777278809539775,
+            16.777278809539773
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_29",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.0910720455247,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_29",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_29",
+          "predicted": 10,
+          "observed": 56.307635939615885,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_29",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_29",
+          "predicted": 4.659,
+          "observed": 4.659,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_29",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_29",
+          "predicted": 8.4985,
+          "observed": 8.573996616645374,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_29",
+          "predicted": [
+            12.768449474633563,
+            16.768449474633563
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_30",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.04152719405863,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_30",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_30",
+          "predicted": 10,
+          "observed": 56.31006306668113,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_30",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_30",
+          "predicted": 4.819,
+          "observed": 4.819,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_30",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_30",
+          "predicted": 8.4985,
+          "observed": 8.583344642964397,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_30",
+          "predicted": [
+            12.784551166825977,
+            16.784551166825977
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_31",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.01901414853396,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_31",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_31",
+          "predicted": 10,
+          "observed": 56.31142436388824,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_31",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_31",
+          "predicted": 4.98,
+          "observed": 4.98,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_31",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_31",
+          "predicted": 8.4985,
+          "observed": 8.52011018282206,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_31",
+          "predicted": [
+            12.675631724537558,
+            16.67563172453756
+          ],
+          "observed": 14.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_32",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.5958805613426,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_32",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_32",
+          "predicted": 10,
+          "observed": 56.251400450630406,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_32",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_32",
+          "predicted": 0.0,
+          "observed": 0.0,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_33",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.5686558140432,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_33",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_33",
+          "predicted": 10,
+          "observed": 56.24045772142653,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_33",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_33",
+          "predicted": 0.16060000000000002,
+          "observed": 0.16060000000000002,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_34",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.55660181057098,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_34",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_34",
+          "predicted": 10,
+          "observed": 56.239002975929985,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_34",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_34",
+          "predicted": 0.32130000000000003,
+          "observed": 0.32130000000000003,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_35",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.5448173726852,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_35",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_35",
+          "predicted": 10,
+          "observed": 56.23619296669981,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_35",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_35",
+          "predicted": 0.48190000000000005,
+          "observed": 0.48190000000000005,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_36",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.53271803433643,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_36",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_36",
+          "predicted": 10,
+          "observed": 56.234411435216536,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_36",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_36",
+          "predicted": 0.6426000000000001,
+          "observed": 0.6426000000000001,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_36",
+          "predicted": 0.8,
+          "observed": 0.800000000000245,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_36",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_37",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.52054295717593,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_37",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_37",
+          "predicted": 10,
+          "observed": 56.23232256119834,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_37",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_37",
+          "predicted": 0.8032,
+          "observed": 0.8032,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_37",
+          "predicted": 0.8,
+          "observed": 0.8000000000001894,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_37",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_38",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.50900179706792,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_38",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_38",
+          "predicted": 10,
+          "observed": 56.232382109710734,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_38",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_38",
+          "predicted": 0.9639000000000001,
+          "observed": 0.9639000000000001,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_38",
+          "predicted": 0.8,
+          "observed": 0.800000000000245,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_38",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_39",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.49734997337964,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_39",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_39",
+          "predicted": 10,
+          "observed": 56.23048721222157,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_39",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_39",
+          "predicted": 1.1245,
+          "observed": 1.1245,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_39",
+          "predicted": 0.8,
+          "observed": 0.8000000000001894,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_39",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_40",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.4856980462963,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_40",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_40",
+          "predicted": 10,
+          "observed": 56.230216527945615,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_40",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_40",
+          "predicted": 1.2852000000000001,
+          "observed": 1.2852000000000001,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_40",
+          "predicted": 0.8,
+          "observed": 0.7999999999996898,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_40",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_41",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.46610454976852,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_41",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_41",
+          "predicted": 10,
+          "observed": 56.23639433167986,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_41",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_41",
+          "predicted": 1.4458,
+          "observed": 1.4458,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_41",
+          "predicted": 0.8,
+          "observed": 0.7999999999998009,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_41",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_42",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.4328057040895,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_42",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_42",
+          "predicted": 10,
+          "observed": 56.23584224590717,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_42",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_42",
+          "predicted": 1.6065,
+          "observed": 1.6065,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_42",
+          "predicted": 0.8,
+          "observed": 0.7999999999995788,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_42",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_43",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.43951044984567,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_43",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_43",
+          "predicted": 10,
+          "observed": 56.2444107786722,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_43",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_43",
+          "predicted": 1.7671000000000001,
+          "observed": 1.7671000000000001,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "lag_43",
+          "predicted": 0.8,
+          "observed": 0.7999999999996898,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_43",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_44",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.39320313927468,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_44",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_44",
+          "predicted": 10,
+          "observed": 56.2714598662551,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_44",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_44",
+          "predicted": 1.9277000000000002,
+          "observed": 1.9277000000000002,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_45",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.38073656635802,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_45",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_45",
+          "predicted": 10,
+          "observed": 56.2844039210037,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_45",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 152.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_45",
+          "predicted": 2.0884,
+          "observed": 2.0884,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_46",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.4098642040895,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_46",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_46",
+          "predicted": 10,
+          "observed": 56.28427279077226,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_46",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 173.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_46",
+          "predicted": 2.249,
+          "observed": 2.249,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_47",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.43340435455247,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_47",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_47",
+          "predicted": 10,
+          "observed": 56.28545660407208,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_47",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_47",
+          "predicted": 2.4097,
+          "observed": 2.4097,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_48",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.43614314274691,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_48",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_48",
+          "predicted": 10,
+          "observed": 56.28731157346443,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_48",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_48",
+          "predicted": 2.5703,
+          "observed": 2.5703,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_48",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_48",
+          "predicted": 0.8049850000000001,
+          "observed": 0.802336145514948,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_48",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_49",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.427318873071,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_49",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_49",
+          "predicted": 10,
+          "observed": 56.2821042827121,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_49",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_49",
+          "predicted": 2.7310000000000003,
+          "observed": 2.7310000000000003,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_49",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_49",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8031471484406527,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_49",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_50",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.41482744405866,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_50",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_50",
+          "predicted": 10,
+          "observed": 56.28301958055932,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_50",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_50",
+          "predicted": 2.8916,
+          "observed": 2.8916,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_50",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_50",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8021758315903682,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_50",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_51",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.402008966821,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_51",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_51",
+          "predicted": 10,
+          "observed": 56.28572493333462,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_51",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_51",
+          "predicted": 3.0523000000000002,
+          "observed": 3.0523000000000002,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_51",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_51",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8133017153435507,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_51",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_52",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.38463585725307,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_52",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_52",
+          "predicted": 10,
+          "observed": 56.292043531340454,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_52",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_52",
+          "predicted": 3.2129000000000003,
+          "observed": 3.2129000000000003,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_52",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_52",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8013980523942088,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_52",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_53",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.36964828935186,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_53",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_53",
+          "predicted": 10,
+          "observed": 56.29840206102621,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_53",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_53",
+          "predicted": 3.3735,
+          "observed": 3.3735,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_53",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_53",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8040819989745263,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_53",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_54",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.34122266550926,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_54",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_54",
+          "predicted": 10,
+          "observed": 56.30369042987058,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_54",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_54",
+          "predicted": 3.5342000000000002,
+          "observed": 3.5342000000000002,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_54",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_54",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8024098762584586,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_54",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_55",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.3120694375,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_55",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_55",
+          "predicted": 10,
+          "observed": 56.30244596670102,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_55",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_55",
+          "predicted": 3.6948000000000003,
+          "observed": 3.6948000000000003,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_55",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_55",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8040242226621253,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_55",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_56",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.28541145794753,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_56",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_56",
+          "predicted": 10,
+          "observed": 56.30686581421381,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_56",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_56",
+          "predicted": 3.8555,
+          "observed": 3.8555,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_56",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_56",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8024248689357805,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_56",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_57",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.2625673576389,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_57",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_57",
+          "predicted": 10,
+          "observed": 56.306934806040104,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_57",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_57",
+          "predicted": 4.0161,
+          "observed": 4.0161,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_57",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_57",
+          "predicted": 0.8049850000000001,
+          "observed": 0.802154321422055,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_57",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_58",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.2360889351852,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_58",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_58",
+          "predicted": 10,
+          "observed": 56.308820041100326,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_58",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_58",
+          "predicted": 4.1768,
+          "observed": 4.1768,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_58",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_58",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8023976540092459,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_58",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_59",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.19693677083333,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_59",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_59",
+          "predicted": 10,
+          "observed": 56.30910533666107,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_59",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_59",
+          "predicted": 4.337400000000001,
+          "observed": 4.337400000000001,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_59",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_59",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8041710549309133,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_59",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_60",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.14358627430556,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_60",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_60",
+          "predicted": 10,
+          "observed": 56.30779414515418,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_60",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_60",
+          "predicted": 4.4981,
+          "observed": 4.4981,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_60",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_60",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8022705058146062,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_60",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_61",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.08147320949075,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_61",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_61",
+          "predicted": 10,
+          "observed": 56.308792073941284,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_61",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_61",
+          "predicted": 4.6587000000000005,
+          "observed": 4.6587000000000005,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_61",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_61",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8097493712568848,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_61",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_62",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.03753458024693,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_62",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_62",
+          "predicted": 10,
+          "observed": 56.31020218378721,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_62",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_62",
+          "predicted": 4.8194,
+          "observed": 4.8194,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_62",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_62",
+          "predicted": 0.8049850000000001,
+          "observed": 0.8092132828232401,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_62",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "mean_lum_63",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 128.01638707368826,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac_63",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std_63",
+          "predicted": 10,
+          "observed": 56.3111109670078,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span_63",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 175.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "sample_time_63",
+          "predicted": 4.98,
+          "observed": 4.98,
+          "tolerance": "rel 1e-08",
+          "pass": true
+        },
+        {
+          "id": "contact_63",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "lag_63",
+          "predicted": 0.8049850000000001,
+          "observed": 0.802275152897991,
+          "tolerance": "rel 0.03",
+          "pass": true
+        },
+        {
+          "id": "gap_63",
+          "predicted": [
+            -1,
+            2
+          ],
+          "observed": 1.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        }
+      ]
+    },
+    "#209": {
+      "seconds": 0.592,
+      "pass": true,
+      "checks": [
+        {
+          "id": "inventory",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "pose_base",
+          "predicted": [
+            0,
+            0.002
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "dims_base",
+          "predicted": [
+            0,
+            0.01
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ndc_base",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "pose_mast",
+          "predicted": [
+            0,
+            0.002
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "dims_mast",
+          "predicted": [
+            0,
+            0.01
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ndc_mast",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "pose_fork_left",
+          "predicted": [
+            0,
+            0.002
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "dims_fork_left",
+          "predicted": [
+            0,
+            0.01
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ndc_fork_left",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "pose_fork_right",
+          "predicted": [
+            0,
+            0.002
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "dims_fork_right",
+          "predicted": [
+            0,
+            0.01
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "ndc_fork_right",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        },
+        {
+          "id": "mean_lum",
+          "predicted": [
+            12,
+            245
+          ],
+          "observed": 88.74538765603302,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "nonblack_frac",
+          "predicted": [
+            0.5,
+            1
+          ],
+          "observed": 0.5986197916666667,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "channel_std",
+          "predicted": 10,
+          "observed": 84.1005691214265,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "lum_span",
+          "predicted": [
+            40,
+            255
+          ],
+          "observed": 221.80679999999998,
+          "tolerance": "inclusive interval",
+          "pass": true
+        }
+      ]
+    },
+    "#94": {
+      "seconds": 5.191,
+      "pass": true,
+      "checks": [
+        {
+          "id": "track_pos_max_m",
+          "predicted": 1e-06,
+          "observed": 1.17177734375e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "track_ang_max_deg",
+          "predicted": 0.0001,
+          "observed": 4.5179169881695726e-07,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "z_drift_m",
+          "predicted": 1e-06,
+          "observed": 2.5228625011835144e-09,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "roll_max_deg",
+          "predicted": 1e-06,
+          "observed": 2.984682644847441e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "pitch_max_deg",
+          "predicted": 1e-06,
+          "observed": 7.798687847856295e-08,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "pallet",
+          "predicted": 0.05,
+          "observed": 1.0027830356195605e-11,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "light_a",
+          "predicted": 0.05,
+          "observed": 1.6347098255722651e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "light_b",
+          "predicted": 0.05,
+          "observed": 1.6343149332855516e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "medium_a",
+          "predicted": 0.05,
+          "observed": 1.287972351136654e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "heavy_backstop",
+          "predicted": 0.05,
+          "observed": 9.609625861357052e-11,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "baffle_wall",
+          "predicted": 0.05,
+          "observed": 1.4445684095294107e-11,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "drop_a",
+          "predicted": 0.05,
+          "observed": 1.3472434854512e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "drop_b",
+          "predicted": 0.05,
+          "observed": 1.3475815269344035e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "drop_c",
+          "predicted": 0.05,
+          "observed": 1.5166552171942413e-10,
+          "tolerance": "strict upper bound",
+          "pass": true
+        },
+        {
+          "id": "max_abs_coord",
+          "predicted": [
+            0,
+            1000
+          ],
+          "observed": 6.8908882638306315,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "pallet_displacement",
+          "predicted": 0.5,
+          "observed": 4.762207259835318,
+          "tolerance": "strict lower bound",
+          "pass": true
+        },
+        {
+          "id": "stable",
+          "predicted": true,
+          "observed": true,
+          "tolerance": "required",
+          "pass": true
+        }
+      ]
+    },
+    "#184": {
+      "seconds": 1.617,
+      "pass": true,
+      "checks": [
+        {
+          "id": "droop_100000",
+          "predicted": 0.99081,
+          "observed": 0.9908099999959008,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "contact_force_100000",
+          "predicted": 98.10000000000001,
+          "observed": 98.10000000000001,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "droop_5000",
+          "predicted": 19.8162,
+          "observed": 19.816200000002116,
+          "tolerance": "rel 0.02",
+          "pass": true
+        },
+        {
+          "id": "contact_force_5000",
+          "predicted": 98.10000000000001,
+          "observed": 98.10000000000001,
+          "tolerance": "rel 0.02",
+          "pass": true
+        }
+      ]
+    },
+    "planar-drive": {
+      "seconds": 0.231,
+      "pass": true,
+      "checks": [
+        {
+          "id": "world_translation_position_error_m",
+          "predicted": [
+            0,
+            0.01
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "world_translation_heading_error_rad",
+          "predicted": [
+            0,
+            1e-06
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "world_translation_linear_error_mps",
+          "predicted": [
+            0,
+            1e-06
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "world_translation_angular_error_radps",
+          "predicted": [
+            0,
+            1e-06
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "body_arc_position_error_m",
+          "predicted": [
+            0,
+            0.01
+          ],
+          "observed": 0.0070122649701112585,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "body_arc_heading_error_rad",
+          "predicted": [
+            0,
+            1e-06
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "body_arc_linear_error_mps",
+          "predicted": [
+            0,
+            1e-06
+          ],
+          "observed": 0.0,
+          "tolerance": "inclusive interval",
+          "pass": true
+        },
+        {
+          "id": "body_arc_angular_error_radps",
+          "predicted": [
+            0,
+            1e-06
+          ],
+          "observed": 5.551115123125783e-17,
+          "tolerance": "inclusive interval",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "skips": {
+    "Figure #94 original USD": "needs local models"
+  }
+}
