@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 import mujoco
 import numpy as np
 
-from .contact_runs import carry_trial
+from .contact_runs import CARRY_SOLIMP, carry_trial
 from .laws import critical_speed
 
 
@@ -61,7 +61,7 @@ def record(path):
                     writer.send(frame.tobytes())
 
                 try:
-                    carry_trial(0.5, speed, recipe, frame=capture)
+                    carry_trial(0.5, speed, recipe, frame=capture, plate_impedance=CARRY_SOLIMP)
                     if not changed:
                         raise RuntimeError(f"Identical simulation frames for {label}")
                 finally:

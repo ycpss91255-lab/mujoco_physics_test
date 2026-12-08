@@ -9,6 +9,7 @@ from . import drive, l2, laws
 
 DT = 0.001
 RECIPES = ("velocity", "teleport")
+CARRY_SOLIMP = (0.99, 0.9999, 0.001)
 FLOOR = '<geom type="plane" size="100 100 0.1" contype="1" conaffinity="1" friction="0.5 0.005 0.0001"/>'
 CONTACT = 'condim="3" contype="2" conaffinity="2"'
 
@@ -30,13 +31,16 @@ def _linear_damping(model, body):
     model.dof_damping[dof+3:dof+6] = 0
 
 
-def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None):
+def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None, plate_impedance=None):
     height = 0.6
-    plate = _box("plate", "1 0.3 0.1", l2.MASS, mu, CONTACT, "0.14 0.53 0.86 1")
+    contact = CONTACT
+    if plate_impedance is not None:
+        impedance = " ".join(map(str, plate_impedance))
+        contact += f' solimp="{impedance}"'
+    plate = _box("plate", "1 0.3 0.1", l2.MASS, mu, contact, "0.14 0.53 0.86 1")
     bodies = FLOOR + l2.body("plate", recipe, '<joint name="plate" type="slide" axis="1 0 0"/>',
                              f"0 0 {height}", plate) + _cube("0 0 0.8", 0.1, 1, mu, damping)
     model = drive.model(bodies, dt=DT)
-    _linear_damping(model, "cube")
     data = mujoco.MjData(model)
     motion = l2.Kinematic(model, "plate", recipe)
     cube = model.body("cube").id
@@ -77,20 +81,23 @@ def carry():
     for mu in (0.2, 0.5, 1.0):
         pred = laws.critical_speed(mu, length)
         fine = [pred * ratio for ratio in (0.85, 0.9, 0.95, 1, 1.05, 1.1)]
-        cases = [carry_trial(mu, v, "velocity") for v in sorted((*nominal, *fine))]
+        cases = [carry_trial(mu, v, "velocity", plate_impedance=CARRY_SOLIMP)
+                 for v in sorted((*nominal, *fine))]
         rows.extend(cases)
         carried = max((r["commanded_velocity_mps"] for r in cases if r["payload_carried"]), default=None)
         failed = min((r["commanded_velocity_mps"] for r in cases if not r["payload_carried"]), default=None)
         thresholds.append(dict(mu=mu, predicted_v_crit_mps=pred, carried_max_v=carried,
                                failed_min_v=failed, bracket_contains_prediction_10pct=
                                laws.bracket_check(carried, failed, pred)["pass"]))
-        teleport.extend(carry_trial(mu, v, "teleport") for v in (0.6, 1.8))
+        teleport.extend(carry_trial(mu, v, "teleport", plate_impedance=CARRY_SOLIMP)
+                        for v in (0.6, 1.8))
     monotonic = all(a["carried_max_v"] < b["carried_max_v"]
                     for a, b in zip(thresholds, thresholds[1:]))
-    return dict(dt_s=DT, warmup_s=1, carry_s=5, payload_linear_damping_Ns_per_m=0.05,
-                cone="pyramidal"), dict(
+    baseline = carry_trial(1.0, 0.85*laws.critical_speed(1, length), "velocity")
+    return dict(dt_s=DT, warmup_s=1, carry_s=5, payload_free_joint_damping=0.05,
+                cone="pyramidal", plate_solimp=list(CARRY_SOLIMP)), dict(
         half_length_m=length, dt_s=DT, pairs=rows, thresholds=thresholds,
-        friction_monotonic=monotonic, teleport_control=teleport)
+        friction_monotonic=monotonic, teleport_control=teleport, default_contact_control=baseline)
 
 
 def push():
