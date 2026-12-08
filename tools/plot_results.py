@@ -9,6 +9,7 @@ class Series:
     label: str
     x: tuple
     y: tuple
+    linestyle: str = "-"
 
 
 @dataclass
@@ -73,6 +74,8 @@ def trace_value(row, key):
 
 
 def charts(result, isaac=None):
+    if result.get("item") == "103":
+        return pallet_entry_charts(result, isaac)
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
 
@@ -96,6 +99,36 @@ def charts(result, isaac=None):
     return output
 
 
+def pallet_entry_charts(result, isaac):
+    params = result["params"]
+    measured = result["measurements"]
+    heights = tuple(params["z_m"])
+    widths = tuple(params["y_m"])
+    open_series = [
+        Series(label, heights, tuple(row.count(".") for row in rows))
+        for label, rows in (
+            ("MuJoCo mesh triangles", measured["mesh_surface_entry_map_ascii"]),
+            ("MuJoCo collision hull", measured["entry_map_ascii"]),
+        )
+    ]
+    if isaac is not None:
+        open_series.append(Series("Isaac collision hull", heights,
+                                  tuple(row.count(".") for row in isaac["entry_map_ascii"]),
+                                  linestyle="--"))
+    center_row = heights.index(0.07)
+    distance_series = [
+        Series("Open-cell threshold", widths, (params["open_distance_m"],) * len(widths)),
+        Series("MuJoCo mesh triangles", widths,
+               tuple(measured["mesh_surface_distances_m"][center_row])),
+        Series("MuJoCo collision hull", widths, tuple(measured["hull_distances_m"][center_row])),
+    ]
+    return [
+        Chart("entry-cells", "Probe height z (m)", "Open cells at each height", open_series),
+        Chart("entry-distance", "Probe position y (m) at z = 0.07 m",
+              "First hit or maximum ray distance (m)", distance_series),
+    ]
+
+
 def render(plot, title, path):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
@@ -104,7 +137,8 @@ def render(plot, title, path):
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     for line in plot.series:
-        axis.plot(line.x, line.y, label=line.label, marker="." if plot.logarithmic else None)
+        axis.plot(line.x, line.y, label=line.label, linestyle=line.linestyle,
+                  marker="." if plot.logarithmic else None)
     if plot.logarithmic:
         axis.set(xscale="log", yscale="log")
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
@@ -128,7 +162,8 @@ def main(argv=None):
         parser.error(str(error))
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for plot in figures:
-        render(plot, item, args.out_dir / f"{item}-{plot.name}.png")
+        title = "Pallet entry clearance after URDF import" if item == "103" else item
+        render(plot, title, args.out_dir / f"{item}-{plot.name}.png")
 
 
 if __name__ == "__main__":
