@@ -137,3 +137,15 @@ def test_historical_visual_reference_is_available_locally():
     raw = load_reference("D1-viz")
     assert raw["isaac_variant"] == "6.0.1"
     assert all(p["n_frames"] == 32 for p in raw["per_k"].values())
+
+
+def test_matched_weld_normalizes_impulse_and_keeps_ramp_distinct():
+    from tools.compare import _matched_measurements
+    from tools.isaac_adapter import adapt
+
+    reference = adapt("C-221")
+    trial = dict(mechanism="loop", mass_kg=1, static_give_mean_m=0)
+    result = dict(item="C-221", engine="gazebo", measurements=dict(
+        lanes=[dict(trial, lane="impulse"), dict(trial, lane="ramp")]))
+    matches = _matched_measurements(reference).keys() & _matched_measurements(result).keys()
+    assert matches == {"lanes[1kg,loop,impulse].static_give_mean_m"}
