@@ -85,3 +85,39 @@ def test_report_uses_committed_peer_drive_forms(tmp_path):
     (tmp_path / "native-spring" / "A-212.json").unlink()
     peer = _load_peer_matched(tmp_path)
     assert list(peer["A-212"]) == ["Gazebo explicit PD"]
+
+
+def test_matched_unstable_rows_have_diagnostics_and_no_deviation():
+    from tools.compare import _matched_table
+
+    def record(engine, stable):
+        return dict(item="A-212", engine=engine, measurements=dict(
+            points=[dict(stiffness_N_per_m=5000, droop_mm=99 if not stable else 10,
+                         stable=stable)]))
+
+    lines = []
+    _matched_table(lines, record("isaac", True), record("mujoco", False), {}, "A-212")
+    table = "\n".join(lines)
+    assert "Solver diagnostics" in table
+    assert "unstable" in table
+    assert "890.0%" not in table
+
+
+def test_matched_case_keys_keep_profile_and_damping():
+    from tools.compare import _matched_measurements
+
+    record = dict(item="A-212", engine="mujoco", measurements=dict(points=[
+        dict(stiffness_N_per_m=1e6, damping_factor=d, droop_mm=d) for d in (0.25, 0.5)
+    ]))
+    assert sorted(_matched_measurements(record).values()) == [0.25, 0.5]
+
+
+def test_matched_duplicate_cases_are_rejected_even_if_unstable():
+    import pytest
+
+    from tools.compare import _matched_measurements
+
+    row = dict(stiffness_N_per_m=5000, droop_mm=10, stable=False)
+    with pytest.raises(ValueError, match="duplicate"):
+        _matched_measurements(dict(item="A-212", engine="mujoco",
+                                   measurements=dict(points=[row, row])))
