@@ -12,8 +12,8 @@ I made fresh GitHub clones on 2026-12-08 and wrote nothing to GitHub. The scratc
 
 I built the `headless` targets of gazebo and mujoco main with `TEST_TOOLS_IMAGE=scratch` and label `owner=claude-r5verify`:
 
-- `claude-r5verify/gazebo:headless` (`sha256:7132458…`) runs Gazebo Sim 8.11.0, gz-physics 7.6.0 and DART.
-- `claude-r5verify/mujoco:headless` (`sha256:95f66d4…`) runs MuJoCo 3.12.0.
+- `local/gazebo:headless` (`sha256:7132458…`) runs Gazebo Sim 8.11.0, gz-physics 7.6.0 and DART.
+- `local/mujoco:headless` (`sha256:95f66d4…`) runs MuJoCo 3.12.0.
 
 I built the probe plugin inside the Gazebo image. The scratch mount supplied Pillow and FFmpeg. Afterwards I removed both images. No containers remain.
 

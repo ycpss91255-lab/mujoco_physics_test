@@ -7,7 +7,7 @@
   },
   "driver": "src/script/exp_l2_carry_speed_limit.py",
   "git_sha": "8ebea8128489c1233ff4a1380d9f5094a95eee30",
-  "image": "claude-r5verify/mujoco:headless",
+  "image": "local/mujoco:headless",
   "timestamp_utc": "2026-12-08T03:55:53.148490+00:00",
   "params": {
     "warmup_steps": 60,

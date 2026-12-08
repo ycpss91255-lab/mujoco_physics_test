@@ -5,10 +5,12 @@
 Use the MuJoCo simulator image with `/opt/mujoco-venv/bin/python` and bindings 3.12.0. Round-three recordings use the image built from simulator revision `065da2adb311` under the local tag `mujoco-physics-r3:065da2adb311`
 on Linux x86-64, AMD Ryzen 9 5950X. The scenes run CPU-only through the raw MuJoCo API.
 
-From the repository root, define a wrapper. Replace `MUJOCO_IMAGE` with your local tag if needed. With a rootless daemon that maps container UID 0 to your host UID, export `DOCKER_RUN_USER=0:0` for a writable bind mount.
+Tag an existing simulator image with `docker tag EXISTING_IMAGE local/mujoco-mujoco-scratch-b6b2e543b1e8:test`. To build it from the simulator source checkout, run `docker build --target headless --build-arg TEST_TOOLS_IMAGE=TEST_TOOLS_TAG -t local/mujoco-mujoco-scratch-b6b2e543b1e8:test .`, replacing `TEST_TOOLS_TAG` with your test-tools image tag.
+
+From the physics-test repository root, define a wrapper. With a rootless daemon that maps container UID 0 to your host UID, export `DOCKER_RUN_USER=0:0` for a writable bind mount.
 
 ```bash
-export MUJOCO_IMAGE=cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test
+export MUJOCO_IMAGE=local/mujoco-mujoco-scratch-b6b2e543b1e8:test
 mj_run() {
   docker run --rm --label owner=mujoco_physics_test \
     --user "${DOCKER_RUN_USER:-$(id -u):$(id -g)}" \

@@ -5,7 +5,7 @@
   "isaac_variant": "6.2.0",
   "scene": "self-contained deterministic representative scene: producer non-black lit stage (dome + distant key + 12x12 checkerboard) + forklift-shaped robot (base + mast + 2 forks) -- no external asset (isaac#223 discipline)",
   "baseline_5_1": "none committed -- parent #205 blocked on real CAD; this is a first-run 6.0.1 characterization of the visual+metric acceptance harness itself",
-  "png_path": "/home/yunchien/work/test/.reval-6.2.0/visual_metric_frame.png",
+  "png_path": "test/.reval-6.2.0/visual_metric_frame.png",
   "frame": {
     "shape": [
       720,
