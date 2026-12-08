@@ -1,0 +1,143 @@
+{
+  "item": "155",
+  "mujoco_version": "3.3.7",
+  "ros_distro": "jazzy",
+  "kernel": "7.0.0-44-generic",
+  "model_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "ros_domain_id": 155,
+  "localhost_only": true,
+  "step_hz": 60,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "cases": {
+    "camera": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          31.218862,
+          28.62943,
+          35.376876,
+          27.69997,
+          26.945748
+        ],
+        "enabled_block_ms": [
+          1538.598073,
+          1491.906666,
+          1523.140663,
+          1461.126445,
+          1552.527645
+        ],
+        "delta_ms": 12.36238101,
+        "loadavg": [
+          9.287109375,
+          7.3466796875,
+          5.78662109375
+        ],
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 59.99778069409168,
+            "receive_hz": 59.99778069409168,
+            "mean_ms": 22.151471503333333,
+            "p95_ms": 29.701144
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          32.973758,
+          31.037137,
+          34.174623,
+          32.090437,
+          32.116652
+        ],
+        "enabled_block_ms": [
+          1684.797975,
+          1695.459993,
+          1644.343641,
+          1596.184867,
+          1546.965886
+        ],
+        "delta_ms": 13.342266258333332,
+        "loadavg": [
+          15.0751953125,
+          9.703125,
+          6.7470703125
+        ],
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 59.9914434984027,
+            "receive_hz": 59.9914434984027,
+            "mean_ms": 23.108871145,
+            "p95_ms": 33.43988
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          45.545225,
+          29.428773,
+          29.941299,
+          30.232425,
+          29.313798
+        ],
+        "enabled_block_ms": [
+          1633.2422,
+          1664.863142,
+          1723.614318,
+          1703.488362,
+          1562.169189
+        ],
+        "delta_ms": 13.538192818333332,
+        "loadavg": [
+          15.931640625,
+          11.39208984375,
+          7.59423828125
+        ],
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 59.936660178212534,
+            "receive_hz": 59.936660178212534,
+            "mean_ms": 25.360287625,
+            "p95_ms": 37.377198
+          }
+        }
+      }
+    ]
+  },
+  "capture_delivery": {},
+  "frame_sha256": []
+}

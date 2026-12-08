@@ -2,6 +2,7 @@ import argparse
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import fmean
 
 
 @dataclass
@@ -72,7 +73,30 @@ def trace_value(row, key):
     return row.get(key)
 
 
+def ros_output_cost_charts(result):
+    cases = result["cases"]
+    panels = {
+        "callback-type": ("Callback type", ("joints", "odom_tf", "imu", "camera")),
+        "callback-count": ("Enabled callback count", ("noise", "joints", "count_2", "count_3", "count_4")),
+    }
+    for panel, (xlabel, names) in panels.items():
+        if not all(name in cases for name in names):
+            continue
+        x = names if panel == "callback-type" else tuple(range(len(names)))
+        means = tuple(fmean(run["delta_ms"] for run in cases[name]) for name in names)
+        low = tuple(min(run["delta_ms"] for run in cases[name]) for name in names)
+        high = tuple(max(run["delta_ms"] for run in cases[name]) for name in names)
+        yield Chart(panel, xlabel, "Extra active wall time (ms/step)", [
+            Series("Mean", x, means),
+            Series("Minimum", x, low),
+            Series("Maximum", x, high),
+        ])
+
+
 def charts(result, isaac=None):
+    if result.get("item") == "155":
+        return list(ros_output_cost_charts(result))
+
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
 
