@@ -1,0 +1,56 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from tools.plot_results import charts, main
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def read(relative):
+    return json.loads((ROOT / relative).read_text())
+
+
+def test_sag_uses_load_law_and_isaac_measurements():
+    result = read("test/results/A-212.json")
+    isaac = read("test/isaac_ref/A-212-sag.json")
+    plot, = charts(result, isaac)
+    assert plot.logarithmic
+    assert plot.series[0].y[0] == pytest.approx(19.62)
+    assert plot.series[1].y[0] == pytest.approx(isaac["points"][0]["droop_mm"])
+    assert plot.series[2].y[0] == pytest.approx(19.62)
+
+
+def test_visual_backoff_uses_real_timestamps_and_groups_stiffness():
+    result = read("test/results/D1-viz.json")
+    position, error, cube, velocity = charts(result)
+    assert len(position.series) == 4
+    first = result["measurements"]["frames"][0]
+    assert position.series[0].x[0] == first["t_s"]
+    assert position.series[0].y[0] == first["cmd_x_m"]
+    assert error.series[0].y[0] == first["backoff_mm"]
+    assert cube.series[0].y[0] == first["cube_x_m"]
+    assert velocity.series[0].y[0] == first["cube_speed_mps"]
+
+
+def test_trace_preserves_missing_values_and_derives_joint_error():
+    result = {"item": "joint", "samples": [
+        {"t_s": 0, "command_rad": 0, "actual_rad": 0},
+        {"t_s": 1, "command_rad": 2, "actual_rad": 1},
+        {"t_s": 2, "command_rad": 3},
+    ]}
+    position, error = charts(result)
+    assert position.series[1].y == (0, 1, None)
+    assert error.series[0].y == (0, 1, None)
+
+
+def test_rejects_summary_without_time_series():
+    with pytest.raises(ValueError, match="time series"):
+        charts(read("test/results/94.json"))
+
+
+def test_writes_png(tmp_path):
+    pytest.importorskip("matplotlib")
+    main([str(ROOT / "test/results/A-212.json"), "--out-dir", str(tmp_path)])
+    assert (tmp_path / "A-212-droop.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
