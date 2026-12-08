@@ -194,6 +194,8 @@ def charts(result, isaac=None):
     if result.get("item") == "pallet-entry-map":
         return pallet_charts(result, isaac)
 
+    if result.get("item") == "103":
+        return pallet_entry_charts(result, isaac)
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
     if result.get("item") == "150":
@@ -230,6 +232,36 @@ def charts(result, isaac=None):
     if not output:
         raise ValueError("No supported time series in the result")
     return output
+
+
+def pallet_entry_charts(result, isaac):
+    params = result["params"]
+    measured = result["measurements"]
+    heights = tuple(params["z_m"])
+    widths = tuple(params["y_m"])
+    open_series = [
+        Series(label, heights, tuple(row.count(".") for row in rows))
+        for label, rows in (
+            ("MuJoCo mesh triangles", measured["mesh_surface_entry_map_ascii"]),
+            ("MuJoCo collision hull", measured["entry_map_ascii"]),
+        )
+    ]
+    if isaac is not None:
+        open_series.append(Series("Isaac collision hull", heights,
+                                  tuple(row.count(".") for row in isaac["entry_map_ascii"]),
+                                  linestyle="--"))
+    center_row = heights.index(0.07)
+    distance_series = [
+        Series("Open-cell threshold", widths, (params["open_distance_m"],) * len(widths)),
+        Series("MuJoCo mesh triangles", widths,
+               tuple(measured["mesh_surface_distances_m"][center_row])),
+        Series("MuJoCo collision hull", widths, tuple(measured["hull_distances_m"][center_row])),
+    ]
+    return [
+        Chart("entry-cells", "Probe height z (m)", "Open cells at each height", open_series),
+        Chart("entry-distance", "Probe position y (m) at z = 0.07 m",
+              "First hit or maximum ray distance (m)", distance_series),
+    ]
 
 
 def render(plot, title, path):
@@ -278,6 +310,8 @@ def main(argv=None):
         title = f"Staged Model A | {dt*1000:.4g} ms step"
         if result["params"].get("lane") == "isaac-matched":
             stem += "-matched"
+    elif item == "103":
+        title = "Pallet entry clearance after URDF import"
     if item == "pallet-entry-map":
         render_pallet_grid(result, isaac, args.out_dir / f"{item}.png")
     for plot in figures:
