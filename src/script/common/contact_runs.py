@@ -1,0 +1,204 @@
+"""Primitives-based MuJoCo L2 experiments."""
+
+import math
+
+import mujoco
+import numpy as np
+
+from . import drive, l2, laws
+
+DT = 0.001
+RECIPES = ("velocity", "teleport")
+FLOOR = '<geom type="plane" size="100 100 0.1" contype="1" conaffinity="1" friction="0.5 0.005 0.0001"/>'
+CONTACT = 'condim="3" contype="2" conaffinity="2"'
+
+
+def _box(name, half, mass, mu, contact, color):
+    return (f'<geom name="{name}" type="box" size="{half}" mass="{mass}" {contact} '
+            f'friction="{mu} 0.005 0.0001" rgba="{color}"/>')
+
+
+def _cube(position, half, mass, mu, damping):
+    geom = _box("cube", f"{half} {half} {half}", mass, mu, 'contype="3" conaffinity="3"',
+                "0.96 0.43 0.13 1")
+    return f'<body name="cube" pos="{position}"><joint type="free" damping="{damping}"/>{geom}</body>'
+
+
+def _linear_damping(model, body):
+    # MJCF's scalar free-joint damping also affects rotation. Keep it translational.
+    dof = int(model.body(body).dofadr[0])
+    model.dof_damping[dof+3:dof+6] = 0
+
+
+def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None):
+    height = 0.6
+    plate = _box("plate", "1 0.3 0.1", l2.MASS, mu, CONTACT, "0.14 0.53 0.86 1")
+    bodies = FLOOR + l2.body("plate", recipe, '<joint name="plate" type="slide" axis="1 0 0"/>',
+                             f"0 0 {height}", plate) + _cube("0 0 0.8", 0.1, 1, mu, damping)
+    model = drive.model(bodies, dt=DT)
+    _linear_damping(model, "cube")
+    data = mujoco.MjData(model)
+    motion = l2.Kinematic(model, "plate", recipe)
+    cube = model.body("cube").id
+    for _ in range(drive.steps(1, DT)):
+        mujoco.mj_step(model, data)
+    l2.refresh_pose(model, data)
+    initial = float(data.xpos[cube, 0])
+    for tick in range(drive.steps(duration, DT)):
+        # A mocap pose is placed at step end. A velocity-bearing pose integrates there.
+        x = (tick + (recipe == "teleport")) * DT * speed
+        motion.slide(data, x, speed, height)
+        mujoco.mj_step(model, data)
+        if frame is not None and tick % 40 == 0:
+            mujoco.mj_forward(model, data)
+            frame(tick, model, data)
+    l2.refresh_pose(model, data)
+    travel = float(data.xpos[motion.body_id, 0])
+    payload = float(data.xpos[cube, 0]) - initial
+    final_z = float(data.xpos[cube, 2])
+    return dict(recipe=recipe, mu=mu, commanded_velocity_mps=speed, payload_carried=final_z > 0.45,
+                payload_final_z_m=final_z, plate_travel_m=travel, payload_travel_m=payload,
+                lag_m=travel-payload, predicted_slip_m=laws.slip(speed, mu),
+                carried_by_teleport=recipe == "teleport" and abs(payload) >= 0.05*travel)
+
+
+def probe():
+    rows = [carry_trial(mu, v, recipe, duration=2, damping=0)
+            for recipe in RECIPES for mu in (0.2, 0.5) for v in (0.5, 1.8)]
+    for row in rows:
+        row["predicted_payload_travel_m"] = row["plate_travel_m"] - row["predicted_slip_m"]
+    return dict(dt_s=DT, warmup_s=1, sim_time_s=2, half_length_m=1.1), dict(pairs=rows)
+
+
+def carry():
+    length = 1.1
+    nominal = (0.18, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.5, 6.0, 12.0)
+    rows, thresholds, teleport = [], [], []
+    for mu in (0.2, 0.5, 1.0):
+        pred = laws.critical_speed(mu, length)
+        fine = [pred * ratio for ratio in (0.85, 0.9, 0.95, 1, 1.05, 1.1)]
+        cases = [carry_trial(mu, v, "velocity") for v in sorted((*nominal, *fine))]
+        rows.extend(cases)
+        carried = max((r["commanded_velocity_mps"] for r in cases if r["payload_carried"]), default=None)
+        failed = min((r["commanded_velocity_mps"] for r in cases if not r["payload_carried"]), default=None)
+        thresholds.append(dict(mu=mu, predicted_v_crit_mps=pred, carried_max_v=carried,
+                               failed_min_v=failed, bracket_contains_prediction_10pct=
+                               laws.bracket_check(carried, failed, pred)["pass"]))
+        teleport.extend(carry_trial(mu, v, "teleport") for v in (0.6, 1.8))
+    monotonic = all(a["carried_max_v"] < b["carried_max_v"]
+                    for a, b in zip(thresholds, thresholds[1:]))
+    return dict(dt_s=DT, warmup_s=1, carry_s=5, payload_linear_damping_Ns_per_m=0.05,
+                cone="pyramidal"), dict(
+        half_length_m=length, dt_s=DT, pairs=rows, thresholds=thresholds,
+        friction_monotonic=monotonic, teleport_control=teleport)
+
+
+def push():
+    lanes = []
+    for recipe in RECIPES:
+        plate = _box("plate", "0.05 0.5 0.3", l2.MASS, 0.5,
+                     CONTACT + ' priority="1" solref="0.004 2" solimp="0.95 0.99 0.001"',
+                     "0.14 0.53 0.86 1")
+        model = drive.model(FLOOR + l2.body("plate", recipe,
+                            '<joint name="plate" type="slide" axis="1 0 0"/>',
+                            "0 0 0.3", plate) + _cube("1 0 0.15", 0.15, 1, 0.5, 0.2), dt=DT)
+        _linear_damping(model, "cube")
+        data = mujoco.MjData(model)
+        motion = l2.Kinematic(model, "plate", recipe)
+        plate_geom, cube_geom = model.geom("plate").id, model.geom("cube").id
+        cube = model.body("cube")
+        dof = int(cube.dofadr[0])
+        for _ in range(drive.steps(1, DT)):
+            mujoco.mj_step(model, data)
+        l2.refresh_pose(model, data)
+        start = float(data.xpos[cube.id, 0])
+        max_error, contact_error, contacts, peak, fixed_error = 0., 0., 0, 0., 0.
+        for i in range(drive.steps(7, DT)):
+            x, end = min(2, i*DT*0.4), min(2, (i+1)*DT*0.4)
+            motion.slide(data, end if recipe == "teleport" else x, (end-x)/DT, 0.3)
+            mujoco.mj_step(model, data)
+            touched = l2.touching(data, plate_geom, cube_geom)
+            l2.refresh_pose(model, data)
+            pose = data.xpos[motion.body_id]
+            error = float(np.linalg.norm(pose-(end, 0, 0.3)))
+            max_error = max(max_error, error)
+            if touched:
+                contacts += 1
+                contact_error = max(contact_error, error)
+            peak = max(peak, float(np.linalg.norm(data.qvel[dof:dof+3])))
+            fixed_error = max(fixed_error, float(np.linalg.norm(pose[1:]-(0, 0.3))),
+                              float(np.linalg.norm(data.xquat[motion.body_id]-(1, 0, 0, 0))))
+        final_x, _, final_z = map(float, data.xpos[cube.id])
+        lanes.append(dict(recipe=recipe, plate_max_pos_error_m=max_error,
+                          plate_max_pos_error_during_contact_m=contact_error, contact_frames=contacts,
+                          plate_fixed_axes_max_error=fixed_error,
+                          cube=dict(start_x_m=start, final_x_m=final_x, displacement_m=final_x-start,
+                                    geometric_expected_m=laws.push_distance(2, 1, 0.05, 0.15),
+                                    peak_speed_mps=peak, final_z_m=final_z)))
+    return dict(dt_s=DT, warmup_s=1, sweep_s=5, settle_s=2, speed_mps=0.4,
+                plate_solref=[0.004, 2], plate_solimp=[0.95, 0.99, 0.001]), dict(lanes=lanes)
+
+
+SHAPES = {
+    "leaf_link": ("box", "0.05 0.05 0.05", 0.05),
+    "internal_link": ("box", "0.2 0.05 0.05", 0.05),
+    "base_link": ("box", "0.3 0.3 0.1", 0.1),
+    "odd_shape": ("cylinder", "0.15 0.15", 0.15),
+}
+
+
+def _trajectory(index, t):
+    omega = math.tau / 6
+    phase = omega * t
+    x, y, z = 3*index + 0.5*math.sin(phase), 0.3*math.sin(2*phase), 1+0.2*math.sin(phase)
+    return (x, y, z), np.array((math.cos(phase/2), 0, 0, math.sin(phase/2))), (
+        0.5*omega*math.cos(phase), 0.6*omega*math.cos(2*phase),
+        0.2*omega*math.cos(phase), 0, 0, omega)
+
+
+def poses():
+    lanes = []
+    for recipe in RECIPES:
+        bodies = FLOOR
+        for index, (name, (geom, size, top)) in enumerate(SHAPES.items()):
+            shape = f'<geom name="{name}" type="{geom}" size="{size}" mass="{l2.MASS}" {CONTACT}/>'
+            bodies += l2.body(name, recipe, f'<freejoint name="{name}"/>', f"{3*index} 0 1", shape)
+            pusher = (f'<geom name="pusher_{name}" type="box" size="0.06 0.06 0.06" '
+                      'mass="0.5" contype="3" conaffinity="3"/>')
+            bodies += (f'<body name="pusher_{name}" pos="{3*index} 0 {1+top+0.06}">'
+                       f'<joint type="free" damping="0.25"/>{pusher}</body>')
+        model = drive.model(bodies, dt=DT)
+        for name in SHAPES:
+            _linear_damping(model, f"pusher_{name}")
+        data = mujoco.MjData(model)
+        motions = [l2.Kinematic(model, name, recipe) for name in SHAPES]
+        geom_pairs = [(model.geom(name).id, model.geom(f"pusher_{name}").id) for name in SHAPES]
+        stats = [dict(name=name, geometry=dict(type=geom, half_sizes_m=size),
+                      max_position_error_m=0., max_angle_error_deg=0., contact_frames=0,
+                      finite=True) for name, (geom, size, _) in SHAPES.items()]
+        for tick in range(drive.steps(6, DT)):
+            t = (tick + (recipe == "teleport")) * DT
+            for index, motion in enumerate(motions):
+                motion.free(data, *_trajectory(index, t))
+            mujoco.mj_step(model, data)
+            contacts = [l2.touching(data, *pair) for pair in geom_pairs]
+            l2.refresh_pose(model, data)
+            for index, (motion, row, contact) in enumerate(zip(motions, stats, contacts)):
+                expected, quaternion, _ = _trajectory(index, (tick+1)*DT)
+                observed = data.xquat[motion.body_id]
+                # Quaternion chord length avoids acos resolution loss near zero.
+                chord = min(np.linalg.norm(quaternion-observed), np.linalg.norm(quaternion+observed))
+                angle = math.degrees(4*math.asin(min(1, float(chord)/2)))
+                error = float(np.linalg.norm(data.xpos[motion.body_id]-expected))
+                row["finite"] &= math.isfinite(error) and math.isfinite(angle)
+                row["max_position_error_m"] = max(row["max_position_error_m"], error)
+                row["max_angle_error_deg"] = max(row["max_angle_error_deg"], angle)
+                row["contact_frames"] += int(contact)
+        for row in stats:
+            z = float(data.body(f'pusher_{row["name"]}').xpos[2])
+            row.update(pusher_carried=z > 0.8, pusher_final_z_m=z,
+                       zero_error=row["max_position_error_m"] < 1e-6
+                       and row["max_angle_error_deg"] < 1e-4)
+        lanes.append(dict(recipe=recipe, shapes=stats))
+    return dict(dt_s=DT, sim_time_s=6, l2_mass_kg=l2.MASS), dict(
+        lanes=lanes, all_zero_error=all(s["zero_error"] for lane in lanes for s in lane["shapes"]))
