@@ -129,3 +129,11 @@ The loop pairs each sample with a torque write in the same control tick and
 derives stamps from simulation time. These are properties of the in-process
 loop. The renderer runs a separate Newton trial at 1 kHz with one substep
 and displays the measured wheel velocities at 60 frames per simulated second.
+
+The cost fit uses the median RTF at each frequency and substep count from
+480 Hz through 10 kHz. For each solver, the median wall time per tick across
+those frequencies gives one cost for each substep count. Their slope estimates
+the integration step cost and their intercept estimates the fixed tick cost.
+The higher frequencies check the prediction independently of the fit. The
+result reports pointwise relative RTF errors and brackets the first measured
+crossing of RTF 1 with adjacent sweep frequencies.

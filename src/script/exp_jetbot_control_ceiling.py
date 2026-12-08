@@ -9,7 +9,9 @@ from time import perf_counter
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
-FREQUENCIES = (480, 1000, 2000, 5000, 10000, 1000000)
+ISAAC_FREQUENCIES = (480, 1000, 2000, 5000, 10000, 1000000)
+FIT_FREQUENCIES = ISAAC_FREQUENCIES[:-1]
+FREQUENCIES = (*FIT_FREQUENCIES, 12000, 14000, 16000, 50000, 60000, 70000, 80000, 100000, 1000000)
 SUBSTEPS = (1, 10)
 SOLVERS = ("Newton", "PGS", "CG")
 REPEATS = 3
@@ -19,6 +21,7 @@ REACTION_RAD_S = 0.05
 SETTLE_S = 0.25
 CHART = "doc/experiments/charts/132-jetbot-control-ceiling.png"
 PHYSX = (0.769, 0.428, 0.230, 0.089, 0.046, 0.0005)
+MAX_RTF_RELATIVE_ERROR = 0.35
 
 
 def model_path():
@@ -148,12 +151,66 @@ def record(model, path):
     return frames
 
 
-def chart(rows, path):
+def median_rtfs(rows):
+    groups = {}
+    for row in rows:
+        key = row["solver"], row["substeps"], row["control_hz"]
+        groups.setdefault(key, []).append(row["rtf"])
+    return {key: median(values) for key, values in groups.items()}
+
+
+def tick_cost_laws(rows):
+    rtfs = median_rtfs(rows)
+    laws = []
+    for solver in dict.fromkeys(key[0] for key in rtfs):
+        costs = {
+            steps: median(1 / (hz * rtf) for (name, count, hz), rtf in rtfs.items()
+                          if name == solver and count == steps and hz in FIT_FREQUENCIES)
+            for steps in SUBSTEPS
+        }
+        first, last = SUBSTEPS
+        step_cost = (costs[last] - costs[first]) / (last - first)
+        tick_cost = costs[first] - first * step_cost
+        lanes = []
+        for steps in SUBSTEPS:
+            ceiling = 1 / (tick_cost + steps * step_cost)
+            measured = sorted((hz, rtf) for (name, count, hz), rtf in rtfs.items()
+                              if name == solver and count == steps)
+            bracket = next(([low_hz, high_hz]
+                            for (low_hz, low_rtf), (high_hz, high_rtf) in zip(measured, measured[1:])
+                            if low_rtf >= 1 > high_rtf), None)
+            checks = []
+            for hz, rtf in measured:
+                predicted = ceiling / hz
+                error = abs(predicted - rtf) / rtf
+                checks.append(dict(control_hz=hz, measured_rtf=rtf, predicted_rtf=predicted,
+                                   relative_error=error, used_for_fit=hz in FIT_FREQUENCIES,
+                                   **{"pass": error <= MAX_RTF_RELATIVE_ERROR}))
+            lanes.append(dict(substeps=steps, predicted_ceiling_hz=ceiling,
+                              measured_ceiling_bracket_hz=bracket, checks=checks))
+        laws.append({
+            "id": f"tick_cost_{solver.lower()}",
+            "solver": solver,
+            "formula": "rtf = 1 / (control_hz * (tick_cost_s + substeps * step_cost_s))",
+            "fit_frequencies_hz": FIT_FREQUENCIES,
+            "tick_cost_s": tick_cost,
+            "step_cost_s": step_cost,
+            "max_relative_error": MAX_RTF_RELATIVE_ERROR,
+            "lanes": lanes,
+            "pass": tick_cost >= 0 and step_cost >= 0
+            and all(check["pass"] for lane in lanes for check in lane["checks"]),
+        })
+    return laws
+
+
+def chart(rows, laws, path):
     import matplotlib.pyplot as plt
 
     figure, axes = plt.subplots(figsize=(9, 5.4), layout="constrained")
-    for solver in SOLVERS:
-        for substeps in SUBSTEPS:
+    for law in laws:
+        solver = law["solver"]
+        for lane in law["lanes"]:
+            substeps = lane["substeps"]
             groups = [[row["rtf"] for row in rows
                        if (row["solver"], row["control_hz"], row["substeps"])
                        == (solver, frequency, substeps)]
@@ -163,7 +220,9 @@ def chart(rows, path):
                                 label=f"MuJoCo {solver}, {substeps} {unit} per tick")
             axes.fill_between(FREQUENCIES, [min(group) for group in groups],
                               [max(group) for group in groups], color=line.get_color(), alpha=0.15)
-    axes.loglog(FREQUENCIES, PHYSX, "s--", label="Isaac PhysX, ROS closed loop")
+            axes.loglog(FREQUENCIES, [check["predicted_rtf"] for check in lane["checks"]],
+                        color=line.get_color(), linestyle="--", alpha=0.6)
+    axes.loglog(ISAAC_FREQUENCIES, PHYSX, "s--", label="Isaac PhysX, ROS closed loop")
     axes.loglog((1000, 10000, 1000000), (0.462, 0.054, 0.0006), "^--",
                 label="Isaac Newton, ROS closed loop (10 substeps)")
     axes.loglog((1000, 10000), (1.22, 0.14), "^:", label="Isaac Newton (1 substep)")
@@ -195,9 +254,10 @@ def main():
             | {"repeat": repeat}
             for hz in FREQUENCIES for substeps in SUBSTEPS
             for repeat in range(1, REPEATS + 1) for solver in SOLVERS]
+    laws = tick_cost_laws(rows)
     frames = record(model, args.video) if args.video else []
     if args.chart:
-        chart(rows, args.chart)
+        chart(rows, laws, args.chart)
     checks = [
         {"id": "sensor_stamp_continuity", "pass": all(
             row["sensor_samples"] == row["control_ticks"]
@@ -209,7 +269,7 @@ def main():
         dict(host=args.host, model="NVIDIA Isaac 4.2 Jetbot", integrator="implicitfast",
              solvers=SOLVERS, frequencies_hz=FREQUENCIES, substeps=SUBSTEPS, repeats=REPEATS, settle_s=SETTLE_S,
              target_rad_s=TARGET_RAD_S, reaction_threshold_rad_s=REACTION_RAD_S, kp=KP, ki=KI),
-        dict(trials=rows, video_source_frames=frames), [], checks,
+        dict(trials=rows, video_source_frames=frames), laws, checks,
         differences=["Direct joint state reads and torque writes use the same control tick.",
                      "MuJoCo integrates explicit substeps while holding the control output."],
         artifacts={"png": [CHART] if args.chart else [],
