@@ -5,6 +5,7 @@
 - Isaac `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`
 - Gazebo `d59dbad15f43ff590ca9001c26f795abf0a46cf9`
 - MuJoCo `c973e30df5f4d86d95128ba224101f2715abbef2`
+- MuJoCo R14 ROS trace and tracking chart `e2b94c33fda12235b714c6afb580c46ba312e43f`
 
 Law verdicts apply to each engine's recorded test. Agreement describes behavior across engines. Max − min is the absolute cross-engine spread for reported numeric observations in the row's units. A dash marks unavailable or nonnumeric evidence.
 
@@ -19,19 +20,19 @@ Law verdicts apply to each engine's recorded test. Agreement describes behavior 
 | A-219 | FAIL | PASS | PASS | partial — effort-cap stall and position stop agree. Isaac held sag and velocity clamp deviate. |
 | A-189 | PASS | PASS | PASS | agrees — common measured behavior |
 | B-215 | PASS | PASS | PASS | agrees — common measured behavior |
-| B-218 | PASS | PASS | PASS | partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. Isaac orientation is unavailable. |
+| B-218 | PASS | PASS | PASS | partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation. |
 | B-220 | PASS | PASS | PASS | partial — velocity-bearing push meets the law. Static pose-only Bullet Featherstone at 1 ms agrees with Isaac and MuJoCo. DART and the 60 Hz Bullet trials differ. Hypothesis: timestep-dependent solver and contact handling. |
 | C-221 | PASS | PASS | PASS | partial — jointed carriage agrees. Isaac tree and spring controls are unavailable. |
 | C-229 | PASS | PASS | PASS | partial — carriage and acceleration scaling agree. Isaac absolute pendulum peaks remain unexplained. |
-| D1 | FAIL | PASS | PASS | partial — all push the cube. Isaac low-gain following lag differs and its trace lacks steady contact-only back-off. |
+| D1 | FAIL | PASS | PASS | partial — all push the cube and Isaac low-gain following lag differs. D1 steady contact window: no Isaac record because the pinned trace provides maxima without the matched free-control and steady contact samples needed to isolate back-off. |
 | D2 | FAIL | PASS | PASS | differs — Isaac payload slips at high gain. Its finer step reduces slip at k=1e5, with substantial slip still measured at higher gain. |
 | D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
 | #209 | PASS | PASS | PASS | agrees — common measured behavior |
 | #94 | PASS | PASS | PASS | agrees — common measured behavior |
 | C-221-artic | ERROR | N/A (informational) | PASS | differs — Isaac 6.2.0 reports a backend kinematic-target error before measuring the seam. Gazebo's impulse lane follows at 1.0 in an informational lane without a law verdict. MuJoCo's articulated weld follows with finite seam give and rigid internal links. |
 | A-212-load | PASS (droop only) | PASS | PASS | agrees — measured droop meets the 2% law in all three engines. Isaac records nominal payload weight only, while the ports measure contact force. |
-| planar-drive | N/A | PASS | PASS | no Isaac record — Isaac provides the straight command but no timed trajectory. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap). |
-| planar-cmd-vel | N/A | PASS | N/A | no Isaac record — the Gazebo ROS command-path recording is the only evidence for this lane. |
+| planar-drive | N/A | PASS | PASS | no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap). |
+| planar-cmd-vel | N/A | PASS | PASS | no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors. |
 
 ## P0 · Velocity semantics
 
@@ -246,7 +247,7 @@ Position <10⁻⁶ m, angle <10⁻⁴°, with contact on all shapes.
 
 Sliding: critical speed = √(2μgL), lag = v²/(2μg), with L = 1.1 m. At μ ≥ w/h classify sliding versus tipping.
 
-**Agreement** partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. Isaac orientation is unavailable.
+**Agreement** partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation.
 
 At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording has no orientation or teleport control.
 
@@ -554,7 +555,7 @@ Isaac's absolute joint-angle peaks are unexplained. The 6.0.1 unjointed trace pr
 
 Following lag 2v√(m/k), contact back-off F/k, cube travel 1.2 m.
 
-**Agreement** partial — all push the cube. Isaac low-gain following lag differs and its trace lacks steady contact-only back-off.
+**Agreement** partial — all push the cube and Isaac low-gain following lag differs. D1 steady contact window: no Isaac record because the pinned trace provides maxima without the matched free-control and steady contact samples needed to isolate back-off.
 
 Isaac’s low-gain lag differs and its maxima cannot establish the steady contact increment.
 
@@ -1235,7 +1236,7 @@ Droop = (10.1 kg)g/k and mean contact force = (10 kg)g, both within 2%.
 
 Integrate the world-frame straight and body-frame arc twists for four seconds at 60 Hz. Position error ≤ 1 cm, heading error ≤ 1 µrad.
 
-**Agreement** no Isaac record — Isaac provides the straight command but no timed trajectory. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).
+**Agreement** no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).
 
 | Measurement | Law prediction · tolerance | Isaac | Gazebo | MuJoCo | Max − min |
 |---|---|---|---|---|---|
@@ -1253,18 +1254,22 @@ Integrate the world-frame straight and body-frame arc twists for four seconds at
 
 ## planar-cmd-vel · Planar chassis ROS command path
 
-Straight and arc tracking satisfy the recorded position, heading and vertical drift bounds.
+Track the straight and arc ROS commands at 60 Hz for four seconds and apply each engine’s recorded bounds for position, heading, and its additional observables.
 
-**Agreement** no Isaac record — the Gazebo ROS command-path recording is the only evidence for this lane.
+**Agreement** no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.
 
 | Measurement | Law prediction · tolerance | Isaac | Gazebo | MuJoCo | Max − min |
 |---|---|---|---|---|---|
-| straight position | 0.025 · strict upper bound | — | 8e-08 ✓ | — | — |
-| straight heading | 0.02 · strict upper bound | — | 0 ✓ | — | — |
+| straight position | Gazebo 0.025 · strict upper bound<br>MuJoCo [0, 0.01] · inclusive interval | — | 8e-08 ✓ | 0 ✓ | 8e-08 |
+| straight heading | Gazebo 0.02 · strict upper bound<br>MuJoCo [0, 1e-06] · inclusive interval | — | 0 ✓ | 0 ✓ | 0 |
 | straight height | 1e-06 · strict upper bound | — | 0 ✓ | — | — |
-| arc position | 0.025 · strict upper bound | — | 0.007012332 ✓ | — | — |
-| arc heading | 0.02 · strict upper bound | — | 8e-08 ✓ | — | — |
+| arc position | Gazebo 0.025 · strict upper bound<br>MuJoCo [0, 0.01] · inclusive interval | — | 0.007012332 ✓ | 0.007012265 ✓ | 6.691719e-08 |
+| arc heading | Gazebo 0.02 · strict upper bound<br>MuJoCo [0, 1e-06] · inclusive interval | — | 8e-08 ✓ | 0 ✓ | 8e-08 |
 | arc height | 1e-06 · strict upper bound | — | 0 ✓ | — | — |
-| Law verdict | | **N/A** | **PASS** | **N/A** | |
+| world_translation_linear_error_mps | [0, 1e-06] · inclusive interval | — | — | 0 ✓ | — |
+| world_translation_angular_error_radps | [0, 1e-06] · inclusive interval | — | — | 0 ✓ | — |
+| body_arc_linear_error_mps | [0, 1e-06] · inclusive interval | — | — | 0 ✓ | — |
+| body_arc_angular_error_radps | [0, 1e-06] · inclusive interval | — | — | 5.551115e-17 ✓ | — |
+| Law verdict | | **N/A** | **PASS** | **PASS** | |
 
-[gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d59dbad15f43ff590ca9001c26f795abf0a46cf9/test/results/planar-cmd-vel.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d59dbad15f43ff590ca9001c26f795abf0a46cf9/doc/experiments/charts/planar-cmd-vel.md)
+[gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d59dbad15f43ff590ca9001c26f795abf0a46cf9/test/results/planar-cmd-vel.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d59dbad15f43ff590ca9001c26f795abf0a46cf9/doc/experiments/charts/planar-cmd-vel.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/e2b94c33fda12235b714c6afb580c46ba312e43f/test/results/planar-cmd-vel.json) · [MuJoCo line chart](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/e2b94c33fda12235b714c6afb580c46ba312e43f/doc/experiments/charts/planar-cmd-vel.svg)
