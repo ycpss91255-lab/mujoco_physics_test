@@ -102,3 +102,38 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+## #132 Jetbot control frequency ceiling
+
+On a MuJoCo test host, stage the converted NVIDIA Isaac 4.2 Jetbot at
+`$ISAAC_TEST_MODELS/converted/jetbot-4.2.xml`. The default model root is
+`~/isaac_test_models`. The MJCF must expose the floating body `jetbot` and the
+two positive-forward wheel torque motors `left_motor` and `right_motor` with
+symmetric control limits. Keep all USD, meshes, and MJCF on the test host.
+
+```sh
+MUJOCO_GL=egl python -m src.script.exp_jetbot_control_ceiling \
+  --host core.cyc-nuc-004 --out test/results/132.json \
+  --chart doc/experiments/charts/132-jetbot-control-ceiling.png \
+  --video /tmp/jetbot-1khz.mp4
+```
+
+The sweep uses one joint position and velocity sample per control tick and
+applies PI wheel torque using the previous step's current state. Each control
+tick advances one or ten MuJoCo integrations. The sweep repeats every combination
+for the Newton, PGS, and CG constraint solvers. The measured interval starts at
+the 5 rad/s command after 250 ms of settling. The 1 MHz lane measures 55 ms of
+simulation and the other lanes measure 1 s. Reaction is the first integration
+step when both wheel velocities exceed their pre-command values by 0.05 rad/s.
+The loop pairs each sample with a torque write in the same control tick and
+derives stamps from simulation time. These are properties of the in-process
+loop. The renderer runs a separate Newton trial at 1 kHz with one substep
+and displays the measured wheel velocities at 60 frames per simulated second.
+
+The cost fit uses the median RTF at each frequency and substep count from
+480 Hz through 10 kHz. For each solver, the median wall time per tick across
+those frequencies gives one cost for each substep count. Their slope estimates
+the integration step cost and their intercept estimates the fixed tick cost.
+The higher frequencies check the prediction independently of the fit. The
+result reports pointwise relative RTF errors and brackets the first measured
+crossing of RTF 1 with adjacent sweep frequencies.
