@@ -33,7 +33,7 @@ def test_missing_prescribed_case_fails(item, path):
 @pytest.mark.parametrize(("item", "path", "field"), [
     ("B-220", ("lanes", 0), "plate_fixed_axes_max_error"),
     ("D1", ("points", 0, "cube"), "contact_backoff_mm"),
-    ("D2", ("points", 0, "payload"), "min_z_m"),
+    ("D2", ("points", 0, "payload"), "final_z_m"),
 ])
 def test_missing_measurement_fails(item, path, field):
     record = result(item)
