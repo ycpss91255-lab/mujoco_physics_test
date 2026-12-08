@@ -121,3 +121,19 @@ def test_matched_duplicate_cases_are_rejected_even_if_unstable():
     with pytest.raises(ValueError, match="duplicate"):
         _matched_measurements(dict(item="A-212", engine="mujoco",
                                    measurements=dict(points=[row, row])))
+
+
+def test_rollup_distinguishes_teleport_and_delivery_agreement():
+    from src.script.common.laws import agreement_with_isaac
+
+    assert "differs" in agreement_with_isaac("B-220", True, True)
+    assert "pose teleport" in agreement_with_isaac("B-220", True, True)
+    assert "differs" in agreement_with_isaac("D2", True, True)
+
+
+def test_historical_visual_reference_is_available_locally():
+    from tools.isaac_adapter import load_reference
+
+    raw = load_reference("D1-viz")
+    assert raw["isaac_variant"] == "6.0.1"
+    assert all(p["n_frames"] == 32 for p in raw["per_k"].values())
