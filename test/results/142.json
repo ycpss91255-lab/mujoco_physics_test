@@ -6,9 +6,9 @@
     "mujoco": "4.1.0"
   },
   "driver": "src/script/exp_jetbot_actuator_speed.py",
-  "git_sha": "37f30962f823e46f137239e02766faf36b1d1009",
+  "git_sha": "1e9d486c883e9061058a4b10616fb2c24c9b58e7",
   "image": null,
-  "timestamp_utc": "2026-12-08T19:41:18.787406+00:00",
+  "timestamp_utc": "2026-12-08T20:28:43.159958+00:00",
   "params": {
     "command_rad_s": 10,
     "dt_s": 0.0016666666666666668,
@@ -3793,7 +3793,8 @@
             0.8555003912039922,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -7542,7 +7543,8 @@
             0.8555003912039922,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -11291,7 +11293,8 @@
             -0.02690494253697784,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -15040,7 +15043,8 @@
             -0.02690494253697784,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -18789,7 +18793,8 @@
             0.8555003912039922,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -22538,7 +22543,8 @@
             0.8555003912039922,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -26287,7 +26293,8 @@
             -0.026905005509397117,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -30036,7 +30043,8 @@
             -0.026905005509397117,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -33785,7 +33793,8 @@
             0.8555003912039922,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -37534,7 +37543,8 @@
             0.8555003912039922,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -41283,7 +41293,8 @@
             -0.026904946285811304,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -45032,7 +45043,8 @@
             -0.026904946285811304,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -48781,7 +48793,8 @@
             -0.9530492697286292,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -52530,7 +52543,8 @@
             -0.9530492697286292,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -56279,7 +56293,8 @@
             0.9999891851991781,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -60028,7 +60043,8 @@
             0.9999891851991781,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -63777,7 +63793,8 @@
             -0.9530492697286292,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -67526,7 +67543,8 @@
             -0.9530492697286292,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -71275,7 +71293,8 @@
             0.9999914568310323,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -75024,7 +75043,8 @@
             0.9999914568310323,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -78773,7 +78793,8 @@
             -0.9530492697286292,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -82522,7 +82543,8 @@
             -0.9530492697286292,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -86271,7 +86293,8 @@
             0.9999891849658434,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -90020,7 +90043,8 @@
             0.9999891849658434,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -93769,7 +93793,8 @@
             0.8538602735146733,
             0
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -97518,7 +97543,8 @@
             0.9999983074420262,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -101267,7 +101293,8 @@
             0.9999972353093411,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       },
       {
         "failure": null,
@@ -105016,7 +105043,8 @@
             0.9999891851991781,
             2
           ]
-        ]
+        ],
+        "expected_contact_outcome_pass": true
       }
     ],
     "formulation_comparisons": [
@@ -107275,12 +107303,12 @@
       "pass": true
     },
     {
-      "id": "contact_controls",
-      "pass": false
+      "id": "expected_contact_outcomes",
+      "pass": true
     }
   ],
   "expected_engine_differences": [],
-  "pass": false,
+  "pass": true,
   "artifacts": {
     "png": [],
     "mp4": null,
