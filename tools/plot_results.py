@@ -96,7 +96,7 @@ def charts(result, isaac=None):
     return output
 
 
-def render(plot, title, path):
+def render(plot, title, path, *, xticks=None, ylim=None):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
 
@@ -108,6 +108,10 @@ def render(plot, title, path):
     if plot.logarithmic:
         axis.set(xscale="log", yscale="log")
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
+    if xticks is not None:
+        axis.set_xticks(xticks)
+    if ylim is not None:
+        axis.set_ylim(ylim)
     axis.grid(alpha=0.25)
     axis.legend()
     figure.savefig(path, dpi=150)
