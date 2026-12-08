@@ -4,7 +4,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.record_law_videos import CASES, case_times, verify_metrics
+from tools.record_law_videos import CASES, case_times, values, verify_metrics
 
 
 def test_all_law_items_have_video_cases():
@@ -30,3 +30,16 @@ def test_l2_shape_overview_and_contact_closeup_use_the_same_trial():
     assert closeup.trial == overview.trial
     assert closeup.start > overview.end
     assert closeup.distance < overview.distance / 2
+
+
+def test_static_video_checks_luminance_at_display_precision():
+    measurements = dict(
+        inventory=dict(cubes=148, lights=2, cameras=1, materials=5),
+        frame=dict(mean_lum=88.74538765603303),
+    )
+    expected = values("#209", measurements)
+    measurements["frame"]["mean_lum"] = 88.75132245529515
+    verify_metrics(values("#209", measurements), expected)
+    measurements["frame"]["mean_lum"] = 88.76
+    with pytest.raises(ValueError, match="luminance"):
+        verify_metrics(values("#209", measurements), expected)
