@@ -84,7 +84,7 @@ def _carry(raw):
 
 
 def _weld(raw):
-    return dict(lanes=[coexistence.weld_trial("loop", mass, False, raw["physics_dt"])
+    return dict(lanes=[coexistence.weld_trial("loop", mass, False, raw["physics_dt"], reference=raw)
                        for mass in raw["masses_kg"]])
 
 

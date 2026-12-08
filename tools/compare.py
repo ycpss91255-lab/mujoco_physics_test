@@ -275,7 +275,10 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
             verdict = "Available engines pass their applicable checks. Three-engine agreement is unmeasured."
         else:
             verdict = reasons.get(item, "All engines show the law in their applicable lanes.")
-        lines.append(f"| {item} | {' | '.join(statuses)} | {verdict} |")
+        absent = ("No pinned numeric record", "No committed peer result", "No committed local result")
+        rendered = [f"N/A ({reason})" if status == "N/A" else status
+                    for status, reason in zip(statuses, absent)]
+        lines.append(f"| {item} | {' | '.join(rendered)} | {verdict} |")
     return "\n".join(lines) + "\n"
 
 
@@ -295,7 +298,9 @@ def _teleport_trace(lines, peer):
                   "Once the trailing edge passes under the footprint, the cube tips and loses support. "
                   "Edge contact and the subsequent landing account for the backward excursion. The trace "
                   "shows motion has already begun before ground contact. Full-travel displacement is reported "
-                  "for context and excluded from the supported-phase check.", ""])
+                  "for context and excluded from the supported-phase check. A separate no-floor run "
+                  "reproduced the initial drift and −7° pitch at support loss.", "",
+                  "[Gazebo control trace with and without the floor](../test/results/artifacts/gazebo-teleport-trace.json)", ""])
 
 
 def _load(directory):

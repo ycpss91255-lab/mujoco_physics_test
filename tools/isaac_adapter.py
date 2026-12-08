@@ -132,7 +132,8 @@ def _weld(raw, params):
     rows = [dict(mechanism="loop", mass_kg=p["mass_kg"], lane="default",
                  static_give_mean_m=p["static_give_norm_m"], static_give_max_m=p["static_give_norm_m"],
                  motion_give_max_m=p["max_give_norm_motion_m"], follow_ratio=p["follow_ratio"],
-                 lag_m=p["max_lag_x_m"], stable=p["stable"]) for p in raw["lanes"]]
+                 lag_m=p["max_lag_x_m"], anchor_travel_m=p["anchor_travel_x_m"],
+                 body_travel_m=p["body_travel_x_m"], stable=p["stable"]) for p in raw["lanes"]]
     return dict(lanes=rows, mass_independence_ratio={"loop_default": 1.0})
 
 

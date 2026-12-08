@@ -8,7 +8,7 @@ import numpy as np
 from . import drive, l2, laws
 
 
-def weld_trial(mechanism, mass, ramp, dt, stiff=False):
+def weld_trial(mechanism, mass, ramp, dt, stiff=False, reference=None):
     geom = f'<geom type="box" size=".15 .15 .15" mass="{mass}" contype="0" conaffinity="0"/>'
     joint = ""
     if mechanism == "loop":
@@ -33,16 +33,18 @@ def weld_trial(mechanism, mass, ramp, dt, stiff=False):
     data = mujoco.MjData(model)
     mover = l2.Kinematic(model, "base", "velocity")
     base, cube = data.body("base"), data.body("cube")
-    warmup, moving = drive.steps(1.5, dt), drive.steps(4, dt)
+    warmup, moving = (reference["warmup_steps"], reference["motion_steps"]) if reference else (
+        drive.steps(1.5, dt), drive.steps(4, dt))
+    speed = reference["anchor_speed_mps"] if reference else 0.5
     static, motion = [], []
-    start = 0.0
+    start = max_lag = 0.0
     for i in range(warmup + moving):
         t = max(0, i - warmup) * dt
         x, v = 0.0, 0.0
         if i >= warmup:
             u = min(1, t / 0.5)
-            v = 0.5 * (u*u*(3-2*u) if ramp else 1)
-            x = (0.25*(u**3-0.5*u**4) + 0.5*max(0, t-0.5)) if ramp else 0.5*t
+            v = speed * (u*u*(3-2*u) if ramp else 1)
+            x = (0.25*(u**3-0.5*u**4) + 0.5*max(0, t-0.5)) if ramp else speed*t
         mover.slide(data, x, v, 2)
         mujoco.mj_step(model, data)
         l2.refresh_pose(model, data)
@@ -50,12 +52,15 @@ def weld_trial(mechanism, mass, ramp, dt, stiff=False):
         (static if i < warmup else motion).append(give)
         if i == warmup - 1:
             start = float(cube.xpos[0])
-    mean = float(np.mean(static[2*warmup//3:]))
+        if i >= warmup:
+            max_lag = max(max_lag, float(base.xpos[0]-cube.xpos[0]))
+    mean = static[-1] if reference else float(np.mean(static[2*warmup//3:]))
     return dict(mechanism=mechanism, lane=("stiff" if stiff else "default") + ("_ramp" if ramp else ""),
                 solver_params=solver, dt_s=dt, mass_kg=mass, static_give_mean_m=mean,
                 static_give_max_m=max(static), motion_give_max_m=max(motion),
                 follow_ratio=float((cube.xpos[0]-start)/base.xpos[0]),
-                lag_m=float(base.xpos[0]-cube.xpos[0]), compliant=mean > 1e-4,
+                lag_m=max_lag, anchor_travel_m=float(base.xpos[0]),
+                body_travel_m=float(cube.xpos[0]-start), compliant=mean > 1e-4,
                 stable=bool(np.isfinite(static+motion).all() and max(static+motion)<2))
 
 
