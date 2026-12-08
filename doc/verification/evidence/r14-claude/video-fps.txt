@@ -1,0 +1,8 @@
+host core.cyc-nuc-002, mujoco_physics_test main 8ccfb92, image built from mujoco main 334778f (stream stage)
+file            ffprobe (w,h,avg_frame_rate,duration,frames)   mpdecimate kept   exact distinct (framemd5)
+load.mp4        768,432,60/1,6.000,360                          360               360
+planar.mp4      768,432,60/1,8.000,480                          479               480
+demo-D1.mp4     768,432,60/1,5.000,300                          300               300   (script/ci/record_demo.sh D1)
+demo-B218.mp4   768,432,60/1,6.150,369                          369               369   (script/ci/record_demo.sh B-218)
+All clips are rendered offline at one frame per 1/60 s of simulated time and encoded at 60 fps, so playback is real time against the simulation clock.
+The HUD time text changes every frame, so every frame is distinct by construction.

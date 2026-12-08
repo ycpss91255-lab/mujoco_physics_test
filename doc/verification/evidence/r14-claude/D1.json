@@ -1,0 +1,604 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "8ccfb92609ee94fd8f9dbed936fb0a604312ddfe",
+  "image": "local/mujoco-r14:stream",
+  "timestamp_utc": "2026-12-08T15:49:16.828457+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "cube_damping_N_s_per_m": 0.2
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "noFF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 8.000478977004184,
+          "stable": true,
+          "steady_lag_mm": 8.000000000001279,
+          "predicted_lag_mm": 8.0
+        },
+        "cube": {
+          "max_lag_mm": 9.664187382150358,
+          "stable": true,
+          "contact_frames": 2156,
+          "displacement_m": 1.209037275175842,
+          "peak_speed_mps": 0.4471730452854559,
+          "final_z_m": 0.14998292752466819,
+          "steady_lag_mm": 8.545627854609686,
+          "predicted_backoff_mm": 0.4985,
+          "contact_backoff_mm": 0.5456278546084068
+        }
+      },
+      {
+        "stiffness": 100000,
+        "damping": 632.4555320336759,
+        "dt_s": 0.00031622776601683794,
+        "drive_lane": "noFF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 2.529973593962705,
+          "stable": true,
+          "steady_lag_mm": 2.529822128136582,
+          "predicted_lag_mm": 2.5298221281347035
+        },
+        "cube": {
+          "max_lag_mm": 3.0197337556490123,
+          "stable": true,
+          "contact_frames": 7701,
+          "displacement_m": 1.2141148570872682,
+          "peak_speed_mps": 0.49937371020609417,
+          "final_z_m": 0.1499829275246672,
+          "steady_lag_mm": 2.5829162157943077,
+          "predicted_backoff_mm": 0.04985,
+          "contact_backoff_mm": 0.05309408765772572
+        }
+      },
+      {
+        "stiffness": 1000000,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "noFF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 0.8000478977004165,
+          "stable": true,
+          "steady_lag_mm": 0.7999999999986251,
+          "predicted_lag_mm": 0.8
+        },
+        "cube": {
+          "max_lag_mm": 0.9169721979914724,
+          "stable": true,
+          "contact_frames": 26120,
+          "displacement_m": 1.2150999586108508,
+          "peak_speed_mps": 0.4768483808385734,
+          "final_z_m": 0.1499829275249473,
+          "steady_lag_mm": 0.8052453144778825,
+          "predicted_backoff_mm": 0.004985,
+          "contact_backoff_mm": 0.005245314479257357
+        }
+      },
+      {
+        "stiffness": 10000000,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1622776601683795e-05,
+        "drive_lane": "noFF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 0.2529973593962704,
+          "stable": true,
+          "steady_lag_mm": 0.252982212811776,
+          "predicted_lag_mm": 0.25298221281347033
+        },
+        "cube": {
+          "max_lag_mm": 0.2767263803958864,
+          "stable": true,
+          "contact_frames": 34542,
+          "displacement_m": 1.217292913088189,
+          "peak_speed_mps": 0.48901053315065657,
+          "final_z_m": 0.14998292753649908,
+          "steady_lag_mm": 0.25358962844411687,
+          "predicted_backoff_mm": 0.0004985,
+          "contact_backoff_mm": 0.0006074156323408464
+        }
+      },
+      {
+        "stiffness": 10000,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "FF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 1.4497146405726713,
+          "stable": true,
+          "steady_lag_mm": 1.2803772536893563e-12,
+          "predicted_lag_mm": 8.0
+        },
+        "cube": {
+          "max_lag_mm": 1.6641873817732078,
+          "stable": true,
+          "contact_frames": 2168,
+          "displacement_m": 1.215706285291399,
+          "peak_speed_mps": 0.44717304526031193,
+          "final_z_m": 0.14998292752466816,
+          "steady_lag_mm": 0.545635781906857,
+          "predicted_backoff_mm": 0.4985,
+          "contact_backoff_mm": 0.5456357819055766
+        }
+      },
+      {
+        "stiffness": 100000,
+        "damping": 632.4555320336759,
+        "dt_s": 0.00031622776601683794,
+        "drive_lane": "FF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 0.45844002215019897,
+          "stable": true,
+          "steady_lag_mm": 1.8710172212594984e-12,
+          "predicted_lag_mm": 2.5298221281347035
+        },
+        "cube": {
+          "max_lag_mm": 0.4899116276113613,
+          "stable": true,
+          "contact_frames": 7718,
+          "displacement_m": 1.2161022200693528,
+          "peak_speed_mps": 0.499373710264581,
+          "final_z_m": 0.14998292752466896,
+          "steady_lag_mm": 0.053091846363854514,
+          "predicted_backoff_mm": 0.04985,
+          "contact_backoff_mm": 0.0530918463619835
+        }
+      },
+      {
+        "stiffness": 1000000,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "FF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 0.14497146405726716,
+          "stable": true,
+          "steady_lag_mm": -1.3639058103871398e-12,
+          "predicted_lag_mm": 0.8
+        },
+        "cube": {
+          "max_lag_mm": 0.14497146405726716,
+          "stable": true,
+          "contact_frames": 26131,
+          "displacement_m": 1.2153418763533106,
+          "peak_speed_mps": 0.47684838080021996,
+          "final_z_m": 0.14998292752466916,
+          "steady_lag_mm": 0.005242428715951478,
+          "predicted_backoff_mm": 0.004985,
+          "contact_backoff_mm": 0.005242428717315384
+        }
+      },
+      {
+        "stiffness": 10000000,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1622776601683795e-05,
+        "drive_lane": "FF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 0.045844002215019906,
+          "stable": true,
+          "steady_lag_mm": -1.6964643721033316e-12,
+          "predicted_lag_mm": 0.25298221281347033
+        },
+        "cube": {
+          "max_lag_mm": 0.045844002215019906,
+          "stable": true,
+          "contact_frames": 34548,
+          "displacement_m": 1.2175467877089083,
+          "peak_speed_mps": 0.4890105382538471,
+          "final_z_m": 0.1499829275367844,
+          "steady_lag_mm": 0.0006073646623892594,
+          "predicted_backoff_mm": 0.0004985,
+          "contact_backoff_mm": 0.0006073646640857238
+        }
+      }
+    ],
+    "backoff_loglog_slope": {
+      "noFF": -0.9865506336981194,
+      "FF": -0.9865855259316751
+    }
+  },
+  "laws": [
+    {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_0",
+      "predicted": 8.0,
+      "observed": 8.000000000001279,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_0",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.209037275175842,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_0",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292752466819,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_0",
+      "predicted": [
+        0.423725,
+        0.573275
+      ],
+      "observed": 0.5456278546084068,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_1",
+      "predicted": 2.5298221281347035,
+      "observed": 2.529822128136582,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_1",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2141148570872682,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_1",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.1499829275246672,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_1",
+      "predicted": [
+        0.0423725,
+        0.057327499999999997
+      ],
+      "observed": 0.05309408765772572,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_2",
+      "predicted": 0.8,
+      "observed": 0.7999999999986251,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_2",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2150999586108508,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_2",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.1499829275249473,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_2",
+      "predicted": [
+        0.00423725,
+        0.00573275
+      ],
+      "observed": 0.005245314479257357,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_3",
+      "predicted": 0.25298221281347033,
+      "observed": 0.252982212811776,
+      "tolerance": "rel 0.03",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_3",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.217292913088189,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_3",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292753649908,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_3",
+      "predicted": [
+        0.00029850000000000005,
+        0.0006985
+      ],
+      "observed": 0.0006074156323408464,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_4",
+      "predicted": 0.08,
+      "observed": 1.2803772536893563e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_4",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.215706285291399,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_4",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292752466816,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_4",
+      "predicted": [
+        0.423725,
+        0.573275
+      ],
+      "observed": 0.5456357819055766,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_5",
+      "predicted": 0.025298221281347035,
+      "observed": 1.8710172212594984e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_5",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2161022200693528,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_5",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292752466896,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_5",
+      "predicted": [
+        0.0423725,
+        0.057327499999999997
+      ],
+      "observed": 0.0530918463619835,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_6",
+      "predicted": 0.008,
+      "observed": 1.3639058103871398e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_6",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2153418763533106,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_6",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292752466916,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_6",
+      "predicted": [
+        0.00423725,
+        0.00573275
+      ],
+      "observed": 0.005242428717315384,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "control_lag_7",
+      "predicted": 0.0025298221281347035,
+      "observed": 1.6964643721033316e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "cube_travel_7",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.2175467877089083,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "cube_height_7",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.1499829275367844,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "backoff_7",
+      "predicted": [
+        0.00029850000000000005,
+        0.0006985
+      ],
+      "observed": 0.0006073646640857238,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope_noFF",
+      "predicted": [
+        -1.1,
+        -0.9
+      ],
+      "observed": -0.9865506336981194,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope_FF",
+      "predicted": [
+        -1.1,
+        -0.9
+      ],
+      "observed": -0.9865855259316751,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Matched steady windows isolate cube reaction from command following."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}
