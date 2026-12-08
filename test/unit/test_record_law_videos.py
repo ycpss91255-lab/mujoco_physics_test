@@ -31,3 +31,10 @@ def test_result_check_rejects_drift_and_missing_metrics():
         verify_metrics({"travel": 1.20, "time": 0.494}, expected)
     with pytest.raises(ValueError, match="time"):
         verify_metrics({"travel": 1.2159}, expected)
+
+
+def test_l2_shape_overview_and_contact_closeup_use_the_same_trial():
+    overview, closeup = CASES["B-215"]
+    assert closeup.trial == overview.trial
+    assert closeup.start > overview.end
+    assert closeup.distance < overview.distance / 2
