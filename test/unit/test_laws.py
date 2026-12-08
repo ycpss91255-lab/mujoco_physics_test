@@ -91,3 +91,10 @@ def test_visual_thresholds_and_model_a():
     assert all(r["pass"] for r in laws.grade("#94", {}, data))
     data["pallet_displacement_m"] = 0
     assert not all(r["pass"] for r in laws.grade("#94", {}, data))
+
+
+def test_viz_steady_contact_adds_cube_reaction_to_ramp_lag():
+    p = dict(k=10000, steady=True, in_contact=True, gap_px=1.1, expected_gap_px=1.2,
+             backoff_mm=8.4985)
+    frame = dict(mean_lum=100, nonblack_frac=0.9, channel_std=20, lum_span=50)
+    assert all(r["pass"] for r in laws.grade("D1-viz", {}, dict(frames=[p], frame_checks=[frame])))
