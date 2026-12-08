@@ -20,6 +20,14 @@ python -m src.script.exp_ros_output_cost --hz 200 --case noise --case joints_imu
 python tools/plot_results.py 155.json --out-dir doc/experiments/charts
 ```
 
+Use the default 600 steps and 30-second warm-ups to match the durations in the pinned Isaac runner.
+
+```sh
+python -m src.script.exp_ros_output_cost --hz 30 --case camera --out 155-matched-rgb30.json
+python -m src.script.exp_ros_output_cost --hz 60 --case camera --out 155-matched-rgb60.json
+python -m src.script.exp_ros_output_cost --hz 200 --case joints_imu --out 155-matched-jsimu200.json
+```
+
 Record the received camera payloads in a separate run so capture I/O stays out of the cost measurement.
 
 ```sh
@@ -34,4 +42,4 @@ ffmpeg -i output-cost-155.mp4 -vf mpdecimate=hi=0:lo=0:frac=0 -fps_mode passthro
 
 ## Analog
 
-Isaac times uncapped Kit updates and Python OutputHub delivery to an empty callback on the official Jetbot USD. MuJoCo uses the converted Jetbot, paced simulation steps and rclpy delivery to another process. Both use paired baseline/output timing, repeat the measurements, and include RGB 640 × 480 at 30 and 60 Hz and joints plus IMU at 200 Hz. The MuJoCo matrix adds odometry/TF and callback count sweeps. Depth, lidar and 1280 × 720 RGB are outside this matrix. The shared-host Isaac archive flags all of its measured rows as contaminated. [Isaac runner](https://github.com/ycpss91255-lab/isaac/blob/2f3b312d36f7738d6c125077048b1a16557c64f5/test/integration/pytest/_output_cost_runner.py), [Isaac results](https://github.com/ycpss91255-lab/isaac/blob/2f3b312d36f7738d6c125077048b1a16557c64f5/doc/test/output-api-cost.md)
+Isaac times uncapped Kit updates and Python OutputHub delivery to an empty callback on the official Jetbot USD. MuJoCo uses the converted Jetbot, paced simulation steps and rclpy delivery to another process. Both use paired baseline/output timing, repeat the measurements, and include RGB 640 × 480 at 30 and 60 Hz and joints plus IMU at 200 Hz. The pinned Isaac fixture uses a sky-facing RGB camera. The MuJoCo camera tracks Jetbot. The MuJoCo matrix adds odometry/TF and callback count sweeps. Depth, lidar and 1280 × 720 RGB are outside this matrix. The shared-host Isaac archive flags all of its measured rows as contaminated. [Isaac runner](https://github.com/ycpss91255-lab/isaac/blob/2f3b312d36f7738d6c125077048b1a16557c64f5/test/integration/pytest/_output_cost_runner.py), [Isaac results](https://github.com/ycpss91255-lab/isaac/blob/2f3b312d36f7738d6c125077048b1a16557c64f5/doc/test/output-api-cost.md)

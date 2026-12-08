@@ -1,0 +1,167 @@
+{
+  "item": "155",
+  "mujoco_version": "3.3.7",
+  "ros_distro": "jazzy",
+  "kernel": "7.0.0-44-generic",
+  "model_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "ros_domain_id": 155,
+  "localhost_only": true,
+  "step_hz": 200,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "cases": {
+    "joints_imu": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          14.992726,
+          16.667763,
+          16.390313,
+          12.898793,
+          15.470737
+        ],
+        "enabled_block_ms": [
+          46.049405,
+          49.813123,
+          42.409616,
+          54.02993,
+          32.751484
+        ],
+        "delta_ms": 0.24772204333333334,
+        "loadavg": [
+          10.4482421875,
+          10.95654296875,
+          7.7529296875
+        ],
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.97753272417597,
+            "receive_hz": 199.97753272417597,
+            "mean_ms": 0.33249322833333333,
+            "p95_ms": 0.574986
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.97753272417597,
+            "receive_hz": 199.97753272417597,
+            "mean_ms": 0.6068603383333333,
+            "p95_ms": 1.056637
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          28.156024,
+          14.129599,
+          17.855006,
+          30.071652,
+          22.472734
+        ],
+        "enabled_block_ms": [
+          51.297773,
+          43.457496,
+          55.324749,
+          55.88259,
+          50.109764
+        ],
+        "delta_ms": 0.2389789283333333,
+        "loadavg": [
+          6.2236328125,
+          9.609375,
+          7.501953125
+        ],
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.97252950699158,
+            "receive_hz": 199.97252950699158,
+            "mean_ms": 0.3984233833333333,
+            "p95_ms": 0.888637
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.97252950699158,
+            "receive_hz": 199.97252950699158,
+            "mean_ms": 0.6993809083333333,
+            "p95_ms": 1.351556
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          21.3168,
+          15.14089,
+          24.258479,
+          21.199836,
+          22.898866
+        ],
+        "enabled_block_ms": [
+          60.45057,
+          44.14093,
+          68.932694,
+          40.303735,
+          36.57985
+        ],
+        "delta_ms": 0.24265484666666665,
+        "loadavg": [
+          3.705078125,
+          8.21923828125,
+          7.1630859375
+        ],
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.97984116543122,
+            "receive_hz": 199.97984116543122,
+            "mean_ms": 0.405356445,
+            "p95_ms": 0.876265
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.97984116543122,
+            "receive_hz": 199.97984116543122,
+            "mean_ms": 0.69475018,
+            "p95_ms": 1.522588
+          }
+        }
+      }
+    ]
+  },
+  "capture_delivery": {},
+  "frame_sha256": []
+}
