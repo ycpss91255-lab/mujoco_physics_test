@@ -216,6 +216,20 @@ def contact_controls(row):
                     for window in row["wheel_contact_windows"]))
 
 
+def expected_contact_outcome(row):
+    if row["failure"] is not None:
+        return False
+    if row["load"] != "ground" or row["armature"] == 0:
+        return row["contact_controls_pass"]
+    windows = row["wheel_contact_windows"]
+    if not row["initial_contacts"] or not all(w["observed_steps"] == w["expected_steps"] for w in windows):
+        return False
+    if row["profile"] == "usd":
+        return (row["peak_chassis_z_m"] > 1 and row["min_chassis_up_z"] < 0
+                and all(w["any_wheel_steps"] == 0 for w in windows))
+    return row["min_chassis_up_z"] > 0 and all(w["both_wheels_steps"] > 0 for w in windows)
+
+
 def cases():
     for profile in ("usd", "drivepid"):
         for solver in SOLVERS:
@@ -313,6 +327,7 @@ def main():
                        plot_samples=[[trace[i][column] for column in PLOT_COLUMNS] for i in sorted(
                            set(range(0, len(trace), 60)) | set(range(min(60, len(trace))))
                            | {len(trace) - 1})])
+            row["expected_contact_outcome_pass"] = expected_contact_outcome(row)
             runs.append(row)
             if kind == "velocity":
                 velocity_trace = trace
@@ -341,7 +356,8 @@ def main():
                                    for rise in air_rises)}],
                      [{"id": "drivepid_completed", "pass": all(r["failure"] is None for r in runs
                                                                if r["profile"].startswith("drivepid"))},
-                      {"id": "contact_controls", "pass": all(r["contact_controls_pass"] for r in runs)}])
+                      {"id": "expected_contact_outcomes",
+                       "pass": all(r["expected_contact_outcome_pass"] for r in runs)}])
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

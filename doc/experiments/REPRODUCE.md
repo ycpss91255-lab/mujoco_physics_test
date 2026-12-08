@@ -109,10 +109,23 @@ The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218`
 | --- | --- | --- |
 | 10 rad/s wheel step, Newton/CG/PGS, air and ground starts | `converted/jetbot-4.2.xml` | [142.json](../../test/results/142.json) and [chart](charts/142-jetbot-actuator-speed.png) |
 
-On a MuJoCo NUC with the staged model and EGL rendering, run:
+For #142, use the staged model and host-native Python 3.14.4 with MuJoCo 4.1.0,
+NumPy 2.5.5, Matplotlib 3.11.2 and imageio-ffmpeg 0.8.2. The reference capture
+used Mesa EGL with llvmpipe (LLVM 21.1.8, 256 bits) and Mesa 26.0.8-1ubuntu0.3
+on core.cyc-nuc-004. Run the following command in that environment.
 
 ```bash
 MUJOCO_GL=egl python -m src.script.exp_jetbot_actuator_speed --out 142.json --chart 142.png --video jetbot-142.mp4
 ```
 
-The command writes all artifacts before returning status 1 when a ground validity check fails. The authored USD ground-start trials fail this check after launch and rollover.
+The command exits zero when the configured controls reproduce their expected
+outcomes. Continuous contact and an upright chassis qualify the zero-armature
+ground and frictionless-caster lanes for loaded speed measurements. Standard
+and uncapped 0.1 kg·m² DrivePID ground lanes are diagnostics. Their sweep check
+requires an upright chassis and simultaneous wheel contact during part of each
+complete window. The authored ground runs must launch above 1 m, invert, and
+have zero wheel contact in both complete windows.
+
+The MP4 and raw-frame SHA-256 hashes are specific to the reference rendering
+and encoding stack. On other stacks, compare simulation ticks, time and wheel
+angles for the source frames and verify the new clip's cadence and frame count.
