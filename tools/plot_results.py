@@ -9,6 +9,7 @@ class Series:
     label: str
     x: tuple
     y: tuple
+    linestyle: str = "-"
 
 
 @dataclass
@@ -18,6 +19,7 @@ class Chart:
     ylabel: str
     series: list[Series]
     logarithmic: bool = False
+    case_boundaries: tuple = ()
 
 
 PANELS = {
@@ -75,6 +77,8 @@ def trace_value(row, key):
 def charts(result, isaac=None):
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
+    if result.get("item") == "150":
+        return openbase_velocity_charts(result)
 
     groups = list(trace_groups(result, "MuJoCo"))
     if isaac is not None:
@@ -104,9 +108,12 @@ def render(plot, title, path):
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     for line in plot.series:
-        axis.plot(line.x, line.y, label=line.label, marker="." if plot.logarithmic else None)
+        axis.plot(line.x, line.y, label=line.label, linestyle=line.linestyle,
+                  marker="." if plot.logarithmic else None)
     if plot.logarithmic:
         axis.set(xscale="log", yscale="log")
+    for time in plot.case_boundaries:
+        axis.axvline(time, color="0.45", alpha=0.35, linewidth=0.7)
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
     axis.grid(alpha=0.25)
     axis.legend()
@@ -129,6 +136,36 @@ def main(argv=None):
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for plot in figures:
         render(plot, item, args.out_dir / f"{item}-{plot.name}.png")
+
+
+def openbase_velocity_charts(result):
+    cases = result["measurements"]["cases"]
+    duration = result["params"]["dt_s"] * result["params"]["steps_per_case"]
+    points = [(index * duration + sample["t_s"], sample)
+              for index, case in enumerate(cases) for sample in case["samples"]]
+    times, samples = zip(*points)
+    boundaries = tuple(index * duration for index in range(1, len(cases)))
+    xlabel = "Sequence time (s)  |  Left, back, right, combined, fixed combined"
+    wheel_lines = [
+        Series(wheel.title(), times, tuple(sample["wheel_radps"][index] for sample in samples))
+        for index, wheel in enumerate(result["params"]["wheel_order"])
+    ]
+    target = max(max(case["target_radps"]) for case in cases)
+    wheel_lines.append(Series("Active target", times, (target,) * len(times), "--"))
+    output = [Chart("wheel-readback", xlabel, "Rim velocity (rad/s)", wheel_lines,
+                    case_boundaries=boundaries)]
+    for name, indices, units in (("body-linear", (0, 1), "m/s"), ("body-yaw", (2,), "rad/s")):
+        lines = [
+            Series(f"{label} {('vx', 'vy', 'yaw rate')[index]}", times,
+                   tuple(sample[field][index] if sample[field] is not None else None
+                         for sample in samples), style)
+            for index in indices
+            for label, field, style in (("Measured", "body_twist", "-"),
+                                        ("No-slip prediction", "wheel_predicted_twist", "--"))
+        ]
+        output.append(Chart(name, xlabel, f"Chassis velocity ({units})", lines,
+                            case_boundaries=boundaries))
+    return output
 
 
 if __name__ == "__main__":

@@ -102,3 +102,27 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+## OpenBase wheel velocity readback (#150)
+
+Use the staged `converted/mujoco/openbase-fixed-twist.xml` under `ISAAC_TEST_MODELS`
+(default `~/isaac_test_models`). The conversion and its pinned OpenBase geometry
+come from the [fixed-twist experiment](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/118).
+Run on a MuJoCo host with the local models, MuJoCo 4.1.0, and EGL.
+
+```sh
+MUJOCO_GL=egl python -m src.script.exp_openbase_velocity \
+  --out 150.json --video openbase-velocity.mp4
+python -m tools.plot_results 150.json --out-dir charts
+ffprobe -v error -select_streams v:0 -count_frames \
+  -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate,duration,nb_read_frames \
+  -of default=noprint_wrappers=1 openbase-velocity.mp4
+ffmpeg -i openbase-velocity.mp4 -vf 'mpdecimate=hi=0:lo=0:frac=0' \
+  -fps_mode vfr -f null -
+```
+
+The four grounded trials start from independent two-second zero-target warmups.
+The non-driven rims are passive during single-rim commands. The fixed control
+holds the chassis above the floor. Each trial records 4,000 physics steps at
+600 Hz and renders every tenth step. The JSON includes every wheel and chassis
+velocity sample and the hashes of the raw render and encoder input per frame.
