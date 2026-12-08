@@ -102,3 +102,24 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+## Jetbot wheel armature sweep
+
+Use the staged NVIDIA 4.2 Jetbot conversion at `converted/jetbot-4.2.xml` under
+`ISAAC_TEST_MODELS` (defaults to `~/isaac_test_models`). Run on the MuJoCo host
+with MuJoCo, NumPy and Matplotlib. Video also needs EGL, Pillow and imageio-ffmpeg.
+
+```bash
+MUJOCO_GL=egl MPLBACKEND=Agg python -m src.script.exp_jetbot_armature --video jetbot-143.mp4
+ffprobe -v error -select_streams v:0 -count_frames \
+  -show_entries stream=codec_name,avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json jetbot-143.mp4
+ffmpeg -hide_banner -i jetbot-143.mp4 -vf mpdecimate=hi=0:lo=0:frac=0,showinfo -f null -
+```
+
+The PI loop targets 10 rad/s at 60 Hz and holds effort across ten physics steps.
+The sweep applies 0, 0.001 and 0.1 kg·m² to both wheel joints. It reports each wheel
+separately over the final five seconds of a 15-second command. The 60 Hz readback
+gives 0.2 Hz FFT bins up to 30 Hz. The recorded Newton/implicitfast zero-armature
+lane plays that same five-second window at simulation speed.
+[Isaac ripple evidence](https://github.com/ycpss91255-lab/isaac/issues/419#issuecomment-7040166895)
