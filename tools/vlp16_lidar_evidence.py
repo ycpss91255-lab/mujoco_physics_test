@@ -115,7 +115,7 @@ def summarize(directory, result_path, charts_dir):
         ("rss", "peak_rss_mib", "Peak process RSS (MiB)"),
     ):
         plot = Chart(name, "LiDAR count", label, [Series("MuJoCo", ARMS, tuple(row[key] for row in summary))])
-        render(plot, "VLP-16 LiDAR cost by sensor count", charts_dir / f"127-vlp16-{name}.png")
+        render(plot, "VLP-16 LiDAR cost by sensor count", charts_dir / f"127-vlp16-{name}.png", xticks=ARMS)
     scan_arms = ARMS[1:]
     cadence = (
         Series("Distinct sweeps (median sensor)", scan_arms,
@@ -123,7 +123,7 @@ def summarize(directory, result_path, charts_dir):
         Series("10 Hz target", scan_arms, (10, 10, 10)),
     )
     render(Chart("cadence", "LiDAR count", "Distinct sweeps per wall second", list(cadence)),
-           "VLP-16 distinct sweep cadence", charts_dir / "127-vlp16-cadence.png")
+           "VLP-16 distinct sweep cadence", charts_dir / "127-vlp16-cadence.png", xticks=ARMS, ylim=(0, 11))
 
 
 def main():
