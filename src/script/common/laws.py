@@ -780,3 +780,17 @@ def planar_drive(rows):
     except (KeyError, TypeError, ValueError) as error:
         return [verdict("incomplete_evidence", "both cases and all error metrics",
                         str(error), "prescribed cases", False)]
+
+
+def load_precision(rows):
+    try:
+        require_cases(rows, ("stiffness",), ((1e5,), (5e3,)))
+        checks = []
+        for row in rows:
+            k = row["stiffness"]
+            checks.extend((near(f"droop_{k:g}", row["droop_mm"], sag_mm(10.1, k), 0.02),
+                           near(f"contact_force_{k:g}", row["contact_force_N"], 10 * G, 0.02)))
+        return checks
+    except (KeyError, TypeError, ValueError) as error:
+        return [verdict("incomplete_evidence", "both stiffnesses and contact forces",
+                        str(error), "prescribed cases", False)]
