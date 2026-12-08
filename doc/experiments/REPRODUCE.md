@@ -102,3 +102,17 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+## Jetbot actuator speed (#142)
+
+| Experiment | Local model under `ISAAC_TEST_MODELS` | Result |
+| --- | --- | --- |
+| 10 rad/s wheel step, Newton/CG/PGS, air and ground starts | `converted/jetbot-4.2.xml` | [142.json](../../test/results/142.json) and [chart](charts/142-jetbot-actuator-speed.png) |
+
+On a MuJoCo NUC with the staged model and EGL rendering, run:
+
+```bash
+MUJOCO_GL=egl python -m src.script.exp_jetbot_actuator_speed --out 142.json --chart 142.png --video jetbot-142.mp4
+```
+
+The command writes all artifacts before returning status 1 when a ground validity check fails. The authored USD ground-start trials fail this check after launch and rollover.

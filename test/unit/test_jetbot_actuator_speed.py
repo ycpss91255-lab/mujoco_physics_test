@@ -1,6 +1,6 @@
 import pytest
 
-from src.script.exp_jetbot_actuator_speed import DT, Drive, metrics, model_path, trial
+from src.script.exp_jetbot_actuator_speed import DT, Drive, contact_controls, metrics, model_path, trial
 
 
 def test_rise_uses_late_plateau_and_reports_unreached_command():
@@ -27,3 +27,25 @@ def test_local_jetbot_affine_drive_matches_velocity_servo():
     assert velocity["summary"]["tail_mean_rad_s"][0] > 0
     ground = trial(path, drive, "velocity", "Newton", "ground", 0.1, duration=0.1)
     assert ground["initial_contacts"] > 0
+
+
+@pytest.mark.parametrize("early, late, up_z, expected", [
+    (3000, 3000, 0.99, True),
+    (2999, 3000, 0.99, False),
+    (3000, 0, 0.99, False),
+    (3000, 3000, -1, False),
+])
+def test_ground_attainment_requires_wheel_contact_in_both_windows_and_upright_chassis(
+    early, late, up_z, expected
+):
+    row = {
+        "load": "ground",
+        "initial_contacts": 3,
+        "peak_contacts": 3,
+        "min_chassis_up_z": up_z,
+        "wheel_contact_windows": [
+            {"observed_steps": 3000, "expected_steps": 3000, "both_wheels_steps": early},
+            {"observed_steps": 3000, "expected_steps": 3000, "both_wheels_steps": late},
+        ],
+    }
+    assert contact_controls(row) is expected

@@ -16,12 +16,15 @@ COMMAND = 10
 DURATION = 40
 SETTLE_S = 1
 VIDEO_S = 4
+GROUND_WINDOWS = ((7, 12), (35, 40))
 WHEELS = ("left_wheel", "right_wheel")
 CASTERS = ("caster_ball_front_collision", "caster_ball_back_collision")
 SOLVERS = ("Newton", "CG", "PGS")
 USD_DAMPING_PER_DEGREE = 174.53292846679688
 TRACE_COLUMNS = ("time_s", "left_rad_s", "right_rad_s", "left_rad",
-                 "right_rad", "left_nm", "right_nm", "contacts")
+                 "right_rad", "left_nm", "right_nm", "contacts",
+                 "chassis_z_m", "chassis_up_z", "wheels_touching_plane")
+PLOT_COLUMNS = (0, 1, 2, 8, 9, 10)
 
 
 @dataclass(frozen=True)
@@ -111,6 +114,30 @@ def capture_frame(mujoco, model, data, renderer, camera, emit, frames, tick, pos
              detail, actual).tobytes())
 
 
+def chassis_sample(data, plane, wheel_geoms):
+    contacts = set()
+    for contact in data.contact:
+        if contact.geom1 == plane:
+            contacts.add(contact.geom2)
+        elif contact.geom2 == plane:
+            contacts.add(contact.geom1)
+    x, y = data.qpos[4:6]
+    return float(data.qpos[2]), float(1 - 2 * (x * x + y * y)), len(contacts & wheel_geoms)
+
+
+def wheel_contact_windows(trace):
+    windows = []
+    for start, end in GROUND_WINDOWS:
+        counts = [row[10] for row in trace if start < row[0] <= end]
+        windows.append({
+            "start_s": start, "end_s": end, "observed_steps": len(counts),
+            "expected_steps": round((end - start) / DT),
+            "any_wheel_steps": sum(count > 0 for count in counts),
+            "both_wheels_steps": counts.count(len(WHEELS)),
+        })
+    return windows
+
+
 def trial(path, drive, kind, solver, load, armature, duration=DURATION, emit=None):
     import mujoco
 
@@ -118,6 +145,8 @@ def trial(path, drive, kind, solver, load, armature, duration=DURATION, emit=Non
     data = mujoco.MjData(model)
     velocity_ids = [model.joint(wheel).dofadr[0] for wheel in WHEELS]
     position_ids = [model.joint(wheel).qposadr[0] for wheel in WHEELS]
+    plane = next(i for i in range(model.ngeom) if model.geom_type[i] == mujoco.mjtGeom.mjGEOM_PLANE)
+    wheel_geoms = {model.geom(f"{wheel}_collision").id for wheel in WHEELS}
     initial_flags = model.opt.disableflags
     model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_ACTUATION
     mujoco.mj_step(model, data, nstep=round(SETTLE_S / DT))
@@ -130,7 +159,7 @@ def trial(path, drive, kind, solver, load, armature, duration=DURATION, emit=Non
     context = mujoco.Renderer(model, height=432, width=768) if emit else nullcontext()
     steps = round(duration / DT)
     trace = [[0.0, *data.qvel[velocity_ids].tolist(), *data.qpos[position_ids].tolist(),
-              0.0, 0.0, initial_contacts]]
+              0.0, 0.0, initial_contacts, *chassis_sample(data, plane, wheel_geoms)]]
     frames = []
     saturation = [0, 0]
     peak_torque = [0.0, 0.0]
@@ -150,14 +179,20 @@ def trial(path, drive, kind, solver, load, armature, duration=DURATION, emit=Non
             if drive.limit is not None:
                 for wheel, effort in enumerate(torque):
                     saturation[wheel] += math.isclose(abs(effort), drive.limit, abs_tol=1e-10)
-            trace.append([tick * DT, *speeds, *positions, *torque, data.ncon])
+            trace.append([tick * DT, *speeds, *positions, *torque, data.ncon,
+                          *chassis_sample(data, plane, wheel_geoms)])
             if renderer and tick <= round(VIDEO_S / DT) and tick % 10 == 0:
                 mujoco.mj_kinematics(model, data)
                 capture_frame(mujoco, model, data, renderer, camera, emit, frames, tick, positions, speeds)
     early = [row for row in trace if 7 < row[0] <= 12]
     tail = [row for row in trace if row[0] > duration - min(5, duration)]
-    return {
+    row = {
         "trace": trace, "frames": frames, "failure": failure,
+        "peak_chassis_z_m": max(sample[8] for sample in trace),
+        "min_chassis_up_z": min(sample[9] for sample in trace),
+        "final_chassis_up_z": trace[-1][9],
+        "last_wheel_contact_s": next((sample[0] for sample in reversed(trace) if sample[10]), None),
+        "wheel_contact_windows": wheel_contact_windows(trace),
         "initial_contacts": initial_contacts, "peak_contacts": peak_contacts,
         "peak_abs_torque_nm": peak_torque,
         "tail_mean_torque_nm": [fmean(row[index] for row in tail) for index in (5, 6)]
@@ -167,6 +202,16 @@ def trial(path, drive, kind, solver, load, armature, duration=DURATION, emit=Non
         if trace[-1][0] >= 12 else None,
         "summary": metrics([row[:3] for row in trace], min(5, duration)) if not failure else None,
     }
+    row["contact_controls_pass"] = contact_controls({**row, "load": load})
+    return row
+
+
+def contact_controls(row):
+    if row["load"] == "air":
+        return row["initial_contacts"] == row["peak_contacts"] == 0
+    return (row["initial_contacts"] > 0 and row["min_chassis_up_z"] > 0
+            and all(window["observed_steps"] == window["both_wheels_steps"] == window["expected_steps"]
+                    for window in row["wheel_contact_windows"]))
 
 
 def cases():
@@ -184,7 +229,7 @@ def cases():
 def plot(path, runs):
     import matplotlib.pyplot as plt
 
-    figure, axes = plt.subplots(2, 2, figsize=(12, 7), sharex=False, layout="constrained")
+    figure, axes = plt.subplots(3, 2, figsize=(12, 10), sharex=False, layout="constrained")
     styles = {"Newton": "-", "CG": "--", "PGS": ":"}
     for index, profile in enumerate(("drivepid", "usd")):
         for column, load in enumerate(("air", "ground")):
@@ -211,7 +256,7 @@ def plot(path, runs):
             ax.axhline(COMMAND, color="black", linestyle="--", linewidth=1, label="Command")
             title = "DrivePID" if profile == "drivepid" else "Authored USD"
             unit = "ms" if profile == "usd" else "s"
-            ax.set(title=f"{title} · {load}", xlabel=f"Time after command ({unit})",
+            ax.set(title=f"{title} · {'ground start' if profile == 'usd' and load == 'ground' else load}", xlabel=f"Time after command ({unit})",
                    ylabel="Mean wheel speed (rad/s)")
             if profile == "usd":
                 ax.set_xlim(0, 25)
@@ -219,6 +264,21 @@ def plot(path, runs):
                 ax.axvspan(7, 12, color="grey", alpha=.12)
             ax.legend(fontsize=8)
             ax.grid(alpha=.2)
+    for row in runs:
+        if (row["profile"], row["load"], row["kind"]) != ("usd", "ground", "velocity"):
+            continue
+        time, _, _, height, _, wheels = zip(*row["plot_samples"])
+        style = styles[row["solver"]]
+        axes[2, 0].plot(time, height, linestyle=style, label=row["solver"])
+        axes[2, 1].step(time, wheels, where="post", linestyle=style, label=row["solver"])
+    axes[2, 0].set(title="Authored USD · ground start", ylabel="Chassis height (m)")
+    axes[2, 1].set(title="Authored USD · ground start", ylabel="Driven wheels touching plane", yticks=(0, 1, 2))
+    for ax in axes[2]:
+        for start, end in GROUND_WINDOWS:
+            ax.axvspan(start, end, color="grey", alpha=.12)
+        ax.set(xlabel="Time after command (s)", xlim=(0, DURATION))
+        ax.legend(fontsize=8)
+        ax.grid(alpha=.2)
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=155)
     plt.close(figure)
@@ -248,7 +308,7 @@ def main():
             trace = row.pop("trace")
             video_frames.extend(row.pop("frames"))
             row.update(profile=profile, kind=kind, solver=solver, load=load, armature=armature,
-                       plot_samples=[trace[i][:3] for i in sorted(
+                       plot_samples=[[trace[i][column] for column in PLOT_COLUMNS] for i in sorted(
                            set(range(0, len(trace), 60)) | set(range(min(60, len(trace))))
                            | {len(trace) - 1})])
             runs.append(row)
@@ -270,7 +330,7 @@ def main():
                       "precommand_settle_s": SETTLE_S,
                       "usd_damping_per_degree": USD_DAMPING_PER_DEGREE,
                       "drives": {name: asdict(drive) for name, drive in DRIVES.items()}},
-                     {"plot_sample_columns": TRACE_COLUMNS[:3], "cases": runs,
+                     {"plot_sample_columns": [TRACE_COLUMNS[column] for column in PLOT_COLUMNS], "cases": runs,
                       "formulation_comparisons": comparisons, "video_source_frames": video_frames},
                      [{"id": "equivalent_force_laws", "pass": all(c["identical"] for c in comparisons)},
                       {"id": "unloaded_armature_rise", "tau_s": tau, "predicted_rise_s": predicted_rise,
@@ -279,9 +339,7 @@ def main():
                                    for rise in air_rises)}],
                      [{"id": "drivepid_completed", "pass": all(r["failure"] is None for r in runs
                                                                if r["profile"].startswith("drivepid"))},
-                      {"id": "contact_controls", "pass": all(bool(r["initial_contacts"]) == (r["load"] != "air")
-                                                              and (r["load"] != "air" or r["peak_contacts"] == 0)
-                                                              for r in runs)}])
+                      {"id": "contact_controls", "pass": all(r["contact_controls_pass"] for r in runs)}])
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 
