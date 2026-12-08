@@ -11,6 +11,8 @@ from .contact_runs import FLOOR, _box, _cube, _linear_damping
 STIFFNESSES = (10000, 100000, 1000000, 10000000)
 DRIVE_LANES = ("noFF", "FF")
 SWEEP, SETTLE, WARMUP = 5, 2, 1
+PLATE_SOLREF = (0.004, 1)
+PLATE_SOLIMP = (0.99, 0.9999, 0.001)
 
 
 def command(t, mode):
@@ -20,13 +22,16 @@ def command(t, mode):
     return 0.75*(up**2/2 + 2.5*down - down**2/2), 0.75*(up-down)
 
 
-def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
+def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False, *,
+          plate_condim=3, plate_solref=PLATE_SOLREF, plate_solimp=PLATE_SOLIMP, observe_step=None):
     dt = drive.stable_step(k, 1) if dt is None else dt
     damping = drive.critical_damping(k, 1)
     carry = mode == "carry"
+    solref = " ".join(map(str, plate_solref))
+    solimp = " ".join(map(str, plate_solimp))
     plate = _box("plate", "1 .3 .1" if carry else ".05 .5 .3", 1, 0.5,
-                 'condim="3" contype="2" conaffinity="2" priority="1" '
-                 'solref=".004 1" solimp=".99 .9999 .001"', "0.15 0.45 0.9 1")
+                 f'condim="{plate_condim}" contype="2" conaffinity="2" priority="1" '
+                 f'solref="{solref}" solimp="{solimp}"', "0.15 0.45 0.9 1")
     z = 0.6 if carry else 0.32
     bodies = FLOOR + f'''<body name="plate" pos="0 0 {z}">
         <joint name="plate" type="slide" axis="1 0 0"/>{plate}</body>'''
@@ -81,6 +86,8 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
             capture(t, model, data, x, actual, float(cube.xpos[0]), float(data.qvel[dof]),
                     sample_id=tick, in_contact=first_contact is not None)
         mujoco.mj_step(model, data)
+        if observe_step is not None:
+            observe_step(t, model, data)
         touched = with_cube and l2.touching(data, plate_geom, cube_geom)
         l2.refresh_pose(model, data)
         if matched:
@@ -126,17 +133,38 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
     return row, stats, errors, steady_start, sweep_steps
 
 
-def push_point(k, lane, dt=None, matched=False):
-    row, cube, errors, first, last = trial(k, lane, "push", dt=dt, matched=matched)
-    _, control, baseline, _, _ = trial(k, lane, "push", with_cube=False, dt=dt, matched=matched)
+def window_errors(values, prediction, first, last, edges):
+    means = [float(np.mean(values[a:b])) for a, b in zip(edges[:-1], edges[1:])]
+    error = abs(float(np.mean(values[first:last])) - prediction)
+    return dict(absolute_error_mm=error, relative_error=error / abs(prediction) if prediction else None,
+                window_means_mm=means, window_spread_mm=max(means) - min(means))
+
+
+def push_point(k, lane, dt=None, matched=False, *, observe_step=None,
+               plate_condim=3, plate_solref=PLATE_SOLREF, plate_solimp=PLATE_SOLIMP):
+    contact = dict(plate_condim=plate_condim, plate_solref=plate_solref, plate_solimp=plate_solimp)
+    row, cube, errors, first, last = trial(k, lane, "push", dt=dt, matched=matched,
+                                          observe_step=observe_step, **contact)
+    _, control, baseline, _, _ = trial(k, lane, "push", with_cube=False, dt=dt, matched=matched,
+                                       **contact)
     if matched:
         cube["max_minus_max_mm"] = max(0, cube["max_contact_lag_mm"]-control["max_lag_mm"])
+    predicted_lag = laws.ramp_lag_mm(0.4, 1, k) if lane == "noFF" else 0.0
     control.update(steady_lag_mm=float(np.mean(baseline[first:last])),
-                   predicted_lag_mm=laws.ramp_lag_mm(0.4, 1, k))
+                   predicted_lag_mm=predicted_lag)
     cube.update(steady_lag_mm=float(np.mean(errors[first:last])),
                 predicted_backoff_mm=laws.push_backoff_mm(0.5, 1, 0.2, 0.4, k))
     cube["contact_backoff_mm"] = cube["steady_lag_mm"] - control["steady_lag_mm"]
-    return row | dict(control=control, cube=cube)
+    paired = np.asarray(errors) - baseline
+    edges = np.linspace(first, last, min(4, last - first) + 1, dtype=int)
+    control.update(window_errors(baseline, predicted_lag, first, last, edges))
+    cube.update(window_errors(paired, cube["predicted_backoff_mm"], first, last, edges))
+    if not matched:
+        for name, start_s in (("force", 3), ("late", 4.5)):
+            start = np.searchsorted(np.arange(last) * row["dt_s"], start_s)
+            if start < last:
+                cube[f"{name}_window_backoff_mm"] = float(np.mean(paired[start:last]))
+    return row | dict(control=control, cube=cube, window_edges_s=(edges * row["dt_s"]).tolist())
 
 
 def push():
