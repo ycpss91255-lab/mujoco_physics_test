@@ -2,7 +2,9 @@
 
 import argparse
 from contextlib import contextmanager
+from collections import deque
 from dataclasses import dataclass
+from fractions import Fraction
 import json
 import math
 import os
@@ -10,7 +12,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-FPS = 20
+FPS = 60
 SIZE = (768, 432)
 
 
@@ -20,7 +22,6 @@ class Case:
     trial: int
     start: float
     end: float
-    seconds: int
     label: str
     target: tuple[float, float, float] = (0, 0, 0.5)
     distance: float = 3.2
@@ -28,46 +29,46 @@ class Case:
 
 CASES = {
     "P0": (
-        Case(2, 0.9, 3, 4, "Velocity-bearing plate | mu 0.5, 0.5 m/s", (0.5, 0, 0.5)),
-        Case(6, 0.9, 3, 4, "Mocap plate | mu 0.5, 0.5 m/s", (0.5, 0, 0.5)),
+        Case(2, 0.9, 3, "Velocity-bearing plate | mu 0.5, 0.5 m/s", (0.5, 0, 0.5)),
+        Case(6, 0.9, 3, "Mocap plate | mu 0.5, 0.5 m/s", (0.5, 0, 0.5)),
     ),
-    "A-212": (Case(0, 0.001, 0.9, 6, "10 kg | k = 5,000 N/m", (0, 0, 0.35), 1.4),),
+    "A-212": (Case(0, 0.001, 0.9, "10 kg | k = 5,000 N/m", (0, 0, 0.35), 1.4),),
     "A-227": (
-        Case(0, 0.001, 0.8, 4, "Three loaded slides settle under gravity", (0, 0, 0.46), 1.8),
-        Case(0, 13.30, 14.30, 5, "Step the top drive while holding the lower two", (0, 0, 0.63), 2.5),
+        Case(0, 0.001, 0.8, "Three loaded slides settle under gravity", (0, 0, 0.46), 1.8),
+        Case(0, 13.30, 14.30, "Step the top drive while holding the lower two", (0, 0, 0.63), 2.5),
     ),
-    "A-216": (Case(0, 0.0001, 7.5, 8, "Hinge tracking | k = 500 Nm/rad", (0, 0, 0), 1.7),),
+    "A-216": (Case(0, 0.0001, 7.5, "Hinge tracking | k = 500 Nm/rad", (0, 0, 0), 1.7),),
     "A-219": (
-        Case(2, 0.001, 2, 4, "Effort below weight | lift falls to its lower stop", (0, 0, -0.7), 4.4),
-        Case(3, 0.0001, 0.16, 4, "Tuned upper stop | slow motion", (0, 0, 0.55), 2.4),
-        Case(4, 0.001, 0.24, 4, "Default upper stop | slow motion", (0, 0, 0.75), 3.2),
+        Case(2, 0.001, 2, "Effort below weight | lift falls to its lower stop", (0, 0, -0.7), 4.4),
+        Case(3, 0.0001, 0.16, "Tuned upper stop", (0, 0, 0.55), 2.4),
+        Case(4, 0.001, 0.24, "Default upper stop", (0, 0, 0.75), 3.2),
     ),
-    "A-189": (Case(0, 0.001, 0.7, 6, "Hinge under 1 Nm | angle shown at 200x", (0, 0, 0), 1.7),),
+    "A-189": (Case(0, 0.001, 0.7, "Hinge under 1 Nm | angle shown at 200x", (0, 0, 0), 1.7),),
     "B-215": (
-        Case(0, 0.001, 3, 4, "Four velocity-bearing shapes under contact", (4.5, 0, 0.8), 12),
-        Case(0, 3.001, 6, 5, "Close-up | base link and dynamic pusher", (6, 0, 1.1), 2.65),
+        Case(0, 0.001, 3, "Four velocity-bearing shapes under contact", (4.5, 0, 0.8), 12),
+        Case(0, 3.001, 6, "Close-up | base link and dynamic pusher", (6, 0, 1.1), 2.65),
     ),
     "B-218": (
-        Case(32, 1, 3.4, 4, "Slide | mu 0.5, 3.039 m/s | carried", (3.8, 0, 0.6), 9.5),
-        Case(33, 1, 3.4, 4, "Slide | mu 0.5, 3.121 m/s | falls", (3.8, 0, 0.6), 9.5),
-        Case(55, 1, 2.25, 6, "Tip | mu 1, 4.181 m/s | motion clock", (2.7, 0, 0.6), 6.5),
-        Case(55, 5.9, 6, 2, "Final excursion | motion clock", (3.8, 0, 0.35), 3.2),
+        Case(32, 1, 3.4, "Slide | mu 0.5, 3.039 m/s | carried", (3.8, 0, 0.6), 9.5),
+        Case(33, 1, 3.4, "Slide | mu 0.5, 3.121 m/s | falls", (3.8, 0, 0.6), 9.5),
+        Case(55, 1, 2.25, "Tip | mu 1, 4.181 m/s | motion clock", (2.7, 0, 0.6), 6.5),
+        Case(55, 5.9, 6, "Final excursion | motion clock", (3.8, 0, 0.35), 3.2),
     ),
     "B-220": (
-        Case(0, 1, 8, 7, "Velocity-bearing plate pushes a 1 kg cube", (1.1, 0, 0.35), 3.5),
-        Case(1, 1, 8, 7, "Mocap overlap recovery moves the cube", (1.1, 0, 0.35), 3.5),
+        Case(0, 1, 8, "Velocity-bearing plate pushes a 1 kg cube", (1.1, 0, 0.35), 3.5),
+        Case(1, 1, 8, "Mocap overlap recovery moves the cube", (1.1, 0, 0.35), 3.5),
     ),
     "C-221": (
-        Case(2, 0.001, 5.5, 4, "Tree attachment | 100 kg", (1, 0, 1.65), 3.6),
-        Case(10, 0.001, 5.5, 4, "Equality weld | 100 kg | default impedance", (1, 0, 1.65), 3.6),
-        Case(26, 0.001, 5.5, 4, "Spring control | 100 kg", (1, 0, 1.65), 3.6),
+        Case(2, 0.001, 5.5, "Tree attachment | 100 kg", (1, 0, 1.65), 3.6),
+        Case(10, 0.001, 5.5, "Equality weld | 100 kg | default impedance", (1, 0, 1.65), 3.6),
+        Case(26, 0.001, 5.5, "Spring control | 100 kg", (1, 0, 1.65), 3.6),
     ),
-    "C-229": (Case(1, 0.001, 2.5, 6, "Hinged arm follows accelerating base | a = 5 m/s^2", (1.25, 0, 0.35), 4.2),),
-    "D1": (Case(0, 1, 8, 7, "L2.5 push | k = 10,000 N/m | no feed-forward", (1.1, 0, 0.35), 3.6),),
-    "D2": (Case(0, 1, 8, 7, "L2.5 carry | k = 10,000 N/m | no feed-forward", (2.35, 0, 0.45), 6.4),),
-    "D1-viz": (Case(0, 0, 0, 7, "Command marker versus plate face | k = 10^4 and 10^6 N/m"),),
-    "#209": (Case(0, 0, 0, 6, "Static acceptance camera | primitive forklift"),),
-    "#94": (Case(0, 0.001, 42, 11, "Primitive Model A | fork engagement, turn and settling", (3.0, 0, 0.7), 13),),
+    "C-229": (Case(1, 0.001, 2.5, "Hinged arm follows accelerating base | a = 5 m/s^2", (1.25, 0, 0.35), 4.2),),
+    "D1": (Case(0, 1, 8, "L2.5 push | k = 10,000 N/m | no feed-forward", (1.1, 0, 0.35), 3.6),),
+    "D2": (Case(0, 1, 8, "L2.5 carry | k = 10,000 N/m | no feed-forward", (2.35, 0, 0.45), 6.4),),
+    "D1-viz": (Case(0, 0, 5, "Command marker versus plate face | k = 10^4 and 10^6 N/m"),),
+    "#209": (Case(0, 0, 6, "Static acceptance camera | primitive forklift"),),
+    "#94": (Case(0, 0.001, 42, "Primitive Model A | fork engagement, turn and settling", (3.0, 0, 0.7), 13),),
 }
 
 
@@ -149,10 +150,15 @@ METRICS = {
 }
 
 
-def frame_ticks(start, end, seconds, dt):
-    intervals = seconds * FPS - 1
-    return [round((start + (end - start) * index / intervals) / dt)
-            for index in range(intervals + 1)]
+def frame_times(start, duration):
+    start = Fraction(str(start))
+    duration = Fraction(str(duration))
+    return [start + Fraction(index, FPS) for index in range(math.ceil(duration * FPS))]
+
+
+def case_times(case):
+    duration = Fraction(str(case.end)) - Fraction(str(case.start))
+    return frame_times(case.start, duration)
 
 
 def verify_metrics(observed, expected):
@@ -173,7 +179,7 @@ def values(item, measurements):
         value = measurements
         for key in path.split("."):
             value = value[int(key)] if isinstance(value, list) else value[key]
-        metrics[label] = value
+        metrics[label] = round(value, 2) if path == "frame.mean_lum" else value
     return metrics
 
 
@@ -288,28 +294,53 @@ class StepCapture:
         self.frames = 0
 
     def __call__(self, model, data):
-        self.step(model, data)
         if data is not self.data:
             self.close()
             self.data = data
             self.index += 1
-            self.active = [(case, frame_ticks(case.start, case.end, case.seconds, model.opt.timestep))
+            self.active = [(case, deque(map(float, case_times(case))))
                            for case in self.cases if case.trial == self.index]
-        if not self.active:
+        before = data.time
+        if not self.active or before + model.opt.timestep + 1e-9 < self.active[0][1][0]:
+            self.step(model, data)
             return
-        case, ticks = self.active[0]
-        tick = round(data.time / model.opt.timestep)
-        if tick < ticks[0]:
-            return
+        qpos = data.qpos.copy()
+        mocap_pos = data.mocap_pos.copy()
+        mocap_quat = data.mocap_quat.copy()
+        self.step(model, data)
+        velocity = self.np.empty(model.nv)
+        while self.active:
+            case, stamps = self.active[0]
+            if stamps[0] > data.time + 1e-9:
+                return
+            stamp = stamps.popleft()
+            elapsed = max(0, min(stamp - before, data.time - before))
+            fraction = elapsed / (data.time - before)
+            self.mujoco.mj_differentiatePos(model, velocity, data.time - before, qpos, data.qpos)
+            self.draw(model, data, case, stamp, qpos, velocity, elapsed,
+                      mocap_pos, mocap_quat, fraction)
+            if not stamps:
+                self.active.pop(0)
+
+    def draw(self, model, data, case, stamp, qpos, velocity, elapsed,
+             mocap_pos, mocap_quat, fraction):
         if self.renderer is None:
             width, height = SIZE
             model.vis.global_.offwidth = max(width, model.vis.global_.offwidth)
             model.vis.global_.offheight = max(height, model.vis.global_.offheight)
             self.renderer = self.mujoco.Renderer(model, height=height, width=width)
             self.view = self.mujoco.MjData(model)
-        self.view.qpos[:] = data.qpos
-        self.view.mocap_pos[:] = data.mocap_pos
-        self.view.mocap_quat[:] = data.mocap_quat
+        self.view.time = stamp
+        self.view.qpos[:] = qpos
+        self.mujoco.mj_integratePos(model, self.view.qpos, velocity, elapsed)
+        self.view.mocap_pos[:] = mocap_pos + fraction * (data.mocap_pos - mocap_pos)
+        for index, quat in enumerate(mocap_quat):
+            tangent = self.np.empty(3)
+            self.mujoco.mju_subQuat(tangent, data.mocap_quat[index], quat)
+            self.view.mocap_quat[index] = quat
+            self.mujoco.mju_quatIntegrate(self.view.mocap_quat[index], tangent, fraction)
+        self.view.ctrl[:] = data.ctrl
+        self.view.qfrc_actuator[:] = data.qfrc_actuator
         self.mujoco.mj_fwdPosition(model, self.view)
         camera = self.mujoco.MjvCamera()
         camera.lookat[:] = case.target
@@ -317,18 +348,11 @@ class StepCapture:
         camera.azimuth = 90 if self.item in {"B-215", "B-218"} else 125
         camera.elevation = -22
         self.renderer.update_scene(self.view, camera=camera)
-        decorate(self.mujoco, self.np, self.renderer, self.item, model, self.view, data)
+        decorate(self.mujoco, self.np, self.renderer, self.item, model, self.view, self.view)
         image = self.image.fromarray(self.renderer.render())
-        detail = sample_detail(self.item, case, data, self.view)
-        pixels = hud(image, self.item, case.label, detail, self.summary).tobytes()
-        repeat = 0
-        while repeat < len(ticks) and ticks[repeat] <= tick:
-            self.emit(pixels)
-            repeat += 1
-        self.frames += repeat
-        del ticks[:repeat]
-        if not ticks:
-            self.active.pop(0)
+        detail = sample_detail(self.item, case, self.view, self.view)
+        self.emit(hud(image, self.item, case.label, detail, self.summary).tobytes())
+        self.frames += 1
 
     def close(self):
         if self.renderer:
@@ -359,22 +383,37 @@ def render_visual(item, emit, output, summary):
         with Image.open(measurements["png"]) as frame:
             image = frame.convert("RGB").resize(SIZE, Image.Resampling.LANCZOS)
         pixels = hud(image, item, case.label, "Fixed camera | regenerated EGL render", summary).tobytes()
-        for _ in range(FPS * case.seconds):
+        for _ in case_times(case):
             emit(pixels)
     else:
         _, measurements, _ = visual_runs.viz(output)
-        left, right = (measurements["frames"][start:start+32] for start in (0, 32))
-        for tick in frame_ticks(0, len(left)-1, case.seconds, 1):
+        from src.script.common import interaction
+
+        videos = []
+        substeps = 100
+        for stiffness in (10000, 1000000):
+            capture = visual_runs.PushCapture(stiffness, output)
+            capture.dt = 1 / (FPS * substeps)
+            frame_count = len(case_times(case))
+            capture.ticks = {index * substeps for index in range(frame_count)}
+            try:
+                interaction.trial(stiffness, "noFF", "push", dt=capture.dt, capture=capture)
+                if len(capture.images) != frame_count:
+                    raise ValueError(f"{item}: incomplete capture ({len(capture.images)} frames)")
+                videos.append(capture.images)
+            finally:
+                if capture.renderer:
+                    capture.renderer.close()
+                if capture.inset:
+                    capture.inset.close()
+        for index, (left, right) in enumerate(zip(*videos, strict=True)):
             image = Image.new("RGB", SIZE, "#202a37")
-            for row, x in ((left[tick], 0), (right[tick], SIZE[0]//2)):
-                with Image.open(row["png"]) as frame:
-                    overview = frame.crop((0, 0, 960, 348)).resize((384, 139), Image.Resampling.LANCZOS)
-                    image.paste(overview, (x, 68))
-                    # Keep the segmented edges at their native pixel spacing.
-                    image.paste(frame.crop((12, 348, 342, 528)), (x + 27, 209))
-            detail = f"Physics sample {left[tick]['i']+1}/32   |   blue plate face and green command marker"
-            hud(image, item, case.label, detail, summary)
-            emit(image.tobytes())
+            for frame, x in ((left, 0), (right, SIZE[0] // 2)):
+                overview = frame.crop((0, 0, 960, 348)).resize((384, 139), Image.Resampling.LANCZOS)
+                image.paste(overview, (x, 68))
+                image.paste(frame.crop((12, 348, 342, 528)), (x + 27, 209))
+            detail = f"Simulation {index / FPS:.3f} s   |   blue plate face and green command marker"
+            emit(hud(image, item, case.label, detail, summary).tobytes())
     return measurements
 
 
@@ -402,7 +441,7 @@ def record(item, path, results, cases=None):
                         _, measurements = experiments.RUNNERS[item]()
                 finally:
                     capture.close()
-                if capture.frames != FPS * sum(case.seconds for case in cases):
+                if capture.frames != sum(len(case_times(case)) for case in cases):
                     raise ValueError(f"{item}: incomplete capture ({capture.frames} frames)")
             verify_metrics(values(item, measurements), expected)
         temporary.replace(path)
