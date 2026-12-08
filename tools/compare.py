@@ -115,7 +115,23 @@ def _reference(item):
 _isaac_viz = isaac_viz_record
 
 
-def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None, local_sha=None, isaac_viz=None):
+def _push_teleport_agreement(evidence):
+    trials = evidence["trials"]
+    matches = [(trial, lane) for trial in trials for lane in trial["lanes"] if lane["within_5_percent"]]
+    if not matches:
+        return None
+    trial, lane = min(matches, key=lambda match: abs(match[1]["relative_displacement_error"]))
+    engine = "Bullet Featherstone" if trial["configuration"].startswith("bullet-featherstone") else "DART"
+    agreement = (f"Gazebo {engine} {lane['carrier']} pose teleport matches Isaac displacement "
+                 f"within 5% at {trial['dt_s'] * 1000:.6g} ms.")
+    if any(entry["configuration"].endswith("-60hz") for entry in trials) and not any(
+            entry["configuration"].endswith("-60hz") for entry, _ in matches):
+        agreement += " The 60 Hz trials do not agree."
+    return agreement
+
+
+def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None,
+           local_sha=None, isaac_viz=None, *, peer_push_teleport=None):
     peer, matched, peer_matched = peer or {}, matched or {}, peer_matched or {}
     sample = next(iter(results.values()), None)
     peer_sample = next(iter(peer.values()), None)
@@ -171,6 +187,8 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
     lines.extend(["## Roll-up", "", ROLLUP_HEADER, "|---|---|---|---|---|"])
     for item, statuses in matrix:
         agreement = agreement_with_isaac(item, item in peer, item in results)
+        if item == "B-220" and peer_push_teleport is not None:
+            agreement = _push_teleport_agreement(peer_push_teleport) or agreement
         lines.append(f"| {item} | {' | '.join(statuses)} | {agreement} |")
     return "\n".join(lines) + "\n"
 
@@ -182,7 +200,7 @@ def _teleport_trace(lines, peer):
         return
     history = point["travel_history"]
     lines.extend(["Gazebo teleport trace, μ = 0.5 and plate speed = 0.6 m/s.", "",
-                  "| Event | Time (s) | Payload Δx (m) | Payload z (m) |", "|---|---|---|---|"])
+                  "| Event | Time since motion start (s) | Payload Δx (m) | Payload z (m) |", "|---|---|---|---|"])
     for key, row in history.items():
         if isinstance(row, dict):
             lines.append(f'| {key.replace("_", " ")} | {row["time_s"]:.3f} | '
@@ -235,7 +253,11 @@ def main():
             fragments[item] = lines
         print(json.dumps(fragments))
         return
+    peer_push_teleport = None
     if args.peer:
+        attempts = args.peer / "B-220-teleport.json"
+        if attempts.is_file():
+            peer_push_teleport = json.loads(attempts.read_text())
         peer = _load(args.peer)
         peer_matched = _load_peer_matched(args.peer/"isaac-matched")
         if peer_sha is None:
@@ -244,7 +266,8 @@ def main():
     local_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report(_load(args.results), args.hardware, peer, peer_sha,
-                               _load(args.results/"isaac-matched"), peer_matched, local_sha, isaac_viz))
+                               _load(args.results/"isaac-matched"), peer_matched, local_sha, isaac_viz,
+                               peer_push_teleport=peer_push_teleport))
 
 
 if __name__ == "__main__":
