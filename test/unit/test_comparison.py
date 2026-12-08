@@ -58,3 +58,30 @@ def test_peer_isaac_visual_trace_counts_recorded_frames():
     assert _grades(visual)["gap"]["pass"] is None
     raw["per_k"]["10000"]["frames"][0]["nonblack"] = False
     assert _status(_grades(_isaac_viz(raw))) == "FAIL"
+
+
+def test_report_uses_committed_peer_drive_forms(tmp_path):
+    import json
+
+    from tools.compare import _load_peer_matched, _matched_table
+
+    def record(droop, engine="gazebo"):
+        return dict(item="A-212", engine=engine, measurements=dict(
+            points=[dict(stiffness_N_per_m=5000, droop_mm=droop)]))
+
+    for subdir, droop in (("", 99), ("native-spring", 11), ("explicit-pd", 12)):
+        directory = tmp_path / subdir
+        directory.mkdir(exist_ok=True)
+        (directory / "A-212.json").write_text(json.dumps(record(droop)))
+    (tmp_path / "A-227.json").write_text(json.dumps(record(14) | {"item": "A-227"}))
+
+    peer = _load_peer_matched(tmp_path)
+    lines = []
+    _matched_table(lines, record(10, "isaac"), record(13, "mujoco"), peer["A-212"], "A-212")
+    assert "| Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) |" in "\n".join(lines)
+    assert "| points[5000].droop_mm | 10 | 11 (+10.0%) | 12 (+20.0%) | 13 (+30.0%) |" in lines
+    assert list(peer["A-227"]) == ["Gazebo"]
+
+    (tmp_path / "native-spring" / "A-212.json").unlink()
+    peer = _load_peer_matched(tmp_path)
+    assert list(peer["A-212"]) == ["Gazebo explicit PD"]
