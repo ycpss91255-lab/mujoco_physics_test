@@ -126,3 +126,28 @@ def test_carry_trace_separates_edge_loss_from_post_edge_tumbling():
     assert trace.supported_displacement_m == 0.1
     assert [trace.events[key]["time_s"] for key in
             ("full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion")] == [2, 3, 4, 4]
+
+
+def test_carry_events_are_relative_to_carrier_motion_start():
+    def replay(motion_start_s):
+        trace = laws.CarryTrace(1, 0.1, 0.8, 0.7, motion_start_s=motion_start_s)
+        for elapsed, lag, z, pitch, touching in (
+            (0, 0, 0.8, 0, True),
+            (2, 0.91, 0.8, 4, True),
+            (3, 1.01, 0.79, 35, False),
+            (4, 1.1, 0.78, 65, False),
+            (5, 1.2, 0.77, 70, False),
+        ):
+            sample = dict(time_s=motion_start_s + elapsed, center_lag_m=lag,
+                          payload_travel_m=elapsed * 0.1, payload_z_m=z, pitch_deg=pitch)
+            normalized = trace.observe(sample, touching)
+            assert normalized["time_s"] == elapsed
+            assert sample["time_s"] == motion_start_s + elapsed
+        return trace.events, laws.payload_regime(trace.regime_pitch_deg)
+
+    settled, regime = replay(1)
+    assert (settled, regime) == replay(0)
+    assert regime == "slide"
+    assert {name: event["time_s"] for name, event in settled.items()} == {
+        "full_footprint_loss": 2, "top_contact_loss": 3, "first_fall": 4, "final_excursion": 5,
+    }
