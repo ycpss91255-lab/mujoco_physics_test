@@ -118,6 +118,7 @@ NOTES = {
     "C-221":"MuJoCo weld impedance allows deflection at finite compliance. Isaac's static value is near its readback floor.",
     "C-229":"Maximal-coordinate pendulum uses Isaac drive gains and the authored box inertia. USD hierarchy uses the 6.0.1 reference.",
     "D1":"Uses the post-step absolute maximum and settle-mean measurements. The PhysX velocity target was inert in the reference.",
+    "D1-viz":"Uses the historical camera and the 32 Isaac physics sample indices per gain.",
     "D2":"Uses the post-step absolute tracking error and Isaac's coarse step. Coarse steps can destabilize MuJoCo's explicit stiffness.",
     "#209":"Same scene and lens. Pixel statistics vary with lighting and renderer implementation.",
     "#94":"Same timing, path and clutter. The primitive forklift and 15 kg pallet are approximations of the unavailable USD.",
@@ -127,7 +128,27 @@ NOTES = {
 def run(item, raw, artifact_dir):
     if item == "#209":
         _, data, artifacts = visual_runs.visual(artifact_dir)
+    elif item == "D1-viz":
+        _, data, artifacts = visual_runs.viz(artifact_dir, raw)
     else:
         data, artifacts = _RUNS[item](raw), None
+    _record_health(data)
     timing = {key:value for key,value in raw.items() if key.endswith("_steps") or key in ("steps","physics_dt")}
     return dict(timing, lane="isaac-matched"), data, artifacts
+
+
+
+def _record_health(data):
+    """Attach health to each measured case and propagate failed sweep aggregates."""
+    if isinstance(data, list):
+        for row in data:
+            _record_health(row)
+            if isinstance(row, dict):
+                row.setdefault("solver_health", laws.solver_health(row))
+        return
+    if not isinstance(data, dict):
+        return
+    for child in data.values():
+        _record_health(child)
+    if "stable" in data:
+        data["solver_health"] = laws.solver_health(data)

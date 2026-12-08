@@ -29,14 +29,13 @@ FILES = {
     "#209": ("visual-metric", "exp_visual_metric_acceptance"),
     "#94": ("modela-stability", "exp_modela_usd_stability"),
 }
-ARTIFACT = "Isaac artifact (implicit drive, dt = 1/60)"
 NOTES = {
-    "A-212": [ARTIFACT + ". High stiffness and damping-control droop deviate from static equilibrium."],
+    "A-212": ["Isaac high-stiffness sag and damping dependence deviate. Hypothesis: PhysX-specific drive handling."],
     "A-216": ["Discretization regime. Coarse steps and overdamping preclude the primary ODE and scaling checks."],
-    "A-219": [ARTIFACT + ". Held droop undershoots. Reaction-force read-back includes constraint force."],
-    "B-218": ["The high-friction lag deviates from Coulomb slip. The pinned run contains no teleport control."],
-    "D1": [ARTIFACT + ". Maxima include transients and do not isolate steady contact reaction."],
-    "D2": [ARTIFACT + ". The payload slips at high gain. A finer Isaac step reduces slip at k = 1e5."],
+    "A-219": ["Isaac held droop undershoots. Reaction-force read-back includes constraint force."],
+    "B-218": ["The μ=1 sweep sits at the tipping threshold. The pinned Isaac trace lacks orientation and a teleport control."],
+    "D1": ["Isaac maxima include transients. The pinned trace lacks steady contact-only back-off."],
+    "D2": ["The Isaac payload slips at high gain. Its finer step reduces slip at k = 1e5, with substantial slip at higher gains."],
     "#94": ["Isaac used the original USD asset. The primitive analog compares stability across different assets."],
 }
 
@@ -213,7 +212,8 @@ def reference_name(item):
 
 
 def load_reference(item):
-    return json.loads((REFERENCE / reference_name(item)).read_text())
+    name = "D1-viz-6.0.1.json" if item == "D1-viz" else reference_name(item)
+    return json.loads((REFERENCE / name).read_text())
 
 
 def adapt(item):

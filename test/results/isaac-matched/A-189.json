@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_revolute_gain_scaling.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:47.248372+00:00",
+  "git_sha": "64e1ff81e0efc59ed8fb12d1033b2ae966b3fe63",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:05:02.162750+00:00",
   "params": {
     "lane": "isaac-matched"
   },
@@ -19,34 +19,39 @@
         "joint_kind": "hinge",
         "config_K": 800.0,
         "stored_K": 800.0,
-        "stored_D": 40.0
+        "stored_D": 40.0,
+        "solver_health": "ok"
       },
       {
         "path": "runtime_apply_path",
         "joint_kind": "hinge",
         "config_K": 800.0,
         "stored_K": 800.0,
-        "stored_D": 40.0
+        "stored_D": 40.0,
+        "solver_health": "ok"
       },
       {
         "path": "import_path",
         "joint_kind": "hinge",
         "config_K": 180.0,
         "stored_K": 180.0,
-        "stored_D": 90.0
+        "stored_D": 90.0,
+        "solver_health": "ok"
       },
       {
         "path": "runtime_apply_path",
         "joint_kind": "hinge",
         "config_K": 180.0,
         "stored_K": 180.0,
-        "stored_D": 90.0
+        "stored_D": 90.0,
+        "solver_health": "ok"
       },
       {
         "path": "drive_limits",
         "joint_kind": "slide",
         "config_K": 800,
-        "stored_K": 800.0
+        "stored_K": 800.0,
+        "solver_health": "ok"
       }
     ]
   },

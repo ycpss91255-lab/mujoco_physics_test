@@ -2,8 +2,7 @@
 
 ## 1. Environment
 
-Use the MuJoCo simulator image with `/opt/mujoco-venv/bin/python` and bindings 3.12.0. The round-two measurements used the locally built `cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test` image with ID
-`sha256:d238b47fe07d1fc15b350235ddb7b48ce00ae233c83e85a5fb01daf7a412d939`
+Use the MuJoCo simulator image with `/opt/mujoco-venv/bin/python` and bindings 3.12.0. Round-three recordings use the image built from simulator revision `065da2adb311` under the local tag `physics-codex-679669/mujoco:065da2adb311`
 on Linux x86-64, AMD Ryzen 9 5950X. The scenes run CPU-only through the raw MuJoCo API.
 
 From the repository root, define a wrapper. Replace `MUJOCO_IMAGE` with your local tag if needed. With a rootless daemon that maps container UID 0 to your host UID, export `DOCKER_RUN_USER=0:0` for a writable bind mount.
@@ -29,21 +28,21 @@ Each row runs the indicated driver and emits one `physics_test.result.v1` docume
 
 | Item | Command | Measured | Evidence |
 |---|---|---|---|
-| P0 | `mj_run src/script/probe_velocity_semantics.py --out test/results/P0.json` | Velocity-bearing payload travel at μ = 0.5 is 0.9743 m at 0.5 m/s and 3.2703 m at 1.8 m/s. Teleport motion while supported is below 5% of plate travel. | [JSON](../../test/results/P0.json) |
+| P0 | `mj_run src/script/probe_velocity_semantics.py --out test/results/P0.json` | Velocity-bearing payload travel at μ = 0.5 is 0.9743 m at 0.5 m/s and 3.2703 m at 1.8 m/s. Maximum full-travel teleport fraction is 2.54%, below 5%. | [JSON](../../test/results/P0.json) |
 | A-212 | `mj_run src/script/exp_l25_sag_sweep.py --out test/results/A-212.json` | Droop 19.620 / 9.810 / 0.9810 / 0.1962 / 0.09810 mm. Damping spread 1.17×10⁻¹² mm. | [JSON](../../test/results/A-212.json) |
 | A-227 | `mj_run src/script/exp_multijoint_sag.py --out test/results/A-227.json` | Sag 29.43 / 19.62 / 9.81 mm. Tip 58.86 mm. Held-joint peaks 44.22 and 29.13 mm. | [JSON](../../test/results/A-227.json) |
 | A-216 | `mj_run src/script/exp_traj_tracking.py --out test/results/A-216.json` | RMS 31.010 / 9.798 / 3.028 mrad versus the ODE's 31.064 / 9.853 / 3.084 mrad. Repeat spreads zero. | [JSON](../../test/results/A-216.json) |
-| A-219 | `mj_run src/script/exp_drive_limits.py --out test/results/A-219.json` | Applied effort 98.10 / 98.10 / 49.05 N. Tuned overshoot 0.284 mm. Default-limit overshoot 624.49 mm. | [JSON](../../test/results/A-219.json) |
+| A-219 | `mj_run src/script/exp_drive_limits.py --out test/results/A-219.json` | Applied effort from `qfrc_actuator` is 98.10 / 98.10 / 49.05 N. Tuned overshoot 0.284 mm. Default-limit overshoot 624.49 mm. | [JSON](../../test/results/A-219.json) |
 | A-189 | `mj_run src/script/exp_revolute_gain_scaling.py --out test/results/A-189.json` | Effective gains 800 and 180 on hinge and slide. Authored ±180° compiles to ±π rad. | [JSON](../../test/results/A-189.json) |
-| B-215 | `mj_run src/script/exp_l2_kinematic_substitution.py --out test/results/B-215.json` | Four shapes each stay below 0.692 μm position error under contact. Teleport position error is zero. | [JSON](../../test/results/B-215.json) |
-| B-218 | `mj_run src/script/exp_l2_carry_speed_limit.py --out test/results/B-218.json` | Carried/failed brackets 1.870–1.974 / 3.000–3.121 / 3.949–4.181 m/s for μ = 0.2 / 0.5 / 1.0. Supported teleport displacement is below 10⁻¹⁰ m. Maximum full-travel fraction 1.23%. | [JSON](../../test/results/B-218.json), [MP4](../../test/results/artifacts/B-218.mp4) |
-| B-220 | `mj_run src/script/exp_l2_push_dynamic.py --out test/results/B-220.json` | Velocity-bearing displacement 1.2183 m and peak speed 0.4516 m/s. Teleport displacement 1.2067 m. | [JSON](../../test/results/B-220.json) |
+| B-215 | `mj_run src/script/exp_l2_kinematic_substitution.py --out test/results/B-215.json` | Finite-step velocity keeps all four shape errors below 1 nm under contact. Teleport position error is zero. | [JSON](../../test/results/B-215.json) |
+| B-218 | `mj_run src/script/exp_l2_carry_speed_limit.py --out test/results/B-218.json` | Slide brackets are 1.922–1.974 and 3.039–3.121 m/s for μ = 0.2 and 0.5. At μ = 1 the 4.065 m/s trial stays on the plate after pitching 103°. The 4.181 m/s trial tips and falls. | [JSON](../../test/results/B-218.json), [MP4](../../test/results/artifacts/B-218.mp4) |
+| B-220 | `mj_run src/script/exp_l2_push_dynamic.py --out test/results/B-220.json` | Velocity-bearing displacement 1.2159 m and peak speed 0.4581 m/s. Teleport displacement 1.2067 m. | [JSON](../../test/results/B-220.json) |
 
 | C-221 | `mj_run src/script/exp_l2_loop_joint_boundary.py --out test/results/C-221.json` | Tree give ≈ 0. Default equality-weld give 0.370 mm, stiff equality-weld give 0.405 μm. Spring give 0.981 / 9.81 / 98.1 mm. | [JSON](../../test/results/C-221.json) |
 | C-229 | `mj_run src/script/exp_l2_base_carries_arm.py --out test/results/C-229.json` | At a = 5 m/s² the acceleration peaks are 3.969 and 0.400 mrad. An unjointed arm has zero horizontal follow. The nested free joint fails compilation. | [JSON](../../test/results/C-229.json) |
 | D1 | `mj_run src/script/exp_l25_dynamic_interaction.py --mode push --out test/results/D1.json` | noFF ramp lag 8.000 / 2.530 / 0.800 / 0.253 mm. Contact adds 0.546 to 0.000607 mm across the sweep. | [JSON](../../test/results/D1.json) |
 | D2 | `mj_run src/script/exp_l25_dynamic_interaction.py --mode carry --out test/results/D2.json` | Maximum absolute delivery lag < 0.001 mm. Peak noFF carrier error falls from 37.44 to 1.186 mm. With FF it falls from 0.157 to 0.000178 mm. | [JSON](../../test/results/D2.json) |
-| D1 viz | `mj_run src/script/exp_l25_dynamic_interaction.py --mode viz --out test/results/D1-viz.json` | 32 frames per gain at 960×540, with a side-by-side video and a per-frame trace. | [JSON](../../test/results/D1-viz.json), [MP4](../../test/results/artifacts/D1-viz.mp4) |
+| D1 viz | `mj_run src/script/exp_l25_dynamic_interaction.py --mode viz --out test/results/D1-viz.json` | 32 frames per gain at 960×540. In the inset, steady-frame gaps span 13–14 px at 10⁴ N/m and are 1 px at 10⁶ N/m. | [JSON](../../test/results/D1-viz.json), [MP4](../../test/results/artifacts/D1-viz.mp4) |
 | #209 | `mj_run src/script/exp_visual_metric_acceptance.py --out test/results/209.json` | 148 boxes, 2 lights, 1 camera, 5 materials. Mean luminance 88.75. | [JSON](../../test/results/209.json), [PNG](../../test/results/artifacts/209-frame.png) |
 | #94 | `mj_run src/script/exp_modela_stability.py --out test/results/94.json` | Primitive chassis track error 0.117 μm. The assumed 15 kg pallet moves 4.762 m and all bodies settle. | [JSON](../../test/results/94.json) |
 
@@ -51,17 +50,25 @@ Run the law suite with `mj_run src/script/run_all.py --out-dir test/results`. PN
 
 ### Isaac-matched lane
 
-Add `--isaac-matched` to a driver and write to a separate output path. Run all numeric references with `mj_run src/script/run_all.py --out-dir test/results --isaac-matched`. The suite writes informational records under `test/results/isaac-matched` and leaves the law acceptance gate in the main results. The pinned JSON supplies scene inputs and solver cadence. The original Figure #94 USD is unavailable, so that row uses the documented primitive analog and its 15 kg pallet. MuJoCo's native velocity clamp is unavailable. The B-215 proxy counts samples while the pusher is above the body and clear of the floor, as in the Isaac driver. The coarse-step cases that trigger a solver reset are marked unstable by gain.
+Add `--isaac-matched` to a driver and write to a separate output path. Run all numeric references with `mj_run src/script/run_all.py --out-dir test/results --isaac-matched`. The suite writes informational records under `test/results/isaac-matched` and leaves the law acceptance gate in the main results. The pinned JSON supplies scene inputs and solver cadence. The original Figure #94 USD is unavailable, so that row uses the documented primitive analog and its 15 kg pallet. MuJoCo's native velocity clamp is unavailable. The B-215 proxy counts samples while the pusher is above the body and clear of the floor, as in the Isaac driver. Each matched case carries a solver-health flag. The report moves cases with solver resets and their dependent aggregates to solver diagnostics. The D1 visual lane uses the 6.0.1 camera and all 32 historical physics sample indices per gain.
 
 Regenerate the three-engine report from a committed Gazebo checkout with `python3 tools/compare.py --peer /path/to/gazebo_physics_test/test/results --hardware 'Linux x86-64, AMD Ryzen 9 5950X'`. Add `--peer-sha SHA` to cite an exported result directory. Convert one Isaac result with `python3 tools/isaac_adapter.py A-212 --out /tmp/isaac-A-212.json`.
 
 
 ### Contact and joint-limit settings
 
-- B-215 samples the analytic free-joint trajectory with a 1 ms tangent-velocity step. The finite step contributes to the measured pose error.
-- B-218 uses pyramidal friction and plate `solimp="0.99 0.9999 0.001"`, combined with the cube's default impedance. The stiffer contact approximates the Coulomb slip model more closely. The default-impedance control at μ = 1 and 3.949 m/s slips 0.87835 m versus 0.79475 m predicted (+10.52%). The boundary check applies the spec's inequalities to the largest carried and smallest failed speeds.
-- B-220 uses plate `solref="0.004 2"`, `solimp="0.95 0.99 0.001"`, priority 1 for plate contacts, and friction 0.5. The velocity-bearing sweep passes the 20 mm displacement tolerance and measures 18.3 mm above the ideal displacement.
-- A-219 uses a 0.1 ms step for the tuned upper limit, with `solreflimit="0.0002 1"` and `solimplimit="0.99 0.9999 0.001"`. The default-limit measurement uses 1 ms. MuJoCo has no native joint-speed limit.
+- B-215 writes the finite-difference linear velocity between successive position commands so the 1 ms integration reaches the next pose under contact.
+- B-218 uses pyramidal friction and plate `solimp="0.99 0.9999 0.001"`, combined with the cube's default impedance. The default-impedance control remains in the JSON.
+- B-220 uses plate `solref="0.004 2"`, `solimp="0.95 0.99 0.001"`, contact priority 1, and friction 0.5. MuJoCo's zero-velocity mocap lane moves the cube 1.2067 m by overlap recovery.
+- A-219 uses a 0.1 ms step for the tuned upper limit, with `solreflimit="0.0002 1"` and `solimplimit="0.99 0.9999 0.001"`. The default limit uses 1 ms. MuJoCo has no native joint-speed limit.
+- C-229 applies generalized force `(M + m) × a` along the overwritten base slide. The hinge then sees the specified base acceleration during each solver step. Overwriting position and velocity alone would omit that acceleration from the within-step pendulum dynamics.
+- At D1's highest gain, back-off is about 22% above the prediction and is within the 0.0002 mm absolute allowance. The D2 feed-forward error at the highest gain is 9.4% above the ODE reference, within the 10% gate.
+
+### B-218 slide and tip regimes
+
+The Isaac and MuJoCo payloads are 0.2 m cubes. The moment balance gives μ_tip = width / height = 1. The Coulomb slide checks apply at μ = 0.2 and 0.5. Around the reference speed, candidate speeds are 2.5% apart. The two measured carried-to-failed brackets are each 2.5% of the predicted critical speed. At μ = 1, the detector classifies each trial using peak absolute pitch through the first fall, with a 10° tipping threshold. The Isaac trace lacks pitch samples, so its μ = 1 regime is unavailable.
+
+Full-footprint loss refers to the upright footprint boundary at 0.9 m center lag. The carrier's trailing edge passes under the payload center at 1.0 m. The 1.1 m scale in the reference speed represents complete separation of the upright projected footprints. The same physics trace records loss of full footprint, first loss of top contact after overhang, first center height at or below 0.45 m, and the final sample at 5 s. At μ = 1 and 4.181 m/s the center lags about 0.900, 0.964, 1.184 and 17.092 m at those four events.
 
 ### B-218 teleport phase boundary
 
@@ -71,10 +78,10 @@ The Gazebo μ = 0.5, 0.6 m/s trace records essentially zero translation and pitc
 
 ### Isaac reference artifacts
 
-The pinned Isaac JSON is the measurement source. The A-212 high-stiffness undershoot and damping-dependent sag, and the A-219 held-load droop, are classified as implicit-drive artifacts at 1/60 s by PHYSICS_SPEC §0.1. The A-216 Isaac lane uses overdamped per-degree storage and a coarse step. A-219 Isaac effort is a joint reaction, so applied drive force is undetermined. B-218 Isaac has no teleport control. See the per-law breakdown and deviations in the [comparison](../COMPARISON.md).
+The pinned Isaac A-212 6.2.0 log-log fit is −1.156. Its high-stiffness undershoot and damping dependence persist as open PhysX-specific behavior. The Gazebo DART implicit-spring control at the same 1/60 s step gives mg/k. A-216's Isaac lane uses per-degree storage with effective overdamping. A-219 Isaac effort is a joint reaction. For D2, reducing the Isaac step from 1/60 to 1/240 s reduces slip at 10⁵ N/m. Substantial slip persists at 10⁶ N/m and increases at 10⁷ N/m. See the [comparison](../COMPARISON.md).
 
 ## 3. Result video
 
-Run `script/ci/record_demo.sh D1` with the same image and user mapping. A temporary runtime venv adds Pillow and imageio-ffmpeg to the pinned MuJoCo Python environment. EGL renders k = 10⁴ and 10⁶ N/m side by side with a green command-reference marker and a HUD showing time, command x, actual x, back-off, cube x and cube speed. Steady frames before contact use the ramp law. Steady contact frames include the cube reaction. The pixel gap comes from segmenting the marker in the original image and a second render aligned with the actual plate face. PNGs use 960×540 per lane and the gap measurement uses 2× supersampling.
+Run `script/ci/record_demo.sh D1` with the same image and user mapping. A temporary runtime venv adds Pillow and imageio-ffmpeg to the pinned MuJoCo Python environment. EGL renders k = 10⁴ and 10⁶ N/m side by side with a green command-reference marker and a HUD showing time, command x, actual x, back-off, cube x and cube speed. Steady frames before contact use the ramp law. Steady contact frames include the cube reaction. The close-up camera tracks the command marker. Both colors lie on the same calibrated image plane and are segmented from one render at the recorded physics step. The 24 steady frames per gain cover the unloaded and loaded windows.
 
-The PR attachment is `.demo-artifacts/demo.mp4`. Use `script/ci/record_demo.sh B-218` for the earlier carry video at 0.9 and 1.1 times the predicted critical speed and its teleport control.
+The PR attaches `.demo-artifacts/demo.mp4` for D1. Run `script/ci/record_demo.sh B-218` to record the two μ = 0.5 sliding controls, teleport, and the μ = 1 tipping case with a pitch readout.

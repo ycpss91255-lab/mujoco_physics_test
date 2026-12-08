@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:47.232105+00:00",
+  "git_sha": "64e1ff81e0efc59ed8fb12d1033b2ae966b3fe63",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:05:02.154099+00:00",
   "params": {
     "settle_steps": 600,
     "physics_dt": 0.016666666666666666,
@@ -22,7 +22,8 @@
         "settled_position_m": 0.28037999999999996,
         "droop_mm": 19.620000000000026,
         "drift_mm": 0.0,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "stiffness_N_per_m": 10000.0,
@@ -30,7 +31,8 @@
         "settled_position_m": 0.29018999999999995,
         "droop_mm": 9.810000000000041,
         "drift_mm": 0.0,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "stiffness_N_per_m": 100000.0,
@@ -38,7 +40,8 @@
         "settled_position_m": 0.299019,
         "droop_mm": 0.9810000000000096,
         "drift_mm": 5.551115123125783e-14,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "stiffness_N_per_m": 500000.0,
@@ -46,7 +49,8 @@
         "settled_position_m": 0.2998038,
         "droop_mm": 0.19619999999997972,
         "drift_mm": 5.551115123125783e-14,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "stiffness_N_per_m": 1000000.0,
@@ -54,7 +58,8 @@
         "settled_position_m": 0.0003274942841910295,
         "droop_mm": 299.67250571580894,
         "drift_mm": 113026318.08267939,
-        "stable": false
+        "stable": false,
+        "solver_health": "unstable"
       }
     ],
     "damping_control": {
@@ -66,7 +71,8 @@
           "droop_mm": 1341.6183210713568,
           "drift_mm": 487239483.4480565,
           "stable": false,
-          "damping_factor": 0.25
+          "damping_factor": 0.25,
+          "solver_health": "unstable"
         },
         {
           "stiffness_N_per_m": 1000000.0,
@@ -75,7 +81,8 @@
           "droop_mm": 420229.6944503146,
           "drift_mm": 190775535.9569519,
           "stable": false,
-          "damping_factor": 0.5
+          "damping_factor": 0.5,
+          "solver_health": "unstable"
         },
         {
           "stiffness_N_per_m": 1000000.0,
@@ -84,7 +91,8 @@
           "droop_mm": 299.67250571580894,
           "drift_mm": 113026318.08267939,
           "stable": false,
-          "damping_factor": 1.0
+          "damping_factor": 1.0,
+          "solver_health": "unstable"
         },
         {
           "stiffness_N_per_m": 1000000.0,
@@ -93,7 +101,8 @@
           "droop_mm": 0.09809999999998986,
           "drift_mm": 5.551115123125783e-14,
           "stable": true,
-          "damping_factor": 2.0
+          "damping_factor": 2.0,
+          "solver_health": "ok"
         }
       ],
       "fixed_stiffness": 1000000.0,

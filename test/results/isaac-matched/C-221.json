@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_loop_joint_boundary.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:58:20.041193+00:00",
+  "git_sha": "64e1ff81e0efc59ed8fb12d1033b2ae966b3fe63",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:05:02.468060+00:00",
   "params": {
     "warmup_steps": 90,
     "motion_steps": 240,
@@ -41,7 +41,8 @@
         "anchor_travel_m": 2.0,
         "body_travel_m": 2.0000000000000004,
         "compliant": true,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "mechanism": "loop",
@@ -67,7 +68,8 @@
         "anchor_travel_m": 2.0,
         "body_travel_m": 2.0000000000000004,
         "compliant": true,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "mechanism": "loop",
@@ -93,7 +95,8 @@
         "anchor_travel_m": 2.0,
         "body_travel_m": 1.9999999999999984,
         "compliant": true,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       },
       {
         "mechanism": "loop",
@@ -119,7 +122,8 @@
         "anchor_travel_m": 2.0,
         "body_travel_m": 1.9999999999999976,
         "compliant": true,
-        "stable": true
+        "stable": true,
+        "solver_health": "ok"
       }
     ]
   },

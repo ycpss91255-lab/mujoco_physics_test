@@ -647,3 +647,25 @@ def solver_health(row):
             raise ValueError(f"unknown solver health {health!r}")
         return health
     return "unstable" if row.get("stable") is False or row.get("solver_failure") else "ok"
+
+
+ROLLUP_HEADER = "| Item | Isaac law | Gazebo law | MuJoCo law | Behavioral agreement with Isaac |"
+
+
+def agreement_with_isaac(item, gazebo_available, mujoco_available):
+    if item == "P0":
+        return "N/A (no Isaac velocity-semantics record)"
+    if not gazebo_available or not mujoco_available:
+        return "N/A (three-engine evidence incomplete)"
+    return {
+        "A-212": "partial — Isaac high-gain undershoot and damping dependence. Hypothesis: PhysX-specific drive behavior. DART implicit spring at 1/60 s gives mg/k.",
+        "A-216": "partial — tracking improves with stiffness in all engines. Isaac uses overdamped per-degree gains and a coarser step.",
+        "A-219": "partial — effort-cap stall and position stop agree. Isaac held sag and velocity clamp deviate.",
+        "B-218": "partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. Isaac orientation is unavailable.",
+        "B-220": "Gazebo differs — Isaac and MuJoCo push by pose teleport. Gazebo static-model teleport imparts negligible displacement.",
+        "C-221": "partial — jointed carriage agrees. Isaac tree and spring controls are unavailable.",
+        "C-229": "partial — carriage and acceleration scaling agree. Isaac absolute pendulum peaks remain unexplained.",
+        "D1": "partial — all push the cube. Isaac low-gain following lag differs and its trace lacks steady contact-only back-off.",
+        "D2": "differs — Isaac payload slips at high gain. Its finer step reduces slip at k=1e5, with substantial slip still measured at higher gain.",
+        "D1-viz": "partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable.",
+    }.get(item, "agrees — common measured behavior")

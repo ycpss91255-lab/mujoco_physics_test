@@ -34,15 +34,15 @@ def test_matched_angular_storage_is_reported_in_si():
     assert gains["cases[drive_limits,slide,800].stored_K"] == pytest.approx(800)
 
 
-def test_matched_push_pairs_gains_across_drive_implementations():
+def test_matched_push_keeps_drive_lane_in_case_key():
     from tools.compare import _matched_measurements
 
     def measured(lane):
         return _matched_measurements(dict(item="D1", engine="gazebo", measurements=dict(
             points=[dict(stiffness=10000, drive_lane=lane, control=dict(max_lag_mm=4))])))
 
-    assert measured("FF") == measured("noFF")
-    assert measured("FF")["points[10000].control.max_lag_mm"] == 4
+    assert measured("FF") != measured("noFF")
+    assert measured("FF")["points[10000,FF].control.max_lag_mm"] == 4
 
 
 def test_peer_isaac_visual_trace_counts_recorded_frames():

@@ -35,9 +35,15 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
                         0.1 if carry else 0.15, 1, 0.5, 0 if carry else 0.2)
     if capture:
         bodies = bodies.replace('type="plane"', 'type="plane" material="grid"', 1)
-        bodies += '''<body name="reference" mocap="true" pos=".05 -.502 .58">
-            <geom type="box" size=".01 .003 .50" material="marker" contype="0" conaffinity="0"/>
-        </body>''' + capture.camera_xml
+        bodies = bodies.replace('</body>', """
+            <geom type="box" pos=".02 -.502 .24" size=".03 .003 .025"
+                  material="plate_edge" contype="0" conaffinity="0" mass="0"/>
+        </body>""", 1)
+        bodies += """<body name="reference" mocap="true" pos=".05 -.502 .56">
+            <geom type="box" pos=".02 0 0" size=".02 .003 .025"
+                  material="marker" contype="0" conaffinity="0"/>
+            <camera name="gap" pos="0 -1 0" xyaxes="1 0 0 0 0 1" fovy="6"/>
+        </body>""" + capture.camera_xml
     actuators = drive.position("plate", k, 0) + f'<velocity joint="plate" kv="{damping}"/>'
     model = drive.model(bodies, actuators, dt, assets=capture.assets if capture else "",
                         visual=capture.visual if capture else "")
@@ -72,9 +78,8 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
         if capture and tick in capture.ticks:
             data.mocap_pos[0, 0] = x + 0.05
             mujoco.mj_forward(model, data)
-            steady = t >= 0.5 and (first_contact is None or tick >= first_contact+drive.steps(.05,dt))
             capture(t, model, data, x, actual, float(cube.xpos[0]), float(data.qvel[dof]),
-                    steady=steady, in_contact=first_contact is not None)
+                    sample_id=tick, in_contact=first_contact is not None)
         mujoco.mj_step(model, data)
         touched = with_cube and l2.touching(data, plate_geom, cube_geom)
         l2.refresh_pose(model, data)

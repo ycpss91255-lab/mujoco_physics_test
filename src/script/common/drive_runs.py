@@ -206,7 +206,7 @@ def limits():
         dt, q, force = _hold(k, damping, target, limits="-2 2",
                              attrs=f'actuatorfrcrange="-{cap} {cap}"')
         effort.append(dict(max_force_N=cap, max_force_vs_load=cap/load, settled_position_m=q[-1],
-                           droop_mm=1000*(target-q[-1]), applied_drive_force_N=float(
+                           droop_mm=1000*(target-q[-1]), effort_source="qfrc_actuator", applied_drive_force_N=float(
                                np.mean(np.abs(force[-drive.steps(1, dt):]))),
                            held_target=abs(target-q[-1]) < 0.05,
                            stalled_at_lower_limit=q[-1] < -1.5))

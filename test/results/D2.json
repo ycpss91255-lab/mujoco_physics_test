@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:23.685649+00:00",
+  "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:03:35.020574+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -197,9 +197,9 @@
     },
     {
       "id": "riding_0",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.799999874910241,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -225,9 +225,9 @@
     },
     {
       "id": "riding_1",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102406,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -253,9 +253,9 @@
     },
     {
       "id": "riding_2",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102423,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -281,9 +281,9 @@
     },
     {
       "id": "riding_3",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102548,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -309,9 +309,9 @@
     },
     {
       "id": "riding_4",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102412,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -337,9 +337,9 @@
     },
     {
       "id": "riding_5",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102409,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -365,9 +365,9 @@
     },
     {
       "id": "riding_6",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102423,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -393,9 +393,9 @@
     },
     {
       "id": "riding_7",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102548,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {

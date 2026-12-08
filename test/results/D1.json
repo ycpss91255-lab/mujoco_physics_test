@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:07.383106+00:00",
+  "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:03:17.987748+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -217,6 +217,13 @@
   },
   "laws": [
     {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_0",
       "predicted": 8.0,
       "observed": 8.000000000001279,
@@ -251,6 +258,13 @@
       ],
       "observed": 0.5456278546084068,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -291,6 +305,13 @@
       "pass": true
     },
     {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_2",
       "predicted": 0.8,
       "observed": 0.7999999999986251,
@@ -325,6 +346,13 @@
       ],
       "observed": 0.005245314479257357,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -365,6 +393,13 @@
       "pass": true
     },
     {
+      "id": "stable_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_4",
       "predicted": 0.08,
       "observed": 1.2803772536893563e-12,
@@ -399,6 +434,13 @@
       ],
       "observed": 0.5456357819055766,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -439,6 +481,13 @@
       "pass": true
     },
     {
+      "id": "stable_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "control_lag_6",
       "predicted": 0.008,
       "observed": 1.3639058103871398e-12,
@@ -473,6 +522,13 @@
       ],
       "observed": 0.005242428717315384,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "stable_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {

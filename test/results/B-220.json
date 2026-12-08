@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_push_dynamic.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:56:38.124406+00:00",
+  "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:02:50.764758+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -106,7 +106,7 @@
       "pass": true
     },
     {
-      "id": "plate_fixed_axes",
+      "id": "velocity_fixed_axes",
       "predicted": 0,
       "observed": 0.0,
       "tolerance": "rel 0",
@@ -134,6 +134,13 @@
       ],
       "observed": 0.14998292752466816,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "teleport_fixed_axes",
+      "predicted": 0,
+      "observed": 0.0,
+      "tolerance": "rel 0",
       "pass": true
     }
   ],

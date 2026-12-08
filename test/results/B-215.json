@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_kinematic_substitution.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:56:37.411067+00:00",
+  "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
+  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:02:50.299780+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -26,12 +26,12 @@
               "type": "box",
               "half_sizes_m": "0.05 0.05 0.05"
             },
-            "max_position_error_m": 6.91101821276349e-07,
-            "max_angle_error_deg": 7.818703432643742e-08,
+            "max_position_error_m": 3.634859522846201e-11,
+            "max_angle_error_deg": 7.818690168406706e-08,
             "contact_frames": 5959,
             "finite": true,
             "pusher_carried": true,
-            "pusher_final_z_m": 1.1098121444133784,
+            "pusher_final_z_m": 1.1098159284886338,
             "zero_error": true
           },
           {
@@ -40,12 +40,12 @@
               "type": "box",
               "half_sizes_m": "0.2 0.05 0.05"
             },
-            "max_position_error_m": 6.911018255280237e-07,
-            "max_angle_error_deg": 6.329537783008307e-08,
+            "max_position_error_m": 3.6469210126656e-11,
+            "max_angle_error_deg": 6.329518892926429e-08,
             "contact_frames": 5979,
             "finite": true,
             "pusher_carried": true,
-            "pusher_final_z_m": 1.1098232348939123,
+            "pusher_final_z_m": 1.1098271643922013,
             "zero_error": true
           },
           {
@@ -54,12 +54,12 @@
               "type": "box",
               "half_sizes_m": "0.3 0.3 0.1"
             },
-            "max_position_error_m": 6.911018385781659e-07,
-            "max_angle_error_deg": 5.822196946493049e-09,
+            "max_position_error_m": 3.665830710068687e-11,
+            "max_angle_error_deg": 5.822187031044702e-09,
             "contact_frames": 5959,
             "finite": true,
             "pusher_carried": true,
-            "pusher_final_z_m": 1.159887588405872,
+            "pusher_final_z_m": 1.1598877783103532,
             "zero_error": true
           },
           {
@@ -68,12 +68,12 @@
               "type": "cylinder",
               "half_sizes_m": "0.15 0.15"
             },
-            "max_position_error_m": 6.911017949598178e-07,
-            "max_angle_error_deg": 1.9610214546261646e-08,
+            "max_position_error_m": 3.701637761205432e-11,
+            "max_angle_error_deg": 1.9610182819048246e-08,
             "contact_frames": 5957,
             "finite": true,
             "pusher_carried": true,
-            "pusher_final_z_m": 1.209908366551995,
+            "pusher_final_z_m": 1.2098993918203989,
             "zero_error": true
           }
         ]
@@ -151,8 +151,8 @@
         0
       ],
       "observed": [
-        6.91101821276349e-07,
-        7.818703432643742e-08,
+        3.634859522846201e-11,
+        7.818690168406706e-08,
         5959
       ],
       "tolerance": "position and angle strictly below bounds, contact frames > 0",
@@ -173,8 +173,8 @@
         0
       ],
       "observed": [
-        6.911018255280237e-07,
-        6.329537783008307e-08,
+        3.6469210126656e-11,
+        6.329518892926429e-08,
         5979
       ],
       "tolerance": "position and angle strictly below bounds, contact frames > 0",
@@ -195,8 +195,8 @@
         0
       ],
       "observed": [
-        6.911018385781659e-07,
-        5.822196946493049e-09,
+        3.665830710068687e-11,
+        5.822187031044702e-09,
         5959
       ],
       "tolerance": "position and angle strictly below bounds, contact frames > 0",
@@ -217,8 +217,8 @@
         0
       ],
       "observed": [
-        6.911017949598178e-07,
-        1.9610214546261646e-08,
+        3.701637761205432e-11,
+        1.9610182819048246e-08,
         5957
       ],
       "tolerance": "position and angle strictly below bounds, contact frames > 0",
