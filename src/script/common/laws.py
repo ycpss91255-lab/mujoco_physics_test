@@ -169,7 +169,7 @@ def _gain(params, data, engine):
             si = engine_gain(stored, p["joint_kind"]) if engine == "isaac" else stored
             rows.append(near(f"stored_{key}_{i}", si, p[f"config_{key}"],
                              1e-4 if engine == "isaac" else 1e-6))
-        if "stored_bias_K" in p:
+        if engine == "mujoco" or "stored_bias_K" in p:
             rows.append(near(f"bias_K_{i}", p["stored_bias_K"], p["config_K"], 1e-6))
     if data.get("range_check"):
         for i, (measured, expected) in enumerate(zip(data["range_check"]["stored_rad"], (-math.pi, math.pi))):
@@ -419,7 +419,7 @@ def _arm(params, data, engine):
                        _truth(f"stable_{i}", p["stable"])))
         peak = max(p["peak_dev_accel_rad"], p["peak_dev_decel_rad"])
         checks.append(near(f"peak_{i}", peak, p["peak_ref_rad"], 0.1)
-                      if p.get("peak_ref_rad") is not None
+                      if engine != "isaac" or p.get("peak_ref_rad") is not None
                       else unavailable(f"peak_{i}", "Absolute Isaac peak unexplained"))
     for i, p in enumerate(data["accel_monotonic"]):
         checks.append(band(f"acceleration_ratio_{i}", p["peak_ratio"], 2.4, 2.6))
@@ -462,6 +462,8 @@ def _dynamic_carry(params, data, engine):
     checks, lanes = [], {}
     for i, p in enumerate(data["points"]):
         carrier, payload = p["carrier"], p["payload"]
+        if engine == "mujoco":
+            checks.append(_truth(f"stable_{i}", p["stable"]))
         checks.extend((below(f"payload_lag_{i}", abs(payload["lag_mm"]), 1),
                        above(f"riding_{i}", payload["final_z_m"], 0.45),
                        below(f"settle_{i}", abs(carrier["err_settle_mm"]), 0.001)))
@@ -498,17 +500,22 @@ def _viz(params, data, engine):
     for i, (p, stats) in enumerate(zip(data["frames"], data["frame_checks"], strict=True)):
         checks.extend(dict(row, id=f"{row['id']}_{i}") for row in frame_checks(stats))
         t = p["t_s"]
+        gap = p["marker_edge_px"] - p["plate_edge_px"]
+        lag = p["cmd_x_m"] - p["actual_x_m"]
+        in_contact = p["in_contact"]
+        scale = p["pixels_per_m"]
+        if (type(p["sample_id"]) is not int or p["sample_dt_s"] <= 0 or scale <= 0
+                or not all(math.isfinite(x) for x in (gap, lag, scale))):
+            raise ValueError("invalid frame geometry or sample index")
         checks.append(near(f"sample_time_{i}", t, p["sample_id"] * p["sample_dt_s"], 1e-8))
         # Exclude startup and the collision transient. Grade the full steady ramp on either side.
         if t >= 0.5 and (t < 1.9 or t >= 2.5):
             prediction = ramp_lag_mm(0.4, 1, p["k"])
             if t >= 2.5:
-                checks.append(_truth(f"contact_{i}", p["in_contact"]))
+                checks.append(_truth(f"contact_{i}", in_contact))
                 prediction += push_backoff_mm(0.5, 1, params.get("cube_damping_Ns_per_m", 0.2), 0.4, p["k"])
-            lag = p["cmd_x_m"] - p["actual_x_m"]
             checks.append(near(f"lag_{i}", 1000 * lag, prediction, 0.03))
-            gap = p["marker_edge_px"] - p["plate_edge_px"]
-            gap_px = lag * p["pixels_per_m"]
+            gap_px = lag * scale
             checks.append(band(f"gap_{i}", gap, max(10, gap_px - 2), gap_px + 2)
                           if p["k"] == 1e4 else band(f"gap_{i}", gap, -1, 2))
     return checks
