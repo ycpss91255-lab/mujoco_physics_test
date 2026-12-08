@@ -104,12 +104,19 @@ def _name(item):
     return item.lstrip("#") + ".json"
 
 
+def _reference(item):
+    if item in FILES:
+        return adapt(item)
+    if item == "D1-viz":
+        return isaac_viz_record(load_reference(item))
+    return None
+
+
 _isaac_viz = isaac_viz_record
 
 
 def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None, local_sha=None, isaac_viz=None):
     peer, matched, peer_matched = peer or {}, matched or {}, peer_matched or {}
-    isaac_viz = isaac_viz or _isaac_viz(load_reference("D1-viz"))
     sample = next(iter(results.values()), None)
     peer_sample = next(iter(peer.values()), None)
     lines = [
@@ -127,7 +134,7 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
     matrix = []
     for item, (title, law) in ITEMS.items():
         local, other = results.get(item), peer.get(item)
-        reference = adapt(item) if item in FILES else isaac_viz if item == "D1-viz" else None
+        reference = isaac_viz if item == "D1-viz" and isaac_viz else _reference(item)
         grades = [_grades(record) for record in (reference, other, local)]
         lines.extend([f"## {item} — {title}", "", law, "",
                       "| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |",
@@ -214,14 +221,23 @@ def main():
     parser.add_argument("--peer-sha", help="Commit to cite. Defaults to the peer checkout HEAD.")
     parser.add_argument("--out", type=Path, default=Path("doc/COMPARISON.md"))
     parser.add_argument("--hardware", default=platform.machine())
+    parser.add_argument("--matched-json", action="store_true",
+                        help="Print canonical matched Markdown fragments keyed by item as JSON.")
     args = parser.parse_args()
     peer, peer_matched, peer_sha, isaac_viz = {}, {}, args.peer_sha, None
+    if args.matched_json:
+        local = _load(args.results / "isaac-matched")
+        peer = _load_peer_matched(args.peer / "isaac-matched") if args.peer else {}
+        fragments = {}
+        for item in ITEMS:
+            lines = []
+            _matched_table(lines, _reference(item), local.get(item), peer.get(item, {}), item)
+            fragments[item] = lines
+        print(json.dumps(fragments))
+        return
     if args.peer:
         peer = _load(args.peer)
         peer_matched = _load_peer_matched(args.peer/"isaac-matched")
-        peer_viz_path = args.peer.parent / "isaac_ref" / "D1-viz-6.0.1.json"
-        if peer_viz_path.is_file():
-            isaac_viz = _isaac_viz(json.loads(peer_viz_path.read_text()))
         if peer_sha is None:
             peer_sha = subprocess.check_output(
                 ["git", "-C", str(args.peer), "rev-parse", "HEAD"], text=True).strip()

@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
-  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "git_sha": "17a16c4d1d5eec0451ce8019fe67ed9c85e89198",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:09:43.255130+00:00",
+  "timestamp_utc": "2026-12-08T02:46:35.004539+00:00",
   "params": {
     "gravity": 9.81,
     "mass_kg": 10,
@@ -221,7 +221,7 @@
   ],
   "checks": [],
   "expected_engine_differences": [
-    "The explicit proportional drive reproduces mg/k under each damping factor."
+    "At the law-test step size the explicit proportional drive reproduces mg/k across the damping sweep."
   ],
   "pass": true,
   "artifacts": {

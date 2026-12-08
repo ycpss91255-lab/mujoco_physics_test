@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_sag_sweep.py",
-  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "git_sha": "17a16c4d1d5eec0451ce8019fe67ed9c85e89198",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:09:42.588027+00:00",
+  "timestamp_utc": "2026-12-08T02:46:36.132163+00:00",
   "params": {
     "settle_steps": 600,
     "physics_dt": 0.016666666666666666,
@@ -121,7 +121,7 @@
   ],
   "checks": [],
   "expected_engine_differences": [
-    "The explicit proportional drive reproduces mg/k under each damping factor."
+    "At Isaac\u2019s 1/60 s step, MuJoCo\u2019s explicit drive is unstable at k = 1e6 for damping factors 0.25, 0.5 and 1. The 2\u00d7 case settles to mg/k."
   ],
   "pass": false,
   "artifacts": {
