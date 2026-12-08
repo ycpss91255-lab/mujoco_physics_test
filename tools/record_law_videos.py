@@ -362,7 +362,9 @@ class StepCapture:
 
 @contextmanager
 def encoder(path, size):
-    from imageio_ffmpeg import write_frames
+    from src.script.common.video_dependencies import video_writer
+
+    write_frames = video_writer()
 
     writer = write_frames(str(path), size, fps=FPS, codec="libx264", quality=7,
                           macro_block_size=2, output_params=["-movflags", "+faststart"])
@@ -420,7 +422,6 @@ def render_visual(item, emit, output, summary):
 def record(item, path, results, cases=None):
     import mujoco
     import numpy as np
-    from PIL import Image
     from src.script.common import experiments
 
     cases = CASES[item] if cases is None else cases
@@ -431,6 +432,8 @@ def record(item, path, results, cases=None):
     with TemporaryDirectory(dir=path.parent) as scratch:
         temporary = Path(scratch) / path.name
         with encoder(temporary, SIZE) as emit:
+            from PIL import Image
+
             if item in {"D1-viz", "#209"}:
                 with TemporaryDirectory() as output:
                     measurements = render_visual(item, emit, Path(output), summary)
