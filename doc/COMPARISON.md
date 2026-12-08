@@ -1,8 +1,8 @@
 # Three-engine physics comparison
 
 - Isaac Sim 6.2.0 · 30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f · pinned benchmark records
-- Gazebo (dartsim) · d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
-- MuJoCo 3.12 · ac45fb3158812a847b3a3189a44a3cde07d63d19 · cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test
+- Gazebo (dartsim) · b55b286dd3abf6ed091f969ae806ceaf04d38aea · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
+- MuJoCo 3.12 · f3b94b14e401da23c5feb88c5be5d0900b5b4b09 · cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test
 - MuJoCo hardware Linux x86-64, AMD Ryzen 9 5950X · run date 2026-12-08
 
 Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.
@@ -25,7 +25,7 @@ Payload travel = plate travel − v²/(2μg). Teleport travel < 5%.
 
 A mocap plate gives zero solver velocity.
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/P0.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/P0.json)
 
 [MuJoCo measurements](../test/results/P0.json)
 
@@ -54,38 +54,40 @@ The explicit proportional drive reproduces mg/k under each damping factor.
 
 [Isaac measurements](../test/isaac_ref/A-212-sag.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/A-212.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/A-212.json)
 
 [MuJoCo measurements](../test/results/A-212.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| points[5000].settled_position_m | 0.280568 | 0.263031 (-6.3%) | 0.28038 (-0.1%) |
-| points[5000].droop_mm | 19.4323 | 36.9689 (+90.2%) | 19.62 (+1.0%) |
-| points[5000].drift_mm | 0 | 0 (0.0%) | 0 (0.0%) |
-| points[10000].settled_position_m | 0.29037 | 0.277124 (-4.6%) | 0.29019 (-0.1%) |
-| points[10000].droop_mm | 9.63019 | 22.8756 (+137.5%) | 9.81 (+1.9%) |
-| points[10000].drift_mm | 0 | 0 (0.0%) | 0 (0.0%) |
-| points[100000].settled_position_m | 0.299144 | 0.293024 (-2.0%) | 0.299019 (-0.0%) |
-| points[100000].droop_mm | 0.856447 | 6.976 (+714.5%) | 0.981 (+14.5%) |
-| points[100000].drift_mm | 0 | 0 (0.0%) | 5.55112e-14 (undefined (zero reference)) |
-| points[500000].settled_position_m | 0.299882 | 0.295616 (-1.4%) | 0.299804 (-0.0%) |
-| points[500000].droop_mm | 0.117528 | 4.38359 (+3629.8%) | 0.1962 (+66.9%) |
-| points[500000].drift_mm | 0 | 0 (0.0%) | 5.55112e-14 (undefined (zero reference)) |
-| points[1e+06].settled_position_m | 0.299962 | 0.296143 (-1.3%) | N/A |
-| points[1e+06].droop_mm | 0.0378668 | 3.85716 (+10086.1%) | N/A |
-| points[1e+06].drift_mm | 0 | 0 (0.0%) | N/A |
-| damping_control.fixed_stiffness | 1e+06 | 1e+06 (+0.0%) | 1e+06 (+0.0%) |
-| damping_control.points[0.25×].droop_mm | -0.0104129 | 3.08162 (+29694.1%) | N/A |
-| damping_control.points[0.5×].droop_mm | 0.0118196 | 3.34013 (+28159.3%) | N/A |
-| damping_control.points[1×].droop_mm | 0.0378668 | 3.85716 (+10086.1%) | N/A |
-| damping_control.points[2×].settled_position_m | 0.299939 | N/A | 0.299902 (-0.0%) |
-| damping_control.points[2×].droop_mm | 0.061202 | 4.89123 (+7891.9%) | 0.0981 (+60.3%) |
-| damping_control.points[2×].drift_mm | 0 | N/A | 5.55112e-14 (undefined (zero reference)) |
-| damping_control.droop_spread_mm | 0.071615 | 1.80961 (+2426.9%) | 420230 (+586789971.4%) |
-| loglog_slope | -1.15592 | -0.428929 (+62.9%) | N/A |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| points[5000].settled_position_m | 0.280568 | 0.28038 (-0.1%) | 0.28038 (-0.1%) | 0.28038 (-0.1%) |
+| points[5000].droop_mm | 19.4323 | 19.62 (+1.0%) | 19.62 (+1.0%) | 19.62 (+1.0%) |
+| points[5000].drift_mm | 0 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
+| points[10000].settled_position_m | 0.29037 | 0.29019 (-0.1%) | 0.29019 (-0.1%) | 0.29019 (-0.1%) |
+| points[10000].droop_mm | 9.63019 | 9.81 (+1.9%) | 9.81 (+1.9%) | 9.81 (+1.9%) |
+| points[10000].drift_mm | 0 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
+| points[100000].settled_position_m | 0.299144 | 0.299019 (-0.0%) | 0.145423 (-51.4%) | 0.299019 (-0.0%) |
+| points[100000].droop_mm | 0.856447 | 0.981 (+14.5%) | 154.577 (+17948.6%) | 0.981 (+14.5%) |
+| points[100000].drift_mm | 0 | 0 (0.0%) | 166.667 (undefined (zero reference)) | 5.55112e-14 (undefined (zero reference)) |
+| points[500000].settled_position_m | 0.299882 | 0.299804 (-0.0%) | 0.333334 (+11.2%) | 0.299804 (-0.0%) |
+| points[500000].droop_mm | 0.117528 | 0.1962 (+66.9%) | -33.3337 (-28462.3%) | 0.1962 (+66.9%) |
+| points[500000].drift_mm | 0 | 0 (0.0%) | 166.667 (undefined (zero reference)) | 5.55112e-14 (undefined (zero reference)) |
+| points[1e+06].settled_position_m | 0.299962 | 0.299902 (-0.0%) | 0.333334 (+11.1%) | N/A |
+| points[1e+06].droop_mm | 0.0378668 | 0.0981 (+159.1%) | -33.3342 (-88130.0%) | N/A |
+| points[1e+06].drift_mm | 0 | 0 (0.0%) | 166.667 (undefined (zero reference)) | N/A |
+| damping_control.fixed_stiffness | 1e+06 | 1e+06 (+0.0%) | 1e+06 (+0.0%) | 1e+06 (+0.0%) |
+| damping_control.points[0.25×].droop_mm | -0.0104129 | 0.0981 (+1042.1%) | -33.3342 (-320022.7%) | N/A |
+| damping_control.points[0.5×].droop_mm | 0.0118196 | 0.0981 (+730.0%) | -33.3342 (-282124.4%) | N/A |
+| damping_control.points[1×].droop_mm | 0.0378668 | 0.0981 (+159.1%) | -33.3342 (-88130.0%) | N/A |
+| damping_control.points[2×].settled_position_m | 0.299939 | N/A | N/A | 0.299902 (-0.0%) |
+| damping_control.points[2×].droop_mm | 0.061202 | 0.0981 (+60.3%) | -33.3342 (-54565.8%) | 0.0981 (+60.3%) |
+| damping_control.points[2×].drift_mm | 0 | N/A | N/A | 5.55112e-14 (undefined (zero reference)) |
+| damping_control.droop_spread_mm | 0.071615 | 5.55112e-14 (-100.0%) | 3.07437e-06 (-100.0%) | 420230 (+586789971.4%) |
+| loglog_slope | -1.15592 | -1 (+13.5%) | N/A | N/A |
+
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
 The explicit proportional drive reproduces mg/k under each damping factor.
 
@@ -115,40 +117,42 @@ Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values.
 
 [Isaac measurements](../test/isaac_ref/A-227-multijoint.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/A-227.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/A-227.json)
 
 [MuJoCo measurements](../test/results/A-227.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| chain.per_joint[0].supported_mass_kg | 15 | 15 (+0.0%) | 15 (+0.0%) |
-| chain.per_joint[0].settled_position_m | -0.0303505 | -7121.24 (-23463209.1%) | -0.02943 (+3.0%) |
-| chain.per_joint[0].sag_mm | 30.3505 | 7.12124e+06 (+23463209.1%) | 29.43 (-3.0%) |
-| chain.per_joint[0].drift_mm | 0 | 1.02528e+08 (undefined (zero reference)) | 0 (0.0%) |
-| chain.per_joint[1].supported_mass_kg | 10 | 10 (+0.0%) | 10 (+0.0%) |
-| chain.per_joint[1].settled_position_m | -0.0200469 | 53514.8 (+266947465.4%) | -0.01962 (+2.1%) |
-| chain.per_joint[1].sag_mm | 20.0469 | -5.35148e+07 (-266947465.4%) | 19.62 (-2.1%) |
-| chain.per_joint[1].drift_mm | 0 | 1.49552e+08 (undefined (zero reference)) | 0 (0.0%) |
-| chain.per_joint[2].supported_mass_kg | 5 | 5 (+0.0%) | 5 (+0.0%) |
-| chain.per_joint[2].settled_position_m | -0.00980922 | -37698.4 (-384315863.6%) | -0.00981 (-0.0%) |
-| chain.per_joint[2].sag_mm | 9.80922 | 3.76984e+07 (+384315863.6%) | 9.81 (+0.0%) |
-| chain.per_joint[2].drift_mm | 0 | 7.63863e+07 (undefined (zero reference)) | 0 (0.0%) |
-| chain.cumulative_tip_error_mm | 60.2067 | -8.69513e+06 (-14442231.9%) | 58.86 (-2.2%) |
-| chain.sum_of_predicted_mm | 58.86 | 58.86 (+0.0%) | 58.86 (+0.0%) |
-| chain.accumulation_ratio | 1.02288 | -147726 (-14442231.9%) | 1 (-2.2%) |
-| coupling.moved_target_m | 0.5 | 0.5 (+0.0%) | 0.5 (+0.0%) |
-| coupling.moved_settled_m | 0.469629 | -7999.68 (-1703504.0%) | 0.47057 (+0.2%) |
-| coupling.moved_reached_mm_short | 30.3712 | 8.00018e+06 (+26341204.4%) | 29.43 (-3.1%) |
-| coupling.held_joints[0].resting_position_m | -0.0200469 | 53514.8 (+266947465.4%) | -0.01962 (+2.1%) |
-| coupling.held_joints[0].peak_transient_deviation_mm | 45.2321 | 1.76799e+08 (+390870822.6%) | 43.9212 (-2.9%) |
-| coupling.held_joints[0].residual_deviation_mm | 0.00225008 | 3.77049e+07 (+1675719324732.7%) | 3.46945e-15 (-100.0%) |
-| coupling.held_joints[0].peak_at_time_s | 0.0666667 | 9.6 (+14300.0%) | 0.0666667 (+0.0%) |
-| coupling.held_joints[1].resting_position_m | -0.00980922 | -37698.4 (-384315863.6%) | -0.00981 (-0.0%) |
-| coupling.held_joints[1].peak_transient_deviation_mm | 29.0982 | 8.41683e+07 (+289255678.6%) | 28.2946 (-2.8%) |
-| coupling.held_joints[1].residual_deviation_mm | 0.00190921 | 3.03961e+07 (+1592076892392.5%) | 3.46945e-15 (-100.0%) |
-| coupling.held_joints[1].peak_at_time_s | 0.0666667 | 11.5333 (+17200.0%) | 0.0666667 (+0.0%) |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| chain.per_joint[0].supported_mass_kg | 15 | 15 (+0.0%) | 15 (+0.0%) | 15 (+0.0%) |
+| chain.per_joint[0].settled_position_m | -0.0303505 | -0.02943 (+3.0%) | -23904.1 (-78759928.4%) | -0.02943 (+3.0%) |
+| chain.per_joint[0].sag_mm | 30.3505 | 29.43 (-3.0%) | 2.39041e+07 (+78759928.4%) | 29.43 (-3.0%) |
+| chain.per_joint[0].drift_mm | 0 | 0 (0.0%) | 1.33216e+08 (undefined (zero reference)) | 0 (0.0%) |
+| chain.per_joint[1].supported_mass_kg | 10 | 10 (+0.0%) | 10 (+0.0%) | 10 (+0.0%) |
+| chain.per_joint[1].settled_position_m | -0.0200469 | -0.01962 (+2.1%) | -23442 (-116935650.7%) | -0.01962 (+2.1%) |
+| chain.per_joint[1].sag_mm | 20.0469 | 19.62 (-2.1%) | 2.3442e+07 (+116935650.7%) | 19.62 (-2.1%) |
+| chain.per_joint[1].drift_mm | 0 | 0 (0.0%) | 2.46947e+08 (undefined (zero reference)) | 0 (0.0%) |
+| chain.per_joint[2].supported_mass_kg | 5 | 5 (+0.0%) | 5 (+0.0%) | 5 (+0.0%) |
+| chain.per_joint[2].settled_position_m | -0.00980922 | -0.00981 (-0.0%) | 48342.3 (+492825708.9%) | -0.00981 (-0.0%) |
+| chain.per_joint[2].sag_mm | 9.80922 | 9.81 (+0.0%) | -4.83423e+07 (-492825708.9%) | 9.81 (+0.0%) |
+| chain.per_joint[2].drift_mm | 0 | 0 (0.0%) | 1.62666e+08 (undefined (zero reference)) | 0 (0.0%) |
+| chain.cumulative_tip_error_mm | 60.2067 | 58.86 (-2.2%) | -996224 (-1654773.4%) | 58.86 (-2.2%) |
+| chain.sum_of_predicted_mm | 58.86 | 58.86 (+0.0%) | 58.86 (+0.0%) | 58.86 (+0.0%) |
+| chain.accumulation_ratio | 1.02288 | 1 (-2.2%) | -16925.3 (-1654773.4%) | 1 (-2.2%) |
+| coupling.moved_target_m | 0.5 | 0.5 (+0.0%) | 0.5 (+0.0%) | 0.5 (+0.0%) |
+| coupling.moved_settled_m | 0.469629 | 0.47057 (+0.2%) | 56431.7 (+12016125.7%) | 0.47057 (+0.2%) |
+| coupling.moved_reached_mm_short | 30.3712 | 29.43 (-3.1%) | -5.64312e+07 (-185804807.5%) | 29.43 (-3.1%) |
+| coupling.held_joints[0].resting_position_m | -0.0200469 | -0.01962 (+2.1%) | -23442 (-116935650.7%) | -0.01962 (+2.1%) |
+| coupling.held_joints[0].peak_transient_deviation_mm | 45.2321 | 36.0103 (-20.4%) | 1.58273e+08 (+349913494.9%) | 43.9212 (-2.9%) |
+| coupling.held_joints[0].residual_deviation_mm | 0.00225008 | 6.93889e-15 (-100.0%) | 7.71663e+07 (+3429496427983.5%) | 3.46945e-15 (-100.0%) |
+| coupling.held_joints[0].peak_at_time_s | 0.0666667 | 0.0666667 (+0.0%) | 7.38333 (+10975.0%) | 0.0666667 (+0.0%) |
+| coupling.held_joints[1].resting_position_m | -0.00980922 | -0.00981 (-0.0%) | 48342.3 (+492825708.9%) | -0.00981 (-0.0%) |
+| coupling.held_joints[1].peak_transient_deviation_mm | 29.0982 | 22.3858 (-23.1%) | 1.56993e+08 (+539526866.3%) | 28.2946 (-2.8%) |
+| coupling.held_joints[1].residual_deviation_mm | 0.00190921 | 1.73472e-15 (-100.0%) | 3.93471e+07 (+2060907462857.5%) | 3.46945e-15 (-100.0%) |
+| coupling.held_joints[1].peak_at_time_s | 0.0666667 | 0.0666667 (+0.0%) | 5.35 (+7925.0%) | 0.0666667 (+0.0%) |
+
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
 Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values.
 
@@ -181,51 +185,54 @@ Isaac's overdamped, coarse-step tracking slope is a discretization regime.
 
 [Isaac measurements](../test/isaac_ref/A-216-tracking.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/A-216.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/A-216.json)
 
 [MuJoCo measurements](../test/results/A-216.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| stiffness_sweep[0].step.settled_rad | 0.499999 | 0.5 (+0.0%) | 0.5 (+0.0%) |
-| stiffness_sweep[0].step.steady_state_error_rad | 5.36442e-07 | 5.55112e-17 (-100.0%) | 0 (-100.0%) |
-| stiffness_sweep[0].step.steady_state_error_mrad | 0.000536442 | 5.55112e-14 (-100.0%) | N/A |
-| stiffness_sweep[0].step.residual_drift_mrad | 0 | 0 (0.0%) | N/A |
-| stiffness_sweep[0].step.overshoot_rad | -5.36442e-07 | -5.55112e-17 (+100.0%) | N/A |
-| stiffness_sweep[0].step.overshoot_frac | -1.07288e-06 | -1.11022e-16 (+100.0%) | 0 (+100.0%) |
-| stiffness_sweep[0].step.settle_step | 6 | 8 (+33.3%) | 4 (-33.3%) |
-| stiffness_sweep[0].sine.max_tracking_error_mrad | 32.8407 | 44.1477 (+34.4%) | 18.2176 (-44.5%) |
-| stiffness_sweep[0].sine.rms_tracking_error_mrad | 22.9285 | 30.7362 (+34.1%) | 12.7662 (-44.3%) |
-| stiffness_sweep[0].sine.amplitude_ratio | 0.996054 | 0.993819 (-0.2%) | 0.99829 (+0.2%) |
-| stiffness_sweep[0].sine.phase_lag_deg | 3 | 5.06408 (+68.8%) | 2.08747 (-30.4%) |
-| stiffness_sweep[1].step.settled_rad | 0.5 | 0.5 (+0.0%) | 0.5 (+0.0%) |
-| stiffness_sweep[1].step.steady_state_error_rad | 2.08616e-07 | 0 (-100.0%) | -3.98015e-13 (-100.0%) |
-| stiffness_sweep[1].step.steady_state_error_mrad | 0.000208616 | 0 (-100.0%) | N/A |
-| stiffness_sweep[1].step.residual_drift_mrad | 0 | 0 (0.0%) | N/A |
-| stiffness_sweep[1].step.overshoot_rad | -2.08616e-07 | 0 (+100.0%) | N/A |
-| stiffness_sweep[1].step.overshoot_frac | -4.17233e-07 | 0 (+100.0%) | 0.859037 (+205889343.1%) |
-| stiffness_sweep[1].step.settle_step | 2 | 3 (+50.0%) | 24 (+1100.0%) |
-| stiffness_sweep[1].sine.max_tracking_error_mrad | 5.07915 | 14.0322 (+176.3%) | 25.6976 (+405.9%) |
-| stiffness_sweep[1].sine.rms_tracking_error_mrad | 3.57155 | 9.84241 (+175.6%) | 8.75386 (+145.1%) |
-| stiffness_sweep[1].sine.amplitude_ratio | 0.999631 | 0.998875 (-0.1%) | 1.00005 (+0.0%) |
-| stiffness_sweep[1].sine.phase_lag_deg | 0 | 1.60764 (undefined (zero reference)) | -1.39 (undefined (zero reference)) |
-| stiffness_sweep[2].step.settled_rad | 0.5 | 0.5 (-0.0%) | N/A |
-| stiffness_sweep[2].step.steady_state_error_rad | -1.19209e-07 | 0 (+100.0%) | N/A |
-| stiffness_sweep[2].step.steady_state_error_mrad | -0.000119209 | 0 (+100.0%) | N/A |
-| stiffness_sweep[2].step.residual_drift_mrad | 0 | 0 (0.0%) | N/A |
-| stiffness_sweep[2].step.overshoot_rad | 1.78814e-06 | 0 (-100.0%) | N/A |
-| stiffness_sweep[2].step.overshoot_frac | 3.57628e-06 | 0 (-100.0%) | N/A |
-| stiffness_sweep[2].step.settle_step | 0 | 2 (undefined (zero reference)) | N/A |
-| stiffness_sweep[2].sine.max_tracking_error_mrad | 0.10654 | 4.44051 (+4067.9%) | N/A |
-| stiffness_sweep[2].sine.rms_tracking_error_mrad | 0.0750305 | 3.12313 (+4062.5%) | N/A |
-| stiffness_sweep[2].sine.amplitude_ratio | 0.999994 | 0.999728 (-0.0%) | N/A |
-| stiffness_sweep[2].sine.phase_lag_deg | 0 | 0.508754 (undefined (zero reference)) | N/A |
-| repeatability.runs | 3 | 3 (+0.0%) | 3 (+0.0%) |
-| repeatability.rms_spread_mrad | 0 | 0 (0.0%) | 0 (0.0%) |
-| repeatability.ss_spread_mrad | 0 | 0 (0.0%) | 0 (0.0%) |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| stiffness_sweep[0].step.settled_rad | 0.499999 | 0.5 (+0.0%) | -850884 (-170176995.0%) | 0.5 (+0.0%) |
+| stiffness_sweep[0].step.steady_state_error_rad | 5.36442e-07 | 0 (-100.0%) | 850884 (+158616285603405.4%) | 0 (-100.0%) |
+| stiffness_sweep[0].step.steady_state_error_mrad | 0.000536442 | 0 (-100.0%) | 8.50884e+08 (+158616285603405.5%) | N/A |
+| stiffness_sweep[0].step.residual_drift_mrad | 0 | 0 (0.0%) | 2.77778e+09 (undefined (zero reference)) | N/A |
+| stiffness_sweep[0].step.overshoot_rad | -5.36442e-07 | 0 (+100.0%) | 538005 (+100291380109518.1%) | N/A |
+| stiffness_sweep[0].step.overshoot_frac | -1.07288e-06 | 0 (+100.0%) | 1.07601e+06 (+100291380109518.1%) | 0 (+100.0%) |
+| stiffness_sweep[0].step.settle_step | 6 | 8 (+33.3%) | 180 (+2900.0%) | 4 (-33.3%) |
+| stiffness_sweep[0].sine.max_tracking_error_mrad | 32.8407 | 44.1477 (+34.4%) | 2.23977e+09 (+6820114850.5%) | 18.2176 (-44.5%) |
+| stiffness_sweep[0].sine.rms_tracking_error_mrad | 22.9285 | 30.7362 (+34.1%) | 1.62881e+09 (+7103872011.7%) | 12.7662 (-44.3%) |
+| stiffness_sweep[0].sine.amplitude_ratio | 0.996054 | 0.993819 (-0.2%) | 2.64816e-10 (-100.0%) | 0.99829 (+0.2%) |
+| stiffness_sweep[0].sine.phase_lag_deg | 3 | 5.06408 (+68.8%) | -90.4517 (-3115.1%) | 2.08747 (-30.4%) |
+| stiffness_sweep[1].step.settled_rad | 0.5 | 0.5 (+0.0%) | 1.46772e+06 (+293544468.2%) | 0.5 (+0.0%) |
+| stiffness_sweep[1].step.steady_state_error_rad | 2.08616e-07 | 0 (-100.0%) | -1.46772e+06 (-703550984714612.6%) | -3.98015e-13 (-100.0%) |
+| stiffness_sweep[1].step.steady_state_error_mrad | 0.000208616 | 0 (-100.0%) | -1.46772e+09 (-703550984714612.6%) | N/A |
+| stiffness_sweep[1].step.residual_drift_mrad | 0 | 0 (0.0%) | 2.77778e+09 (undefined (zero reference)) | N/A |
+| stiffness_sweep[1].step.overshoot_rad | -2.08616e-07 | 0 (+100.0%) | 2.7709e+06 (+1328227730955848.8%) | N/A |
+| stiffness_sweep[1].step.overshoot_frac | -4.17233e-07 | 0 (+100.0%) | 5.5418e+06 (+1328227730955848.8%) | 0.859037 (+205889343.1%) |
+| stiffness_sweep[1].step.settle_step | 2 | 3 (+50.0%) | 180 (+8900.0%) | 24 (+1100.0%) |
+| stiffness_sweep[1].sine.max_tracking_error_mrad | 5.07915 | 14.0322 (+176.3%) | 2.76402e+09 (+54418882197.9%) | 25.6976 (+405.9%) |
+| stiffness_sweep[1].sine.rms_tracking_error_mrad | 3.57155 | 9.84241 (+175.6%) | 1.95448e+09 (+54723628184.0%) | 8.75386 (+145.1%) |
+| stiffness_sweep[1].sine.amplitude_ratio | 0.999631 | 0.998875 (-0.1%) | 3.70134e-10 (-100.0%) | 1.00005 (+0.0%) |
+| stiffness_sweep[1].sine.phase_lag_deg | 0 | 1.60764 (undefined (zero reference)) | 66.9631 (undefined (zero reference)) | -1.39 (undefined (zero reference)) |
+| stiffness_sweep[2].step.settled_rad | 0.5 | 0.5 (-0.0%) | 1.38044e+06 (+276088241.0%) | N/A |
+| stiffness_sweep[2].step.steady_state_error_rad | -1.19209e-07 | 0 (+100.0%) | -1.38044e+06 (-1157998289611454.0%) | N/A |
+| stiffness_sweep[2].step.steady_state_error_mrad | -0.000119209 | 0 (+100.0%) | -1.38044e+09 (-1157998289611454.2%) | N/A |
+| stiffness_sweep[2].step.residual_drift_mrad | 0 | 0 (0.0%) | 2.77778e+09 (undefined (zero reference)) | N/A |
+| stiffness_sweep[2].step.overshoot_rad | 1.78814e-06 | 0 (-100.0%) | 2.72726e+06 (+152519370824763.0%) | N/A |
+| stiffness_sweep[2].step.overshoot_frac | 3.57628e-06 | 0 (-100.0%) | 5.45452e+06 (+152519370824763.0%) | N/A |
+| stiffness_sweep[2].step.settle_step | 0 | 2 (undefined (zero reference)) | 180 (undefined (zero reference)) | N/A |
+| stiffness_sweep[2].sine.max_tracking_error_mrad | 0.10654 | 4.44051 (+4067.9%) | 2.67674e+09 (+2512423913191.1%) | N/A |
+| stiffness_sweep[2].sine.rms_tracking_error_mrad | 0.0750305 | 3.12313 (+4062.5%) | 1.89409e+09 (+2524422778440.0%) | N/A |
+| stiffness_sweep[2].sine.amplitude_ratio | 0.999994 | 0.999728 (-0.0%) | 3.70306e-10 (-100.0%) | N/A |
+| stiffness_sweep[2].sine.phase_lag_deg | 0 | 0.508754 (undefined (zero reference)) | 67.4286 (undefined (zero reference)) | N/A |
+| repeatability.runs | 3 | 3 (+0.0%) | 3 (+0.0%) | 3 (+0.0%) |
+| repeatability.rms_spread_mrad | 0 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
+| repeatability.ss_spread_mrad | 0 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) |
 
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
+
+Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step.
 Isaac 6.2.0 uses effective damping ratio 7.57 and a coarser step.
 Uses Isaac's stored angular gains converted to SI and the recorded overdamping.
 
@@ -259,45 +266,49 @@ MuJoCo has no native joint velocity limit.
 
 [Isaac measurements](../test/isaac_ref/A-219-limits.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/A-219.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/A-219.json)
 
 [MuJoCo measurements](../test/results/A-219.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| effort_clamp.points[0].max_force_N | 1e+06 | 1e+06 (+0.0%) | 1e+06 (+0.0%) |
-| effort_clamp.points[0].max_force_vs_load | 10193.7 | 10193.7 (+0.0%) | N/A |
-| effort_clamp.points[0].settled_position_m | 0.499144 | 0.493024 (-1.2%) | 0.499019 (-0.0%) |
-| effort_clamp.points[0].droop_mm | 0.856489 | 6.976 (+714.5%) | 0.981 (+14.5%) |
-| effort_clamp.points[1].max_force_N | 117.72 | 117.72 (+0.0%) | 117.72 (+0.0%) |
-| effort_clamp.points[1].max_force_vs_load | 1.2 | 1.2 (+0.0%) | N/A |
-| effort_clamp.points[1].settled_position_m | 0.499144 | 0.493024 (-1.2%) | 0.499019 (-0.0%) |
-| effort_clamp.points[1].droop_mm | 0.856489 | 6.976 (+714.5%) | 0.981 (+14.5%) |
-| effort_clamp.points[2].max_force_N | 49.05 | 49.05 (-0.0%) | 49.05 (+0.0%) |
-| effort_clamp.points[2].max_force_vs_load | 0.5 | 0.5 (-0.0%) | N/A |
-| effort_clamp.points[2].settled_position_m | -2 | -2 (-0.0%) | -2.00046 (-0.0%) |
-| effort_clamp.points[2].droop_mm | 2500 | 2500 (+0.0%) | 2500.46 (+0.0%) |
-| velocity_clamp.high_limit_peak_velocity_mps | 69.0622 | 37.5 (-45.7%) | N/A |
-| velocity_clamp.low_limit_peak_velocity_mps | 0.326721 | 0.3 (-8.2%) | N/A |
-| velocity_clamp.low_limit_setting_mps | 0.3 | 0.3 (+0.0%) | N/A |
-| position_limit.upper_limit_m | 0.5 | 0.5 (+0.0%) | N/A |
-| position_limit.commanded_target_m | 2 | 2 (+0.0%) | N/A |
-| position_limit.settled_position_m | 0.501322 | 0.5 (-0.3%) | 1.03536 (+106.5%) |
-| position_limit.peak_position_m | 0.501329 | 0.5 (-0.3%) | 2.1871 (+336.3%) |
-| position_limit.overshoot_past_limit_mm | 1.32859 | 6.53525e-07 (-100.0%) | 1687.1 (+126884.2%) |
-| position_limit.settled_error_from_limit_mm | 1.32191 | 5.83212e-07 (-100.0%) | 535.364 (+40399.2%) |
-| solver_iterations.droop_spread_mm | 0.0980794 | N/A | 0 (-100.0%) |
-| solver_iterations.points[0].settled_position_m | 0.48047 | N/A | 0.48038 (-0.0%) |
-| solver_iterations.points[0].droop_mm | 19.53 | N/A | 19.62 (+0.5%) |
-| solver_iterations.points[0].drift_mm | 0 | N/A | 0 (0.0%) |
-| solver_iterations.points[1].settled_position_m | 0.480568 | N/A | 0.48038 (-0.0%) |
-| solver_iterations.points[1].droop_mm | 19.4319 | N/A | 19.62 (+1.0%) |
-| solver_iterations.points[1].drift_mm | 0 | N/A | 0 (0.0%) |
-| solver_iterations.points[2].settled_position_m | 0.480568 | N/A | 0.48038 (-0.0%) |
-| solver_iterations.points[2].droop_mm | 19.4319 | N/A | 19.62 (+1.0%) |
-| solver_iterations.points[2].drift_mm | 0 | N/A | 0 (0.0%) |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| effort_clamp.points[0].max_force_N | 1e+06 | 1e+06 (+0.0%) | 1e+06 (+0.0%) | 1e+06 (+0.0%) |
+| effort_clamp.points[0].max_force_vs_load | 10193.7 | 10193.7 (+0.0%) | 10193.7 (+0.0%) | N/A |
+| effort_clamp.points[0].settled_position_m | 0.499144 | 0.499019 (-0.0%) | 14.0782 (+2720.5%) | 0.499019 (-0.0%) |
+| effort_clamp.points[0].droop_mm | 0.856489 | 0.981 (+14.5%) | -13578.2 (-1585431.3%) | 0.981 (+14.5%) |
+| effort_clamp.points[1].max_force_N | 117.72 | 117.72 (+0.0%) | 117.72 (+0.0%) | 117.72 (+0.0%) |
+| effort_clamp.points[1].max_force_vs_load | 1.2 | 1.2 (+0.0%) | 1.2 (+0.0%) | N/A |
+| effort_clamp.points[1].settled_position_m | 0.499144 | 0.499019 (-0.0%) | 0.497982 (-0.2%) | 0.499019 (-0.0%) |
+| effort_clamp.points[1].droop_mm | 0.856489 | 0.981 (+14.5%) | 2.01826 (+135.6%) | 0.981 (+14.5%) |
+| effort_clamp.points[2].max_force_N | 49.05 | N/A | 49.05 (-0.0%) | 49.05 (+0.0%) |
+| effort_clamp.points[2].max_force_vs_load | 0.5 | N/A | 0.5 (-0.0%) | N/A |
+| effort_clamp.points[2].settled_position_m | -2 | N/A | -2 (-0.0%) | -2.00046 (-0.0%) |
+| effort_clamp.points[2].droop_mm | 2500 | N/A | 2500 (+0.0%) | 2500.46 (+0.0%) |
+| velocity_clamp.high_limit_peak_velocity_mps | 69.0622 | 37.5 (-45.7%) | 129.128 (+87.0%) | N/A |
+| velocity_clamp.low_limit_peak_velocity_mps | 0.326721 | 0.3 (-8.2%) | 0.3 (-8.2%) | N/A |
+| velocity_clamp.low_limit_setting_mps | 0.3 | 0.3 (+0.0%) | 0.3 (+0.0%) | N/A |
+| position_limit.upper_limit_m | 0.5 | 0.5 (+0.0%) | 0.5 (+0.0%) | N/A |
+| position_limit.commanded_target_m | 2 | 2 (+0.0%) | 2 (+0.0%) | N/A |
+| position_limit.settled_position_m | 0.501322 | 0.5 (-0.3%) | 0.5 (-0.3%) | 1.03536 (+106.5%) |
+| position_limit.peak_position_m | 0.501329 | 0.5 (-0.3%) | 0.5 (-0.3%) | 2.1871 (+336.3%) |
+| position_limit.overshoot_past_limit_mm | 1.32859 | 6.55867e-07 (-100.0%) | 5.05283e-06 (-100.0%) | 1687.1 (+126884.2%) |
+| position_limit.settled_error_from_limit_mm | 1.32191 | 5.85554e-07 (-100.0%) | 4.16394e-06 (-100.0%) | 535.364 (+40399.2%) |
+| solver_iterations.droop_spread_mm | 0.0980794 | N/A | N/A | 0 (-100.0%) |
+| solver_iterations.points[0].settled_position_m | 0.48047 | N/A | N/A | 0.48038 (-0.0%) |
+| solver_iterations.points[0].droop_mm | 19.53 | N/A | N/A | 19.62 (+0.5%) |
+| solver_iterations.points[0].drift_mm | 0 | N/A | N/A | 0 (0.0%) |
+| solver_iterations.points[1].settled_position_m | 0.480568 | N/A | N/A | 0.48038 (-0.0%) |
+| solver_iterations.points[1].droop_mm | 19.4319 | N/A | N/A | 19.62 (+1.0%) |
+| solver_iterations.points[1].drift_mm | 0 | N/A | N/A | 0 (0.0%) |
+| solver_iterations.points[2].settled_position_m | 0.480568 | N/A | N/A | 0.48038 (-0.0%) |
+| solver_iterations.points[2].droop_mm | 19.4319 | N/A | N/A | 19.62 (+1.0%) |
+| solver_iterations.points[2].drift_mm | 0 | N/A | N/A | 0 (0.0%) |
+
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
+
+The passive spring tests equilibrium droop without an actuator effort cap.
 
 MuJoCo has no native velocity clamp. Joint-stop and constraint-solver semantics differ.
 
@@ -345,7 +356,7 @@ Angular gains stay per radian when MJCF joint limits are authored in degrees.
 
 [Isaac measurements](../test/isaac_ref/A-189-gain.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/A-189.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/A-189.json)
 
 [MuJoCo measurements](../test/results/A-189.json)
 
@@ -401,7 +412,7 @@ Frictional transport depends on solver velocity and geometry.
 
 [Isaac measurements](../test/isaac_ref/B-215-hold.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/B-215.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/B-215.json)
 
 [MuJoCo measurements](../test/results/B-215.json)
 
@@ -472,7 +483,7 @@ Teleport acceptance uses peak horizontal excursion before trailing-edge overhang
 
 [Isaac measurements](../test/isaac_ref/B-218-carry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/B-218.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/B-218.json)
 
 [MuJoCo measurements](../test/results/B-218.json)
 
@@ -681,7 +692,7 @@ The mocap lane moves the cube by penetration recovery.
 
 [Isaac measurements](../test/isaac_ref/B-220-push.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/B-220.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/B-220.json)
 
 [MuJoCo measurements](../test/results/B-220.json)
 
@@ -885,7 +896,7 @@ The reduced tree is exact. Equality-weld compliance is solver impedance.
 
 [Isaac measurements](../test/isaac_ref/C-221-seam.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/C-221.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/C-221.json)
 
 [MuJoCo measurements](../test/results/C-221.json)
 
@@ -960,53 +971,57 @@ The solver sees the base acceleration via the applied generalized force.
 
 [Isaac measurements](../test/isaac_ref/C-229-basecarry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/C-229.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/C-229.json)
 
 [MuJoCo measurements](../test/results/C-229.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| revolute[57295.78,2].accel | 2 | 2 (+0.0%) | 2 (+0.0%) |
-| revolute[57295.78,2].base_travel_m | 1 | 1 (-0.0%) | 1 (+0.0%) |
-| revolute[57295.78,2].arm_travel_m | 1 | 1 (+0.0%) | 1 (-0.0%) |
-| revolute[57295.78,2].follow_ratio | 1 | 1 (+0.0%) | 1 (-0.0%) |
-| revolute[57295.78,2].ride_error_max_m | 7.29204e-07 | 7.85766e-07 (+7.8%) | 0 (-100.0%) |
-| revolute[57295.78,2].peak_dev_accel_rad | 0.0087859 | 0.00413764 (-52.9%) | 2.79214e-05 (-99.7%) |
-| revolute[57295.78,2].peak_dev_decel_rad | 0.00878642 | 0.00413764 (-52.9%) | 2.79214e-05 (-99.7%) |
-| revolute[57295.78,2].residual_rad | 2.06e-06 | 2.64819e-09 (-99.9%) | 8.16357e-22 (-100.0%) |
-| revolute[57295.78,5].accel | 5 | 5 (+0.0%) | 5 (+0.0%) |
-| revolute[57295.78,5].base_travel_m | 2.5 | 2.5 (-0.0%) | 2.5 (+0.0%) |
-| revolute[57295.78,5].arm_travel_m | 2.5 | 2.5 (-0.0%) | 2.5 (-0.0%) |
-| revolute[57295.78,5].follow_ratio | 1 | 1 (-0.0%) | 1 (-0.0%) |
-| revolute[57295.78,5].ride_error_max_m | 1.43244e-06 | 7.69018e-07 (-46.3%) | 0 (-100.0%) |
-| revolute[57295.78,5].peak_dev_accel_rad | 0.0219623 | 0.0103436 (-52.9%) | 6.98036e-05 (-99.7%) |
-| revolute[57295.78,5].peak_dev_decel_rad | 0.0219636 | 0.0103436 (-52.9%) | 6.98036e-05 (-99.7%) |
-| revolute[57295.78,5].residual_rad | 4.76985e-06 | 6.62018e-09 (-99.9%) | 2.04056e-21 (-100.0%) |
-| revolute[572957.8,2].accel | 2 | 2 (+0.0%) | 2 (+0.0%) |
-| revolute[572957.8,2].base_travel_m | 1 | 1 (-0.0%) | 1 (+0.0%) |
-| revolute[572957.8,2].arm_travel_m | 1 | 1 (+0.0%) | 1 (+0.0%) |
-| revolute[572957.8,2].follow_ratio | 1 | 1 (+0.0%) | 1 (+0.0%) |
-| revolute[572957.8,2].ride_error_max_m | 7.88474e-07 | 5.79934e-07 (-26.4%) | 0 (-100.0%) |
-| revolute[572957.8,2].peak_dev_accel_rad | 0.00351599 | 0.00221685 (-36.9%) | 4.10113e-06 (-99.9%) |
-| revolute[572957.8,2].peak_dev_decel_rad | 0.00351431 | 0.00221685 (-36.9%) | 4.10113e-06 (-99.9%) |
-| revolute[572957.8,2].residual_rad | 6.16244e-07 | 7.69941e-17 (-100.0%) | 1.42855e-26 (-100.0%) |
-| revolute[572957.8,5].accel | 5 | 5 (+0.0%) | 5 (+0.0%) |
-| revolute[572957.8,5].base_travel_m | 2.5 | 2.5 (-0.0%) | 2.5 (+0.0%) |
-| revolute[572957.8,5].arm_travel_m | 2.5 | 2.5 (-0.0%) | 2.5 (-0.0%) |
-| revolute[572957.8,5].follow_ratio | 1 | 1 (-0.0%) | 1 (-0.0%) |
-| revolute[572957.8,5].ride_error_max_m | 1.81907e-06 | 5.75086e-07 (-68.4%) | 0 (-100.0%) |
-| revolute[572957.8,5].peak_dev_accel_rad | 0.00878984 | 0.00554205 (-36.9%) | 1.02528e-05 (-99.9%) |
-| revolute[572957.8,5].peak_dev_decel_rad | 0.0087858 | 0.00554205 (-36.9%) | 1.02528e-05 (-99.9%) |
-| revolute[572957.8,5].residual_rad | 2.19867e-06 | 1.92483e-16 (-100.0%) | 3.57129e-26 (-100.0%) |
-| accel_monotonic[0].peak_ratio | 2.49971 | 2.49989 (+0.0%) | N/A |
-| accel_monotonic[1].peak_ratio | 2.49996 | 2.49997 (+0.0%) | N/A |
-| hierarchy.lanes[0].base_travel_m | 2.5 | 2.5 (-0.0%) | 2.5 (+0.0%) |
-| hierarchy.lanes[0].arm_travel_m | -1.9387e-24 | 0 (+100.0%) | 0 (+100.0%) |
-| hierarchy.lanes[0].follow_ratio | -7.75482e-25 | 0 (+100.0%) | 0 (+100.0%) |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| revolute[57295.78,2].accel | 2 | 2 (+0.0%) | N/A | 2 (+0.0%) |
+| revolute[57295.78,2].base_travel_m | 1 | 1 (-0.0%) | N/A | 1 (+0.0%) |
+| revolute[57295.78,2].arm_travel_m | 1 | 1 (-0.0%) | N/A | 1 (-0.0%) |
+| revolute[57295.78,2].follow_ratio | 1 | 1 (-0.0%) | N/A | 1 (-0.0%) |
+| revolute[57295.78,2].ride_error_max_m | 7.29204e-07 | 6.46989e-07 (-11.3%) | N/A | 0 (-100.0%) |
+| revolute[57295.78,2].peak_dev_accel_rad | 0.0087859 | 0.0128587 (+46.4%) | N/A | 2.79214e-05 (-99.7%) |
+| revolute[57295.78,2].peak_dev_decel_rad | 0.00878642 | 0.0128576 (+46.3%) | N/A | 2.79214e-05 (-99.7%) |
+| revolute[57295.78,2].residual_rad | 2.06e-06 | 1.90368e-06 (-7.6%) | N/A | 8.16357e-22 (-100.0%) |
+| revolute[57295.78,5].accel | 5 | 5 (+0.0%) | N/A | 5 (+0.0%) |
+| revolute[57295.78,5].base_travel_m | 2.5 | 2.5 (-0.0%) | N/A | 2.5 (+0.0%) |
+| revolute[57295.78,5].arm_travel_m | 2.5 | 2.5 (-0.0%) | N/A | 2.5 (-0.0%) |
+| revolute[57295.78,5].follow_ratio | 1 | 1 (-0.0%) | N/A | 1 (-0.0%) |
+| revolute[57295.78,5].ride_error_max_m | 1.43244e-06 | 7.90206e-07 (-44.8%) | N/A | 0 (-100.0%) |
+| revolute[57295.78,5].peak_dev_accel_rad | 0.0219623 | 0.032103 (+46.2%) | N/A | 6.98036e-05 (-99.7%) |
+| revolute[57295.78,5].peak_dev_decel_rad | 0.0219636 | 0.0321002 (+46.2%) | N/A | 6.98036e-05 (-99.7%) |
+| revolute[57295.78,5].residual_rad | 4.76985e-06 | 4.74939e-06 (-0.4%) | N/A | 2.04056e-21 (-100.0%) |
+| revolute[572957.8,2].accel | 2 | 2 (+0.0%) | N/A | 2 (+0.0%) |
+| revolute[572957.8,2].base_travel_m | 1 | 1 (-0.0%) | N/A | 1 (+0.0%) |
+| revolute[572957.8,2].arm_travel_m | 1 | 1 (-0.0%) | N/A | 1 (+0.0%) |
+| revolute[572957.8,2].follow_ratio | 1 | 1 (-0.0%) | N/A | 1 (+0.0%) |
+| revolute[572957.8,2].ride_error_max_m | 7.88474e-07 | 6.91673e-07 (-12.3%) | N/A | 0 (-100.0%) |
+| revolute[572957.8,2].peak_dev_accel_rad | 0.00351599 | 0.00761054 (+116.5%) | N/A | 4.10113e-06 (-99.9%) |
+| revolute[572957.8,2].peak_dev_decel_rad | 0.00351431 | 0.00761108 (+116.6%) | N/A | 4.10113e-06 (-99.9%) |
+| revolute[572957.8,2].residual_rad | 6.16244e-07 | 6.27259e-07 (+1.8%) | N/A | 1.42855e-26 (-100.0%) |
+| revolute[572957.8,5].accel | 5 | 5 (+0.0%) | N/A | 5 (+0.0%) |
+| revolute[572957.8,5].base_travel_m | 2.5 | 2.5 (-0.0%) | N/A | 2.5 (+0.0%) |
+| revolute[572957.8,5].arm_travel_m | 2.5 | 2.5 (-0.0%) | N/A | 2.5 (-0.0%) |
+| revolute[572957.8,5].follow_ratio | 1 | 1 (-0.0%) | N/A | 1 (-0.0%) |
+| revolute[572957.8,5].ride_error_max_m | 1.81907e-06 | 7.85526e-07 (-56.8%) | N/A | 0 (-100.0%) |
+| revolute[572957.8,5].peak_dev_accel_rad | 0.00878984 | 0.0190169 (+116.4%) | N/A | 1.02528e-05 (-99.9%) |
+| revolute[572957.8,5].peak_dev_decel_rad | 0.0087858 | 0.0190182 (+116.5%) | N/A | 1.02528e-05 (-99.9%) |
+| revolute[572957.8,5].residual_rad | 2.19867e-06 | 1.56757e-06 (-28.7%) | N/A | 3.57129e-26 (-100.0%) |
+| accel_monotonic[0].peak_ratio | 2.49971 | 2.49659 (-0.1%) | N/A | N/A |
+| accel_monotonic[1].peak_ratio | 2.49996 | 2.49876 (-0.0%) | N/A | N/A |
+| hierarchy.lanes[0].base_travel_m | 2.5 | 2.5 (-0.0%) | N/A | 2.5 (+0.0%) |
+| hierarchy.lanes[0].arm_travel_m | -1.9387e-24 | 0 (+100.0%) | N/A | 0 (+100.0%) |
+| hierarchy.lanes[0].follow_ratio | -7.75482e-25 | 0 (+100.0%) | N/A | 0 (+100.0%) |
+
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
 Maximal-coordinate pendulum uses Isaac drive gains and the authored box inertia. USD hierarchy uses the 6.0.1 reference.
+
+Gazebo explicit PD diverged (DART/ODE collision AABB overflow (aabbBound assertion)).
 
 ## D1 — Finite-stiffness push
 
@@ -1055,49 +1070,51 @@ Matched steady windows isolate cube reaction from command following.
 
 [Isaac measurements](../test/isaac_ref/D1-l25-push.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/D1.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/D1.json)
 
 [MuJoCo measurements](../test/results/D1.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| points[10000].control.max_lag_mm | 3.88745 | 3.125 (-19.6%) | 2.39316 (-38.4%) |
-| points[10000].cube.max_lag_mm | 3.88745 | 6.94301 (+78.6%) | 4.36041 (+12.2%) |
-| points[10000].cube.max_contact_lag_mm | 3.0218 | 6.94301 (+129.8%) | 4.36041 (+44.3%) |
-| points[10000].cube.max_minus_max_mm | 0 | N/A | 1.96725 (undefined (zero reference)) |
-| points[10000].cube.settle_lag_mm | 0.0103891 | 0.711978 (+6753.1%) | 0.031004 (+198.4%) |
-| points[10000].cube.contact_frames | 303 | 298 (-1.7%) | 302 (-0.3%) |
-| points[10000].cube.displacement_m | 1.20713 | 1.19907 (-0.7%) | 1.20828 (+0.1%) |
-| points[10000].cube.peak_speed_mps | 0.435226 | 0.454843 (+4.5%) | 0.889786 (+104.4%) |
-| points[10000].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | 0.149953 (-0.0%) |
-| points[100000].control.max_lag_mm | 2.39786 | 1.78726 (-25.5%) | N/A |
-| points[100000].cube.max_lag_mm | 2.52611 | 5.35012 (+111.8%) | N/A |
-| points[100000].cube.max_contact_lag_mm | 2.52611 | 5.35012 (+111.8%) | N/A |
-| points[100000].cube.settle_lag_mm | 0.000647704 | 0.0311132 (+4703.6%) | N/A |
-| points[100000].cube.contact_frames | 303 | 181 (-40.3%) | N/A |
-| points[100000].cube.displacement_m | 1.20013 | 1.20285 (+0.2%) | N/A |
-| points[100000].cube.peak_speed_mps | 0.431649 | 0.477764 (+10.7%) | N/A |
-| points[100000].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | N/A |
-| points[1e+06].control.max_lag_mm | 0.79992 | 0.711997 (-11.0%) | N/A |
-| points[1e+06].cube.max_lag_mm | 0.815043 | 4.93627 (+505.6%) | N/A |
-| points[1e+06].cube.max_contact_lag_mm | 0.815043 | 4.93627 (+505.6%) | N/A |
-| points[1e+06].cube.settle_lag_mm | 0.000459949 | 0.0177311 (+3755.0%) | N/A |
-| points[1e+06].cube.contact_frames | 303 | 181 (-40.3%) | N/A |
-| points[1e+06].cube.displacement_m | 1.2 | 1.20592 (+0.5%) | N/A |
-| points[1e+06].cube.peak_speed_mps | 0.463544 | 0.494706 (+6.7%) | N/A |
-| points[1e+06].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | N/A |
-| points[1e+07].control.max_lag_mm | 0.25314 | 0.243649 (-3.7%) | N/A |
-| points[1e+07].cube.max_lag_mm | 0.253131 | 4.78347 (+1789.7%) | N/A |
-| points[1e+07].cube.max_contact_lag_mm | 0.253131 | 4.78347 (+1789.7%) | N/A |
-| points[1e+07].cube.settle_lag_mm | 3.67562e-05 | 0.0135068 (+36646.9%) | N/A |
-| points[1e+07].cube.contact_frames | 303 | 181 (-40.3%) | N/A |
-| points[1e+07].cube.displacement_m | 1.2004 | 1.2072 (+0.6%) | N/A |
-| points[1e+07].cube.peak_speed_mps | 0.474755 | 0.498918 (+5.1%) | N/A |
-| points[1e+07].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | N/A |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| points[10000].control.max_lag_mm | 3.88745 | 3.125 (-19.6%) | 2.04971e+08 (+5272631313.8%) | 2.39316 (-38.4%) |
+| points[10000].cube.max_lag_mm | 3.88745 | 6.94301 (+78.6%) | 2.04971e+08 (+5272631313.8%) | 4.36041 (+12.2%) |
+| points[10000].cube.max_contact_lag_mm | 3.0218 | 6.94301 (+129.8%) | 0 (-100.0%) | 4.36041 (+44.3%) |
+| points[10000].cube.max_minus_max_mm | 0 | N/A | N/A | 1.96725 (undefined (zero reference)) |
+| points[10000].cube.settle_lag_mm | 0.0103891 | 0.711978 (+6753.1%) | 7.09425e+07 (+682856094515.4%) | 0.031004 (+198.4%) |
+| points[10000].cube.contact_frames | 303 | 298 (-1.7%) | 0 (-100.0%) | 302 (-0.3%) |
+| points[10000].cube.displacement_m | 1.20713 | 1.19907 (-0.7%) | 0 (-100.0%) | 1.20828 (+0.1%) |
+| points[10000].cube.peak_speed_mps | 0.435226 | 0.454843 (+4.5%) | 0.1635 (-62.4%) | 0.889786 (+104.4%) |
+| points[10000].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | 0.149971 (-0.0%) | 0.149953 (-0.0%) |
+| points[100000].control.max_lag_mm | 2.39786 | 1.78726 (-25.5%) | 1e+09 (+41703921780.9%) | N/A |
+| points[100000].cube.max_lag_mm | 2.52611 | 5.35012 (+111.8%) | 1e+09 (+39586587768.9%) | N/A |
+| points[100000].cube.max_contact_lag_mm | 2.52611 | 5.35012 (+111.8%) | 0 (-100.0%) | N/A |
+| points[100000].cube.settle_lag_mm | 0.000647704 | 0.0311132 (+4703.6%) | 1.73231e+08 (+26745452606684.4%) | N/A |
+| points[100000].cube.contact_frames | 303 | 181 (-40.3%) | 0 (-100.0%) | N/A |
+| points[100000].cube.displacement_m | 1.20013 | 1.20285 (+0.2%) | 0 (-100.0%) | N/A |
+| points[100000].cube.peak_speed_mps | 0.431649 | 0.477764 (+10.7%) | 0.1635 (-62.1%) | N/A |
+| points[100000].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | 0.149971 (-0.0%) | N/A |
+| points[1e+06].control.max_lag_mm | 0.79992 | 0.711997 (-11.0%) | 7.87919e+08 (+98499741645.3%) | N/A |
+| points[1e+06].cube.max_lag_mm | 0.815043 | 4.93627 (+505.6%) | 7.87919e+08 (+96671991538.5%) | N/A |
+| points[1e+06].cube.max_contact_lag_mm | 0.815043 | 4.93627 (+505.6%) | 0 (-100.0%) | N/A |
+| points[1e+06].cube.settle_lag_mm | 0.000459949 | 0.0177311 (+3755.0%) | 2.16949e+08 (+47168127613830.3%) | N/A |
+| points[1e+06].cube.contact_frames | 303 | 181 (-40.3%) | 0 (-100.0%) | N/A |
+| points[1e+06].cube.displacement_m | 1.2 | 1.20592 (+0.5%) | 0 (-100.0%) | N/A |
+| points[1e+06].cube.peak_speed_mps | 0.463544 | 0.494706 (+6.7%) | 0.1635 (-64.7%) | N/A |
+| points[1e+06].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | 0.149971 (-0.0%) | N/A |
+| points[1e+07].control.max_lag_mm | 0.25314 | 0.243649 (-3.7%) | 2.8102e+08 (+111013586043.2%) | N/A |
+| points[1e+07].cube.max_lag_mm | 0.253131 | 4.78347 (+1789.7%) | 2.8102e+08 (+111017768501.1%) | N/A |
+| points[1e+07].cube.max_contact_lag_mm | 0.253131 | 4.78347 (+1789.7%) | 0 (-100.0%) | N/A |
+| points[1e+07].cube.settle_lag_mm | 3.67562e-05 | 0.0135068 (+36646.9%) | 1.37091e+08 (+372974069851071.6%) | N/A |
+| points[1e+07].cube.contact_frames | 303 | 181 (-40.3%) | 0 (-100.0%) | N/A |
+| points[1e+07].cube.displacement_m | 1.2004 | 1.2072 (+0.6%) | 0 (-100.0%) | N/A |
+| points[1e+07].cube.peak_speed_mps | 0.474755 | 0.498918 (+5.1%) | 0.1635 (-65.6%) | N/A |
+| points[1e+07].cube.final_z_m | 0.15 | 0.149971 (-0.0%) | 0.149971 (-0.0%) | N/A |
 
 The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. The MuJoCo matched lane uses zero target velocity to model the inert feed-forward observed in PhysX. Rows pair runs by stiffness.
+
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
 Uses the post-step absolute maximum and settle-mean measurements. The PhysX velocity target was inert in the reference.
 
@@ -1150,44 +1167,46 @@ The carry reference uses the combined slider and payload inertia.
 
 [Isaac measurements](../test/isaac_ref/D2-l25-carry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/D2.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/D2.json)
 
 [MuJoCo measurements](../test/results/D2.json)
 
 ### Isaac-matched measurements
 
-| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
-|---|---|---|---|
-| points[10000].carrier.travel_m | 4.6875 | 4.6875 (-0.0%) | 4.6875 (-0.0%) |
-| points[10000].carrier.err_max_mm | 14.08 | 0.602917 (-95.7%) | 6.37083 (-54.8%) |
-| points[10000].carrier.err_plateau_mean_mm | 7.63463 | 0.483335 (-93.7%) | 3.53748 (-53.7%) |
-| points[10000].carrier.err_settle_mm | 0.00276168 | 0.0157927 (+471.8%) | 0.0101605 (+267.9%) |
-| points[10000].payload.travel_m | 4.68747 | 4.6875 (+0.0%) | 4.6875 (+0.0%) |
-| points[10000].payload.lag_mm | 0.0271104 | -3.87577e-05 (-100.1%) | -0.0048451 (-117.9%) |
-| points[10000].payload.final_z_m | 0.800002 | 0.799971 (-0.0%) | 0.799991 (-0.0%) |
-| points[100000].carrier.travel_m | 4.6875 | 4.6875 (-0.0%) | 4.68744 (-0.0%) |
-| points[100000].carrier.err_max_mm | 10.1984 | 0.361475 (-96.5%) | 19.4194 (+90.4%) |
-| points[100000].carrier.err_plateau_mean_mm | 5.58908 | 0.262863 (-95.3%) | 10.6005 (+89.7%) |
-| points[100000].carrier.err_settle_mm | 0.00162919 | 0.00687316 (+321.9%) | 0.0449353 (+2658.1%) |
-| points[100000].payload.travel_m | 4.53363 | 4.6875 (+3.4%) | 4.67846 (+3.2%) |
-| points[100000].payload.lag_mm | 153.878 | -3.8762e-05 (-100.0%) | 8.98547 (-94.2%) |
-| points[100000].payload.final_z_m | 0.800007 | 0.799971 (-0.0%) | 0.798614 (-0.2%) |
-| points[1e+06].carrier.travel_m | 4.6875 | 4.6875 (+0.0%) | N/A |
-| points[1e+06].carrier.err_max_mm | 3.74866 | 0.317439 (-91.5%) | N/A |
-| points[1e+06].carrier.err_plateau_mean_mm | 2.05496 | 0.222334 (-89.2%) | N/A |
-| points[1e+06].carrier.err_settle_mm | 0.000627836 | 0.00532963 (+748.9%) | N/A |
-| points[1e+06].payload.travel_m | 4.48391 | 4.6875 (+4.5%) | N/A |
-| points[1e+06].payload.lag_mm | 203.589 | -3.9567e-05 (-100.0%) | N/A |
-| points[1e+06].payload.final_z_m | 0.800007 | 0.799971 (-0.0%) | N/A |
-| points[1e+07].carrier.travel_m | 4.6875 | 4.6875 (-0.0%) | N/A |
-| points[1e+07].carrier.err_max_mm | 1.18613 | 0.314328 (-73.5%) | N/A |
-| points[1e+07].carrier.err_plateau_mean_mm | 0.649444 | 0.212437 (-67.3%) | N/A |
-| points[1e+07].carrier.err_settle_mm | 0.00025034 | 0.00503539 (+1911.4%) | N/A |
-| points[1e+07].payload.travel_m | 4.48934 | 4.6875 (+4.4%) | N/A |
-| points[1e+07].payload.lag_mm | 198.157 | -3.95661e-05 (-100.0%) | N/A |
-| points[1e+07].payload.final_z_m | 0.800002 | 0.799971 (-0.0%) | N/A |
+| Quantity | Isaac | Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
+|---|---|---|---|---|
+| points[10000].carrier.travel_m | 4.6875 | 4.6875 (-0.0%) | -56634.5 (-1208302.0%) | 4.6875 (-0.0%) |
+| points[10000].carrier.err_max_mm | 14.08 | 0.602918 (-95.7%) | 2.04266e+08 (+1450750798.9%) | 6.37083 (-54.8%) |
+| points[10000].carrier.err_plateau_mean_mm | 7.63463 | 0.483334 (-93.7%) | 1.05333e+08 (+1379672123.9%) | 3.53748 (-53.7%) |
+| points[10000].carrier.err_settle_mm | 0.00276168 | 0.0157927 (+471.8%) | 9.62012e+07 (+3483428448184.8%) | 0.0101605 (+267.9%) |
+| points[10000].payload.travel_m | 4.68747 | 4.6875 (+0.0%) | 0.0164757 (-99.6%) | 4.6875 (+0.0%) |
+| points[10000].payload.lag_mm | 0.0271104 | -3.87577e-05 (-100.1%) | -5.66345e+07 (-208903453974.7%) | -0.0048451 (-117.9%) |
+| points[10000].payload.final_z_m | 0.800002 | 0.799971 (-0.0%) | 0.0531216 (-93.4%) | 0.799991 (-0.0%) |
+| points[100000].carrier.travel_m | 4.6875 | 4.6875 (-0.0%) | 81800.7 (+1744981.2%) | 4.68744 (-0.0%) |
+| points[100000].carrier.err_max_mm | 10.1984 | 0.361476 (-96.5%) | 8.61428e+08 (+8446737409.3%) | 19.4194 (+90.4%) |
+| points[100000].carrier.err_plateau_mean_mm | 5.58908 | 0.262862 (-95.3%) | 2.84743e+08 (+5094631353.6%) | 10.6005 (+89.7%) |
+| points[100000].carrier.err_settle_mm | 0.00162919 | 0.00687316 (+321.9%) | 1.86443e+08 (+11443886418505.0%) | 0.0449353 (+2658.1%) |
+| points[100000].payload.travel_m | 4.53363 | 4.6875 (+3.4%) | -8.9661e-12 (-100.0%) | 4.67846 (+3.2%) |
+| points[100000].payload.lag_mm | 153.878 | -3.87814e-05 (-100.0%) | 8.18007e+07 (+53159463.9%) | 8.98547 (-94.2%) |
+| points[100000].payload.final_z_m | 0.800007 | 0.799971 (-0.0%) | 0.0531447 (-93.4%) | 0.798614 (-0.2%) |
+| points[1e+06].carrier.travel_m | 4.6875 | 4.6875 (+0.0%) | -11914.2 (-254269.0%) | N/A |
+| points[1e+06].carrier.err_max_mm | 3.74866 | 0.31744 (-91.5%) | 4.31383e+08 (+11507680928.9%) | N/A |
+| points[1e+06].carrier.err_plateau_mean_mm | 2.05496 | 0.222333 (-89.2%) | 1.95604e+08 (+9518637134.2%) | N/A |
+| points[1e+06].carrier.err_settle_mm | 0.000627836 | 0.00532963 (+748.9%) | 2.00719e+08 (+31969923630080.5%) | N/A |
+| points[1e+06].payload.travel_m | 4.48391 | 4.6875 (+4.5%) | -8.96652e-12 (-100.0%) | N/A |
+| points[1e+06].payload.lag_mm | 203.589 | -3.95497e-05 (-100.0%) | -1.19142e+07 (-5852164.8%) | N/A |
+| points[1e+06].payload.final_z_m | 0.800007 | 0.799971 (-0.0%) | 0.0531447 (-93.4%) | N/A |
+| points[1e+07].carrier.travel_m | 4.6875 | 4.6875 (-0.0%) | 9443.89 (+201369.6%) | N/A |
+| points[1e+07].carrier.err_max_mm | 1.18613 | 0.31433 (-73.5%) | 8.06236e+08 (+67971801055.3%) | N/A |
+| points[1e+07].carrier.err_plateau_mean_mm | 0.649444 | 0.212436 (-67.3%) | 1.9414e+08 (+29893242354.8%) | N/A |
+| points[1e+07].carrier.err_settle_mm | 0.00025034 | 0.00503539 (+1911.4%) | 2.93429e+08 (+117212598044725.5%) | N/A |
+| points[1e+07].payload.travel_m | 4.48934 | 4.6875 (+4.4%) | 8.96648e-12 (-100.0%) | N/A |
+| points[1e+07].payload.lag_mm | 198.157 | -3.95499e-05 (-100.0%) | 9.44389e+06 (+4765753.8%) | N/A |
+| points[1e+07].payload.final_z_m | 0.800002 | 0.799971 (-0.0%) | 0.0531447 (-93.4%) | N/A |
 
 The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. The MuJoCo matched lane uses zero target velocity to model the inert feed-forward observed in PhysX. Rows pair runs by stiffness.
+
+Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
 Uses the post-step absolute tracking error and Isaac's coarse step. Coarse steps can destabilize MuJoCo's explicit stiffness.
 
@@ -1579,11 +1598,11 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 Isaac 6.0.1 passes the recorded nonblack checks. Pixel-gap and steady-law checks are unavailable.
 The green bar marks the commanded front face. Contact adds the steady cube reaction.
 
-[Isaac 6.0.1 visual trace](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/isaac_ref/D1-viz-6.0.1.json)
+[Isaac 6.0.1 visual trace](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/isaac_ref/D1-viz-6.0.1.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/D1-viz.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/D1-viz.json)
 
-[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/artifacts/D1-10000-08.png)
+[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/artifacts/D1-10000-08.png)
 
 [MuJoCo measurements](../test/results/D1-viz.json)
 
@@ -2200,9 +2219,9 @@ Two directional lights represent the key and ambient contribution.
 
 [Isaac measurements](../test/isaac_ref/209-visual-metric.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/209.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/209.json)
 
-[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/artifacts/209-frame.png)
+[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/artifacts/209-frame.png)
 
 [MuJoCo measurements](../test/results/209.json)
 
@@ -2257,7 +2276,7 @@ The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 k
 
 [Isaac measurements](../test/isaac_ref/94-modela-stability.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d9f2cb4c9b78f2629d86c2c42a95c48c06fa8b57/test/results/94.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/b55b286dd3abf6ed091f969ae806ceaf04d38aea/test/results/94.json)
 
 [MuJoCo measurements](../test/results/94.json)
 
