@@ -1,0 +1,35 @@
+import pytest
+
+pytest.importorskip("mujoco")
+
+from src.script.common import interaction, laws
+
+
+@pytest.mark.parametrize("lane", ["noFF", "FF"])
+def test_push_point_reports_paired_window_errors(monkeypatch, lane):
+    k = 10_000
+    ramp = laws.ramp_lag_mm(0.4, 1, k)
+    backoff = laws.push_backoff_mm(0.5, 1, 0.2, 0.4, k)
+    prediction = ramp if lane == "noFF" else 0
+
+    def trial(*args, with_cube=True, **kwargs):
+        baseline = [999, prediction + 1, prediction + 2, prediction + 3, prediction + 4, 999]
+        errors = [value + backoff * i for i, value in enumerate(baseline)] if with_cube else baseline
+        return {"dt_s": 0.001}, {}, errors, 1, 5
+
+    monkeypatch.setattr(interaction, "trial", trial)
+    point = interaction.push_point(k, lane)
+    lag = point["control"]
+    cube = point["cube"]
+    assert lag["predicted_lag_mm"] == prediction
+    assert lag.get("absolute_error_mm") == pytest.approx(2.5)
+    if prediction:
+        assert lag["relative_error"] == pytest.approx(2.5 / prediction)
+    else:
+        assert lag["relative_error"] is None
+    assert lag["window_spread_mm"] == pytest.approx(3)
+    assert cube["absolute_error_mm"] == pytest.approx(1.5 * backoff)
+    assert cube["relative_error"] == pytest.approx(1.5)
+    assert cube["window_spread_mm"] == pytest.approx(3 * backoff)
+    assert cube["window_means_mm"] == pytest.approx([backoff * i for i in range(1, 5)])
+    assert point["window_edges_s"] == pytest.approx([0.001, 0.002, 0.003, 0.004, 0.005])
