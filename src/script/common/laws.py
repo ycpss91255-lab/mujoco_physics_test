@@ -755,3 +755,28 @@ def agreement_with_isaac(item, gazebo_available, mujoco_available):
         "D2": "differs — Isaac payload slips at high gain. Its finer step reduces slip at k=1e5, with substantial slip still measured at higher gain.",
         "D1-viz": "partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable.",
     }.get(item, "agrees — common measured behavior")
+
+
+def integrate_twist(pose, twist, duration, body_frame=True):
+    x, y, heading = pose
+    vx, vy, wz = twist
+    turn = wz * duration
+    if body_frame:
+        half_turn = turn / 2
+        scale = math.sin(half_turn) / half_turn if half_turn else 1
+        angle = heading + half_turn
+        vx, vy = scale * (vx * math.cos(angle) - vy * math.sin(angle)), scale * (
+            vx * math.sin(angle) + vy * math.cos(angle))
+    return x + vx * duration, y + vy * duration, heading + turn
+
+
+def planar_drive(rows):
+    try:
+        require_cases(rows, ("case",), (("world_translation",), ("body_arc",)))
+        limits = {"position_error_m": 0.01, "heading_error_rad": 1e-6,
+                  "linear_error_mps": 1e-6, "angular_error_radps": 1e-6}
+        return [band(f"{row['case']}_{key}", row[key], 0, maximum)
+                for row in rows for key, maximum in limits.items()]
+    except (KeyError, TypeError, ValueError) as error:
+        return [verdict("incomplete_evidence", "both cases and all error metrics",
+                        str(error), "prescribed cases", False)]
