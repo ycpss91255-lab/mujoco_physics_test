@@ -1,0 +1,74 @@
+{
+  "item": "urdf-import-fidelity",
+  "engine": "mujoco",
+  "version": "3.12.0",
+  "authored": {
+    "mass_kg": 7.5,
+    "diagonal_inertia_kg_m2": [
+      0.021,
+      0.034,
+      0.047
+    ],
+    "collision_center_local_m": [
+      0.3,
+      -0.2,
+      0.15
+    ],
+    "collision_center_world_m": [
+      0.3,
+      -0.2,
+      0.65
+    ],
+    "collision_size_m": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "joint_z_m": 0.5
+  },
+  "observed": {
+    "mass_kg": 7.5,
+    "diagonal_inertia_kg_m2": [
+      0.021000000000000168,
+      0.03400000000000028,
+      0.047000000000000375
+    ],
+    "principal_moments_kg_m2": [
+      0.047,
+      0.034,
+      0.021
+    ],
+    "inertia_tensor_link_kg_m2": [
+      [
+        0.021000000000000168,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.03400000000000028,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.047000000000000375
+      ]
+    ],
+    "collision_center_local_m": [
+      0.3,
+      -0.2,
+      0.15
+    ],
+    "collision_center_world_m": [
+      0.3,
+      -0.2,
+      0.65
+    ],
+    "collision_size_m": [
+      0.2,
+      0.3,
+      0.4
+    ]
+  }
+}
