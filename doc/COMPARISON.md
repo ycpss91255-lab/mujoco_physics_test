@@ -1,5 +1,7 @@
 # Three-engine physics comparison
 
+Simulator differences · [Isaac Sim](https://github.com/ycpss91255-lab/isaac_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [MuJoCo](SIM_DIFFERENCES.md)
+
 - Isaac Sim 6.2.0 · 30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f · pinned benchmark records
 - Gazebo (dartsim) · d746657d94ce840acbf51f64fa313ef565a82581 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
 - MuJoCo 3.12 · bea1736495c3f454a5ad199a2149b3cc6e3cb8e0 · mujoco-physics-r3:065da2adb311

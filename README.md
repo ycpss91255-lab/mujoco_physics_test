@@ -1,5 +1,7 @@
 # mujoco_physics_test
 
+Simulator differences · [Isaac Sim](https://github.com/ycpss91255-lab/isaac_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [MuJoCo](doc/SIM_DIFFERENCES.md)
+
 **[English](README.md)** | **[繁體中文](doc/readme/README.zh-TW.md)** | **[简体中文](doc/readme/README.zh-CN.md)** | **[日本語](doc/readme/README.ja.md)**
 
 Physics acceptance experiments for MuJoCo 3.12.0. The drivers build primitive MJCF scenes, step the raw MuJoCo Python API, and evaluate pose tracking, friction, actuator limits, and PD drive behavior against physical laws. The same criteria evaluate the pinned Isaac Sim 6.2.0 measurements where applicable.
