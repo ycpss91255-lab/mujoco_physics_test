@@ -19,10 +19,10 @@ class SyncTest(unittest.TestCase):
         self.report = Path(directory.name) / "SIM_DIFFERENCES.md"
         self.report.write_bytes(b"one\ntwo\n")
 
-    def run_check(self, fetch):
+    def run_check(self, fetch, **options):
         output = io.StringIO()
         with redirect_stderr(output):
-            status = check("isaac_physics_test", self.report, fetch)
+            status = check("isaac_physics_test", self.report, fetch, **options)
         return status, output.getvalue()
 
     def test_matches_both_peer_main_branches(self):
@@ -89,6 +89,68 @@ class SyncTest(unittest.TestCase):
                     text=True,
                 )
                 self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+
+    def test_same_name_open_peer_branch_takes_precedence(self):
+        for remote, expected in ((b"one\ntwo\n", 0), (b"one\nchanged\n", 1)):
+            with self.subTest(expected=expected):
+                def fetch(url):
+                    self.assertNotIn("/main/", url)
+                    return remote
+
+                status, output = self.run_check(
+                    fetch, head="docs/shared",
+                    pulls=lambda peer, head: [self.pull(peer, head)],
+                )
+                self.assertEqual(status, expected)
+                if expected:
+                    self.assertIn("first differing line 2", output)
+
+    def test_missing_same_name_peer_branch_falls_back_to_main(self):
+        def fetch(url):
+            self.assertIn("/main/", url)
+            return self.report.read_bytes()
+
+        self.assertEqual(self.run_check(
+            fetch, head="docs/shared", pulls=lambda peer, head: [],
+        ), (0, ""))
+
+    def test_main_mismatch_passes_only_with_matching_report_change(self):
+        for changed, matching, expected in (
+            (True, True, 0), (False, True, 1), (True, False, 1),
+        ):
+            with self.subTest(changed=changed, matching=matching):
+                def fetch(url):
+                    if "/main/" not in url and matching:
+                        return self.report.read_bytes()
+                    return b"one\nchanged\n"
+
+                status, output = self.run_check(
+                    fetch, in_flight=True,
+                    pulls=lambda peer, head: [self.pull(peer, "docs/shared")],
+                    files=lambda peer, number: (
+                        [{"filename": "doc/SIM_DIFFERENCES.md", "status": "modified"}]
+                        if changed else [{"filename": "README.md", "status": "modified"}]
+                    ),
+                )
+                self.assertEqual(status, expected)
+                self.assertIn("open PR #12" if expected == 0 else "first differing line 2", output)
+
+    def test_main_drift_with_no_open_peer_pr_still_fails(self):
+        status, output = self.run_check(
+            lambda url: b"one\nchanged\n", in_flight=True,
+            pulls=lambda peer, head: [],
+        )
+        self.assertEqual(status, 1)
+        self.assertIn("first differing line 2", output)
+
+    def pull(self, peer, head):
+        return {
+            "number": 12,
+            "head": {
+                "ref": head, "sha": "a" * 40,
+                "repo": {"full_name": f"ycpss91255-lab/{peer}"},
+            },
+        }
 
     def test_missing_local_report_fails(self):
         self.report.unlink()

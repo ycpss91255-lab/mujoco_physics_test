@@ -66,15 +66,26 @@ jobs:
   sim-differences-sync:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - run: python3 tools/test_check_sim_differences.py
-      - name: Compare with peer main branches
+      - name: Compare simulator differences across repositories
         env:
           REPOSITORY: ${{ github.event.repository.name }}
-        run: python3 tools/check_sim_differences.py "$REPOSITORY"
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_BRANCH: ${{ github.head_ref }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          case "$EVENT_NAME" in
+            pull_request) python3 tools/check_sim_differences.py "$REPOSITORY" --head "$HEAD_BRANCH" ;;
+            push|merge_group) python3 tools/check_sim_differences.py "$REPOSITORY" --in-flight ;;
+            *) python3 tools/check_sim_differences.py "$REPOSITORY" ;;
+          esac
 
   ci-rollup:
     if: always()
