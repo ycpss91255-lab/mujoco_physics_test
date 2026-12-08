@@ -102,3 +102,25 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+## Jetbot control loop placement and DDS cadence
+
+Run on a MuJoCo host with ROS 2 Jazzy sourced and the local NVIDIA Jetbot
+conversion at `$ISAAC_TEST_MODELS/converted/jetbot-4.2.xml`. The model root
+defaults to `~/isaac_test_models`. The experiment also needs Matplotlib,
+Pillow and imageio-ffmpeg for the chart and video.
+
+```sh
+export ROS_DOMAIN_ID=157 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl
+ros2 topic list --no-daemon --spin-time 2
+python -m src.script.exp_planar_drive --jetbot --out test/results/157.json \
+  --chart doc/experiments/charts/157-jetbot-loop-placement.png --video jetbot-loop-placement.mp4
+```
+
+Confirm the isolated ROS graph shows only `/parameter_events` and `/rosout`
+before starting. The two 60 Hz trials compare PI placement with physics-step
+telemetry in both. At 240 Hz the simulator integrates in batches of four at a
+nominal real-time pace. The external PI consumes each distinct joint-state
+stamp and derives its integration interval from simulation time. The timer
+trials publish the latest snapshot at 240 or 60 wall Hz. The JSON preserves
+DDS receipt times and joint-state stamps, including repeated stamps.
