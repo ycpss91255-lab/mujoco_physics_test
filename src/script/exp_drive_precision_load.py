@@ -5,9 +5,14 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from .common import drive, laws
-from .common.engine_version import engine_version
-from .common.schema import result, write
+if __package__:
+    from .common import drive, laws
+    from .common.engine_version import engine_version
+    from .common.schema import result, write
+else:
+    from common import drive, laws
+    from common.engine_version import engine_version
+    from common.schema import result, write
 
 
 def trial(stiffness, emit):
