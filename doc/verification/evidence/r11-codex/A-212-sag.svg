@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="440" viewBox="0 0 740 440">
+<rect width="740" height="440" fill="white"/>
+<g font-family="sans-serif" fill="#182536" font-size="14">
+<text x="29" y="35" font-size="23">A-212 settled sag by drive stiffness</text>
+<text x="30" y="60">Logarithmic axes · independent target rerun vs Isaac Sim 6.2.0</text>
+<text x="307" y="416">Stiffness (N/m)</text>
+<text x="15" y="95">Sag (mm)</text>
+<path d="M125 299.4 H640" stroke="#d9e0e7"/>
+<text x="92" y="304.4">0.1</text>
+<path d="M125 206.73333333333332 H640" stroke="#d9e0e7"/>
+<text x="92" y="211.73333333333332">1</text>
+<path d="M125 114.06666666666663 H640" stroke="#d9e0e7"/>
+<text x="92" y="119.06666666666663">10</text>
+<path d="M125.0 81 V355" stroke="#e3e8ec"/>
+<text text-anchor="middle" x="125.0" y="379">5k</text>
+<path d="M192.37437063362358 81 V355" stroke="#e3e8ec"/>
+<text text-anchor="middle" x="192.37437063362358" y="379">10k</text>
+<path d="M416.1871853168118 81 V355" stroke="#e3e8ec"/>
+<text text-anchor="middle" x="416.1871853168118" y="379">100k</text>
+<path d="M572.6256293663764 81 V355" stroke="#e3e8ec"/>
+<text text-anchor="middle" x="572.6256293663764" y="379">500k</text>
+<path d="M640.0 81 V355" stroke="#e3e8ec"/>
+<text text-anchor="middle" x="640.0" y="379">1M</text>
+<polyline fill="none" stroke="#1267a8" stroke-width="3" points="125.00,86.94 192.37,114.84 416.19,207.51 572.63,272.28 640.00,300.17"/>
+<circle cx="125.00" cy="86.94" r="4" fill="#1267a8"/>
+<circle cx="192.37" cy="114.84" r="4" fill="#1267a8"/>
+<circle cx="416.19" cy="207.51" r="4" fill="#1267a8"/>
+<circle cx="572.63" cy="272.28" r="4" fill="#1267a8"/>
+<circle cx="640.00" cy="300.17" r="4" fill="#1267a8"/>
+<text fill="#1267a8" x="515" y="412">Target rerun</text>
+<polyline fill="none" stroke="#b34d28" stroke-width="3" points="125.00,87.33 192.37,115.58 416.19,212.97 572.63,292.90 640.00,338.48"/>
+<circle cx="125.00" cy="87.33" r="4" fill="#b34d28"/>
+<circle cx="192.37" cy="115.58" r="4" fill="#b34d28"/>
+<circle cx="416.19" cy="212.97" r="4" fill="#b34d28"/>
+<circle cx="572.63" cy="292.90" r="4" fill="#b34d28"/>
+<circle cx="640.00" cy="338.48" r="4" fill="#b34d28"/>
+<text fill="#b34d28" x="603" y="412">Pinned Isaac</text>
+</g></svg>
