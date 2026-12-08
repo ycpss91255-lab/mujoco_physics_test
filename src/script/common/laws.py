@@ -443,9 +443,13 @@ def _viz(params, data, engine):
     for i, p in enumerate(data["frames"]):
         checks.extend(dict(row, id=f"{row['id']}_{i}") for row in frame_checks(data["frame_checks"][i]))
         if p.get("steady"):
-            checks.append(near(f"lag_{i}", p["backoff_mm"], ramp_lag_mm(0.4, 1, p["k"]), 0.03))
+            prediction = ramp_lag_mm(0.4, 1, p["k"])
+            if p.get("in_contact"):
+                prediction += push_backoff_mm(0.5, 1, 0.2, 0.4, p["k"])
+            checks.append(near(f"lag_{i}", p["backoff_mm"], prediction, 0.03))
             gap = p["gap_px"]
-            checks.append(band(f"gap_{i}", gap, 0.5*p["expected_gap_px"], 1.5*p["expected_gap_px"])
+            checks.append(_truth(f"gap_visible_{i}", False) if gap is None else
+                          band(f"gap_{i}", gap, 0.5*p["expected_gap_px"], 1.5*p["expected_gap_px"])
                           if p["k"] == 1e4 else below(f"gap_{i}", gap, 1))
     return checks
 
