@@ -34,6 +34,10 @@ def test_missing_prescribed_case_fails(item, path):
     ("B-220", ("lanes", 0), "plate_fixed_axes_max_error"),
     ("D1", ("points", 0, "cube"), "contact_backoff_mm"),
     ("D2", ("points", 0, "payload"), "final_z_m"),
+    ("D2", ("points", 0), "stable"),
+    ("C-229", ("revolute", 0), "peak_ref_rad"),
+    ("A-189", ("cases", 0), "stored_bias_K"),
+    ("D1-viz", ("frames", 0), "marker_edge_px"),
 ])
 def test_missing_measurement_fails(item, path, field):
     record = result(item)
