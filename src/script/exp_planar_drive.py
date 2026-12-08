@@ -53,7 +53,7 @@ def trial(name, body_frame, segments, emit, command=None):
         for duration, twist in segments:
             if command is not None:
                 twist = command(twist)
-            for index in range(round(duration / DT)):
+            for _ in range(round(duration / DT)):
                 vx, vy, wz = twist
                 if body_frame:
                     heading = data.qpos[2]
@@ -69,7 +69,7 @@ def trial(name, body_frame, segments, emit, command=None):
                                     actual_x_m=x, actual_y_m=y, yaw_rad=yaw,
                                     cmd_vx_mps=vx, cmd_vy_mps=vy, cmd_wz_radps=wz,
                                     vx_mps=actual_vx, vy_mps=actual_vy, wz_radps=actual_wz))
-                if renderer and (command is not None or index % 3 == 0):
+                if renderer:
                     from PIL import Image
 
                     from tools.record_law_videos import hud

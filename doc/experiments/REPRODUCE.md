@@ -92,4 +92,11 @@ The pinned Isaac A-212 6.2.0 log-log fit is −1.156. Its high-stiffness undersh
 
 Run `script/ci/record_demo.sh D1` with the same image and user mapping. A temporary runtime venv adds Pillow and imageio-ffmpeg to the pinned MuJoCo Python environment. The recorder renders the D1 visual comparison at 60 frames per simulated second. Its five-second clip shows the two gains side by side with time and the green command marker.
 
+To record the load-precision and planar experiments, run their module entry points with `--video` and `--out`. The planar experiment records each 60 Hz physics step. Load precision samples every 1/60 simulated second for the first three seconds of each gain. Both clips encode at 60 fps.
+
+```bash
+mj_run -m src.script.exp_drive_precision_load --out test/results/A-212-load.json --video load.mp4
+mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --video planar.mp4
+```
+
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
