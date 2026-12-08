@@ -10,26 +10,30 @@ from . import drive, l2, laws
 
 def weld_trial(mechanism, mass, ramp, dt, stiff=False, reference=None):
     geom = f'<geom type="box" size=".15 .15 .15" mass="{mass}" contype="0" conaffinity="0"/>'
+    floating = mechanism in ("loop", "artic")
     joint = ""
-    if mechanism == "loop":
+    if floating:
         joint = '<freejoint/>'
     elif mechanism == "spring_control":
         joint = f'<joint type="slide" axis="0 0 1" stiffness="10000" damping="{200*math.sqrt(mass)}"/>'
-    child = f'<body name="cube" pos="0 0 {1.4 if mechanism == "loop" else -0.6}">{joint}{geom}</body>'
+    link = (f'<body name="link" pos=".3 0 0"><geom type="box" size=".15 .15 .15"'
+            f' mass="{mass / 2}" contype="0" conaffinity="0"/></body>') if mechanism == "artic" else ""
+    height = 1.4 if floating else -0.6
+    child = f'<body name="cube" pos="0 0 {height}">{joint}{geom}{link}</body>'
     anchor = f'''<body name="base" pos="0 0 2" gravcomp="1">
         <joint name="base" type="slide" axis="1 0 0"/>
         <geom type="box" size=".15 .15 .15" mass="{l2.MASS}" contype="0" conaffinity="0"/>
-        {child if mechanism != "loop" else ""}
+        {child if not floating else ""}
         </body>'''
     solver = dict(solref=[0.002, 1], solimp=[0.99, 0.9999, 0.001]) if stiff else (
-        dict(solref=[0.02, 1], solimp=[0.9, 0.95, 0.001]) if mechanism == "loop" else {})
+        dict(solref=[0.02, 1], solimp=[0.9, 0.95, 0.001]) if floating else {})
     equality = ""
-    if mechanism == "loop":
+    if floating:
         attrs = " ".join(f'{k}="{" ".join(map(str, v))}"' for k, v in solver.items())
         equality = f'<equality><weld body1="base" body2="cube" {attrs}/></equality>'
     model = mujoco.MjModel.from_xml_string(f'''<mujoco>
         <option timestep="{dt}" integrator="implicitfast"/>
-        <worldbody>{anchor}{child if mechanism == "loop" else ""}</worldbody>{equality}</mujoco>''')
+        <worldbody>{anchor}{child if floating else ""}</worldbody>{equality}</mujoco>''')
     data = mujoco.MjData(model)
     mover = l2.Kinematic(model, "base", "velocity")
     base, cube = data.body("base"), data.body("cube")
@@ -37,7 +41,8 @@ def weld_trial(mechanism, mass, ramp, dt, stiff=False, reference=None):
         drive.steps(1.5, dt), drive.steps(4, dt))
     speed = reference["anchor_speed_mps"] if reference else 0.5
     static, motion = [], []
-    start = max_lag = 0.0
+    start = max_lag = internal_give = 0.0
+    trace = []
     for i in range(warmup + moving):
         t = max(0, i - warmup) * dt
         x, v = 0.0, 0.0
@@ -50,18 +55,27 @@ def weld_trial(mechanism, mass, ramp, dt, stiff=False, reference=None):
         l2.refresh_pose(model, data)
         give = float(np.linalg.norm(cube.xpos - base.xpos - (0, 0, -0.6)))
         (static if i < warmup else motion).append(give)
+        if mechanism == "artic":
+            expected_link = cube.xpos + cube.xmat.reshape(3, 3) @ np.array([.3, 0, 0])
+            internal_give = max(internal_give, float(np.linalg.norm(data.body("link").xpos - expected_link)))
+            if i % 6 == 0:
+                trace.append(dict(t_s=data.time, give_m=give))
         if i == warmup - 1:
             start = float(cube.xpos[0])
         if i >= warmup:
             max_lag = max(max_lag, float(base.xpos[0]-cube.xpos[0]))
     mean = static[-1] if reference else float(np.mean(static[2*warmup//3:]))
-    return dict(mechanism=mechanism, lane=("stiff" if stiff else "default") + ("_ramp" if ramp else ""),
+    metrics = dict(mechanism=mechanism, lane=("stiff" if stiff else "default") + ("_ramp" if ramp else ""),
                 solver_params=solver, dt_s=dt, mass_kg=mass, static_give_mean_m=mean,
                 static_give_max_m=max(static), motion_give_max_m=max(motion),
                 follow_ratio=float((cube.xpos[0]-start)/base.xpos[0]),
                 lag_m=max_lag, anchor_travel_m=float(base.xpos[0]),
                 body_travel_m=float(cube.xpos[0]-start), compliant=mean > 1e-4,
                 stable=bool(np.isfinite(static+motion).all() and max(static+motion)<2))
+
+    if mechanism == "artic":
+        metrics.update(internal_give_max_m=internal_give, trace=trace)
+    return metrics
 
 
 def weld():
