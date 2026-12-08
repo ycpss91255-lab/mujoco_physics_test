@@ -1,0 +1,253 @@
+{
+  "item": "vendor-collision",
+  "engine": "mujoco",
+  "version": "3.12.0",
+  "assets": [
+    {
+      "asset": "pallet.usd",
+      "source_sha256": "65be56cde3268b61e3a997efa2835e6b051f5b7ae199ca6e49a1ead9a1b4a281",
+      "mesh_count": 1,
+      "total_triangles": 304,
+      "source_triangles": 304,
+      "source_collider_count": 1,
+      "target_collider_count": 1,
+      "compiled_mesh_assets": 1,
+      "colliders": [
+        {
+          "source_type": "Mesh",
+          "source_approximation": "boundingCube",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        }
+      ],
+      "world_bbox_min_m": [
+        -0.6050765168954099,
+        -0.40000001931525125,
+        1.3909113241727944e-07
+      ],
+      "world_bbox_max_m": [
+        0.6081584856071113,
+        0.4022984943671097,
+        0.14250582640721568
+      ],
+      "world_size_m": [
+        1.2132350025025211,
+        0.8022985136823609,
+        0.14250568731608326
+      ]
+    },
+    {
+      "asset": "o3dyn_pallet.usd",
+      "source_sha256": "d2ab9336acdf3ffa8ab31975927b5d828ae7821fd420d97fad92829d3b1d15b4",
+      "mesh_count": 19,
+      "total_triangles": 126590,
+      "source_triangles": 126590,
+      "source_collider_count": 3,
+      "target_collider_count": 66,
+      "compiled_mesh_assets": 83,
+      "colliders": [
+        {
+          "source_type": "Plane",
+          "source_approximation": null,
+          "target_geom_types": [
+            "plane"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Mesh",
+          "source_approximation": "convexDecomposition",
+          "target_geom_types": [
+            "mesh"
+          ],
+          "target_geom_count": 64
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": null,
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        }
+      ],
+      "world_bbox_min_m": [
+        -0.6015001200186003,
+        -0.40140512900506886,
+        0.0018418143872504095
+      ],
+      "world_bbox_max_m": [
+        0.6014999486552282,
+        0.4014050929054114,
+        0.5887612172597118
+      ],
+      "world_size_m": [
+        1.2030000686738285,
+        0.8028102219104802,
+        0.5869194028724614
+      ]
+    },
+    {
+      "asset": "pallet_holder.usd",
+      "source_sha256": "792c07be0e425ea2975622c9f4616d7ae83661a5458712a911411c4b681cdb95",
+      "mesh_count": 3,
+      "total_triangles": 75104,
+      "source_triangles": 75104,
+      "source_collider_count": 0,
+      "target_collider_count": 0,
+      "compiled_mesh_assets": 3,
+      "colliders": [],
+      "world_bbox_min_m": [
+        -0.5885106017752848,
+        -0.9177628883074449,
+        -0.6597402747808019
+      ],
+      "world_bbox_max_m": [
+        0.5885105425254262,
+        0.9177627625455553,
+        0.6598283223407572
+      ],
+      "world_size_m": [
+        1.177021144300711,
+        1.8355256508530002,
+        1.3195685971215592
+      ]
+    },
+    {
+      "asset": "small_KLT.usd",
+      "source_sha256": "f2cd9e27013021bb4e0c1ce60c5705b7f05206c93a4859f9ae2dfa022fdaf83e",
+      "mesh_count": 3,
+      "total_triangles": 2884,
+      "source_triangles": 2884,
+      "source_collider_count": 9,
+      "target_collider_count": 9,
+      "compiled_mesh_assets": 3,
+      "colliders": [
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "boundingCube",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        },
+        {
+          "source_type": "Cube",
+          "source_approximation": "none",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        }
+      ],
+      "world_bbox_min_m": [
+        -0.09892139199547229,
+        -0.14831734414242478,
+        -0.07317995650460946
+      ],
+      "world_bbox_max_m": [
+        0.09892139093851358,
+        0.14831734396943683,
+        0.07317996156176887
+      ],
+      "world_size_m": [
+        0.19784278293398588,
+        0.2966346881118616,
+        0.14635991806637833
+      ]
+    },
+    {
+      "asset": "small_KLT_visual_collision.usd",
+      "source_sha256": "2e6172432c1b5ee2b7ea047229e070ccf1d49b69d01b4796c0445531af392bb9",
+      "mesh_count": 3,
+      "total_triangles": 2884,
+      "source_triangles": 2884,
+      "source_collider_count": 1,
+      "target_collider_count": 1,
+      "compiled_mesh_assets": 3,
+      "colliders": [
+        {
+          "source_type": "Mesh",
+          "source_approximation": "boundingCube",
+          "target_geom_types": [
+            "box"
+          ],
+          "target_geom_count": 1
+        }
+      ],
+      "world_bbox_min_m": [
+        -0.09892139199547229,
+        -0.14831734414242478,
+        -0.07317995650460946
+      ],
+      "world_bbox_max_m": [
+        0.09892139093851358,
+        0.14831734396943683,
+        0.07317996156176887
+      ],
+      "world_size_m": [
+        0.19784278293398588,
+        0.2966346881118616,
+        0.14635991806637833
+      ]
+    }
+  ]
+}
