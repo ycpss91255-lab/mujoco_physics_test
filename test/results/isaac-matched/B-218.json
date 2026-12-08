@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_carry_speed_limit.py",
-  "git_sha": "17a16c4d1d5eec0451ce8019fe67ed9c85e89198",
+  "git_sha": "e53ed69fb720b31709f4446338eb3b816ff422e3",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:46:09.762698+00:00",
+  "timestamp_utc": "2026-12-08T03:37:14.564032+00:00",
   "params": {
     "warmup_steps": 60,
     "carry_steps": 300,

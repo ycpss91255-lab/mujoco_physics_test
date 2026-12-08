@@ -277,9 +277,11 @@ def carry_speeds(mu):
 
 
 class CarryTrace:
-    """Derive carry events from successive post-step payload poses and contact."""
+    """Record carry events in seconds elapsed since carrier motion starts."""
 
-    def __init__(self, plate_half_length, payload_half_width, payload_rest_center_z, plate_top_z):
+    def __init__(self, plate_half_length, payload_half_width, payload_rest_center_z, plate_top_z,
+                 *, motion_start_s=0.0):
+        self.motion_start_s = motion_start_s
         self.footprint_limit = plate_half_length - payload_half_width
         self.fall_height = payload_rest_center_z - 0.01
         self.plate_top_z = plate_top_z
@@ -290,6 +292,8 @@ class CarryTrace:
         self.had_top_contact = False
 
     def observe(self, sample, touching):
+        """Record a post-step pose and return it on the motion-relative clock."""
+        sample = {**sample, "time_s": sample["time_s"] - self.motion_start_s}
         z = sample["payload_z_m"]
         pitch = abs(sample["pitch_deg"])
         if self.events["full_footprint_loss"] is None:
@@ -308,6 +312,7 @@ class CarryTrace:
         if z < self.fall_height and self.events["first_fall"] is None:
             self.events["first_fall"] = sample
         self.events["final_excursion"] = sample
+        return sample
 
 
 def payload_regime(pitch_deg):
