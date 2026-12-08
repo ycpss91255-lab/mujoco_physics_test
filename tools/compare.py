@@ -10,7 +10,7 @@ import subprocess
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.script.common.laws import engine_gain, grade, unavailable, verdict
+from src.script.common.laws import solver_health, engine_gain, grade, unavailable, verdict
 from tools.isaac_adapter import ARTIFACT, FILES, adapt, reference_name
 
 ITEMS = {
@@ -115,11 +115,21 @@ def deviation(observed, reference):
     return f"{100*(observed-reference)/abs(reference):+.1f}%"
 
 
-def _quantities(data, item, prefix=""):
+def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
     """Name repeated measurements by their input case, not their list offset."""
     if isinstance(data, dict):
-        if data.get("stable") is False and item != "#94":
-            return
+        health = solver_health(data)
+        if health == "unstable":
+            diagnostics.add(prefix or "whole run")
+        unhealthy = unhealthy or health == "unstable" or any(
+            child.get("solver_health") == "unstable" or child.get("stable") is False
+            for child in data.get("points", []) if isinstance(child, dict))
+        # A failed constituent invalidates numeric aggregates, but leaves other cases comparable.
+        failed_aggregate = any(
+            solver_health(row) == "unstable" for row in data.get("points", []))
+        if not unhealthy or health == "unstable":
+            failed_aggregate = False
+        unhealthy = unhealthy and not failed_aggregate
         for key, child in data.items():
             if (key.startswith(("predicted", "err_ref")) or key in
                     {"dt_s", "physics_dt", "solver_params", "damping", "stiffness", "K", "D",
@@ -127,23 +137,42 @@ def _quantities(data, item, prefix=""):
                      "predicted_mm", "damping_Ns_per_m", "stiffness_N_per_m", "damping_critical",
                      "K_Nm_per_rad", "config_K", "config_D", "inertia_kg_m2", "damping_factor"}):
                 continue
-            yield from _quantities(child, item, f"{prefix}.{key}" if prefix else key)
+            if failed_aggregate and key != "points":
+                diagnostics.add(f"{prefix}.{key}" if prefix else key)
+                continue
+            yield from _quantities(child, item, diagnostics, f"{prefix}.{key}" if prefix else key,
+                                   unhealthy)
     elif isinstance(data, list):
+        labels = set()
         for i, child in enumerate(data):
             label = str(i)
             if isinstance(child, dict):
                 if "commanded_velocity_mps" in child:
-                    label = f'{child["mu"]:g}μ,{child["commanded_velocity_mps"]:.6g}m/s'
+                    label = f'{child["mu"]:g}μ,{child["commanded_velocity_mps"]:.9g}m/s'
+                    if child.get("recipe") not in (None, "velocity"):
+                        label += f',{child["recipe"]}' 
                 elif "drive_lane" in child:
-                    label = f'{child["stiffness"]:g}'
+                    label = f'{child["stiffness"]:g},{child.get("reference_drive_lane", child["drive_lane"])}' 
                 elif "joint_kind" in child:
                     label = f'{child.get("path","drive")},{child["joint_kind"]},{child["config_K"]:g}'
                 elif "mass_kg" in child:
                     label = f'{child["mass_kg"]:g}kg'
+                    if child.get("mechanism"):
+                        label += f',{child["mechanism"]},{child.get("profile", child.get("lane", "default"))}' 
                 elif item == "D1-viz" and "k" in child:
                     label = f'{child["k"]:g},{child["i"]}'
                 elif "K" in child:
                     label = f'{child["K"]:.7g},{child["accel"]:g}'
+                elif "base_driver" in child:
+                    label = child["base_driver"]
+                elif "max_force_N" in child:
+                    label = f'{child["max_force_N"]:g}N'
+                elif "iterations" in child:
+                    label = f'{child["iterations"]:g}'
+                elif "recipe" in child:
+                    label = child["recipe"]
+                elif "K_Nm_per_rad" in child:
+                    label = f'{child["K_Nm_per_rad"]:.9g}'
                 elif "damping_factor" in child:
                     label = f'{child["damping_factor"]:g}×'
                 elif "stiffness_N_per_m" in child:
@@ -154,12 +183,15 @@ def _quantities(data, item, prefix=""):
                     label = child["name"]
                     if item == "B-215":
                         label = label.removesuffix("_link").removesuffix("_shape")
-            yield from _quantities(child, item, f"{prefix}[{label}]")
-    elif type(data) in (int, float):
+            if label in labels:
+                raise ValueError(f"duplicate matched case {prefix}[{label}]")
+            labels.add(label)
+            yield from _quantities(child, item, diagnostics, f"{prefix}[{label}]", unhealthy)
+    elif not unhealthy and type(data) in (int, float):
         yield prefix, data
 
 
-def _matched_measurements(record):
+def _matched_measurements(record, diagnostics=None):
     if not record:
         return {}
     item, data = record["item"], record["measurements"]
@@ -174,7 +206,7 @@ def _matched_measurements(record):
         frames = [frame | {"frame_mean_luminance": stats["mean_lum"]}
                   for frame, stats in zip(data["frames"], data["frame_checks"], strict=True)]
         data = data | {"frames": frames}
-    return dict(_quantities(data, item))
+    return dict(_quantities(data, item, set() if diagnostics is None else diagnostics))
 
 
 def _artifact_links(lines, record, base):
@@ -195,18 +227,33 @@ def _matched_table(lines, reference, local, peer, item):
     records = dict(peer)
     records["MuJoCo"] = local
     left = _matched_measurements(reference)
-    readings = [_matched_measurements(record) for record in records.values()]
+    diagnostics = [set() for _ in records]
+    readings = [_matched_measurements(record, notes)
+                for record, notes in zip(records.values(), diagnostics, strict=True)]
     keys = [key for key in left if any(key in values for values in readings)]
-    if not keys:
+    if not keys and not any(diagnostics):
         return
     heading = ["Quantity", "Isaac", *(f"{label} (Δ vs Isaac)" for label in records)]
+    if any(diagnostics):
+        heading.append("Solver diagnostics")
     lines.extend(["### Isaac-matched measurements", "",
                   "| " + " | ".join(heading) + " |", "|" + "---|" * len(heading)])
-    for key in keys:
+    for key in left:
         want = left[key]
+        issues = [f"{name}: unstable" for name, notes in zip(records, diagnostics, strict=True)
+                  if any(note == "whole run" or key == note or key.startswith((note + ".", note + "["))
+                         for note in notes)]
+        if key not in keys and not issues:
+            continue
         formatted = [f"{value(values[key])} ({deviation(values[key], want)})" if key in values else "N/A"
                      for values in readings]
+        if any(diagnostics):
+            formatted.append("; ".join(issues))
         lines.append(f"| {key} | {value(want)} | {' | '.join(formatted)} |")
+    for name, notes in zip(records, diagnostics, strict=True):
+        if notes:
+            lines.append("| — | — | " + "— | " * len(records)
+                         + f"{name}: unstable evidence at {', '.join(sorted(notes))} |")
     lines.append("")
     if item in ("D1", "D2") and peer and local:
         lines.extend(["The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "

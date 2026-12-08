@@ -566,7 +566,9 @@ def _coverage(item, data, engine):
         _one_key(data["stiffness_sweep"], "K_Nm_per_rad",
                  [engine_gain(k, "hinge") for k in ks] if isaac else ks)
         repeat = data["repeatability"]
-        if not all(len(repeat[k]) == 3 for k in ("rms_per_run", "ss_per_run")):
+        keys = ("rms_tracking_error_rad_per_run", "steady_state_error_rad_per_run") if isaac else (
+            "rms_per_run", "ss_per_run")
+        if not all(len(repeat[k]) == 3 for k in keys):
             raise ValueError("three tracking repeats required")
     elif item == "A-219":
         caps = [p["max_force_N"] for p in data["effort_clamp"]["points"]]
@@ -631,7 +633,17 @@ def _coverage(item, data, engine):
     elif item == "#209":
         _one_key(data["parts"], "name", ("base",) if isaac else ("base", "mast", "fork_left", "fork_right"))
         if isaac:
-            _one_key(data["framing"], "name", ("robot_centroid", "base", "mast", "fork_tip"))
+            _one_key(data["framing"], "name", ("robot_centroid", "base_pos", "mast_top", "fork_tip"))
     elif item == "#94":
         _one_key(data["bodies"], "name", ("pallet", "light_a", "light_b", "medium_a",
                  "heavy_backstop", "baffle_wall", "drop_a", "drop_b", "drop_c"))
+
+
+def solver_health(row):
+    """Read an explicit case flag, including the stable flag in older records."""
+    health = row.get("solver_health")
+    if health is not None:
+        if health not in ("ok", "unstable"):
+            raise ValueError(f"unknown solver health {health!r}")
+        return health
+    return "unstable" if row.get("stable") is False or row.get("solver_failure") else "ok"

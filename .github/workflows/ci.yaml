@@ -38,7 +38,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify shared laws
-        run: echo '3fb39f521a1e1255a5ff9bb0d35580b051c34d2953d4d9a6bd750300d557181b  src/script/common/laws.py' | sha256sum --check
+        run: echo '57767786cd7680350568e43292f4d00f49125dec6407bcc4dce6fdc855326bb6  src/script/common/laws.py' | sha256sum --check
       - run: python -m pip install pytest pyyaml
       - run: python -m pytest -q test/unit
 
