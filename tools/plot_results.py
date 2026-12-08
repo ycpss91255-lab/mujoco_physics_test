@@ -33,6 +33,8 @@ PANELS = {
     "position-error": ("Tracking error (mm)", {"backoff_mm": "Command − actual"}),
     "displacement": ("Displacement (m)", {"cube_x_m": "Cube", "payload_x_m": "Payload"}),
     "object-speed": ("Speed (m/s)", {"cube_speed_mps": "Cube", "payload_speed_mps": "Payload"}),
+    "vertical-displacement": ("Vertical displacement (m)", {"dz_m": "Actual", "predicted_dz_m": "Predicted"}),
+    "vertical-velocity": ("Vertical velocity (m/s)", {"vz_mps": "Actual", "predicted_vz_mps": "Predicted"}),
 }
 
 
