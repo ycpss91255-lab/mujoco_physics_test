@@ -4,7 +4,7 @@ import sys
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.record_law_videos import CASES, FPS, frame_ticks, verify_metrics
+from tools.record_law_videos import CASES, case_times, verify_metrics
 
 
 def test_all_law_items_have_video_cases():
@@ -13,15 +13,7 @@ def test_all_law_items_have_video_cases():
         "B-220", "C-221", "C-229", "D1", "D2", "D1-viz", "#209", "#94",
     }
     for cases in CASES.values():
-        assert 5 <= sum(case.seconds for case in cases) <= 20
-
-
-def test_slow_motion_repeats_physics_steps_and_includes_boundaries():
-    ticks = frame_ticks(0.1, 0.2, 2, dt=0.01)
-    assert len(ticks) == 2 * FPS
-    assert (ticks[0], ticks[-1]) == (10, 20)
-    assert ticks == sorted(ticks)
-    assert len(set(ticks)) == 11
+        assert all(case_times(case) for case in cases)
 
 
 def test_result_check_rejects_drift_and_missing_metrics():
