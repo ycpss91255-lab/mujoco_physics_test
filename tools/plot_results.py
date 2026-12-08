@@ -76,18 +76,25 @@ def trace_value(row, key):
 def fine_carry_charts(result, isaac):
     stable = [point for point in result["measurements"]["points"]
               if point["solver_health"] == "ok"]
-    for name, ylabel, group, key, reference_key in (
-        ("tracking", "Peak carrier error (mm)", "carrier", "err_max_mm", "carrier_track_err_max_mm"),
-        ("lag", "Final cargo lag (mm)", "payload", "lag_mm", "payload_lag_mm"),
+    stiffnesses = tuple(point["stiffness"] for point in stable)
+    for name, ylabel, group, measurements, reference_key in (
+        ("tracking", "Peak carrier error (mm)", "carrier",
+         (("MuJoCo archive convention", "err_max_mm"),
+          ("MuJoCo same instant", "err_same_instant_max_mm")), "carrier_track_err_max_mm"),
+        ("lag", "Final cargo lag (mm)", "payload",
+         (("MuJoCo", "lag_mm"),), "payload_lag_mm"),
+        ("slip", "Peak cargo displacement relative to carrier (mm)", "payload",
+         (("MuJoCo", "peak_relative_displacement_mm"),), None),
     ):
-        series = [Series("MuJoCo", tuple(point["stiffness"] for point in stable),
-                         tuple(point[group][key] for point in stable))]
-        if isaac is not None:
+        series = [Series(label, stiffnesses, tuple(point[group][key] for point in stable))
+                  for label, key in measurements]
+        if isaac is not None and reference_key is not None:
             points = isaac["points"]
-            series.append(Series("Isaac", tuple(point["stiffness"] for point in points),
+            label = "Isaac archive convention" if name == "tracking" else "Isaac"
+            series.append(Series(label, tuple(point["stiffness"] for point in points),
                                  tuple(point[reference_key] for point in points)))
         if name == "lag":
-            series.append(Series("Ideal no slip", series[0].x, (0,) * len(stable)))
+            series.append(Series("Ideal final lag", stiffnesses, (0,) * len(stable)))
         yield Chart(name, "Stiffness (N/m)", ylabel, series, logarithmic=True, log_y=False)
 
 

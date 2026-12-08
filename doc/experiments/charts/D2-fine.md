@@ -1,14 +1,31 @@
 # D2 fine-timestep carry
 
-The sweep uses the archived 0.004166667 s timestep and four stiffnesses. MuJoCo uses feed-forward in every lane. An ideal level carrier moving at the commanded acceleration of 0.75 m/s² should retain the cargo without slip because the Coulomb limit is 4.905 m/s². The delivery check uses a strict 1 mm absolute final-lag tolerance. Positive lag places the cargo behind the carrier.
+MuJoCo 3.12.0 replayed the archived 0.004166667 s triangular carry profile with feed-forward enabled at all four stiffnesses. A 1 kg carrier moves a 1 kg cargo over 4.68750075 m with a friction coefficient of 0.5. The sweep uses 240 warmup, 1,200 motion, and 480 settle steps.
 
-The MuJoCo lane at 10⁷ N/m reset after a solver warning and launched its cargo. The charts omit its tracking error and lag. The result JSON retains its raw values and marks the payload as lost.
+The archive convention compares the measured post-step carrier pose at t+dt with the position command at t. The MuJoCo carrier closely follows the command for t+dt, so the archive-convention error is close to one tick of peak travel, 7.8125 mm. The same-instant metric compares the measured pose with the command for t+dt. Isaac's archive supplies only the archive-convention values.
+
+Peak in-transit displacement is the largest absolute change in cargo x minus carrier x from motion start to motion end. The commanded acceleration of 0.75 m/s² is below the ideal Coulomb limit of 4.905 m/s², yet cargo moves relative to the carrier in every stable MuJoCo lane. The endpoint grade requires retained cargo and absolute final lag strictly below 1 mm. The first two lanes meet the endpoint tolerance after excursions of 6.46 and 20.53 mm. Positive final lag places the cargo behind the carrier.
+
+MuJoCo feeds v(t+dt) for implicitfast damping. Isaac feeds v(t). Changing just the velocity sample to v(t) at 1,000,000 N/m shifts final lag from −5.154 mm to −29.859 mm. The archive-convention tracking peak stays near one tick at 7.808 mm, and the same-instant peak is 0.013 mm.
+
+At 10,000,000 N/m, the MuJoCo solver warned and reset and the cargo finished at 271.397 m elevation. The JSON preserves raw diagnostics and marks retention and delivery false. The charts omit the unstable MuJoCo point. The driver exits zero when the endpoint verdicts match the measured baseline pattern (Pass, Pass, Fail, N/A) and exits nonzero when any verdict changes.
+
+| Stiffness (N/m) | MuJoCo archive-convention peak (mm) | Isaac archive-convention peak (mm) | MuJoCo same-instant peak (mm) | MuJoCo peak cargo excursion (mm) | MuJoCo final lag (mm) | Isaac final lag (mm) | Cargo retained (MuJoCo / Isaac) | MuJoCo endpoint grade |
+|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|
+| 10,000 | 7.808 | 3.881 | 0.138 | 6.46 | +5.09646e-08 | -0.001 | Yes / Yes | Pass |
+| 100,000 | 7.804 | 3.627 | 0.018 | 20.53 | -1.17512e-05 | +18.700 | Yes / Yes | Pass |
+| 1,000,000 | 7.801 | 2.893 | 0.012 | 32.08 | -5.15447 | +151.482 | Yes / Yes | Fail |
+| 10,000,000 | Unstable | 1.181 | — | — | — | +243.720 | No / Yes | N/A |
 
 ![Peak carrier tracking error by stiffness](D2-fine-tracking.png)
 
 ![Signed final cargo lag by stiffness](D2-fine-lag.png)
 
-Regenerate both charts from the repository root with Matplotlib installed.
+![Peak in-transit cargo displacement by stiffness](D2-fine-slip.png)
+
+The result records the exact simulation source commit `13e614efe93e` and the MuJoCo image ID `sha256:d238b47fe07d1fc15b350235ddb7b48ce00ae233c83e85a5fb01daf7a412d939`. The evidence commit adds the generated files to that source. The run used native MuJoCo without ROS 2.
+
+Regenerate the charts from the repository root with Matplotlib installed.
 
 ```sh
 python tools/plot_results.py test/results/D2-fine.json --isaac test/isaac_ref/D2-l25-carry-finedt.json --out-dir doc/experiments/charts

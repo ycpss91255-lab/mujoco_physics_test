@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "cea1f14cf3373f5b1255cf37bd3517b0ca3528f3",
-  "image": null,
-  "timestamp_utc": "2026-12-08T17:00:45.458218+00:00",
+  "git_sha": "13e614efe93ecc979cfddd6a034c5d3423ae40ef",
+  "image": "sha256:d238b47fe07d1fc15b350235ddb7b48ce00ae233c83e85a5fb01daf7a412d939",
+  "timestamp_utc": "2026-12-08T18:00:47.877992+00:00",
   "params": {
     "gravity": 9.81,
     "physics_dt": 0.004166667,
@@ -26,7 +26,9 @@
     "payload_size_m": 0.2,
     "commanded_acceleration_mps2": 0.75,
     "commanded_travel_m": 4.687500750000028,
-    "sliding_acceleration_mps2": 4.905
+    "sliding_acceleration_mps2": 4.905,
+    "feed_forward_velocity_sample": "step_end",
+    "peak_travel_per_tick_mm": 7.812501250000049
   },
   "measurements": {
     "points": [
@@ -41,14 +43,16 @@
           "err_max_mm": 7.807562308441707,
           "err_plateau_mean_mm": 4.1781256899843395,
           "err_settle_mm": 0.0012769950350396038,
-          "err_ref_max_mm": null
+          "err_ref_max_mm": null,
+          "err_same_instant_max_mm": 0.13825425569446992
         },
         "payload": {
           "travel_m": 4.687500749949179,
           "lag_mm": 5.0964565900812886e-08,
           "final_z_m": 0.7999994570759199,
           "riding": true,
-          "delivery_ok": true
+          "delivery_ok": true,
+          "peak_relative_displacement_mm": 6.4615883654002495
         },
         "solver_health": "ok"
       },
@@ -63,14 +67,16 @@
           "err_max_mm": 7.804421397035632,
           "err_plateau_mean_mm": 4.2917578059787544,
           "err_settle_mm": 8.224723480424838e-05,
-          "err_ref_max_mm": null
+          "err_ref_max_mm": null,
+          "err_same_instant_max_mm": 0.01771447967602313
         },
         "payload": {
           "travel_m": 4.687500761751193,
           "lag_mm": -1.1751160933215488e-05,
           "final_z_m": 0.7999994570759199,
           "riding": true,
-          "delivery_ok": true
+          "delivery_ok": true,
+          "peak_relative_displacement_mm": 20.52851535548599
         },
         "solver_health": "ok"
       },
@@ -85,14 +91,16 @@
           "err_max_mm": 7.801261024905859,
           "err_plateau_mean_mm": 4.2985006877500425,
           "err_settle_mm": 0.005460699574479551,
-          "err_ref_max_mm": null
+          "err_ref_max_mm": null,
+          "err_same_instant_max_mm": 0.012378793812935912
         },
         "payload": {
           "travel_m": 4.692664917050028,
           "lag_mm": -5.154472656093034,
           "final_z_m": 0.7999474220867308,
           "riding": true,
-          "delivery_ok": false
+          "delivery_ok": false,
+          "peak_relative_displacement_mm": 32.08263310683773
         },
         "solver_health": "ok"
       },
@@ -107,16 +115,45 @@
           "err_max_mm": 4435435.6392271435,
           "err_plateau_mean_mm": 489907.3610900456,
           "err_settle_mm": 739579.7129843959,
-          "err_ref_max_mm": null
+          "err_ref_max_mm": null,
+          "err_same_instant_max_mm": 4435429.747299118
         },
         "payload": {
           "travel_m": 135.29883242831283,
           "lag_mm": -110492.76072367733,
           "final_z_m": 271.39715542656404,
           "riding": false,
-          "delivery_ok": false
+          "delivery_ok": false,
+          "peak_relative_displacement_mm": 4269631.282852357
         },
         "solver_health": "unstable"
+      }
+    ],
+    "feed_forward_sensitivity": [
+      {
+        "stiffness": 1000000,
+        "damping": 2000.0,
+        "dt_s": 0.004166667,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687508679651403,
+          "err_max_mm": 7.808031859823039,
+          "err_plateau_mean_mm": 4.292250687250024,
+          "err_settle_mm": 0.006768265516334433,
+          "err_ref_max_mm": null,
+          "err_same_instant_max_mm": 0.013216765776119766
+        },
+        "payload": {
+          "travel_m": 4.717367890162703,
+          "lag_mm": -29.859210511300027,
+          "final_z_m": 0.8000009790454004,
+          "riding": true,
+          "delivery_ok": false,
+          "peak_relative_displacement_mm": 27.199473698179045
+        },
+        "solver_health": "ok",
+        "feed_forward_velocity_sample": "step_start"
       }
     ]
   },
@@ -153,7 +190,9 @@
   ],
   "checks": [],
   "expected_engine_differences": [
-    "Matched timestep and step counts. The law check compares final cargo lag with ideal no-slip delivery."
+    "Both engines compare the post-step pose at t+dt against the command at t for err_max_mm. The MuJoCo carrier follows the next tick closely, so this error is near one tick of peak travel. err_same_instant_max_mm compares that pose against the command at t+dt.",
+    "MuJoCo feeds the step-end velocity for implicitfast damping. Isaac feeds the step-start velocity. The sensitivity run changes only this sample at 1,000,000 N/m and increases the cargo lead.",
+    "Delivery grades use retained cargo and absolute final lag below 1 mm. Peak relative displacement during motion measures transient slip separately."
   ],
   "pass": false,
   "artifacts": {
