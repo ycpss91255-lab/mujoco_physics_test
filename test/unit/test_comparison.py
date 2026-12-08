@@ -99,7 +99,7 @@ def test_matched_unstable_rows_have_diagnostics_and_no_deviation():
     _matched_table(lines, record("isaac", True), record("mujoco", False), {}, "A-212")
     table = "\n".join(lines)
     assert "Solver diagnostics" in table
-    assert "unstable" in table
+    assert "unstable (raw 99)" in table
     assert "890.0%" not in table
 
 
