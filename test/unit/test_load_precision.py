@@ -9,3 +9,19 @@ def test_grades_external_load_at_both_gains():
     assert laws.load_precision(rows[:1])[0]["pass"] is False
     rows[0]["contact_force_N"] = 0
     assert any(not check["pass"] for check in laws.load_precision(rows))
+
+
+def test_payload_gap_tracks_separation_and_settled_penetration():
+    import pytest
+
+    pytest.importorskip("mujoco")
+    from src.script.exp_drive_precision_load import trial
+
+    point, samples = trial(1e5, None)
+    assert samples[0].get("payload_gap_mm") == pytest.approx(2.0)
+    assert samples[0]["payload_gap_t_s"] == 0.0
+    assert samples[0]["payload_normal_force_N"] == 0.0
+    assert point["ideal_payload_gap_mm"] == 0.0
+    assert point["steady_payload_gap_mm"] < 0
+    assert samples[-1]["payload_gap_mm"] == pytest.approx(point["steady_payload_gap_mm"])
+    assert samples[-1]["payload_normal_force_N"] == pytest.approx(98.1)
