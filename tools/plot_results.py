@@ -76,6 +76,16 @@ def charts(result, isaac=None):
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
 
+    if result.get("item") == "#162":
+        grouped = {}
+        for row in result["measurements"]["trials"]:
+            grouped.setdefault(row["mode"], []).append((row["repeat"], row["wall_s"]))
+        lines = []
+        for mode, samples in grouped.items():
+            repeats, durations = zip(*sorted(samples))
+            lines.append(Series(mode, repeats, durations))
+        return [Chart("wall-time", "Trial", "Batch wall time (s)", lines)]
+
     groups = list(trace_groups(result, "MuJoCo"))
     if isaac is not None:
         groups.extend(trace_groups(isaac, "Isaac"))
