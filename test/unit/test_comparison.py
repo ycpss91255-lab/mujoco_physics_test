@@ -45,19 +45,19 @@ def test_matched_push_keeps_drive_lane_in_case_key():
     assert measured("FF")["points[10000,FF].control.max_lag_mm"] == 4
 
 
-def test_peer_isaac_visual_trace_counts_recorded_frames():
+def test_isaac_visual_verdict_uses_trace_lag():
     from tools.compare import _isaac_viz, _grades, _status
+    from tools.isaac_adapter import load_reference
 
-    raw = dict(isaac_variant="6.0.1", per_k={
-        str(k): dict(stiffness=k, frames=[
-            dict(i=i, back_off_mm=0, nonblack=True) for i in range(32)])
-        for k in (10000, 1000000)
-    })
+    raw = load_reference("D1-viz")
     visual = _isaac_viz(raw)
-    assert _status(_grades(visual)) == "PASS"
-    assert _grades(visual)["gap"]["pass"] is None
-    raw["per_k"]["10000"]["frames"][0]["nonblack"] = False
-    assert _status(_grades(_isaac_viz(raw))) == "FAIL"
+    checks = _grades(visual)
+    assert _status(checks) == "FAIL"
+    assert any(key.startswith("lag_") and row["pass"] is False
+               for key, row in checks.items())
+    assert checks["gap"]["pass"] is None
+    raw["per_k"]["k1e4"]["frames"].pop()
+    assert _grades(_isaac_viz(raw))["incomplete_evidence"]["pass"] is False
 
 
 def test_report_uses_committed_peer_drive_forms(tmp_path):
@@ -160,3 +160,26 @@ def test_matched_damping_factor_and_gain_both_identify_case():
     assert _matched_measurements(record) == {
         "points[0.5×,5000].droop_mm": 1, "points[0.5×,10000].droop_mm": 2,
     }
+
+def test_a212_matched_notes_scope_the_damping_claim():
+    from pathlib import Path
+    from tools.compare import _load, _matched_table
+    from tools.isaac_adapter import adapt
+
+    lines = []
+    _matched_table(lines, adapt("A-212"), _load(Path("test/results/isaac-matched"))["A-212"],
+                   {}, "A-212")
+    table = "\n".join(lines)
+    assert "under each damping factor" not in table
+    assert "1/60 s" in table and "unstable" in table
+
+
+def test_matched_visual_keys_use_physics_step():
+    from tools.compare import _matched_measurements
+
+    def keys(step):
+        record = dict(item="D1-viz", engine="mujoco", measurements=dict(
+            frames=[dict(k=1e4, i=0, sample_id=step, cmd_x_m=0)]))
+        return _matched_measurements(record).keys()
+
+    assert keys(1).isdisjoint(keys(60))

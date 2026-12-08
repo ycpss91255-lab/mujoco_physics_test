@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_carry_speed_limit.py",
-  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "git_sha": "17a16c4d1d5eec0451ce8019fe67ed9c85e89198",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:09:42.830774+00:00",
+  "timestamp_utc": "2026-12-08T02:46:09.762698+00:00",
   "params": {
     "warmup_steps": 60,
     "carry_steps": 300,
@@ -20,7 +20,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 1.0653343559595854,
+        "regime_pitch_deg": 1.0653343559595854,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -45,7 +45,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 1.3801332868677891,
+        "regime_pitch_deg": 1.3801332868677891,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -70,7 +70,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 1.140851390151163,
+        "regime_pitch_deg": 1.140851390151163,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -95,7 +95,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 1.9430336011034626,
+        "regime_pitch_deg": 1.9430336011034626,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -120,7 +120,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 11.678350015005579,
+        "regime_pitch_deg": 0.009399341284151689,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.48333333333333334,
@@ -137,11 +137,11 @@
             "pitch_deg": -0.009399341284151689
           },
           "first_fall": {
-            "time_s": 0.85,
-            "center_lag_m": 1.4037796899685768,
-            "payload_travel_m": 0.6362203178730969,
-            "payload_z_m": 0.42057290894093213,
-            "pitch_deg": -11.678350015005579
+            "time_s": 0.6333333333333333,
+            "center_lag_m": 1.1235226194843215,
+            "payload_travel_m": 0.39647738835735225,
+            "payload_z_m": 0.7854763999140916,
+            "pitch_deg": -6.6287757564913825
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -163,7 +163,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.017577379549992434,
+        "regime_pitch_deg": 0.010224944475980586,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.35,
@@ -180,11 +180,11 @@
             "pitch_deg": -0.010224944475980586
           },
           "first_fall": {
-            "time_s": 0.65,
-            "center_lag_m": 1.6069087723012594,
-            "payload_travel_m": 0.34309123554041426,
-            "payload_z_m": 0.4139540679582288,
-            "pitch_deg": -0.009927608768566647
+            "time_s": 0.45,
+            "center_lag_m": 1.149593754031953,
+            "payload_travel_m": 0.20040625380972085,
+            "payload_z_m": 0.7802259510427999,
+            "pitch_deg": -0.010053725909318469
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -206,7 +206,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 60.38839427398568,
+        "regime_pitch_deg": 0.011782879478666727,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.2833333333333333,
@@ -223,11 +223,11 @@
             "pitch_deg": -0.011782879478666727
           },
           "first_fall": {
-            "time_s": 0.5833333333333334,
-            "center_lag_m": 1.832812248872443,
-            "payload_travel_m": 0.2671877589692308,
-            "payload_z_m": 0.43682253151817635,
-            "pitch_deg": -60.38839427398568
+            "time_s": 0.36666666666666664,
+            "center_lag_m": 1.186198148788135,
+            "payload_travel_m": 0.13380185905353875,
+            "payload_z_m": 0.7841713842904995,
+            "pitch_deg": -15.293469249818358
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -249,7 +249,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.05498141541750614,
+        "regime_pitch_deg": 0.02944875615445776,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.21666666666666667,
@@ -266,11 +266,11 @@
             "pitch_deg": -0.02944875615445776
           },
           "first_fall": {
-            "time_s": 0.6333333333333333,
-            "center_lag_m": 2.5235040217897096,
-            "payload_travel_m": 0.3264959860519645,
-            "payload_z_m": 0.4380961036365629,
-            "pitch_deg": -0.05498141541750614
+            "time_s": 0.21666666666666667,
+            "center_lag_m": 0.9290850378936065,
+            "payload_travel_m": 0.045914969948067146,
+            "payload_z_m": 0.78262539397821,
+            "pitch_deg": -0.02944875615445776
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -292,7 +292,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.04599906282072986,
+        "regime_pitch_deg": 0.03339500072640793,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.16666666666666666,
@@ -309,11 +309,11 @@
             "pitch_deg": -0.03339500072640793
           },
           "first_fall": {
-            "time_s": 0.43333333333333335,
-            "center_lag_m": 2.482702560209955,
-            "payload_travel_m": 0.11729744763171855,
-            "payload_z_m": 0.4374052107545595,
-            "pitch_deg": -0.04599906282072986
+            "time_s": 0.2833333333333333,
+            "center_lag_m": 1.6230183601349448,
+            "payload_travel_m": 0.07698164770672904,
+            "payload_z_m": 0.7701711212705826,
+            "pitch_deg": -0.04174031425594294
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -335,7 +335,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.08994065904949357,
+        "regime_pitch_deg": 0.04048882755213641,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.08333333333333333,
@@ -352,11 +352,11 @@
             "pitch_deg": -0.04048882755213641
           },
           "first_fall": {
-            "time_s": 0.6333333333333333,
-            "center_lag_m": 7.278391472848836,
-            "payload_travel_m": 0.3216085349928382,
-            "payload_z_m": 0.41106410849567115,
-            "pitch_deg": -0.08994065904949357
+            "time_s": 0.5166666666666666,
+            "center_lag_m": 5.936872796363457,
+            "payload_travel_m": 0.26312721147821644,
+            "payload_z_m": 0.7763379463474168,
+            "pitch_deg": -0.08861449983881929
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -378,7 +378,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.1037374008756893,
+        "regime_pitch_deg": 0.1037374008756893,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -403,7 +403,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.3352845988578074,
+        "regime_pitch_deg": 0.3352845988578074,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -428,7 +428,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 2.0736289195001656,
+        "regime_pitch_deg": 2.0736289195001656,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -453,7 +453,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.39552376191519767,
+        "regime_pitch_deg": 0.39552376191519767,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -478,7 +478,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.5751609140981147,
+        "regime_pitch_deg": 0.5751609140981147,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -503,7 +503,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.7601095238326112,
+        "regime_pitch_deg": 0.04103647797770552,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.5833333333333334,
@@ -540,7 +540,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.9456770200294436,
+        "regime_pitch_deg": 0.8179527800466508,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.3333333333333333,
@@ -557,11 +557,11 @@
             "pitch_deg": -0.7044201222841686
           },
           "first_fall": {
-            "time_s": 0.7166666666666667,
-            "center_lag_m": 1.4895995264018866,
-            "payload_travel_m": 1.0904004735981128,
-            "payload_z_m": 0.4348197157238788,
-            "pitch_deg": 0.13578688266057126
+            "time_s": 0.55,
+            "center_lag_m": 1.2359667532799277,
+            "payload_travel_m": 0.7440332467200717,
+            "payload_z_m": 0.774045517327139,
+            "pitch_deg": -0.01715288031676187
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -583,7 +583,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 1.2721158875992433,
+        "regime_pitch_deg": 1.1043625023434462,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.26666666666666666,
@@ -600,11 +600,11 @@
             "pitch_deg": -1.1043625023434462
           },
           "first_fall": {
-            "time_s": 0.5333333333333333,
-            "center_lag_m": 1.8761163639534544,
-            "payload_travel_m": 0.5238836360465448,
-            "payload_z_m": 0.4224096677285855,
-            "pitch_deg": -1.2721158875992433
+            "time_s": 0.4,
+            "center_lag_m": 1.4057810318053268,
+            "payload_travel_m": 0.3942189681946723,
+            "payload_z_m": 0.7767613970294374,
+            "pitch_deg": -1.2250705923494885
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -626,7 +626,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 1.6886322251203187,
+        "regime_pitch_deg": 1.2924723045285265,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.2,
@@ -643,11 +643,11 @@
             "pitch_deg": -1.2924723045285265
           },
           "first_fall": {
-            "time_s": 0.6333333333333333,
-            "center_lag_m": 2.9859896804452344,
-            "payload_travel_m": 0.8140103195547649,
-            "payload_z_m": 0.430993291874489,
-            "pitch_deg": -1.6886322251203187
+            "time_s": 0.5333333333333333,
+            "center_lag_m": 2.5128108354519396,
+            "payload_travel_m": 0.6871891645480592,
+            "payload_z_m": 0.7490207247316133,
+            "pitch_deg": -1.6686611183454032
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -669,7 +669,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 3.3301407327368984,
+        "regime_pitch_deg": 1.6882805701970205,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.1,
@@ -686,11 +686,11 @@
             "pitch_deg": -1.6882805701970205
           },
           "first_fall": {
-            "time_s": 1.0833333333333333,
-            "center_lag_m": 10.314206739535315,
-            "payload_travel_m": 2.685793260464683,
-            "payload_z_m": 0.43367393151360345,
-            "pitch_deg": -3.3301407327368984
+            "time_s": 1.0166666666666666,
+            "center_lag_m": 9.675320504474698,
+            "payload_travel_m": 2.5246794955253016,
+            "payload_z_m": 0.7853233608340681,
+            "pitch_deg": -3.3291918529830937
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -712,7 +712,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 0.27902639511097066,
+        "regime_pitch_deg": 0.27902639511097066,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -737,7 +737,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 0.9946814523336804,
+        "regime_pitch_deg": 0.9946814523336804,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -762,7 +762,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 2.6614571933129474,
+        "regime_pitch_deg": 2.6614571933129474,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -787,7 +787,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 5.013221031411531,
+        "regime_pitch_deg": 5.013221031411531,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -812,7 +812,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 7.208166571567077,
+        "regime_pitch_deg": 7.208166571567077,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -837,7 +837,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 13.6306378512146,
+        "regime_pitch_deg": 13.6306378512146,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -862,7 +862,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 15.841930036586149,
+        "regime_pitch_deg": 15.841930036586149,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -887,7 +887,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 138.018793270759,
+        "regime_pitch_deg": 15.284231258852992,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.4,
@@ -904,11 +904,11 @@
             "pitch_deg": -15.284231258852992
           },
           "first_fall": {
-            "time_s": 0.7,
-            "center_lag_m": 1.4472720914100796,
-            "payload_travel_m": 1.7027279085899225,
-            "payload_z_m": 0.41869521395787196,
-            "pitch_deg": -138.018793270759
+            "time_s": 0.45,
+            "center_lag_m": 1.0320608895013181,
+            "payload_travel_m": 0.992939110498684,
+            "payload_z_m": 0.770846101304168,
+            "pitch_deg": -15.570529760725336
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -930,7 +930,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 21.32364007602194,
+        "regime_pitch_deg": 18.898655270889694,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.3,
@@ -947,11 +947,11 @@
             "pitch_deg": -18.898655270889694
           },
           "first_fall": {
-            "time_s": 0.7,
-            "center_lag_m": 2.17082849931194,
-            "payload_travel_m": 2.029171500688061,
-            "payload_z_m": 0.39799474988742367,
-            "pitch_deg": -21.32364007602194
+            "time_s": 0.6,
+            "center_lag_m": 1.8563818846722457,
+            "payload_travel_m": 1.7436181153277561,
+            "payload_z_m": 0.7474765028336112,
+            "pitch_deg": -21.166876960955435
           },
           "final_excursion": {
             "time_s": 5.0,
@@ -973,7 +973,7 @@
       {
         "recipe": "velocity",
         "mu": 1.0,
-        "max_abs_supported_pitch_deg": 42.390101799813955,
+        "regime_pitch_deg": 27.709042600842935,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.15,
@@ -990,11 +990,11 @@
             "pitch_deg": -27.709042600842935
           },
           "first_fall": {
-            "time_s": 1.2333333333333334,
-            "center_lag_m": 7.834744667301471,
-            "payload_travel_m": 6.965255332698528,
-            "payload_z_m": 0.3601787342994449,
-            "pitch_deg": -42.390101799813955
+            "time_s": 1.1666666666666667,
+            "center_lag_m": 7.400369018203647,
+            "payload_travel_m": 6.599630981796353,
+            "payload_z_m": 0.7610927152166566,
+            "pitch_deg": -42.385918625300825
           },
           "final_excursion": {
             "time_s": 5.0,

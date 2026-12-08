@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/probe_velocity_semantics.py",
-  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "git_sha": "17a16c4d1d5eec0451ce8019fe67ed9c85e89198",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:09:42.791529+00:00",
+  "timestamp_utc": "2026-12-08T02:46:11.098745+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -21,7 +21,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.03734586576684297,
+        "regime_pitch_deg": 0.03734586576684297,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -46,7 +46,7 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.06951857429922384,
+        "regime_pitch_deg": 0.06951857429922384,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -71,7 +71,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.031816320255169,
+        "regime_pitch_deg": 0.031816320255169,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -96,7 +96,7 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.20498426705365594,
+        "regime_pitch_deg": 0.20498426705365594,
         "travel_history": {
           "full_footprint_loss": null,
           "top_contact_loss": null,
@@ -121,7 +121,7 @@
       {
         "recipe": "teleport",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 0.0015475586685231024,
+        "regime_pitch_deg": 1.692422925686188e-11,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 1.8,
@@ -155,7 +155,7 @@
       {
         "recipe": "teleport",
         "mu": 0.2,
-        "max_abs_supported_pitch_deg": 19.591312742517964,
+        "regime_pitch_deg": 1.7917464124224457e-11,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.5,
@@ -172,11 +172,11 @@
             "pitch_deg": -0.02518360502798131
           },
           "first_fall": {
-            "time_s": 0.859,
-            "center_lag_m": 1.5617722989062701,
-            "payload_travel_m": -0.0155722988870925,
-            "payload_z_m": 0.44777037500177747,
-            "pitch_deg": -19.591312742517964
+            "time_s": 0.635,
+            "center_lag_m": 1.1460180610961466,
+            "payload_travel_m": -0.0030180610769689887,
+            "payload_z_m": 0.7896437643717992,
+            "pitch_deg": -3.4052092340527085
           },
           "final_excursion": {
             "time_s": 2.0,
@@ -201,7 +201,7 @@
       {
         "recipe": "teleport",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 0.01160503855924806,
+        "regime_pitch_deg": 8.11465858890906e-10,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 1.8,
@@ -235,7 +235,7 @@
       {
         "recipe": "teleport",
         "mu": 0.5,
-        "max_abs_supported_pitch_deg": 16.650653399231484,
+        "regime_pitch_deg": 8.572643875056382e-10,
         "travel_history": {
           "full_footprint_loss": {
             "time_s": 0.5,
@@ -252,11 +252,11 @@
             "pitch_deg": -0.10753860474305127
           },
           "first_fall": {
-            "time_s": 0.862,
-            "center_lag_m": 1.5785101185631092,
-            "payload_travel_m": -0.026910115241273458,
-            "payload_z_m": 0.4488313248009015,
-            "pitch_deg": -16.650653399231484
+            "time_s": 0.638,
+            "center_lag_m": 1.1533604749447388,
+            "payload_travel_m": -0.0049604716229030826,
+            "payload_z_m": 0.789653782100211,
+            "pitch_deg": -3.0338988759160426
           },
           "final_excursion": {
             "time_s": 2.0,

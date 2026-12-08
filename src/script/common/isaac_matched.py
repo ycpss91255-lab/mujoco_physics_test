@@ -111,6 +111,8 @@ _RUNS = {
 }
 
 NOTES = {
+    "A-212": "At Isaac’s 1/60 s step, MuJoCo’s explicit drive is unstable at k = 1e6 "
+             "for damping factors 0.25, 0.5 and 1. The 2× case settles to mg/k.",
     "A-189":"MuJoCo stages expose SI gains. Isaac angular readback is converted to SI before computing deviation.",
     "A-216":"Uses Isaac's stored angular gains converted to SI and the recorded overdamping.",
     "A-219":"MuJoCo has no native velocity clamp. Joint-stop and constraint-solver semantics differ.",

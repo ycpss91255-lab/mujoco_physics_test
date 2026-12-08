@@ -49,11 +49,7 @@ def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None, plate_i
         mujoco.mj_step(model, data)
     l2.refresh_pose(model, data)
     initial = float(data.xpos[cube, 0])
-    supported_displacement = 0.0
-    supported = True
-    peak_pitch = 0.0
-    events = dict(full_footprint_loss=None, top_contact_loss=None, first_fall=None)
-    had_top_contact = False
+    trace = laws.CarryTrace(1, 0.1, 0.8, height + 0.1)
     for tick in range(drive.steps(duration, dt)):
         # A mocap pose is placed at step end. A velocity-bearing pose integrates there.
         x = (tick + (recipe == "teleport")) * dt * speed
@@ -69,19 +65,7 @@ def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None, plate_i
         pitch = math.degrees(math.atan2(-rotation[2, 0], rotation[2, 2]))
         event = dict(time_s=(tick+1)*dt, center_lag_m=center_gap,
                      payload_travel_m=dx, payload_z_m=z, pitch_deg=pitch)
-        if events["first_fall"] is None:
-            peak_pitch = max(peak_pitch, abs(pitch))
-            if z <= 0.45:
-                events["first_fall"] = event
-        if supported and abs(center_gap) > 0.9:
-            supported = False
-            events["full_footprint_loss"] = event
-        if supported:
-            supported_displacement = max(supported_displacement, abs(dx))
-        on_top = touched and z >= height + 0.1
-        if had_top_contact and not on_top and not supported and events["top_contact_loss"] is None:
-            events["top_contact_loss"] = event
-        had_top_contact |= on_top
+        trace.observe(event, touched)
         if frame is not None and tick % 40 == 0:
             mujoco.mj_forward(model, data)
             frame(tick, model, data)
@@ -89,8 +73,9 @@ def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None, plate_i
     travel = float(data.xpos[motion.body_id, 0])
     payload = float(data.xpos[cube, 0]) - initial
     final_z = float(data.xpos[cube, 2])
-    events["final_excursion"] = event
-    return dict(recipe=recipe, mu=mu, max_abs_supported_pitch_deg=peak_pitch, travel_history=events, commanded_velocity_mps=speed, payload_carried=final_z > 0.45,
+    supported_displacement = trace.supported_displacement_m
+    return dict(recipe=recipe, mu=mu, regime_pitch_deg=trace.regime_pitch_deg,
+                travel_history=trace.events, commanded_velocity_mps=speed, payload_carried=final_z > 0.45,
                 payload_final_z_m=final_z, plate_travel_m=travel, payload_travel_m=payload,
                 lag_m=travel-payload, predicted_slip_m=laws.slip(speed, mu),
                 **(dict(payload_supported_displacement_m=supported_displacement,

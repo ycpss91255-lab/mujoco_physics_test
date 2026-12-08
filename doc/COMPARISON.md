@@ -1,9 +1,9 @@
 # Three-engine physics comparison
 
 - Isaac Sim 6.2.0 · 30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f · pinned benchmark records
-- Gazebo (dartsim) · 7445df795bc7bf0cfe443a78babb172cacab7d63 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
-- MuJoCo 3.12 · ab74c485359835474b45cc081720a207461945fc · mujoco-physics-r3:065da2adb311
-- MuJoCo hardware Linux x86-64, AMD Ryzen 9 5950X · run date 2026-12-08
+- Gazebo (dartsim) · eff763c6be08d585954bc1f880767801b73e5aba · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
+- MuJoCo 3.12 · de33cfc3727e4f97748d336d5d55780ca0d2061f · mujoco-physics-r3:065da2adb311
+- MuJoCo hardware AMD Ryzen 9 5950X, x86-64 Linux · run date 2026-12-08
 
 Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.
 
@@ -25,7 +25,7 @@ Payload travel = plate travel − v²/(2μg). Teleport travel < 5%.
 
 A mocap plate gives zero solver velocity.
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/P0.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/P0.json)
 
 [MuJoCo measurements](../test/results/P0.json)
 
@@ -50,11 +50,11 @@ Droop = mg/k within 2%. Log-log slope −1 ± 0.02. Damping spread ≤ 1%.
 | **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
 Isaac high-stiffness sag and damping dependence deviate. Hypothesis: PhysX-specific drive handling.
-The explicit proportional drive reproduces mg/k under each damping factor.
+At the law-test step size the explicit proportional drive reproduces mg/k across the damping sweep.
 
 [Isaac measurements](../test/isaac_ref/A-212-sag.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/A-212.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/A-212.json)
 
 [MuJoCo measurements](../test/results/A-212.json)
 
@@ -110,7 +110,7 @@ The explicit proportional drive reproduces mg/k under each damping factor.
 
 Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. Gazebo explicit PD computes the feedback force from the prior state.
 
-The explicit proportional drive reproduces mg/k under each damping factor.
+At Isaac’s 1/60 s step, MuJoCo’s explicit drive is unstable at k = 1e6 for damping factors 0.25, 0.5 and 1. The 2× case settles to mg/k.
 
 MuJoCo reported solver instability at gains 1e+06. Those resets leave no comparable measurement.
 
@@ -138,7 +138,7 @@ Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values.
 
 [Isaac measurements](../test/isaac_ref/A-227-multijoint.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/A-227.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/A-227.json)
 
 [MuJoCo measurements](../test/results/A-227.json)
 
@@ -214,7 +214,7 @@ Isaac's overdamped, coarse-step tracking slope is a discretization regime.
 
 [Isaac measurements](../test/isaac_ref/A-216-tracking.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/A-216.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/A-216.json)
 
 [MuJoCo measurements](../test/results/A-216.json)
 
@@ -321,7 +321,7 @@ MuJoCo has no native joint velocity limit.
 
 [Isaac measurements](../test/isaac_ref/A-219-limits.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/A-219.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/A-219.json)
 
 [MuJoCo measurements](../test/results/A-219.json)
 
@@ -410,7 +410,7 @@ Angular gains stay per radian when MJCF joint limits are authored in degrees.
 
 [Isaac measurements](../test/isaac_ref/A-189-gain.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/A-189.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/A-189.json)
 
 [MuJoCo measurements](../test/results/A-189.json)
 
@@ -466,7 +466,7 @@ Frictional transport depends on solver velocity and geometry.
 
 [Isaac measurements](../test/isaac_ref/B-215-hold.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/B-215.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/B-215.json)
 
 [MuJoCo measurements](../test/results/B-215.json)
 
@@ -516,8 +516,8 @@ vcrit = √(2μgL), L = 1.1 m. Slip = v²/(2μg) within 10%. Supported teleport 
 | regime_mu_1.0_v_2.4 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
 | regime_mu_1.0_v_3 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
 | regime_mu_1.0_v_3.6 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | tip ✔ |
-| regime_mu_1.0_v_4.5 | slide or tip | N/A (pinned Isaac trace has no orientation) | tip ✔ | tip ✔ |
-| regime_mu_1.0_v_6 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.5 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_6 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
 | regime_mu_1.0_v_12 | slide or tip | N/A (pinned Isaac trace has no orientation) | slide ✔ | slide ✔ |
 | friction_monotonic | true | true ✔ | true ✔ | true ✔ |
 | teleport_control | — | N/A (Isaac result contains no teleport lane) | — | — |
@@ -536,13 +536,13 @@ vcrit = √(2μgL), L = 1.1 m. Slip = v²/(2μg) within 10%. Supported teleport 
 | regime_mu_1.0_v_4.0649377 | slide or tip | — | slide ✔ | tip ✔ |
 | regime_mu_1.0_v_4.1810788 | slide or tip | — | slide ✔ | tip ✔ |
 | regime_mu_1.0_v_4.2972199 | slide or tip | — | slide ✔ | tip ✔ |
-| regime_mu_1.0_v_4.413361 | slide or tip | — | tip ✔ | tip ✔ |
-| regime_mu_1.0_v_4.529502 | slide or tip | — | tip ✔ | tip ✔ |
-| regime_mu_1.0_v_4.6456431 | slide or tip | — | slide ✔ | tip ✔ |
-| regime_mu_1.0_v_4.7617842 | slide or tip | — | slide ✔ | tip ✔ |
-| regime_mu_1.0_v_4.8779253 | slide or tip | — | slide ✔ | tip ✔ |
-| regime_mu_1.0_v_4.9940664 | slide or tip | — | slide ✔ | tip ✔ |
-| regime_mu_1.0_v_5.1102074 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.413361 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.529502 | slide or tip | — | slide ✔ | tip ✔ |
+| regime_mu_1.0_v_4.6456431 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_4.7617842 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_4.8779253 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_4.9940664 | slide or tip | — | slide ✔ | slide ✔ |
+| regime_mu_1.0_v_5.1102074 | slide or tip | — | slide ✔ | slide ✔ |
 | teleport_mu_0.2_v_0.6 | 0.05 | — | 0 (-100.0%) ✔ (full travel 2.84%) | 2.91926e-11 (-100.0%) ✔ (full travel 0.32%) |
 | teleport_mu_0.2_v_1.8 | 0.05 | — | 0 (-100.0%) ✔ (full travel 0.33%) | 2.30068e-12 (-100.0%) ✔ (full travel 0.04%) |
 | teleport_mu_0.5_v_0.6 | 0.05 | — | 0 (-100.0%) ✔ (full travel 8.29%) | 1.9319e-11 (-100.0%) ✔ (full travel 0.58%) |
@@ -557,7 +557,7 @@ Teleport acceptance uses peak horizontal excursion before trailing-edge overhang
 
 [Isaac measurements](../test/isaac_ref/B-218-carry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/B-218.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/B-218.json)
 
 [MuJoCo measurements](../test/results/B-218.json)
 
@@ -566,15 +566,12 @@ Gazebo teleport trace, μ = 0.5 and plate speed = 0.6 m/s.
 | Event | Time (s) | Payload Δx (m) | Payload z (m) |
 |---|---|---|---|
 | full footprint loss | 2.501 | +0.000000 | 0.799999 |
-| top contact loss | 2.813 | -0.014733 | 0.785207 |
+| top contact loss | 2.672 | -0.000001 | 0.799990 |
 | first fall | 2.800 | -0.011759 | 0.789732 |
 | final excursion | 6.000 | -0.248846 | 0.100000 |
 | last top contact | 2.813 | -0.014733 | 0.785207 |
-| trailing edge overhang | 2.501 | +0.000000 | 0.799999 |
 | first backward velocity | 2.690 | -0.000085 | 0.799983 |
-| first below top support | 2.800 | -0.011759 | 0.789732 |
 | first near ground | 3.178 | -0.146230 | 0.104312 |
-| end | 6.000 | -0.248846 | 0.100000 |
 
 The plate reports zero solver speed. The cube is stationary under full support. Once the trailing edge passes under the footprint, the cube tips and loses support. Edge contact and the subsequent landing account for the backward excursion. The trace shows motion has already begun before ground contact. Full-travel displacement is reported for context and excluded from the supported-phase check. A separate no-floor run reproduced the initial drift and −7° pitch at support loss.
 
@@ -774,7 +771,7 @@ The mocap lane moves the cube by penetration recovery.
 
 [Isaac measurements](../test/isaac_ref/B-220-push.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/B-220.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/B-220.json)
 
 [MuJoCo measurements](../test/results/B-220.json)
 
@@ -978,7 +975,7 @@ The reduced tree is exact. Equality-weld compliance is solver impedance.
 
 [Isaac measurements](../test/isaac_ref/C-221-seam.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/C-221.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/C-221.json)
 
 [MuJoCo measurements](../test/results/C-221.json)
 
@@ -1053,7 +1050,7 @@ The solver sees the base acceleration via the applied generalized force.
 
 [Isaac measurements](../test/isaac_ref/C-229-basecarry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/C-229.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/C-229.json)
 
 [MuJoCo measurements](../test/results/C-229.json)
 
@@ -1161,7 +1158,7 @@ Matched steady windows isolate cube reaction from command following.
 
 [Isaac measurements](../test/isaac_ref/D1-l25-push.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/D1.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/D1.json)
 
 [MuJoCo measurements](../test/results/D1.json)
 
@@ -1273,7 +1270,7 @@ The carry reference uses the combined slider and payload inertia.
 
 [Isaac measurements](../test/isaac_ref/D2-l25-carry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/D2.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/D2.json)
 
 [MuJoCo measurements](../test/results/D2.json)
 
@@ -1326,110 +1323,164 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 
 | Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |
 |---|---|---|---|---|
-| nonblack_10000 | 32 | 32 (+0.0%) ✔ | — | — |
-| nonblack_1e+06 | 32 | 32 (+0.0%) ✔ | — | — |
-| gap | — | N/A (The Isaac trace has no pixel-gap measurement) | — | — |
+| gap | — | N/A (Historical Isaac trace has no calibrated pixel edges) | — | — |
+| frame_checks | — | N/A (Historical Isaac trace has no full image statistics) | — | — |
+| contact_lag | — | N/A (Historical Isaac trace has no synchronized contact measurement) | — | — |
+| sample_time_0 | Isaac 1 / Gazebo 0.009 / MuJoCo 0 | 1 (+0.0%) ✔ | 0.009 (+0.0%) ✔ | 0 (Δ 0) ✔ |
+| sample_time_1 | Isaac 1.23333 / Gazebo 0.153 / MuJoCo 0.161 | 1.23333 (+0.0%) ✔ | 0.153 (+0.0%) ✔ | 0.161 (+0.0%) ✔ |
+| sample_time_2 | Isaac 1.45 / Gazebo 0.329 / MuJoCo 0.321 | 1.45 (+0.0%) ✔ | 0.329 (+0.0%) ✔ | 0.321 (+0.0%) ✔ |
+| sample_time_3 | Isaac 1.68333 / Gazebo 0.489 / MuJoCo 0.482 | 1.68333 (+0.0%) ✔ | 0.489 (+0.0%) ✔ | 0.482 (+0.0%) ✔ |
+| lag_3 | 8 | 4.97793 (-37.8%) ✘ | — | — |
+| sample_time_4 | Isaac 1.9 / Gazebo 0.649 / MuJoCo 0.643 | 1.9 (+0.0%) ✔ | 0.649 (+0.0%) ✔ | 0.643 (+0.0%) ✔ |
+| lag_4 | 8 | 4.97793 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_5 | Isaac 2.13333 / Gazebo 0.809 / MuJoCo 0.803 | 2.13333 (+0.0%) ✔ | 0.809 (+0.0%) ✔ | 0.803 (+0.0%) ✔ |
+| lag_5 | 8 | 4.97793 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_6 | Isaac 2.35 / Gazebo 0.969 / MuJoCo 0.964 | 2.35 (+0.0%) ✔ | 0.969 (+0.0%) ✔ | 0.964 (+0.0%) ✔ |
+| lag_6 | 8 | 4.97816 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_7 | Isaac 2.58333 / Gazebo 1.129 / MuJoCo 1.125 | 2.58333 (+0.0%) ✔ | 1.129 (+0.0%) ✔ | 1.125 (+0.0%) ✔ |
+| lag_7 | 8 | 4.97825 (-37.8%) ✘ | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
+| sample_time_8 | Isaac 2.8 / Gazebo 1.289 / MuJoCo 1.285 | 2.8 (+0.0%) ✔ | 1.289 (+0.0%) ✔ | 1.285 (+0.0%) ✔ |
+| lag_8 | 8 | 4.97821 (-37.8%) ✘ | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
+| sample_time_9 | Isaac 3.03333 / Gazebo 1.449 / MuJoCo 1.446 | 3.03333 (+0.0%) ✔ | 1.449 (+0.0%) ✔ | 1.446 (+0.0%) ✔ |
+| sample_time_10 | Isaac 3.25 / Gazebo 1.609 / MuJoCo 1.606 | 3.25 (+0.0%) ✔ | 1.609 (+0.0%) ✔ | 1.606 (+0.0%) ✔ |
+| sample_time_11 | Isaac 3.48333 / Gazebo 1.769 / MuJoCo 1.767 | 3.48333 (+0.0%) ✔ | 1.769 (+0.0%) ✔ | 1.767 (+0.0%) ✔ |
+| sample_time_12 | Isaac 3.7 / Gazebo 1.929 / MuJoCo 1.928 | 3.7 (+0.0%) ✔ | 1.929 (+0.0%) ✔ | 1.928 (+0.0%) ✔ |
+| sample_time_13 | Isaac 3.93333 / Gazebo 2.089 / MuJoCo 2.088 | 3.93333 (+0.0%) ✔ | 2.089 (+0.0%) ✔ | 2.088 (+0.0%) ✔ |
+| sample_time_14 | Isaac 4.15 / Gazebo 2.249 / MuJoCo 2.249 | 4.15 (+0.0%) ✔ | 2.249 (+0.0%) ✔ | 2.249 (+0.0%) ✔ |
+| sample_time_15 | Isaac 4.38333 / Gazebo 2.409 / MuJoCo 2.41 | 4.38333 (+0.0%) ✔ | 2.409 (+0.0%) ✔ | 2.41 (+0.0%) ✔ |
+| sample_time_16 | Isaac 4.6 / Gazebo 2.569 / MuJoCo 2.57 | 4.6 (+0.0%) ✔ | 2.569 (+0.0%) ✔ | 2.57 (+0.0%) ✔ |
+| sample_time_17 | Isaac 4.83333 / Gazebo 2.729 / MuJoCo 2.731 | 4.83333 (+0.0%) ✔ | 2.729 (+0.0%) ✔ | 2.731 (+0.0%) ✔ |
+| sample_time_18 | Isaac 5.05 / Gazebo 2.889 / MuJoCo 2.892 | 5.05 (+0.0%) ✔ | 2.889 (+0.0%) ✔ | 2.892 (+0.0%) ✔ |
+| sample_time_19 | Isaac 5.28333 / Gazebo 3.049 / MuJoCo 3.052 | 5.28333 (+0.0%) ✔ | 3.049 (+0.0%) ✔ | 3.052 (+0.0%) ✔ |
+| sample_time_20 | Isaac 5.5 / Gazebo 3.209 / MuJoCo 3.213 | 5.5 (+0.0%) ✔ | 3.209 (+0.0%) ✔ | 3.213 (+0.0%) ✔ |
+| sample_time_21 | Isaac 5.73333 / Gazebo 3.369 / MuJoCo 3.374 | 5.73333 (+0.0%) ✔ | 3.369 (+0.0%) ✔ | 3.374 (+0.0%) ✔ |
+| sample_time_22 | Isaac 5.95 / Gazebo 3.529 / MuJoCo 3.534 | 5.95 (+0.0%) ✔ | 3.529 (+0.0%) ✔ | 3.534 (+0.0%) ✔ |
+| sample_time_23 | Isaac 6.18333 / Gazebo 3.689 / MuJoCo 3.695 | 6.18333 (+0.0%) ✔ | 3.689 (+0.0%) ✔ | 3.695 (+0.0%) ✔ |
+| sample_time_24 | Isaac 6.4 / Gazebo 3.849 / MuJoCo 3.855 | 6.4 (+0.0%) ✔ | 3.849 (+0.0%) ✔ | 3.855 (+0.0%) ✔ |
+| sample_time_25 | Isaac 6.63333 / Gazebo 4.009 / MuJoCo 4.016 | 6.63333 (+0.0%) ✔ | 4.009 (+0.0%) ✔ | 4.016 (+0.0%) ✔ |
+| sample_time_26 | Isaac 6.85 / Gazebo 4.169 / MuJoCo 4.177 | 6.85 (+0.0%) ✔ | 4.169 (+0.0%) ✔ | 4.177 (+0.0%) ✔ |
+| sample_time_27 | Isaac 7.08333 / Gazebo 4.345 / MuJoCo 4.337 | 7.08333 (+0.0%) ✔ | 4.345 (+0.0%) ✔ | 4.337 (+0.0%) ✔ |
+| sample_time_28 | Isaac 7.3 / Gazebo 4.505 / MuJoCo 4.498 | 7.3 (+0.0%) ✔ | 4.505 (+0.0%) ✔ | 4.498 (+0.0%) ✔ |
+| sample_time_29 | Isaac 7.53333 / Gazebo 4.665 / MuJoCo 4.659 | 7.53333 (+0.0%) ✔ | 4.665 (+0.0%) ✔ | 4.659 (+0.0%) ✔ |
+| sample_time_30 | Isaac 7.75 / Gazebo 4.825 / MuJoCo 4.819 | 7.75 (+0.0%) ✔ | 4.825 (+0.0%) ✔ | 4.819 (+0.0%) ✔ |
+| sample_time_31 | Isaac 7.98333 / Gazebo 4.985 / MuJoCo 4.98 | 7.98333 (+0.0%) ✔ | 4.985 (+0.0%) ✔ | 4.98 (+0.0%) ✔ |
+| sample_time_32 | Isaac 1 / Gazebo 0.0087 / MuJoCo 0 | 1 (+0.0%) ✔ | 0.0087 (+0.0%) ✔ | 0 (Δ 0) ✔ |
+| sample_time_33 | Isaac 1.23333 / Gazebo 0.1527 / MuJoCo 0.1606 | 1.23333 (+0.0%) ✔ | 0.1527 (+0.0%) ✔ | 0.1606 (+0.0%) ✔ |
+| sample_time_34 | Isaac 1.45 / Gazebo 0.3287 / MuJoCo 0.3213 | 1.45 (+0.0%) ✔ | 0.3287 (+0.0%) ✔ | 0.3213 (+0.0%) ✔ |
+| sample_time_35 | Isaac 1.68333 / Gazebo 0.4887 / MuJoCo 0.4819 | 1.68333 (+0.0%) ✔ | 0.4887 (+0.0%) ✔ | 0.4819 (+0.0%) ✔ |
+| lag_35 | 0.8 | 0.000677903 (-99.9%) ✘ | — | — |
+| sample_time_36 | Isaac 1.9 / Gazebo 0.6487 / MuJoCo 0.6426 | 1.9 (+0.0%) ✔ | 0.6487 (+0.0%) ✔ | 0.6426 (+0.0%) ✔ |
+| lag_36 | 0.8 | 0.000671148 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_37 | Isaac 2.13333 / Gazebo 0.8087 / MuJoCo 0.8032 | 2.13333 (+0.0%) ✔ | 0.8087 (+0.0%) ✔ | 0.8032 (+0.0%) ✔ |
+| lag_37 | 0.8 | 0.000670751 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_38 | Isaac 2.35 / Gazebo 0.9687 / MuJoCo 0.9639 | 2.35 (+0.0%) ✔ | 0.9687 (+0.0%) ✔ | 0.9639 (+0.0%) ✔ |
+| lag_38 | 0.8 | 0.000693798 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_39 | Isaac 2.58333 / Gazebo 1.1287 / MuJoCo 1.1245 | 2.58333 (+0.0%) ✔ | 1.1287 (+0.0%) ✔ | 1.1245 (+0.0%) ✔ |
+| lag_39 | 0.8 | 0.000663598 (-99.9%) ✘ | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
+| sample_time_40 | Isaac 2.8 / Gazebo 1.2887 / MuJoCo 1.2852 | 2.8 (+0.0%) ✔ | 1.2887 (+0.0%) ✔ | 1.2852 (+0.0%) ✔ |
+| lag_40 | 0.8 | 0.000686646 (-99.9%) ✘ | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
+| sample_time_41 | Isaac 3.03333 / Gazebo 1.4487 / MuJoCo 1.4458 | 3.03333 (+0.0%) ✔ | 1.4487 (+0.0%) ✔ | 1.4458 (+0.0%) ✔ |
+| sample_time_42 | Isaac 3.25 / Gazebo 1.6087 / MuJoCo 1.6065 | 3.25 (+0.0%) ✔ | 1.6087 (+0.0%) ✔ | 1.6065 (+0.0%) ✔ |
+| sample_time_43 | Isaac 3.48333 / Gazebo 1.7687 / MuJoCo 1.7671 | 3.48333 (+0.0%) ✔ | 1.7687 (+0.0%) ✔ | 1.7671 (+0.0%) ✔ |
+| sample_time_44 | Isaac 3.7 / Gazebo 1.9287 / MuJoCo 1.9277 | 3.7 (+0.0%) ✔ | 1.9287 (+0.0%) ✔ | 1.9277 (+0.0%) ✔ |
+| sample_time_45 | Isaac 3.93333 / Gazebo 2.0887 / MuJoCo 2.0884 | 3.93333 (+0.0%) ✔ | 2.0887 (+0.0%) ✔ | 2.0884 (+0.0%) ✔ |
+| sample_time_46 | Isaac 4.15 / Gazebo 2.2487 / MuJoCo 2.249 | 4.15 (+0.0%) ✔ | 2.2487 (+0.0%) ✔ | 2.249 (+0.0%) ✔ |
+| sample_time_47 | Isaac 4.38333 / Gazebo 2.4087 / MuJoCo 2.4097 | 4.38333 (+0.0%) ✔ | 2.4087 (+0.0%) ✔ | 2.4097 (+0.0%) ✔ |
+| sample_time_48 | Isaac 4.6 / Gazebo 2.5687 / MuJoCo 2.5703 | 4.6 (+0.0%) ✔ | 2.5687 (+0.0%) ✔ | 2.5703 (+0.0%) ✔ |
+| sample_time_49 | Isaac 4.83333 / Gazebo 2.7287 / MuJoCo 2.731 | 4.83333 (+0.0%) ✔ | 2.7287 (+0.0%) ✔ | 2.731 (+0.0%) ✔ |
+| sample_time_50 | Isaac 5.05 / Gazebo 2.8887 / MuJoCo 2.8916 | 5.05 (+0.0%) ✔ | 2.8887 (+0.0%) ✔ | 2.8916 (+0.0%) ✔ |
+| sample_time_51 | Isaac 5.28333 / Gazebo 3.0487 / MuJoCo 3.0523 | 5.28333 (+0.0%) ✔ | 3.0487 (+0.0%) ✔ | 3.0523 (+0.0%) ✔ |
+| sample_time_52 | Isaac 5.5 / Gazebo 3.2087 / MuJoCo 3.2129 | 5.5 (+0.0%) ✔ | 3.2087 (+0.0%) ✔ | 3.2129 (+0.0%) ✔ |
+| sample_time_53 | Isaac 5.73333 / Gazebo 3.3687 / MuJoCo 3.3735 | 5.73333 (+0.0%) ✔ | 3.3687 (+0.0%) ✔ | 3.3735 (+0.0%) ✔ |
+| sample_time_54 | Isaac 5.95 / Gazebo 3.5287 / MuJoCo 3.5342 | 5.95 (+0.0%) ✔ | 3.5287 (+0.0%) ✔ | 3.5342 (+0.0%) ✔ |
+| sample_time_55 | Isaac 6.18333 / Gazebo 3.6887 / MuJoCo 3.6948 | 6.18333 (+0.0%) ✔ | 3.6887 (+0.0%) ✔ | 3.6948 (+0.0%) ✔ |
+| sample_time_56 | Isaac 6.4 / Gazebo 3.8487 / MuJoCo 3.8555 | 6.4 (+0.0%) ✔ | 3.8487 (+0.0%) ✔ | 3.8555 (+0.0%) ✔ |
+| sample_time_57 | Isaac 6.63333 / Gazebo 4.0087 / MuJoCo 4.0161 | 6.63333 (+0.0%) ✔ | 4.0087 (+0.0%) ✔ | 4.0161 (+0.0%) ✔ |
+| sample_time_58 | Isaac 6.85 / Gazebo 4.1847 / MuJoCo 4.1768 | 6.85 (+0.0%) ✔ | 4.1847 (+0.0%) ✔ | 4.1768 (+0.0%) ✔ |
+| sample_time_59 | Isaac 7.08333 / Gazebo 4.3447 / MuJoCo 4.3374 | 7.08333 (+0.0%) ✔ | 4.3447 (+0.0%) ✔ | 4.3374 (+0.0%) ✔ |
+| sample_time_60 | Isaac 7.3 / Gazebo 4.5047 / MuJoCo 4.4981 | 7.3 (+0.0%) ✔ | 4.5047 (+0.0%) ✔ | 4.4981 (+0.0%) ✔ |
+| sample_time_61 | Isaac 7.53333 / Gazebo 4.6647 / MuJoCo 4.6587 | 7.53333 (+0.0%) ✔ | 4.6647 (+0.0%) ✔ | 4.6587 (+0.0%) ✔ |
+| sample_time_62 | Isaac 7.75 / Gazebo 4.8247 / MuJoCo 4.8194 | 7.75 (+0.0%) ✔ | 4.8247 (+0.0%) ✔ | 4.8194 (+0.0%) ✔ |
+| sample_time_63 | Isaac 7.98333 / Gazebo 4.9847 / MuJoCo 4.98 | 7.98333 (+0.0%) ✔ | 4.9847 (+0.0%) ✔ | 4.98 (+0.0%) ✔ |
 | mean_lum_0 | [12, 245] | — | 150.226 (Δ from band +0) ✔ | 128.597 (Δ from band +0) ✔ |
 | nonblack_frac_0 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_0 | 10 | — | 23.9365 (+139.4%) ✔ | 56.2516 (+462.5%) ✔ |
 | lum_span_0 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_0 | Gazebo 0.009 / MuJoCo 0 | — | 0.009 (+0.0%) ✔ | 0 (Δ 0) ✔ |
 | mean_lum_1 | [12, 245] | — | 149.887 (Δ from band +0) ✔ | 128.572 (Δ from band +0) ✔ |
 | nonblack_frac_1 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_1 | 10 | — | 24.7232 (+147.2%) ✔ | 56.2412 (+462.4%) ✔ |
 | lum_span_1 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_1 | Gazebo 0.153 / MuJoCo 0.161 | — | 0.153 (+0.0%) ✔ | 0.161 (+0.0%) ✔ |
 | mean_lum_2 | [12, 245] | — | 149.885 (Δ from band +0) ✔ | 128.559 (Δ from band +0) ✔ |
 | nonblack_frac_2 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_2 | 10 | — | 24.7265 (+147.3%) ✔ | 56.2399 (+462.4%) ✔ |
 | lum_span_2 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_2 | Gazebo 0.329 / MuJoCo 0.321 | — | 0.329 (+0.0%) ✔ | 0.321 (+0.0%) ✔ |
 | mean_lum_3 | [12, 245] | — | 149.886 (Δ from band +0) ✔ | 128.548 (Δ from band +0) ✔ |
 | nonblack_frac_3 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_3 | 10 | — | 24.7258 (+147.3%) ✔ | 56.2368 (+462.4%) ✔ |
 | lum_span_3 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_3 | Gazebo 0.489 / MuJoCo 0.482 | — | 0.489 (+0.0%) ✔ | 0.482 (+0.0%) ✔ |
 | mean_lum_4 | [12, 245] | — | 149.886 (Δ from band +0) ✔ | 128.535 (Δ from band +0) ✔ |
 | nonblack_frac_4 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_4 | 10 | — | 24.7251 (+147.3%) ✔ | 56.235 (+462.3%) ✔ |
 | lum_span_4 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_4 | Gazebo 0.649 / MuJoCo 0.643 | — | 0.649 (+0.0%) ✔ | 0.643 (+0.0%) ✔ |
-| lag_4 | 8 | — | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
 | gap_4 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_5 | [12, 245] | — | 148.349 (Δ from band +0) ✔ | 128.524 (Δ from band +0) ✔ |
 | nonblack_frac_5 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_5 | 10 | — | 31.8264 (+218.3%) ✔ | 56.2332 (+462.3%) ✔ |
 | lum_span_5 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_5 | Gazebo 0.809 / MuJoCo 0.803 | — | 0.809 (+0.0%) ✔ | 0.803 (+0.0%) ✔ |
-| lag_5 | 8 | — | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
 | gap_5 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_6 | [12, 245] | — | 145.858 (Δ from band +0) ✔ | 128.513 (Δ from band +0) ✔ |
 | nonblack_frac_6 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_6 | 10 | — | 40.5041 (+305.0%) ✔ | 56.2322 (+462.3%) ✔ |
 | lum_span_6 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_6 | Gazebo 0.969 / MuJoCo 0.964 | — | 0.969 (+0.0%) ✔ | 0.964 (+0.0%) ✔ |
-| lag_6 | 8 | — | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
 | gap_6 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_7 | [12, 245] | — | 144.033 (Δ from band +0) ✔ | 128.5 (Δ from band +0) ✔ |
 | nonblack_frac_7 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_7 | 10 | — | 46.2392 (+362.4%) ✔ | 56.2314 (+462.3%) ✔ |
 | lum_span_7 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_7 | Gazebo 1.129 / MuJoCo 1.125 | — | 1.129 (+0.0%) ✔ | 1.125 (+0.0%) ✔ |
-| lag_7 | 8 | — | 8 (-0.0%) ✔ | 8 (-0.0%) ✔ |
 | gap_7 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_8 | [12, 245] | — | 142.183 (Δ from band +0) ✔ | 128.489 (Δ from band +0) ✔ |
 | nonblack_frac_8 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_8 | 10 | — | 51.0422 (+410.4%) ✔ | 56.2301 (+462.3%) ✔ |
 | lum_span_8 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_8 | Gazebo 1.289 / MuJoCo 1.285 | — | 1.289 (+0.0%) ✔ | 1.285 (+0.0%) ✔ |
-| lag_8 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
 | gap_8 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_9 | [12, 245] | — | 140.347 (Δ from band +0) ✔ | 128.47 (Δ from band +0) ✔ |
 | nonblack_frac_9 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_9 | 10 | — | 52.0779 (+420.8%) ✔ | 56.2371 (+462.4%) ✔ |
 | lum_span_9 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_9 | Gazebo 1.449 / MuJoCo 1.446 | — | 1.449 (+0.0%) ✔ | 1.446 (+0.0%) ✔ |
 | lag_9 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
 | gap_9 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_10 | [12, 245] | — | 138.495 (Δ from band +0) ✔ | 128.439 (Δ from band +0) ✔ |
 | nonblack_frac_10 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_10 | 10 | — | 52.09 (+420.9%) ✔ | 56.2366 (+462.4%) ✔ |
 | lum_span_10 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_10 | Gazebo 1.609 / MuJoCo 1.606 | — | 1.609 (+0.0%) ✔ | 1.606 (+0.0%) ✔ |
 | lag_10 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
 | gap_10 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_11 | [12, 245] | — | 137.495 (Δ from band +0) ✔ | 128.441 (Δ from band +0) ✔ |
 | nonblack_frac_11 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_11 | 10 | — | 52.0949 (+420.9%) ✔ | 56.2438 (+462.4%) ✔ |
 | lum_span_11 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_11 | Gazebo 1.769 / MuJoCo 1.767 | — | 1.769 (+0.0%) ✔ | 1.767 (+0.0%) ✔ |
 | lag_11 | 8 | — | 8 (+0.0%) ✔ | 8 (+0.0%) ✔ |
 | gap_11 | Gazebo [10.9505, 14.9505] / MuJoCo [11.7798, 15.7798] | — | 13 (Δ from band +0) ✔ | 13 (Δ from band +0) ✔ |
 | mean_lum_12 | [12, 245] | — | 138.328 (Δ from band +0) ✔ | 128.4 (Δ from band +0) ✔ |
 | nonblack_frac_12 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_12 | 10 | — | 52.1406 (+421.4%) ✔ | 56.269 (+462.7%) ✔ |
 | lum_span_12 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_12 | Gazebo 1.929 / MuJoCo 1.928 | — | 1.929 (+0.0%) ✔ | 1.928 (+0.0%) ✔ |
 | mean_lum_13 | [12, 245] | — | 139.525 (Δ from band +0) ✔ | 128.38 (Δ from band +0) ✔ |
 | nonblack_frac_13 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_13 | 10 | — | 52.0947 (+420.9%) ✔ | 56.2848 (+462.8%) ✔ |
 | lum_span_13 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_13 | Gazebo 2.089 / MuJoCo 2.088 | — | 2.089 (+0.0%) ✔ | 2.088 (+0.0%) ✔ |
 | mean_lum_14 | [12, 245] | — | 139.513 (Δ from band +0) ✔ | 128.407 (Δ from band +0) ✔ |
 | nonblack_frac_14 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_14 | 10 | — | 52.0975 (+421.0%) ✔ | 56.2849 (+462.8%) ✔ |
 | lum_span_14 | [40, 255] | — | 119 (Δ from band +0) ✔ | 153 (Δ from band +0) ✔ |
-| sample_time_14 | 2.249 | — | 2.249 (+0.0%) ✔ | 2.249 (+0.0%) ✔ |
 | mean_lum_15 | [12, 245] | — | 139.514 (Δ from band +0) ✔ | 128.433 (Δ from band +0) ✔ |
 | nonblack_frac_15 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_15 | 10 | — | 52.0975 (+421.0%) ✔ | 56.2866 (+462.9%) ✔ |
 | lum_span_15 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_15 | Gazebo 2.409 / MuJoCo 2.41 | — | 2.409 (+0.0%) ✔ | 2.41 (+0.0%) ✔ |
 | mean_lum_16 | [12, 245] | — | 139.516 (Δ from band +0) ✔ | 128.44 (Δ from band +0) ✔ |
 | nonblack_frac_16 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_16 | 10 | — | 52.0969 (+421.0%) ✔ | 56.2871 (+462.9%) ✔ |
 | lum_span_16 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_16 | Gazebo 2.569 / MuJoCo 2.57 | — | 2.569 (+0.0%) ✔ | 2.57 (+0.0%) ✔ |
 | contact_16 | true | — | true ✔ | true ✔ |
 | lag_16 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4904 (-0.0%) ✔ | 8.51143 (+0.2%) ✔ |
 | gap_16 | Gazebo [11.7443, 15.7443] / MuJoCo [12.6607, 16.6607] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1437,7 +1488,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_17 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_17 | 10 | — | 52.0969 (+421.0%) ✔ | 56.2831 (+462.8%) ✔ |
 | lum_span_17 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_17 | Gazebo 2.729 / MuJoCo 2.731 | — | 2.729 (+0.0%) ✔ | 2.731 (+0.0%) ✔ |
 | contact_17 | true | — | true ✔ | true ✔ |
 | lag_17 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.49048 (-0.0%) ✔ | 8.57131 (+0.9%) ✔ |
 | gap_17 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7638, 16.7638] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1445,7 +1495,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_18 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_18 | 10 | — | 52.0966 (+421.0%) ✔ | 56.2844 (+462.8%) ✔ |
 | lum_span_18 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_18 | Gazebo 2.889 / MuJoCo 2.892 | — | 2.889 (+0.0%) ✔ | 2.892 (+0.0%) ✔ |
 | contact_18 | true | — | true ✔ | true ✔ |
 | lag_18 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.53637 (+0.4%) ✔ |
 | gap_18 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7036, 16.7036] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1453,7 +1502,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_19 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_19 | 10 | — | 52.0968 (+421.0%) ✔ | 56.2863 (+462.9%) ✔ |
 | lum_span_19 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_19 | Gazebo 3.049 / MuJoCo 3.052 | — | 3.049 (+0.0%) ✔ | 3.052 (+0.0%) ✔ |
 | contact_19 | true | — | true ✔ | true ✔ |
 | lag_19 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.55666 (+0.7%) ✔ |
 | gap_19 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7386, 16.7386] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1461,7 +1509,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_20 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_20 | 10 | — | 52.0971 (+421.0%) ✔ | 56.2901 (+462.9%) ✔ |
 | lum_span_20 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_20 | Gazebo 3.209 / MuJoCo 3.213 | — | 3.209 (+0.0%) ✔ | 3.213 (+0.0%) ✔ |
 | contact_20 | true | — | true ✔ | true ✔ |
 | lag_20 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.56545 (+0.8%) ✔ |
 | gap_20 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7537, 16.7537] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1469,7 +1516,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_21 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_21 | 10 | — | 52.0976 (+421.0%) ✔ | 56.299 (+463.0%) ✔ |
 | lum_span_21 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_21 | Gazebo 3.369 / MuJoCo 3.374 | — | 3.369 (+0.0%) ✔ | 3.374 (+0.0%) ✔ |
 | contact_21 | true | — | true ✔ | true ✔ |
 | lag_21 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.5342 (+0.4%) ✔ |
 | gap_21 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6999, 16.6999] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1477,7 +1523,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_22 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_22 | 10 | — | 52.0972 (+421.0%) ✔ | 56.3028 (+463.0%) ✔ |
 | lum_span_22 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_22 | Gazebo 3.529 / MuJoCo 3.534 | — | 3.529 (+0.0%) ✔ | 3.534 (+0.0%) ✔ |
 | contact_22 | true | — | true ✔ | true ✔ |
 | lag_22 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (-0.0%) ✔ | 8.53075 (+0.4%) ✔ |
 | gap_22 | Gazebo [11.7445, 15.7445] / MuJoCo [12.694, 16.694] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1485,7 +1530,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_23 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_23 | 10 | — | 52.0966 (+421.0%) ✔ | 56.3042 (+463.0%) ✔ |
 | lum_span_23 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_23 | Gazebo 3.689 / MuJoCo 3.695 | — | 3.689 (+0.0%) ✔ | 3.695 (+0.0%) ✔ |
 | contact_23 | true | — | true ✔ | true ✔ |
 | lag_23 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.53292 (+0.4%) ✔ |
 | gap_23 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6977, 16.6977] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1493,7 +1537,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_24 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_24 | 10 | — | 52.0967 (+421.0%) ✔ | 56.3065 (+463.1%) ✔ |
 | lum_span_24 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_24 | Gazebo 3.849 / MuJoCo 3.855 | — | 3.849 (+0.0%) ✔ | 3.855 (+0.0%) ✔ |
 | contact_24 | true | — | true ✔ | true ✔ |
 | lag_24 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.54974 (+0.6%) ✔ |
 | gap_24 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7267, 16.7267] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1501,7 +1544,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_25 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_25 | 10 | — | 52.0969 (+421.0%) ✔ | 56.3077 (+463.1%) ✔ |
 | lum_span_25 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_25 | Gazebo 4.009 / MuJoCo 4.016 | — | 4.009 (+0.0%) ✔ | 4.016 (+0.0%) ✔ |
 | contact_25 | true | — | true ✔ | true ✔ |
 | lag_25 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.50005 (+0.0%) ✔ |
 | gap_25 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6411, 16.6411] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1509,7 +1551,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_26 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_26 | 10 | — | 52.0971 (+421.0%) ✔ | 56.3096 (+463.1%) ✔ |
 | lum_span_26 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_26 | Gazebo 4.169 / MuJoCo 4.177 | — | 4.169 (+0.0%) ✔ | 4.177 (+0.0%) ✔ |
 | contact_26 | true | — | true ✔ | true ✔ |
 | lag_26 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.5252 (+0.3%) ✔ |
 | gap_26 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6844, 16.6844] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1517,7 +1558,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_27 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_27 | 10 | — | 52.0972 (+421.0%) ✔ | 56.3099 (+463.1%) ✔ |
 | lum_span_27 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_27 | Gazebo 4.345 / MuJoCo 4.337 | — | 4.345 (+0.0%) ✔ | 4.337 (+0.0%) ✔ |
 | contact_27 | true | — | true ✔ | true ✔ |
 | lag_27 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.54512 (+0.5%) ✔ |
 | gap_27 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7187, 16.7187] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1525,7 +1565,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_28 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_28 | 10 | — | 52.0971 (+421.0%) ✔ | 56.3082 (+463.1%) ✔ |
 | lum_span_28 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_28 | Gazebo 4.505 / MuJoCo 4.498 | — | 4.505 (+0.0%) ✔ | 4.498 (+0.0%) ✔ |
 | contact_28 | true | — | true ✔ | true ✔ |
 | lag_28 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.57912 (+0.9%) ✔ |
 | gap_28 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7773, 16.7773] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1533,7 +1572,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_29 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_29 | 10 | — | 52.0965 (+421.0%) ✔ | 56.3078 (+463.1%) ✔ |
 | lum_span_29 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_29 | Gazebo 4.665 / MuJoCo 4.659 | — | 4.665 (+0.0%) ✔ | 4.659 (+0.0%) ✔ |
 | contact_29 | true | — | true ✔ | true ✔ |
 | lag_29 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.574 (+0.9%) ✔ |
 | gap_29 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7684, 16.7684] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1541,7 +1579,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_30 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_30 | 10 | — | 52.0965 (+421.0%) ✔ | 56.3103 (+463.1%) ✔ |
 | lum_span_30 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_30 | Gazebo 4.825 / MuJoCo 4.819 | — | 4.825 (+0.0%) ✔ | 4.819 (+0.0%) ✔ |
 | contact_30 | true | — | true ✔ | true ✔ |
 | lag_30 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.58334 (+1.0%) ✔ |
 | gap_30 | Gazebo [11.7445, 15.7445] / MuJoCo [12.7846, 16.7846] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1549,7 +1586,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_31 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_31 | 10 | — | 52.0974 (+421.0%) ✔ | 56.3116 (+463.1%) ✔ |
 | lum_span_31 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_31 | Gazebo 4.985 / MuJoCo 4.98 | — | 4.985 (+0.0%) ✔ | 4.98 (+0.0%) ✔ |
 | contact_31 | true | — | true ✔ | true ✔ |
 | lag_31 | Gazebo 8.4905 / MuJoCo 8.4985 | — | 8.4905 (+0.0%) ✔ | 8.52011 (+0.3%) ✔ |
 | gap_31 | Gazebo [11.7445, 15.7445] / MuJoCo [12.6756, 16.6756] | — | 13 (Δ from band +0) ✔ | 14 (Δ from band +0) ✔ |
@@ -1557,103 +1593,81 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_32 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_32 | 10 | — | 23.6324 (+136.3%) ✔ | 56.2516 (+462.5%) ✔ |
 | lum_span_32 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_32 | Gazebo 0.0087 / MuJoCo 0 | — | 0.0087 (+0.0%) ✔ | 0 (Δ 0) ✔ |
 | mean_lum_33 | [12, 245] | — | 150.388 (Δ from band +0) ✔ | 128.57 (Δ from band +0) ✔ |
 | nonblack_frac_33 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_33 | 10 | — | 23.6316 (+136.3%) ✔ | 56.2406 (+462.4%) ✔ |
 | lum_span_33 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_33 | Gazebo 0.1527 / MuJoCo 0.1606 | — | 0.1527 (+0.0%) ✔ | 0.1606 (+0.0%) ✔ |
 | mean_lum_34 | [12, 245] | — | 150.389 (Δ from band +0) ✔ | 128.558 (Δ from band +0) ✔ |
 | nonblack_frac_34 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_34 | 10 | — | 23.6292 (+136.3%) ✔ | 56.2392 (+462.4%) ✔ |
 | lum_span_34 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_34 | Gazebo 0.3287 / MuJoCo 0.3213 | — | 0.3287 (+0.0%) ✔ | 0.3213 (+0.0%) ✔ |
 | mean_lum_35 | [12, 245] | — | 150.39 (Δ from band +0) ✔ | 128.546 (Δ from band +0) ✔ |
 | nonblack_frac_35 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_35 | 10 | — | 23.6289 (+136.3%) ✔ | 56.2364 (+462.4%) ✔ |
 | lum_span_35 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_35 | Gazebo 0.4887 / MuJoCo 0.4819 | — | 0.4887 (+0.0%) ✔ | 0.4819 (+0.0%) ✔ |
 | mean_lum_36 | [12, 245] | — | 150.391 (Δ from band +0) ✔ | 128.534 (Δ from band +0) ✔ |
 | nonblack_frac_36 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_36 | 10 | — | 23.6266 (+136.3%) ✔ | 56.2346 (+462.3%) ✔ |
 | lum_span_36 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_36 | Gazebo 0.6487 / MuJoCo 0.6426 | — | 0.6487 (+0.0%) ✔ | 0.6426 (+0.0%) ✔ |
-| lag_36 | 0.8 | — | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
 | gap_36 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_37 | [12, 245] | — | 148.86 (Δ from band +0) ✔ | 128.522 (Δ from band +0) ✔ |
 | nonblack_frac_37 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_37 | 10 | — | 31.0299 (+210.3%) ✔ | 56.2325 (+462.3%) ✔ |
 | lum_span_37 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_37 | Gazebo 0.8087 / MuJoCo 0.8032 | — | 0.8087 (+0.0%) ✔ | 0.8032 (+0.0%) ✔ |
-| lag_37 | 0.8 | — | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
 | gap_37 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_38 | [12, 245] | — | 146.359 (Δ from band +0) ✔ | 128.511 (Δ from band +0) ✔ |
 | nonblack_frac_38 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_38 | 10 | — | 39.9619 (+299.6%) ✔ | 56.2326 (+462.3%) ✔ |
 | lum_span_38 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_38 | Gazebo 0.9687 / MuJoCo 0.9639 | — | 0.9687 (+0.0%) ✔ | 0.9639 (+0.0%) ✔ |
-| lag_38 | 0.8 | — | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
 | gap_38 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_39 | [12, 245] | — | 144.532 (Δ from band +0) ✔ | 128.499 (Δ from band +0) ✔ |
 | nonblack_frac_39 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_39 | 10 | — | 45.826 (+358.3%) ✔ | 56.2307 (+462.3%) ✔ |
 | lum_span_39 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_39 | Gazebo 1.1287 / MuJoCo 1.1245 | — | 1.1287 (+0.0%) ✔ | 1.1245 (+0.0%) ✔ |
-| lag_39 | 0.8 | — | 0.8 (+0.0%) ✔ | 0.8 (+0.0%) ✔ |
 | gap_39 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_40 | [12, 245] | — | 142.695 (Δ from band +0) ✔ | 128.487 (Δ from band +0) ✔ |
 | nonblack_frac_40 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_40 | 10 | — | 50.721 (+407.2%) ✔ | 56.2304 (+462.3%) ✔ |
 | lum_span_40 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_40 | Gazebo 1.2887 / MuJoCo 1.2852 | — | 1.2887 (+0.0%) ✔ | 1.2852 (+0.0%) ✔ |
-| lag_40 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
 | gap_40 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_41 | [12, 245] | — | 140.85 (Δ from band +0) ✔ | 128.468 (Δ from band +0) ✔ |
 | nonblack_frac_41 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_41 | 10 | — | 51.9746 (+419.7%) ✔ | 56.2366 (+462.4%) ✔ |
 | lum_span_41 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_41 | Gazebo 1.4487 / MuJoCo 1.4458 | — | 1.4487 (+0.0%) ✔ | 1.4458 (+0.0%) ✔ |
 | lag_41 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
 | gap_41 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_42 | [12, 245] | — | 139.008 (Δ from band +0) ✔ | 128.434 (Δ from band +0) ✔ |
 | nonblack_frac_42 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_42 | 10 | — | 51.9866 (+419.9%) ✔ | 56.236 (+462.4%) ✔ |
 | lum_span_42 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_42 | Gazebo 1.6087 / MuJoCo 1.6065 | — | 1.6087 (+0.0%) ✔ | 1.6065 (+0.0%) ✔ |
 | lag_42 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
 | gap_42 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_43 | [12, 245] | — | 138.012 (Δ from band +0) ✔ | 128.441 (Δ from band +0) ✔ |
 | nonblack_frac_43 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_43 | 10 | — | 51.9889 (+419.9%) ✔ | 56.2446 (+462.4%) ✔ |
 | lum_span_43 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_43 | Gazebo 1.7687 / MuJoCo 1.7671 | — | 1.7687 (+0.0%) ✔ | 1.7671 (+0.0%) ✔ |
 | lag_43 | 0.8 | — | 0.8 (-0.0%) ✔ | 0.8 (-0.0%) ✔ |
 | gap_43 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | mean_lum_44 | [12, 245] | — | 138.835 (Δ from band +0) ✔ | 128.395 (Δ from band +0) ✔ |
 | nonblack_frac_44 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_44 | 10 | — | 52.0189 (+420.2%) ✔ | 56.2716 (+462.7%) ✔ |
 | lum_span_44 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_44 | Gazebo 1.9287 / MuJoCo 1.9277 | — | 1.9287 (+0.0%) ✔ | 1.9277 (+0.0%) ✔ |
 | mean_lum_45 | [12, 245] | — | 139.942 (Δ from band +0) ✔ | 128.382 (Δ from band +0) ✔ |
 | nonblack_frac_45 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_45 | 10 | — | 52.0181 (+420.2%) ✔ | 56.2846 (+462.8%) ✔ |
 | lum_span_45 | [40, 255] | — | 119 (Δ from band +0) ✔ | 152 (Δ from band +0) ✔ |
-| sample_time_45 | Gazebo 2.0887 / MuJoCo 2.0884 | — | 2.0887 (+0.0%) ✔ | 2.0884 (+0.0%) ✔ |
 | mean_lum_46 | [12, 245] | — | 139.941 (Δ from band +0) ✔ | 128.411 (Δ from band +0) ✔ |
 | nonblack_frac_46 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_46 | 10 | — | 52.0181 (+420.2%) ✔ | 56.2845 (+462.8%) ✔ |
 | lum_span_46 | [40, 255] | — | 119 (Δ from band +0) ✔ | 173 (Δ from band +0) ✔ |
-| sample_time_46 | Gazebo 2.2487 / MuJoCo 2.249 | — | 2.2487 (+0.0%) ✔ | 2.249 (+0.0%) ✔ |
 | mean_lum_47 | [12, 245] | — | 139.944 (Δ from band +0) ✔ | 128.435 (Δ from band +0) ✔ |
 | nonblack_frac_47 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_47 | 10 | — | 52.0175 (+420.2%) ✔ | 56.2857 (+462.9%) ✔ |
 | lum_span_47 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_47 | Gazebo 2.4087 / MuJoCo 2.4097 | — | 2.4087 (+0.0%) ✔ | 2.4097 (+0.0%) ✔ |
 | mean_lum_48 | [12, 245] | — | 139.946 (Δ from band +0) ✔ | 128.438 (Δ from band +0) ✔ |
 | nonblack_frac_48 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_48 | 10 | — | 52.0169 (+420.2%) ✔ | 56.2875 (+462.9%) ✔ |
 | lum_span_48 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_48 | Gazebo 2.5687 / MuJoCo 2.5703 | — | 2.5687 (+0.0%) ✔ | 2.5703 (+0.0%) ✔ |
 | contact_48 | true | — | true ✔ | true ✔ |
 | lag_48 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802336 (-0.3%) ✔ |
 | gap_48 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1661,7 +1675,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_49 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_49 | 10 | — | 52.0179 (+420.2%) ✔ | 56.2823 (+462.8%) ✔ |
 | lum_span_49 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_49 | Gazebo 2.7287 / MuJoCo 2.731 | — | 2.7287 (+0.0%) ✔ | 2.731 (+0.0%) ✔ |
 | contact_49 | true | — | true ✔ | true ✔ |
 | lag_49 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.803147 (-0.2%) ✔ |
 | gap_49 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1669,7 +1682,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_50 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_50 | 10 | — | 52.018 (+420.2%) ✔ | 56.2832 (+462.8%) ✔ |
 | lum_span_50 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_50 | Gazebo 2.8887 / MuJoCo 2.8916 | — | 2.8887 (+0.0%) ✔ | 2.8916 (+0.0%) ✔ |
 | contact_50 | true | — | true ✔ | true ✔ |
 | lag_50 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802176 (-0.3%) ✔ |
 | gap_50 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1677,7 +1689,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_51 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_51 | 10 | — | 52.018 (+420.2%) ✔ | 56.2859 (+462.9%) ✔ |
 | lum_span_51 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_51 | Gazebo 3.0487 / MuJoCo 3.0523 | — | 3.0487 (+0.0%) ✔ | 3.0523 (+0.0%) ✔ |
 | contact_51 | true | — | true ✔ | true ✔ |
 | lag_51 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.813302 (+1.0%) ✔ |
 | gap_51 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1685,7 +1696,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_52 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_52 | 10 | — | 52.018 (+420.2%) ✔ | 56.2922 (+462.9%) ✔ |
 | lum_span_52 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_52 | Gazebo 3.2087 / MuJoCo 3.2129 | — | 3.2087 (+0.0%) ✔ | 3.2129 (+0.0%) ✔ |
 | contact_52 | true | — | true ✔ | true ✔ |
 | lag_52 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.801398 (-0.4%) ✔ |
 | gap_52 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1693,7 +1703,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_53 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_53 | 10 | — | 52.0178 (+420.2%) ✔ | 56.2986 (+463.0%) ✔ |
 | lum_span_53 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_53 | Gazebo 3.3687 / MuJoCo 3.3735 | — | 3.3687 (+0.0%) ✔ | 3.3735 (+0.0%) ✔ |
 | contact_53 | true | — | true ✔ | true ✔ |
 | lag_53 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.804082 (-0.1%) ✔ |
 | gap_53 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1701,7 +1710,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_54 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_54 | 10 | — | 52.0171 (+420.2%) ✔ | 56.3039 (+463.0%) ✔ |
 | lum_span_54 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_54 | Gazebo 3.5287 / MuJoCo 3.5342 | — | 3.5287 (+0.0%) ✔ | 3.5342 (+0.0%) ✔ |
 | contact_54 | true | — | true ✔ | true ✔ |
 | lag_54 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.80241 (-0.3%) ✔ |
 | gap_54 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1709,7 +1717,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_55 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_55 | 10 | — | 52.0172 (+420.2%) ✔ | 56.3026 (+463.0%) ✔ |
 | lum_span_55 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_55 | Gazebo 3.6887 / MuJoCo 3.6948 | — | 3.6887 (+0.0%) ✔ | 3.6948 (+0.0%) ✔ |
 | contact_55 | true | — | true ✔ | true ✔ |
 | lag_55 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.804024 (-0.1%) ✔ |
 | gap_55 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1717,7 +1724,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_56 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_56 | 10 | — | 52.0183 (+420.2%) ✔ | 56.3071 (+463.1%) ✔ |
 | lum_span_56 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_56 | Gazebo 3.8487 / MuJoCo 3.8555 | — | 3.8487 (+0.0%) ✔ | 3.8555 (+0.0%) ✔ |
 | contact_56 | true | — | true ✔ | true ✔ |
 | lag_56 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802425 (-0.3%) ✔ |
 | gap_56 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1725,7 +1731,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_57 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_57 | 10 | — | 52.0183 (+420.2%) ✔ | 56.3071 (+463.1%) ✔ |
 | lum_span_57 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_57 | Gazebo 4.0087 / MuJoCo 4.0161 | — | 4.0087 (+0.0%) ✔ | 4.0161 (+0.0%) ✔ |
 | contact_57 | true | — | true ✔ | true ✔ |
 | lag_57 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802154 (-0.4%) ✔ |
 | gap_57 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1733,7 +1738,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_58 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_58 | 10 | — | 52.0175 (+420.2%) ✔ | 56.309 (+463.1%) ✔ |
 | lum_span_58 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_58 | Gazebo 4.1847 / MuJoCo 4.1768 | — | 4.1847 (+0.0%) ✔ | 4.1768 (+0.0%) ✔ |
 | contact_58 | true | — | true ✔ | true ✔ |
 | lag_58 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802398 (-0.3%) ✔ |
 | gap_58 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1741,7 +1745,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_59 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_59 | 10 | — | 52.0174 (+420.2%) ✔ | 56.3093 (+463.1%) ✔ |
 | lum_span_59 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_59 | Gazebo 4.3447 / MuJoCo 4.3374 | — | 4.3447 (+0.0%) ✔ | 4.3374 (+0.0%) ✔ |
 | contact_59 | true | — | true ✔ | true ✔ |
 | lag_59 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.804171 (-0.1%) ✔ |
 | gap_59 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1749,7 +1752,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_60 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_60 | 10 | — | 52.0175 (+420.2%) ✔ | 56.308 (+463.1%) ✔ |
 | lum_span_60 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_60 | Gazebo 4.5047 / MuJoCo 4.4981 | — | 4.5047 (+0.0%) ✔ | 4.4981 (+0.0%) ✔ |
 | contact_60 | true | — | true ✔ | true ✔ |
 | lag_60 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802271 (-0.3%) ✔ |
 | gap_60 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1757,7 +1759,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_61 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_61 | 10 | — | 52.0177 (+420.2%) ✔ | 56.309 (+463.1%) ✔ |
 | lum_span_61 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_61 | Gazebo 4.6647 / MuJoCo 4.6587 | — | 4.6647 (+0.0%) ✔ | 4.6587 (+0.0%) ✔ |
 | contact_61 | true | — | true ✔ | true ✔ |
 | lag_61 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.809749 (+0.6%) ✔ |
 | gap_61 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1765,7 +1766,6 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_62 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_62 | 10 | — | 52.018 (+420.2%) ✔ | 56.3104 (+463.1%) ✔ |
 | lum_span_62 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_62 | Gazebo 4.8247 / MuJoCo 4.8194 | — | 4.8247 (+0.0%) ✔ | 4.8194 (+0.0%) ✔ |
 | contact_62 | true | — | true ✔ | true ✔ |
 | lag_62 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.809213 (+0.5%) ✔ |
 | gap_62 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
@@ -1773,20 +1773,19 @@ Image thresholds, trace within 3% of steady lag, and color-segmented gap.
 | nonblack_frac_63 | [0.5, 1] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
 | channel_std_63 | 10 | — | 52.0183 (+420.2%) ✔ | 56.3113 (+463.1%) ✔ |
 | lum_span_63 | [40, 255] | — | 119 (Δ from band +0) ✔ | 175 (Δ from band +0) ✔ |
-| sample_time_63 | Gazebo 4.9847 / MuJoCo 4.98 | — | 4.9847 (+0.0%) ✔ | 4.98 (+0.0%) ✔ |
 | contact_63 | true | — | true ✔ | true ✔ |
 | lag_63 | Gazebo 0.804905 / MuJoCo 0.804985 | — | 0.804905 (-0.0%) ✔ | 0.802275 (-0.3%) ✔ |
 | gap_63 | [-1, 2] | — | 1 (Δ from band +0) ✔ | 1 (Δ from band +0) ✔ |
-| **Law pass** | | **PASS** | **PASS** | **PASS** |
+| **Law pass** | | **FAIL** | **PASS** | **PASS** |
 
-Isaac 6.0.1 passes the recorded nonblack checks. Pixel-gap and steady-law checks are unavailable.
+Isaac 6.0.1 supplies a historical command/pose trace. The pre-contact lag can be graded. Calibrated pixel edges, full frame statistics, and synchronized contact measurements are unavailable.
 The green bar marks the commanded front face. Contact adds the steady cube reaction.
 
 [Isaac 6.0.1 visual trace](../test/isaac_ref/D1-viz-6.0.1.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/D1-viz.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/D1-viz.json)
 
-[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/artifacts/D1-10000-08.png)
+[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/artifacts/D1-10000-08.png)
 
 [MuJoCo measurements](../test/results/D1-viz.json)
 
@@ -1796,679 +1795,807 @@ The green bar marks the commanded front face. Contact adds the steady cube react
 
 | Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) | Solver diagnostics |
 |---|---|---|---|---|
-| frames[10000,0].i | 0 | 0 (0.0%) | 0 (0.0%) |  |
-| frames[10000,0].t_s | 1 | 0.0166667 (-98.3%) | 1 (+0.0%) |  |
-| frames[10000,0].cmd_x_m | 0 | 0 (0.0%) | 0 (0.0%) |  |
-| frames[10000,0].actual_x_m | 0 | 0 (0.0%) | 0 (0.0%) |  |
-| frames[10000,0].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,0].cube_speed_mps | 7.41737e-06 | 0.000998365 (+13359.8%) | 9.05797e-19 (-100.0%) |  |
-| frames[10000,0].frame_mean_luminance | 156.123 | 150.494 (-3.6%) | 128.597 (-17.6%) |  |
-| frames[10000,0].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,0].backoff_mm | 0 | 0 (0.0%) | 0 (0.0%) |  |
-| frames[10000,1].i | 1 | 1 (+0.0%) | 1 (+0.0%) |  |
-| frames[10000,1].t_s | 1.23333 | 0.166667 (-86.5%) | 1.23333 (+0.0%) |  |
-| frames[10000,1].cmd_x_m | 0.0933333 | 0.06 (-35.7%) | 0.0933333 (+0.0%) |  |
-| frames[10000,1].actual_x_m | 0.0883554 | 0.0520045 (-41.1%) | 0.0853336 (-3.4%) |  |
-| frames[10000,1].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,1].cube_speed_mps | 7.68303e-06 | 0.000955243 (+12333.2%) | -6.81495e-19 (-100.0%) |  |
-| frames[10000,1].frame_mean_luminance | 156.126 | 149.407 (-4.3%) | 128.566 (-17.7%) |  |
-| frames[10000,1].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,1].backoff_mm | 4.97798 | 7.99553 (+60.6%) | 7.99974 (+60.7%) |  |
-| frames[10000,2].i | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
-| frames[10000,2].t_s | 1.45 | 0.316667 (-78.2%) | 1.45 (+0.0%) |  |
-| frames[10000,2].cmd_x_m | 0.18 | 0.12 (-33.3%) | 0.18 (+0.0%) |  |
-| frames[10000,2].actual_x_m | 0.175022 | 0.112 (-36.0%) | 0.172 (-1.7%) |  |
-| frames[10000,2].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,2].cube_speed_mps | 1.86993e-06 | 0.000872631 (+46566.6%) | 1.78036e-14 (-100.0%) |  |
-| frames[10000,2].frame_mean_luminance | 156.128 | 149.405 (-4.3%) | 128.55 (-17.7%) |  |
-| frames[10000,2].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,2].backoff_mm | 4.97795 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,3].i | 3 | 3 (+0.0%) | 3 (+0.0%) |  |
-| frames[10000,3].t_s | 1.68333 | 0.483333 (-71.3%) | 1.68333 (+0.0%) |  |
-| frames[10000,3].cmd_x_m | 0.273333 | 0.186667 (-31.7%) | 0.273333 (+0.0%) |  |
-| frames[10000,3].actual_x_m | 0.268355 | 0.178667 (-33.4%) | 0.265333 (-1.1%) |  |
-| frames[10000,3].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,3].cube_speed_mps | 7.67259e-06 | 0.000789192 (+10185.9%) | -3.60718e-15 (-100.0%) |  |
-| frames[10000,3].frame_mean_luminance | 156.129 | 149.409 (-4.3%) | 128.533 (-17.7%) |  |
-| frames[10000,3].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,3].backoff_mm | 4.97793 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,4].i | 4 | 4 (+0.0%) | 4 (+0.0%) |  |
-| frames[10000,4].t_s | 1.9 | 0.65 (-65.8%) | 1.9 (+0.0%) |  |
-| frames[10000,4].cmd_x_m | 0.36 | 0.253333 (-29.6%) | 0.36 (+0.0%) |  |
-| frames[10000,4].actual_x_m | 0.355022 | 0.245333 (-30.9%) | 0.352 (-0.9%) |  |
-| frames[10000,4].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,4].cube_speed_mps | 1.44941e-05 | 0.000713731 (+4824.3%) | 1.32592e-14 (-100.0%) |  |
-| frames[10000,4].frame_mean_luminance | 156.132 | 149.405 (-4.3%) | 128.517 (-17.7%) |  |
-| frames[10000,4].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,4].backoff_mm | 4.97793 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,5].i | 5 | 5 (+0.0%) | 5 (+0.0%) |  |
-| frames[10000,5].t_s | 2.13333 | 0.8 (-62.5%) | 2.13333 (+0.0%) |  |
-| frames[10000,5].cmd_x_m | 0.453333 | 0.313333 (-30.9%) | 0.453333 (+0.0%) |  |
-| frames[10000,5].actual_x_m | 0.448355 | 0.305333 (-31.9%) | 0.445333 (-0.7%) |  |
-| frames[10000,5].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,5].cube_speed_mps | 2.84303e-06 | 0.000652006 (+22833.5%) | 5.05455e-13 (-100.0%) |  |
-| frames[10000,5].frame_mean_luminance | 156.134 | 148.016 (-5.2%) | 128.499 (-17.7%) |  |
-| frames[10000,5].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,5].backoff_mm | 4.97793 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,6].i | 6 | 6 (+0.0%) | 6 (+0.0%) |  |
-| frames[10000,6].t_s | 2.35 | 0.966667 (-58.9%) | 2.35 (+0.0%) |  |
-| frames[10000,6].cmd_x_m | 0.54 | 0.38 (-29.6%) | 0.54 (+0.0%) |  |
-| frames[10000,6].actual_x_m | 0.535022 | 0.372 (-30.5%) | 0.532 (-0.6%) |  |
-| frames[10000,6].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,6].cube_speed_mps | 7.31957e-06 | 0.000589662 (+7956.0%) | 3.77715e-13 (-100.0%) |  |
-| frames[10000,6].frame_mean_luminance | 156.136 | 145.419 (-6.9%) | 128.481 (-17.7%) |  |
-| frames[10000,6].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,6].backoff_mm | 4.97816 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,7].i | 7 | 7 (+0.0%) | 7 (+0.0%) |  |
-| frames[10000,7].t_s | 2.58333 | 1.11667 (-56.8%) | 2.58333 (-0.0%) |  |
-| frames[10000,7].cmd_x_m | 0.633333 | 0.44 (-30.5%) | 0.633333 (+0.0%) |  |
-| frames[10000,7].actual_x_m | 0.628355 | 0.432 (-31.2%) | 0.625333 (-0.5%) |  |
-| frames[10000,7].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,7].cube_speed_mps | 2.74069e-06 | 0.000538667 (+19554.4%) | -6.81557e-12 (-100.0%) |  |
-| frames[10000,7].frame_mean_luminance | 156.134 | 143.709 (-8.0%) | 128.443 (-17.7%) |  |
-| frames[10000,7].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,7].backoff_mm | 4.97825 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,8].i | 8 | 8 (+0.0%) | 8 (+0.0%) |  |
-| frames[10000,8].t_s | 2.8 | 1.28333 (-54.2%) | 2.8 (+0.0%) |  |
-| frames[10000,8].cmd_x_m | 0.72 | 0.506667 (-29.6%) | 0.72 (+0.0%) |  |
-| frames[10000,8].actual_x_m | 0.715022 | 0.498667 (-30.3%) | 0.712 (-0.4%) |  |
-| frames[10000,8].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
-| frames[10000,8].cube_speed_mps | 7.69864e-06 | 0.00048716 (+6227.9%) | 8.71155e-13 (-100.0%) |  |
-| frames[10000,8].frame_mean_luminance | 156.121 | 141.799 (-9.2%) | 128.441 (-17.7%) |  |
-| frames[10000,8].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,8].backoff_mm | 4.97821 | 8 (+60.7%) | 8 (+60.7%) |  |
-| frames[10000,9].i | 9 | 9 (+0.0%) | 9 (+0.0%) |  |
-| frames[10000,9].t_s | 3.03333 | 1.45 (-52.2%) | 3.03333 (+0.0%) |  |
-| frames[10000,9].cmd_x_m | 0.813333 | 0.573333 (-29.5%) | 0.813333 (+0.0%) |  |
-| frames[10000,9].actual_x_m | 0.80651 | 0.565333 (-29.9%) | 0.805333 (-0.1%) |  |
-| frames[10000,9].cube_x_m | 1.00652 | 1 (-0.6%) | 1 (-0.6%) |  |
-| frames[10000,9].cube_speed_mps | 0.339075 | 0.000440579 (-99.9%) | 3.02418e-12 (-100.0%) |  |
-| frames[10000,9].frame_mean_luminance | 156.102 | 139.878 (-10.4%) | 128.371 (-17.8%) |  |
-| frames[10000,9].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,9].backoff_mm | 6.82306 | 8 (+17.2%) | 8 (+17.2%) |  |
-| frames[10000,10].i | 10 | 10 (+0.0%) | 10 (+0.0%) |  |
-| frames[10000,10].t_s | 3.25 | 1.6 (-50.8%) | 3.25 (+0.0%) |  |
-| frames[10000,10].cmd_x_m | 0.9 | 0.633333 (-29.6%) | 0.9 (+0.0%) |  |
-| frames[10000,10].actual_x_m | 0.894472 | 0.625333 (-30.1%) | 0.889415 (-0.6%) |  |
-| frames[10000,10].cube_x_m | 1.09451 | 1 (-8.6%) | 1.08863 (-0.5%) |  |
-| frames[10000,10].cube_speed_mps | 0.400036 | 0.000402477 (-99.9%) | 0.453243 (+13.3%) |  |
-| frames[10000,10].frame_mean_luminance | 156.101 | 138.159 (-11.5%) | 128.406 (-17.7%) |  |
-| frames[10000,10].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,10].backoff_mm | 5.52847 | 8 (+44.7%) | 10.5852 (+91.5%) |  |
-| frames[10000,11].i | 11 | 11 (+0.0%) | 11 (+0.0%) |  |
-| frames[10000,11].t_s | 3.48333 | 1.76667 (-49.3%) | 3.48333 (+0.0%) |  |
-| frames[10000,11].cmd_x_m | 0.993333 | 0.7 (-29.5%) | 0.993333 (+0.0%) |  |
-| frames[10000,11].actual_x_m | 0.987805 | 0.692 (-29.9%) | 0.985399 (-0.2%) |  |
-| frames[10000,11].cube_x_m | 1.18784 | 1 (-15.8%) | 1.19004 (+0.2%) |  |
-| frames[10000,11].cube_speed_mps | 0.400057 | 0.000363993 (-99.9%) | 0.348601 (-12.9%) |  |
-| frames[10000,11].frame_mean_luminance | 156.102 | 137.045 (-12.2%) | 128.442 (-17.7%) |  |
-| frames[10000,11].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,11].backoff_mm | 5.52868 | 8 (+44.7%) | 7.93482 (+43.5%) |  |
-| frames[10000,12].i | 12 | 12 (+0.0%) | 12 (+0.0%) |  |
-| frames[10000,12].t_s | 3.7 | 1.93333 (-47.7%) | 3.7 (+0.0%) |  |
-| frames[10000,12].cmd_x_m | 1.08 | 0.766667 (-29.0%) | 1.08 (+0.0%) |  |
-| frames[10000,12].actual_x_m | 1.07447 | 0.758667 (-29.4%) | 1.07199 (-0.2%) |  |
-| frames[10000,12].cube_x_m | 1.2745 | 1 (-21.5%) | 1.26903 (-0.4%) |  |
-| frames[10000,12].cube_speed_mps | 0.399922 | 0.000329188 (-99.9%) | 0.185467 (-53.6%) |  |
-| frames[10000,12].frame_mean_luminance | 156.102 | 137.624 (-11.8%) | 128.432 (-17.7%) |  |
-| frames[10000,12].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,12].backoff_mm | 5.52912 | 8 (+44.7%) | 8.01207 (+44.9%) |  |
-| frames[10000,13].i | 13 | 13 (+0.0%) | 13 (+0.0%) |  |
-| frames[10000,13].t_s | 3.93333 | 2.08333 (-47.0%) | 3.93333 (+0.0%) |  |
-| frames[10000,13].cmd_x_m | 1.17333 | 0.826667 (-29.5%) | 1.17333 (+0.0%) |  |
-| frames[10000,13].actual_x_m | 1.1678 | 0.81245 (-30.4%) | 1.16541 (-0.2%) |  |
-| frames[10000,13].cube_x_m | 1.36784 | 1.00715 (-26.4%) | 1.36802 (+0.0%) |  |
-| frames[10000,13].cube_speed_mps | 0.399957 | 0.269342 (-32.7%) | 0.460012 (+15.0%) |  |
-| frames[10000,13].frame_mean_luminance | 156.103 | 139.039 (-10.9%) | 128.415 (-17.7%) |  |
-| frames[10000,13].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,13].backoff_mm | 5.52897 | 14.2172 (+157.1%) | 7.92431 (+43.3%) |  |
-| frames[10000,14].i | 14 | 14 (+0.0%) | 14 (+0.0%) |  |
-| frames[10000,14].t_s | 4.15 | 2.25 (-45.8%) | 4.15 (+0.0%) |  |
-| frames[10000,14].cmd_x_m | 1.26 | 0.893333 (-29.1%) | 1.26 (+0.0%) |  |
-| frames[10000,14].actual_x_m | 1.25447 | 0.882126 (-29.7%) | 1.25201 (-0.2%) |  |
-| frames[10000,14].cube_x_m | 1.4545 | 1.07699 (-26.0%) | 1.46391 (+0.6%) |  |
-| frames[10000,14].cube_speed_mps | 0.400036 | 0.396374 (-0.9%) | 0.234147 (-41.5%) |  |
-| frames[10000,14].frame_mean_luminance | 156.101 | 139.219 (-10.8%) | 128.404 (-17.7%) |  |
-| frames[10000,14].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,14].backoff_mm | 5.52858 | 11.2073 (+102.7%) | 7.99347 (+44.6%) |  |
-| frames[10000,15].i | 15 | 15 (+0.0%) | 15 (+0.0%) |  |
-| frames[10000,15].t_s | 4.38333 | 2.41667 (-44.9%) | 4.38333 (+0.0%) |  |
-| frames[10000,15].cmd_x_m | 1.35333 | 0.96 (-29.1%) | 1.35333 (+0.0%) |  |
-| frames[10000,15].actual_x_m | 1.34781 | 0.948447 (-29.6%) | 1.34532 (-0.2%) |  |
-| frames[10000,15].cube_x_m | 1.54784 | 1.14348 (-26.1%) | 1.55876 (+0.7%) |  |
-| frames[10000,15].cube_speed_mps | 0.400065 | 0.401705 (+0.4%) | 0.249449 (-37.6%) |  |
-| frames[10000,15].frame_mean_luminance | 156.1 | 139.174 (-10.8%) | 128.38 (-17.8%) |  |
-| frames[10000,15].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,15].backoff_mm | 5.52831 | 11.5531 (+109.0%) | 8.01709 (+45.0%) |  |
-| frames[10000,16].i | 16 | 16 (+0.0%) | 16 (+0.0%) |  |
-| frames[10000,16].t_s | 4.6 | 2.56667 (-44.2%) | 4.6 (+0.0%) |  |
-| frames[10000,16].cmd_x_m | 1.44 | 1.02 (-29.2%) | 1.44 (+0.0%) |  |
-| frames[10000,16].actual_x_m | 1.43447 | 1.00845 (-29.7%) | 1.43199 (-0.2%) |  |
-| frames[10000,16].cube_x_m | 1.6345 | 1.20364 (-26.4%) | 1.62775 (-0.4%) |  |
-| frames[10000,16].cube_speed_mps | 0.399943 | 0.400954 (+0.3%) | 0.0620382 (-84.5%) |  |
-| frames[10000,16].frame_mean_luminance | 156.101 | 139.162 (-10.9%) | 128.335 (-17.8%) |  |
-| frames[10000,16].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,16].backoff_mm | 5.52935 | 11.5454 (+108.8%) | 8.01066 (+44.9%) |  |
-| frames[10000,17].i | 17 | 17 (+0.0%) | 17 (+0.0%) |  |
-| frames[10000,17].t_s | 4.83333 | 2.73333 (-43.4%) | 4.83333 (+0.0%) |  |
-| frames[10000,17].cmd_x_m | 1.53333 | 1.08667 (-29.1%) | 1.53333 (+0.0%) |  |
-| frames[10000,17].actual_x_m | 1.5278 | 1.07512 (-29.6%) | 1.52321 (-0.3%) |  |
-| frames[10000,17].cube_x_m | 1.72784 | 1.27047 (-26.5%) | 1.72016 (-0.4%) |  |
-| frames[10000,17].cube_speed_mps | 0.399936 | 0.400998 (+0.3%) | 0.365397 (-8.6%) |  |
-| frames[10000,17].frame_mean_luminance | 156.1 | 139.147 (-10.9%) | 128.297 (-17.8%) |  |
-| frames[10000,17].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,17].backoff_mm | 5.52908 | 11.5449 (+108.8%) | 10.1218 (+83.1%) |  |
-| frames[10000,18].i | 18 | 18 (+0.0%) | 18 (+0.0%) |  |
-| frames[10000,18].t_s | 5.05 | 2.88333 (-42.9%) | 5.05 (+0.0%) |  |
-| frames[10000,18].cmd_x_m | 1.62 | 1.14667 (-29.2%) | 1.62 (+0.0%) |  |
-| frames[10000,18].actual_x_m | 1.61447 | 1.13512 (-29.7%) | 1.61208 (-0.1%) |  |
-| frames[10000,18].cube_x_m | 1.8145 | 1.33062 (-26.7%) | 1.81775 (+0.2%) |  |
-| frames[10000,18].cube_speed_mps | 0.40005 | 0.400999 (+0.2%) | 0.41339 (+3.3%) |  |
-| frames[10000,18].frame_mean_luminance | 156.099 | 139.143 (-10.9%) | 128.26 (-17.8%) |  |
-| frames[10000,18].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,18].backoff_mm | 5.52868 | 11.545 (+108.8%) | 7.91515 (+43.2%) |  |
-| frames[10000,19].i | 19 | 19 (+0.0%) | 19 (+0.0%) |  |
-| frames[10000,19].t_s | 5.28333 | 3.05 (-42.3%) | 5.28333 (+0.0%) |  |
-| frames[10000,19].cmd_x_m | 1.71333 | 1.21333 (-29.2%) | 1.71333 (+0.0%) |  |
-| frames[10000,19].actual_x_m | 1.70781 | 1.20179 (-29.6%) | 1.70532 (-0.1%) |  |
-| frames[10000,19].cube_x_m | 1.90784 | 1.39745 (-26.8%) | 1.90034 (-0.4%) |  |
-| frames[10000,19].cube_speed_mps | 0.400065 | 0.400999 (+0.2%) | 0.0715802 (-82.1%) |  |
-| frames[10000,19].frame_mean_luminance | 156.099 | 139.141 (-10.9%) | 128.218 (-17.9%) |  |
-| frames[10000,19].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,19].backoff_mm | 5.5283 | 11.545 (+108.8%) | 8.01258 (+44.9%) |  |
-| frames[10000,20].i | 20 | 20 (+0.0%) | 20 (+0.0%) |  |
-| frames[10000,20].t_s | 5.5 | 3.21667 (-41.5%) | 5.5 (+0.0%) |  |
-| frames[10000,20].cmd_x_m | 1.8 | 1.28 (-28.9%) | 1.8 (+0.0%) |  |
-| frames[10000,20].actual_x_m | 1.79447 | 1.26845 (-29.3%) | 1.79046 (-0.2%) |  |
-| frames[10000,20].cube_x_m | 1.9945 | 1.46429 (-26.6%) | 1.99279 (-0.1%) |  |
-| frames[10000,20].cube_speed_mps | 0.399964 | 0.400999 (+0.3%) | 0.692982 (+73.3%) |  |
-| frames[10000,20].frame_mean_luminance | 156.099 | 139.135 (-10.9%) | 128.151 (-17.9%) |  |
-| frames[10000,20].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,20].backoff_mm | 5.52886 | 11.545 (+108.8%) | 9.54287 (+72.6%) |  |
-| frames[10000,21].i | 21 | 21 (+0.0%) | 21 (+0.0%) |  |
-| frames[10000,21].t_s | 5.73333 | 3.36667 (-41.3%) | 5.73333 (+0.0%) |  |
-| frames[10000,21].cmd_x_m | 1.89333 | 1.34 (-29.2%) | 1.89333 (+0.0%) |  |
-| frames[10000,21].actual_x_m | 1.8878 | 1.32845 (-29.6%) | 1.88535 (-0.1%) |  |
-| frames[10000,21].cube_x_m | 2.08784 | 1.52444 (-27.0%) | 2.0871 (-0.0%) |  |
-| frames[10000,21].cube_speed_mps | 0.399943 | 0.400999 (+0.3%) | 0.368835 (-7.8%) |  |
-| frames[10000,21].frame_mean_luminance | 156.098 | 139.123 (-10.9%) | 128.065 (-18.0%) |  |
-| frames[10000,21].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,21].backoff_mm | 5.5293 | 11.545 (+108.8%) | 7.98154 (+44.3%) |  |
-| frames[10000,22].i | 22 | 22 (+0.0%) | 22 (+0.0%) |  |
-| frames[10000,22].t_s | 5.95 | 3.53333 (-40.6%) | 5.95 (+0.0%) |  |
-| frames[10000,22].cmd_x_m | 1.98 | 1.40667 (-29.0%) | 1.98 (+0.0%) |  |
-| frames[10000,22].actual_x_m | 1.97447 | 1.39512 (-29.3%) | 1.97008 (-0.2%) |  |
-| frames[10000,22].cube_x_m | 2.1745 | 1.59127 (-26.8%) | 2.17189 (-0.1%) |  |
-| frames[10000,22].cube_speed_mps | 0.400057 | 0.400999 (+0.2%) | 0.631045 (+57.7%) |  |
-| frames[10000,22].frame_mean_luminance | 156.097 | 139.112 (-10.9%) | 128.022 (-18.0%) |  |
-| frames[10000,22].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,22].backoff_mm | 5.52843 | 11.545 (+108.8%) | 9.92409 (+79.5%) |  |
-| frames[10000,23].i | 23 | 23 (+0.0%) | 23 (+0.0%) |  |
-| frames[10000,23].t_s | 6.18333 | 3.7 (-40.2%) | 6.18333 (+0.0%) |  |
-| frames[10000,23].cmd_x_m | 2 | 1.47333 (-26.3%) | 2 (+0.0%) |  |
-| frames[10000,23].actual_x_m | 2 | 1.46179 (-26.9%) | 2 (+0.0%) |  |
-| frames[10000,23].cube_x_m | 2.20583 | 1.6581 (-24.8%) | 2.2083 (+0.1%) |  |
-| frames[10000,23].cube_speed_mps | 1.4433e-05 | 0.400999 (+2778245.4%) | -0.000419859 (-3009.0%) |  |
-| frames[10000,23].frame_mean_luminance | 156.099 | 139.115 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,23].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,23].backoff_mm | 0.000357628 | 11.545 (+3228122.2%) | -0.00156076 (-536.4%) |  |
-| frames[10000,24].i | 24 | 24 (+0.0%) | 24 (+0.0%) |  |
-| frames[10000,24].t_s | 6.4 | 3.85 (-39.8%) | 6.4 (+0.0%) |  |
-| frames[10000,24].cmd_x_m | 2 | 1.53333 (-23.3%) | 2 (+0.0%) |  |
-| frames[10000,24].actual_x_m | 2 | 1.52179 (-23.9%) | 2 (+0.0%) |  |
-| frames[10000,24].cube_x_m | 2.20583 | 1.71825 (-22.1%) | 2.20828 (+0.1%) |  |
-| frames[10000,24].cube_speed_mps | 1.4453e-05 | 0.400999 (+2774411.5%) | -1.2264e-05 (-184.9%) |  |
-| frames[10000,24].frame_mean_luminance | 156.099 | 139.098 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,24].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,24].backoff_mm | 0.000357628 | 11.545 (+3228122.7%) | -1.86212e-07 (-100.1%) |  |
-| frames[10000,25].i | 25 | 25 (+0.0%) | 25 (+0.0%) |  |
-| frames[10000,25].t_s | 6.63333 | 4.01667 (-39.4%) | 6.63333 (+0.0%) |  |
-| frames[10000,25].cmd_x_m | 2 | 1.6 (-20.0%) | 2 (+0.0%) |  |
-| frames[10000,25].actual_x_m | 2 | 1.58845 (-20.6%) | 2 (+0.0%) |  |
-| frames[10000,25].cube_x_m | 2.20583 | 1.78509 (-19.1%) | 2.20828 (+0.1%) |  |
-| frames[10000,25].cube_speed_mps | 1.44437e-05 | 0.400999 (+2776188.8%) | -2.8792e-07 (-102.0%) |  |
-| frames[10000,25].frame_mean_luminance | 156.098 | 139.095 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,25].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,25].backoff_mm | 0.000357628 | 11.545 (+3228123.1%) | -6.21725e-12 (-100.0%) |  |
-| frames[10000,26].i | 26 | 26 (+0.0%) | 26 (+0.0%) |  |
-| frames[10000,26].t_s | 6.85 | 4.18333 (-38.9%) | 6.85 (+0.0%) |  |
-| frames[10000,26].cmd_x_m | 2 | 1.66667 (-16.7%) | 2 (+0.0%) |  |
-| frames[10000,26].actual_x_m | 2 | 1.65512 (-17.2%) | 2 (+0.0%) |  |
-| frames[10000,26].cube_x_m | 2.20583 | 1.85192 (-16.0%) | 2.20828 (+0.1%) |  |
-| frames[10000,26].cube_speed_mps | 1.44706e-05 | 0.400999 (+2771037.5%) | -8.84678e-09 (-100.1%) |  |
-| frames[10000,26].frame_mean_luminance | 156.098 | 139.085 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,26].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,26].backoff_mm | 0.000357628 | 11.545 (+3228123.5%) | 0 (-100.0%) |  |
-| frames[10000,27].i | 27 | 27 (+0.0%) | 27 (+0.0%) |  |
-| frames[10000,27].t_s | 7.08333 | 4.33333 (-38.8%) | 7.08333 (+0.0%) |  |
-| frames[10000,27].cmd_x_m | 2 | 1.72667 (-13.7%) | 2 (+0.0%) |  |
-| frames[10000,27].actual_x_m | 2 | 1.71512 (-14.2%) | 2 (+0.0%) |  |
-| frames[10000,27].cube_x_m | 2.20583 | 1.91207 (-13.3%) | 2.20828 (+0.1%) |  |
-| frames[10000,27].cube_speed_mps | 1.44459e-05 | 0.400999 (+2775768.5%) | -2.07954e-10 (-100.0%) |  |
-| frames[10000,27].frame_mean_luminance | 156.099 | 139.087 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,27].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,27].backoff_mm | 0.000357628 | 11.545 (+3228123.9%) | 0 (-100.0%) |  |
-| frames[10000,28].i | 28 | 28 (+0.0%) | 28 (+0.0%) |  |
-| frames[10000,28].t_s | 7.3 | 4.5 (-38.4%) | 7.3 (+0.0%) |  |
-| frames[10000,28].cmd_x_m | 2 | 1.79333 (-10.3%) | 2 (+0.0%) |  |
-| frames[10000,28].actual_x_m | 2 | 1.78179 (-10.9%) | 2 (+0.0%) |  |
-| frames[10000,28].cube_x_m | 2.20583 | 1.9789 (-10.3%) | 2.20828 (+0.1%) |  |
-| frames[10000,28].cube_speed_mps | 1.43713e-05 | 0.400999 (+2790182.2%) | -6.38984e-12 (-100.0%) |  |
-| frames[10000,28].frame_mean_luminance | 156.098 | 139.071 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,28].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,28].backoff_mm | 0.000357628 | 11.545 (+3228124.2%) | 0 (-100.0%) |  |
-| frames[10000,29].i | 29 | 29 (+0.0%) | 29 (+0.0%) |  |
-| frames[10000,29].t_s | 7.53333 | 4.66667 (-38.1%) | 7.53333 (+0.0%) |  |
-| frames[10000,29].cmd_x_m | 2 | 1.86 (-7.0%) | 2 (+0.0%) |  |
-| frames[10000,29].actual_x_m | 2 | 1.84845 (-7.6%) | 2 (+0.0%) |  |
-| frames[10000,29].cube_x_m | 2.20583 | 2.04574 (-7.3%) | 2.20828 (+0.1%) |  |
-| frames[10000,29].cube_speed_mps | 1.49201e-05 | 0.400999 (+2687550.9%) | 4.34589e-10 (-100.0%) |  |
-| frames[10000,29].frame_mean_luminance | 156.098 | 139.065 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,29].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,29].backoff_mm | 0.000357628 | 11.545 (+3228124.5%) | 0 (-100.0%) |  |
-| frames[10000,30].i | 30 | 30 (+0.0%) | 30 (+0.0%) |  |
-| frames[10000,30].t_s | 7.75 | 4.81667 (-37.8%) | 7.75 (+0.0%) |  |
-| frames[10000,30].cmd_x_m | 2 | 1.92 (-4.0%) | 2 (+0.0%) |  |
-| frames[10000,30].actual_x_m | 2 | 1.90845 (-4.6%) | 2 (+0.0%) |  |
-| frames[10000,30].cube_x_m | 2.20583 | 2.10589 (-4.5%) | 2.20828 (+0.1%) |  |
-| frames[10000,30].cube_speed_mps | 1.44664e-05 | 0.400999 (+2771831.0%) | 1.96719e-10 (-100.0%) |  |
-| frames[10000,30].frame_mean_luminance | 156.098 | 139.061 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,30].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,30].backoff_mm | 0.000357628 | 11.545 (+3228124.8%) | 0 (-100.0%) |  |
-| frames[10000,31].i | 31 | 31 (+0.0%) | 31 (+0.0%) |  |
-| frames[10000,31].t_s | 7.98333 | 4.98333 (-37.6%) | 7.98333 (+0.0%) |  |
-| frames[10000,31].cmd_x_m | 2 | 1.98667 (-0.7%) | 2 (+0.0%) |  |
-| frames[10000,31].actual_x_m | 2 | 1.97512 (-1.2%) | 2 (+0.0%) |  |
-| frames[10000,31].cube_x_m | 2.20583 | 2.17272 (-1.5%) | 2.20828 (+0.1%) |  |
-| frames[10000,31].cube_speed_mps | 1.43366e-05 | 0.400999 (+2796924.6%) | 1.66581e-10 (-100.0%) |  |
-| frames[10000,31].frame_mean_luminance | 156.097 | 139.057 (-10.9%) | 128.013 (-18.0%) |  |
-| frames[10000,31].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
-| frames[10000,31].backoff_mm | 0.000357628 | 11.545 (+3228125.1%) | 0 (-100.0%) |  |
-| frames[1e+06,0].i | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,0].step | 60 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,0].t_s | 1 | 0.0166667 (-98.3%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,0].cmd_x_m | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,0].actual_x_m | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,0].back_off_mm | 0 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,0].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,0].cube_speed_mps | 7.41737e-06 | 0.000998365 (+13359.8%) | N/A | MuJoCo: unstable (raw 9.05797e-19) |
-| frames[1e+06,0].frame_mean_pixel | 156.085 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,0].frame_mean_luminance | 156.123 | 150.494 (-3.6%) | N/A | MuJoCo: unstable (raw 128.597) |
-| frames[1e+06,0].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,0].backoff_mm | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,1].i | 1 | 1 (+0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,1].step | 74 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,1].t_s | 1.23333 | 0.166667 (-86.5%) | N/A | MuJoCo: unstable (raw 1.23333) |
-| frames[1e+06,1].cmd_x_m | 0.0933333 | 0.06 (-35.7%) | N/A | MuJoCo: unstable (raw 0.0933333) |
-| frames[1e+06,1].actual_x_m | 0.0933327 | 0.0592 (-36.6%) | N/A | MuJoCo: unstable (raw -164.003) |
-| frames[1e+06,1].back_off_mm | 0.000677605 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,1].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,1].cube_speed_mps | 7.68303e-06 | 0.000955243 (+12333.2%) | N/A | MuJoCo: unstable (raw -5.30417e-15) |
-| frames[1e+06,1].frame_mean_pixel | 156.088 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,1].frame_mean_luminance | 156.127 | 150.358 (-3.7%) | N/A | MuJoCo: unstable (raw 128.824) |
-| frames[1e+06,1].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,1].backoff_mm | 0.000677605 | 0.8 (+117962.8%) | N/A | MuJoCo: unstable (raw 164096) |
-| frames[1e+06,2].i | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,2].step | 87 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,2].t_s | 1.45 | 0.316667 (-78.2%) | N/A | MuJoCo: unstable (raw 1.45) |
-| frames[1e+06,2].cmd_x_m | 0.18 | 0.12 (-33.3%) | N/A | MuJoCo: unstable (raw 0.18) |
-| frames[1e+06,2].actual_x_m | 0.179999 | 0.1192 (-33.8%) | N/A | MuJoCo: unstable (raw -8.11959) |
-| frames[1e+06,2].back_off_mm | 0.000648499 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,2].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,2].cube_speed_mps | 1.86993e-06 | 0.000872631 (+46566.6%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,2].frame_mean_pixel | 156.09 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,2].frame_mean_luminance | 156.129 | 150.357 (-3.7%) | N/A | MuJoCo: unstable (raw 128.825) |
-| frames[1e+06,2].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,2].backoff_mm | 0.000648499 | 0.8 (+123261.9%) | N/A | MuJoCo: unstable (raw 8299.59) |
-| frames[1e+06,3].i | 3 | 3 (+0.0%) | N/A | MuJoCo: unstable (raw 3) |
-| frames[1e+06,3].step | 101 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,3].t_s | 1.68333 | 0.483333 (-71.3%) | N/A | MuJoCo: unstable (raw 1.68333) |
-| frames[1e+06,3].cmd_x_m | 0.273333 | 0.186667 (-31.7%) | N/A | MuJoCo: unstable (raw 0.273333) |
-| frames[1e+06,3].actual_x_m | 0.273333 | 0.185867 (-32.0%) | N/A | MuJoCo: unstable (raw -12.6968) |
-| frames[1e+06,3].back_off_mm | 0.000677903 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,3].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,3].cube_speed_mps | 7.67259e-06 | 0.000789192 (+10185.9%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,3].frame_mean_pixel | 156.09 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,3].frame_mean_luminance | 156.128 | 150.357 (-3.7%) | N/A | MuJoCo: unstable (raw 128.825) |
-| frames[1e+06,3].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,3].backoff_mm | 0.000677903 | 0.8 (+117910.9%) | N/A | MuJoCo: unstable (raw 12970.1) |
-| frames[1e+06,4].i | 4 | 4 (+0.0%) | N/A | MuJoCo: unstable (raw 4) |
-| frames[1e+06,4].step | 114 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,4].t_s | 1.9 | 0.65 (-65.8%) | N/A | MuJoCo: unstable (raw 1.9) |
-| frames[1e+06,4].cmd_x_m | 0.36 | 0.253333 (-29.6%) | N/A | MuJoCo: unstable (raw 0.36) |
-| frames[1e+06,4].actual_x_m | 0.359999 | 0.252533 (-29.9%) | N/A | MuJoCo: unstable (raw 2.85868) |
-| frames[1e+06,4].back_off_mm | 0.000671148 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,4].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,4].cube_speed_mps | 1.44941e-05 | 0.000713731 (+4824.3%) | N/A | MuJoCo: unstable (raw -3.58886e-15) |
-| frames[1e+06,4].frame_mean_pixel | 156.092 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,4].frame_mean_luminance | 156.131 | 150.358 (-3.7%) | N/A | MuJoCo: unstable (raw 128.217) |
-| frames[1e+06,4].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,4].backoff_mm | 0.000671148 | 0.8 (+119098.7%) | N/A | MuJoCo: unstable (raw -2498.68) |
-| frames[1e+06,5].i | 5 | 5 (+0.0%) | N/A | MuJoCo: unstable (raw 5) |
-| frames[1e+06,5].step | 128 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,5].t_s | 2.13333 | 0.8 (-62.5%) | N/A | MuJoCo: unstable (raw 2.13333) |
-| frames[1e+06,5].cmd_x_m | 0.453333 | 0.313333 (-30.9%) | N/A | MuJoCo: unstable (raw 0.453333) |
-| frames[1e+06,5].actual_x_m | 0.453333 | 0.312533 (-31.1%) | N/A | MuJoCo: unstable (raw 3.61381) |
-| frames[1e+06,5].back_off_mm | 0.000670751 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,5].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,5].cube_speed_mps | 2.84303e-06 | 0.000652006 (+22833.5%) | N/A | MuJoCo: unstable (raw -3.58886e-15) |
-| frames[1e+06,5].frame_mean_pixel | 156.097 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,5].frame_mean_luminance | 156.135 | 148.965 (-4.6%) | N/A | MuJoCo: unstable (raw 128.277) |
-| frames[1e+06,5].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,5].backoff_mm | 0.000670751 | 0.8 (+119169.4%) | N/A | MuJoCo: unstable (raw -3160.47) |
-| frames[1e+06,6].i | 6 | 6 (+0.0%) | N/A | MuJoCo: unstable (raw 6) |
-| frames[1e+06,6].step | 141 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,6].t_s | 2.35 | 0.966667 (-58.9%) | N/A | MuJoCo: unstable (raw 2.35) |
-| frames[1e+06,6].cmd_x_m | 0.54 | 0.38 (-29.6%) | N/A | MuJoCo: unstable (raw 0.54) |
-| frames[1e+06,6].actual_x_m | 0.539999 | 0.3792 (-29.8%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,6].back_off_mm | 0.000693798 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,6].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,6].cube_speed_mps | 7.31957e-06 | 0.000589662 (+7956.0%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,6].frame_mean_pixel | 156.097 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,6].frame_mean_luminance | 156.136 | 146.373 (-6.3%) | N/A | MuJoCo: unstable (raw 128.593) |
-| frames[1e+06,6].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,6].backoff_mm | 0.000693798 | 0.8 (+115207.4%) | N/A | MuJoCo: unstable (raw 540) |
-| frames[1e+06,7].i | 7 | 7 (+0.0%) | N/A | MuJoCo: unstable (raw 7) |
-| frames[1e+06,7].step | 155 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,7].t_s | 2.58333 | 1.11667 (-56.8%) | N/A | MuJoCo: unstable (raw 2.58333) |
-| frames[1e+06,7].cmd_x_m | 0.633333 | 0.44 (-30.5%) | N/A | MuJoCo: unstable (raw 0.633333) |
-| frames[1e+06,7].actual_x_m | 0.633333 | 0.4392 (-30.7%) | N/A | MuJoCo: unstable (raw -30.3516) |
-| frames[1e+06,7].back_off_mm | 0.000663598 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,7].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,7].cube_speed_mps | 2.74069e-06 | 0.000538667 (+19554.4%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,7].frame_mean_pixel | 156.096 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,7].frame_mean_luminance | 156.134 | 144.658 (-7.4%) | N/A | MuJoCo: unstable (raw 128.812) |
-| frames[1e+06,7].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,7].backoff_mm | 0.000663598 | 0.8 (+120454.9%) | N/A | MuJoCo: unstable (raw 30984.9) |
-| frames[1e+06,8].i | 8 | 8 (+0.0%) | N/A | MuJoCo: unstable (raw 8) |
-| frames[1e+06,8].step | 168 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,8].t_s | 2.8 | 1.28333 (-54.2%) | N/A | MuJoCo: unstable (raw 2.8) |
-| frames[1e+06,8].cmd_x_m | 0.72 | 0.506667 (-29.6%) | N/A | MuJoCo: unstable (raw 0.72) |
-| frames[1e+06,8].actual_x_m | 0.719999 | 0.505867 (-29.7%) | N/A | MuJoCo: unstable (raw 247.638) |
-| frames[1e+06,8].back_off_mm | 0.000686646 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,8].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,8].cube_speed_mps | 7.69864e-06 | 0.00048716 (+6227.9%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
-| frames[1e+06,8].frame_mean_pixel | 156.087 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,8].frame_mean_luminance | 156.12 | 142.751 (-8.6%) | N/A | MuJoCo: unstable (raw 128.812) |
-| frames[1e+06,8].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,8].backoff_mm | 0.000686646 | 0.8 (+116408.5%) | N/A | MuJoCo: unstable (raw -246918) |
-| frames[1e+06,9].i | 9 | 9 (+0.0%) | N/A | MuJoCo: unstable (raw 9) |
-| frames[1e+06,9].step | 182 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,9].t_s | 3.03333 | 1.45 (-52.2%) | N/A | MuJoCo: unstable (raw 3.03333) |
-| frames[1e+06,9].cmd_x_m | 0.813333 | 0.573333 (-29.5%) | N/A | MuJoCo: unstable (raw 0.813333) |
-| frames[1e+06,9].actual_x_m | 0.813308 | 0.572533 (-29.6%) | N/A | MuJoCo: unstable (raw 13706.1) |
-| frames[1e+06,9].back_off_mm | 0.0250944 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,9].cube_x_m | 1.01323 | 1 (-1.3%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,9].cube_speed_mps | 0.368158 | 0.000440579 (-99.9%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
-| frames[1e+06,9].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,9].frame_mean_luminance | 156.105 | 140.831 (-9.8%) | N/A | MuJoCo: unstable (raw 128.812) |
-| frames[1e+06,9].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,9].backoff_mm | 0.0250944 | 0.8 (+3088.0%) | N/A | MuJoCo: unstable (raw -1.37053e+07) |
-| frames[1e+06,10].i | 10 | 10 (+0.0%) | N/A | MuJoCo: unstable (raw 10) |
-| frames[1e+06,10].step | 195 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,10].t_s | 3.25 | 1.6 (-50.8%) | N/A | MuJoCo: unstable (raw 3.25) |
-| frames[1e+06,10].cmd_x_m | 0.9 | 0.633333 (-29.6%) | N/A | MuJoCo: unstable (raw 0.9) |
-| frames[1e+06,10].actual_x_m | 0.900011 | 0.632533 (-29.7%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,10].back_off_mm | 0.0111818 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,10].cube_x_m | 1.10064 | 1 (-9.1%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,10].cube_speed_mps | 0.44369 | 0.000402477 (-99.9%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,10].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,10].frame_mean_luminance | 156.103 | 139.108 (-10.9%) | N/A | MuJoCo: unstable (raw 128.586) |
-| frames[1e+06,10].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,10].backoff_mm | 0.0111818 | 0.8 (+7054.5%) | N/A | MuJoCo: unstable (raw 900) |
-| frames[1e+06,11].i | 11 | 11 (+0.0%) | N/A | MuJoCo: unstable (raw 11) |
-| frames[1e+06,11].step | 209 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,11].t_s | 3.48333 | 1.76667 (-49.3%) | N/A | MuJoCo: unstable (raw 3.48333) |
-| frames[1e+06,11].cmd_x_m | 0.993333 | 0.7 (-29.5%) | N/A | MuJoCo: unstable (raw 0.993333) |
-| frames[1e+06,11].actual_x_m | 0.993347 | 0.6992 (-29.6%) | N/A | MuJoCo: unstable (raw -48.0064) |
-| frames[1e+06,11].back_off_mm | 0.0140731 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,11].cube_x_m | 1.1942 | 1 (-16.3%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,11].cube_speed_mps | 0.459551 | 0.000363993 (-99.9%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,11].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,11].frame_mean_luminance | 156.103 | 137.998 (-11.6%) | N/A | MuJoCo: unstable (raw 128.812) |
-| frames[1e+06,11].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,11].backoff_mm | 0.0140731 | 0.8 (+5584.6%) | N/A | MuJoCo: unstable (raw 48999.7) |
-| frames[1e+06,12].i | 12 | 12 (+0.0%) | N/A | MuJoCo: unstable (raw 12) |
-| frames[1e+06,12].step | 222 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,12].t_s | 3.7 | 1.93333 (-47.7%) | N/A | MuJoCo: unstable (raw 3.7) |
-| frames[1e+06,12].cmd_x_m | 1.08 | 0.766667 (-29.0%) | N/A | MuJoCo: unstable (raw 1.08) |
-| frames[1e+06,12].actual_x_m | 1.07997 | 0.765867 (-29.1%) | N/A | MuJoCo: unstable (raw 375.135) |
-| frames[1e+06,12].back_off_mm | 0.0309515 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,12].cube_x_m | 1.27989 | 1 (-21.9%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,12].cube_speed_mps | 0.344119 | 0.000329188 (-99.9%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
-| frames[1e+06,12].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,12].frame_mean_luminance | 156.102 | 138.598 (-11.2%) | N/A | MuJoCo: unstable (raw 128.812) |
-| frames[1e+06,12].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,12].backoff_mm | 0.0309515 | 0.8 (+2484.7%) | N/A | MuJoCo: unstable (raw -374055) |
-| frames[1e+06,13].i | 13 | 13 (+0.0%) | N/A | MuJoCo: unstable (raw 13) |
-| frames[1e+06,13].step | 236 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,13].t_s | 3.93333 | 2.08333 (-47.0%) | N/A | MuJoCo: unstable (raw 3.93333) |
-| frames[1e+06,13].cmd_x_m | 1.17333 | 0.826667 (-29.5%) | N/A | MuJoCo: unstable (raw 1.17333) |
-| frames[1e+06,13].actual_x_m | 1.1733 | 0.821978 (-29.9%) | N/A | MuJoCo: unstable (raw 20038.7) |
-| frames[1e+06,13].back_off_mm | 0.0300868 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,13].cube_x_m | 1.37322 | 1.01616 (-26.0%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,13].cube_speed_mps | 0.343568 | 0.463854 (+35.0%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
-| frames[1e+06,13].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,13].frame_mean_luminance | 156.101 | 139.718 (-10.5%) | N/A | MuJoCo: unstable (raw 128.812) |
-| frames[1e+06,13].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,13].backoff_mm | 0.0300868 | 4.68867 (+15483.8%) | N/A | MuJoCo: unstable (raw -2.00375e+07) |
-| frames[1e+06,14].i | 14 | 14 (+0.0%) | N/A | MuJoCo: unstable (raw 14) |
-| frames[1e+06,14].step | 249 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,14].t_s | 4.15 | 2.25 (-45.8%) | N/A | MuJoCo: unstable (raw 4.15) |
-| frames[1e+06,14].cmd_x_m | 1.26 | 0.893333 (-29.1%) | N/A | MuJoCo: unstable (raw 1.26) |
-| frames[1e+06,14].actual_x_m | 1.26001 | 0.890964 (-29.3%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,14].back_off_mm | 0.013938 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,14].cube_x_m | 1.46087 | 1.08531 (-25.7%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,14].cube_speed_mps | 0.459863 | 0.405441 (-11.8%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,14].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,14].frame_mean_luminance | 156.103 | 139.933 (-10.4%) | N/A | MuJoCo: unstable (raw 128.586) |
-| frames[1e+06,14].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,14].backoff_mm | 0.013938 | 2.3693 (+16898.9%) | N/A | MuJoCo: unstable (raw 1260) |
-| frames[1e+06,15].i | 15 | 15 (+0.0%) | N/A | MuJoCo: unstable (raw 15) |
-| frames[1e+06,15].step | 263 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,15].t_s | 4.38333 | 2.41667 (-44.9%) | N/A | MuJoCo: unstable (raw 4.38333) |
-| frames[1e+06,15].cmd_x_m | 1.35333 | 0.96 (-29.1%) | N/A | MuJoCo: unstable (raw 1.35333) |
-| frames[1e+06,15].actual_x_m | 1.35334 | 0.957646 (-29.2%) | N/A | MuJoCo: unstable (raw -65.6612) |
-| frames[1e+06,15].back_off_mm | 0.011584 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,15].cube_x_m | 1.55394 | 1.15216 (-25.9%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,15].cube_speed_mps | 0.441675 | 0.401087 (-9.2%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,15].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,15].frame_mean_luminance | 156.102 | 139.924 (-10.4%) | N/A | MuJoCo: unstable (raw 128.822) |
-| frames[1e+06,15].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,15].backoff_mm | 0.011584 | 2.3541 (+20222.0%) | N/A | MuJoCo: unstable (raw 67014.6) |
-| frames[1e+06,16].i | 16 | 16 (+0.0%) | N/A | MuJoCo: unstable (raw 16) |
-| frames[1e+06,16].step | 276 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,16].t_s | 4.6 | 2.56667 (-44.2%) | N/A | MuJoCo: unstable (raw 4.6) |
-| frames[1e+06,16].cmd_x_m | 1.44 | 1.02 (-29.2%) | N/A | MuJoCo: unstable (raw 1.44) |
-| frames[1e+06,16].actual_x_m | 1.43997 | 1.01764 (-29.3%) | N/A | MuJoCo: unstable (raw 502.632) |
-| frames[1e+06,16].back_off_mm | 0.0297451 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,16].cube_x_m | 1.63989 | 1.21231 (-26.1%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,16].cube_speed_mps | 0.346749 | 0.401001 (+15.6%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
-| frames[1e+06,16].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,16].frame_mean_luminance | 156.102 | 139.915 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,16].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,16].backoff_mm | 0.0297451 | 2.35583 (+7820.1%) | N/A | MuJoCo: unstable (raw -501192) |
-| frames[1e+06,17].i | 17 | 17 (+0.0%) | N/A | MuJoCo: unstable (raw 17) |
-| frames[1e+06,17].step | 290 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,17].t_s | 4.83333 | 2.73333 (-43.4%) | N/A | MuJoCo: unstable (raw 4.83333) |
-| frames[1e+06,17].cmd_x_m | 1.53333 | 1.08667 (-29.1%) | N/A | MuJoCo: unstable (raw 1.53333) |
-| frames[1e+06,17].actual_x_m | 1.5333 | 1.08431 (-29.3%) | N/A | MuJoCo: unstable (raw 26371.3) |
-| frames[1e+06,17].back_off_mm | 0.0304302 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,17].cube_x_m | 1.73322 | 1.27914 (-26.2%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,17].cube_speed_mps | 0.345295 | 0.400999 (+16.1%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
-| frames[1e+06,17].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,17].frame_mean_luminance | 156.101 | 139.905 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,17].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,17].backoff_mm | 0.0304302 | 2.35592 (+7642.1%) | N/A | MuJoCo: unstable (raw -2.63698e+07) |
-| frames[1e+06,18].i | 18 | 18 (+0.0%) | N/A | MuJoCo: unstable (raw 18) |
-| frames[1e+06,18].step | 303 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,18].t_s | 5.05 | 2.88333 (-42.9%) | N/A | MuJoCo: unstable (raw 5.05) |
-| frames[1e+06,18].cmd_x_m | 1.62 | 1.14667 (-29.2%) | N/A | MuJoCo: unstable (raw 1.62) |
-| frames[1e+06,18].actual_x_m | 1.62001 | 1.14431 (-29.4%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,18].back_off_mm | 0.0125217 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,18].cube_x_m | 1.82062 | 1.33929 (-26.4%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,18].cube_speed_mps | 0.442867 | 0.400999 (-9.5%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,18].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,18].frame_mean_luminance | 156.103 | 139.895 (-10.4%) | N/A | MuJoCo: unstable (raw 128.597) |
-| frames[1e+06,18].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,18].backoff_mm | 0.0125217 | 2.35593 (+18714.7%) | N/A | MuJoCo: unstable (raw 1620) |
-| frames[1e+06,19].i | 19 | 19 (+0.0%) | N/A | MuJoCo: unstable (raw 19) |
-| frames[1e+06,19].step | 317 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,19].t_s | 5.28333 | 3.05 (-42.3%) | N/A | MuJoCo: unstable (raw 5.28333) |
-| frames[1e+06,19].cmd_x_m | 1.71333 | 1.21333 (-29.2%) | N/A | MuJoCo: unstable (raw 1.71333) |
-| frames[1e+06,19].actual_x_m | 1.71335 | 1.21098 (-29.3%) | N/A | MuJoCo: unstable (raw -83.3161) |
-| frames[1e+06,19].back_off_mm | 0.0138632 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,19].cube_x_m | 1.91425 | 1.40613 (-26.5%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,19].cube_speed_mps | 0.462318 | 0.400999 (-13.3%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,19].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,19].frame_mean_luminance | 156.103 | 139.892 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,19].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,19].backoff_mm | 0.0138632 | 2.35593 (+16894.1%) | N/A | MuJoCo: unstable (raw 85029.4) |
-| frames[1e+06,20].i | 20 | 20 (+0.0%) | N/A | MuJoCo: unstable (raw 20) |
-| frames[1e+06,20].step | 330 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,20].t_s | 5.5 | 3.21667 (-41.5%) | N/A | MuJoCo: unstable (raw 5.5) |
-| frames[1e+06,20].cmd_x_m | 1.8 | 1.28 (-28.9%) | N/A | MuJoCo: unstable (raw 1.8) |
-| frames[1e+06,20].actual_x_m | 1.79997 | 1.27764 (-29.0%) | N/A | MuJoCo: unstable (raw 630.129) |
-| frames[1e+06,20].back_off_mm | 0.0300884 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,20].cube_x_m | 1.99988 | 1.47296 (-26.3%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,20].cube_speed_mps | 0.354076 | 0.400999 (+13.3%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
-| frames[1e+06,20].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,20].frame_mean_luminance | 156.101 | 139.889 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,20].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,20].backoff_mm | 0.0300884 | 2.35593 (+7730.0%) | N/A | MuJoCo: unstable (raw -628329) |
-| frames[1e+06,21].i | 21 | 21 (+0.0%) | N/A | MuJoCo: unstable (raw 21) |
-| frames[1e+06,21].step | 344 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,21].t_s | 5.73333 | 3.36667 (-41.3%) | N/A | MuJoCo: unstable (raw 5.73333) |
-| frames[1e+06,21].cmd_x_m | 1.89333 | 1.34 (-29.2%) | N/A | MuJoCo: unstable (raw 1.89333) |
-| frames[1e+06,21].actual_x_m | 1.8933 | 1.33764 (-29.3%) | N/A | MuJoCo: unstable (raw 32703.9) |
-| frames[1e+06,21].back_off_mm | 0.0329192 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,21].cube_x_m | 2.09322 | 1.53311 (-26.8%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,21].cube_speed_mps | 0.354932 | 0.400999 (+13.0%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
-| frames[1e+06,21].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,21].frame_mean_luminance | 156.102 | 139.879 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,21].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,21].backoff_mm | 0.0329192 | 2.35593 (+7056.7%) | N/A | MuJoCo: unstable (raw -3.2702e+07) |
-| frames[1e+06,22].i | 22 | 22 (+0.0%) | N/A | MuJoCo: unstable (raw 22) |
-| frames[1e+06,22].step | 357 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,22].t_s | 5.95 | 3.53333 (-40.6%) | N/A | MuJoCo: unstable (raw 5.95) |
-| frames[1e+06,22].cmd_x_m | 1.98 | 1.40667 (-29.0%) | N/A | MuJoCo: unstable (raw 1.98) |
-| frames[1e+06,22].actual_x_m | 1.98001 | 1.40431 (-29.1%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,22].back_off_mm | 0.0146818 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,22].cube_x_m | 2.18079 | 1.59994 (-26.6%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,22].cube_speed_mps | 0.453609 | 0.400999 (-11.6%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,22].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,22].frame_mean_luminance | 156.102 | 139.869 (-10.4%) | N/A | MuJoCo: unstable (raw 128.597) |
-| frames[1e+06,22].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,22].backoff_mm | 0.0146818 | 2.35593 (+15946.6%) | N/A | MuJoCo: unstable (raw 1980) |
-| frames[1e+06,23].i | 23 | 23 (+0.0%) | N/A | MuJoCo: unstable (raw 23) |
-| frames[1e+06,23].step | 371 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,23].t_s | 6.18333 | 3.7 (-40.2%) | N/A | MuJoCo: unstable (raw 6.18333) |
-| frames[1e+06,23].cmd_x_m | 2 | 1.47333 (-26.3%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,23].actual_x_m | 2 | 1.47098 (-26.5%) | N/A | MuJoCo: unstable (raw -98.0823) |
-| frames[1e+06,23].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,23].cube_x_m | 2.20002 | 1.66678 (-24.2%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,23].cube_speed_mps | 1.59702e-05 | 0.400999 (+2510826.9%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,23].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,23].frame_mean_luminance | 156.102 | 139.861 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,23].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,23].backoff_mm | 0.000238419 | 2.35593 (+988049.7%) | N/A | MuJoCo: unstable (raw 100082) |
-| frames[1e+06,24].i | 24 | 24 (+0.0%) | N/A | MuJoCo: unstable (raw 24) |
-| frames[1e+06,24].step | 384 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,24].t_s | 6.4 | 3.85 (-39.8%) | N/A | MuJoCo: unstable (raw 6.4) |
-| frames[1e+06,24].cmd_x_m | 2 | 1.53333 (-23.3%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,24].actual_x_m | 2 | 1.53098 (-23.5%) | N/A | MuJoCo: unstable (raw 708.317) |
-| frames[1e+06,24].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,24].cube_x_m | 2.20002 | 1.72693 (-21.5%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,24].cube_speed_mps | 1.45698e-05 | 0.400999 (+2752154.4%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
-| frames[1e+06,24].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,24].frame_mean_luminance | 156.101 | 139.856 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,24].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,24].backoff_mm | 0.000238419 | 2.35593 (+988050.0%) | N/A | MuJoCo: unstable (raw -706317) |
-| frames[1e+06,25].i | 25 | 25 (+0.0%) | N/A | MuJoCo: unstable (raw 25) |
-| frames[1e+06,25].step | 398 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,25].t_s | 6.63333 | 4.01667 (-39.4%) | N/A | MuJoCo: unstable (raw 6.63333) |
-| frames[1e+06,25].cmd_x_m | 2 | 1.6 (-20.0%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,25].actual_x_m | 2 | 1.59764 (-20.1%) | N/A | MuJoCo: unstable (raw 35181.1) |
-| frames[1e+06,25].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,25].cube_x_m | 2.20002 | 1.79376 (-18.5%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,25].cube_speed_mps | 2.87087e-05 | 0.400999 (+1396684.6%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
-| frames[1e+06,25].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,25].frame_mean_luminance | 156.101 | 139.846 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,25].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,25].backoff_mm | 0.000238419 | 2.35593 (+988050.3%) | N/A | MuJoCo: unstable (raw -3.51791e+07) |
-| frames[1e+06,26].i | 26 | 26 (+0.0%) | N/A | MuJoCo: unstable (raw 26) |
-| frames[1e+06,26].step | 411 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,26].t_s | 6.85 | 4.18333 (-38.9%) | N/A | MuJoCo: unstable (raw 6.85) |
-| frames[1e+06,26].cmd_x_m | 2 | 1.66667 (-16.7%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,26].actual_x_m | 2 | 1.66431 (-16.8%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,26].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,26].cube_x_m | 2.20002 | 1.86059 (-15.4%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,26].cube_speed_mps | 1.44164e-05 | 0.400999 (+2781439.8%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,26].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,26].frame_mean_luminance | 156.102 | 139.84 (-10.4%) | N/A | MuJoCo: unstable (raw 128.597) |
-| frames[1e+06,26].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,26].backoff_mm | 0.000238419 | 2.35593 (+988050.6%) | N/A | MuJoCo: unstable (raw 2000) |
-| frames[1e+06,27].i | 27 | 27 (+0.0%) | N/A | MuJoCo: unstable (raw 27) |
-| frames[1e+06,27].step | 425 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,27].t_s | 7.08333 | 4.33333 (-38.8%) | N/A | MuJoCo: unstable (raw 7.08333) |
-| frames[1e+06,27].cmd_x_m | 2 | 1.72667 (-13.7%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,27].actual_x_m | 2 | 1.72431 (-13.8%) | N/A | MuJoCo: unstable (raw -98.0823) |
-| frames[1e+06,27].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,27].cube_x_m | 2.20002 | 1.92074 (-12.7%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,27].cube_speed_mps | 2.86669e-05 | 0.400999 (+1398721.1%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,27].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,27].frame_mean_luminance | 156.102 | 139.84 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,27].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,27].backoff_mm | 0.000238419 | 2.35594 (+988050.8%) | N/A | MuJoCo: unstable (raw 100082) |
-| frames[1e+06,28].i | 28 | 28 (+0.0%) | N/A | MuJoCo: unstable (raw 28) |
-| frames[1e+06,28].step | 438 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,28].t_s | 7.3 | 4.5 (-38.4%) | N/A | MuJoCo: unstable (raw 7.3) |
-| frames[1e+06,28].cmd_x_m | 2 | 1.79333 (-10.3%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,28].actual_x_m | 2 | 1.79098 (-10.5%) | N/A | MuJoCo: unstable (raw 708.317) |
-| frames[1e+06,28].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,28].cube_x_m | 2.20002 | 1.98757 (-9.7%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,28].cube_speed_mps | 2.86974e-05 | 0.400999 (+1397235.3%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
-| frames[1e+06,28].frame_mean_pixel | 156.083 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,28].frame_mean_luminance | 156.103 | 139.825 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,28].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,28].backoff_mm | 0.000238419 | 2.35594 (+988051.1%) | N/A | MuJoCo: unstable (raw -706317) |
-| frames[1e+06,29].i | 29 | 29 (+0.0%) | N/A | MuJoCo: unstable (raw 29) |
-| frames[1e+06,29].step | 452 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,29].t_s | 7.53333 | 4.66667 (-38.1%) | N/A | MuJoCo: unstable (raw 7.53333) |
-| frames[1e+06,29].cmd_x_m | 2 | 1.86 (-7.0%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,29].actual_x_m | 2 | 1.85764 (-7.1%) | N/A | MuJoCo: unstable (raw 35181.1) |
-| frames[1e+06,29].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,29].cube_x_m | 2.20002 | 2.05441 (-6.6%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,29].cube_speed_mps | 2.868e-05 | 0.400999 (+1398083.8%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
-| frames[1e+06,29].frame_mean_pixel | 156.083 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,29].frame_mean_luminance | 156.102 | 139.823 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,29].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,29].backoff_mm | 0.000238419 | 2.35594 (+988051.3%) | N/A | MuJoCo: unstable (raw -3.51791e+07) |
-| frames[1e+06,30].i | 30 | 30 (+0.0%) | N/A | MuJoCo: unstable (raw 30) |
-| frames[1e+06,30].step | 465 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,30].t_s | 7.75 | 4.81667 (-37.8%) | N/A | MuJoCo: unstable (raw 7.75) |
-| frames[1e+06,30].cmd_x_m | 2 | 1.92 (-4.0%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,30].actual_x_m | 2 | 1.91764 (-4.1%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,30].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,30].cube_x_m | 2.20002 | 2.11456 (-3.9%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,30].cube_speed_mps | 2.86669e-05 | 0.400999 (+1398721.1%) | N/A | MuJoCo: unstable (raw 0) |
-| frames[1e+06,30].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,30].frame_mean_luminance | 156.102 | 139.814 (-10.4%) | N/A | MuJoCo: unstable (raw 128.597) |
-| frames[1e+06,30].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,30].backoff_mm | 0.000238419 | 2.35594 (+988051.4%) | N/A | MuJoCo: unstable (raw 2000) |
-| frames[1e+06,31].i | 31 | 31 (+0.0%) | N/A | MuJoCo: unstable (raw 31) |
-| frames[1e+06,31].step | 479 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,31].t_s | 7.98333 | 4.98333 (-37.6%) | N/A | MuJoCo: unstable (raw 7.98333) |
-| frames[1e+06,31].cmd_x_m | 2 | 1.98667 (-0.7%) | N/A | MuJoCo: unstable (raw 2) |
-| frames[1e+06,31].actual_x_m | 2 | 1.98431 (-0.8%) | N/A | MuJoCo: unstable (raw -98.0823) |
-| frames[1e+06,31].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,31].cube_x_m | 2.20002 | 2.18139 (-0.8%) | N/A | MuJoCo: unstable (raw 1) |
-| frames[1e+06,31].cube_speed_mps | 2.8767e-05 | 0.400999 (+1393856.8%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
-| frames[1e+06,31].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
-| frames[1e+06,31].frame_mean_luminance | 156.101 | 139.814 (-10.4%) | N/A | MuJoCo: unstable (raw 128.823) |
-| frames[1e+06,31].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
-| frames[1e+06,31].backoff_mm | 0.000238419 | 2.35594 (+988051.6%) | N/A | MuJoCo: unstable (raw 100082) |
-| — | — | — | — | MuJoCo: unstable evidence at frames[1e+06,0], frames[1e+06,10], frames[1e+06,11], frames[1e+06,12], frames[1e+06,13], frames[1e+06,14], frames[1e+06,15], frames[1e+06,16], frames[1e+06,17], frames[1e+06,18], frames[1e+06,19], frames[1e+06,1], frames[1e+06,20], frames[1e+06,21], frames[1e+06,22], frames[1e+06,23], frames[1e+06,24], frames[1e+06,25], frames[1e+06,26], frames[1e+06,27], frames[1e+06,28], frames[1e+06,29], frames[1e+06,2], frames[1e+06,30], frames[1e+06,31], frames[1e+06,3], frames[1e+06,4], frames[1e+06,5], frames[1e+06,6], frames[1e+06,7], frames[1e+06,8], frames[1e+06,9] |
+| frames[10000,step 60].i | 0 | 0 (0.0%) | 0 (0.0%) |  |
+| frames[10000,step 60].t_s | 1 | 1 (+0.0%) | 1 (+0.0%) |  |
+| frames[10000,step 60].cmd_x_m | 0 | 0 (0.0%) | 0 (0.0%) |  |
+| frames[10000,step 60].actual_x_m | 0 | 0 (0.0%) | 0 (0.0%) |  |
+| frames[10000,step 60].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 60].cube_speed_mps | 7.41737e-06 | 0.000998365 (+13359.8%) | 9.05797e-19 (-100.0%) |  |
+| frames[10000,step 60].frame_mean_luminance | 156.123 | 150.427 (-3.6%) | 128.597 (-17.6%) |  |
+| frames[10000,step 60].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 60].sample_id | 60 | 60 (+0.0%) | 60 (+0.0%) |  |
+| frames[10000,step 60].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 60].backoff_mm | 0 | 0 (0.0%) | 0 (0.0%) |  |
+| frames[10000,step 74].i | 1 | 1 (+0.0%) | 1 (+0.0%) |  |
+| frames[10000,step 74].t_s | 1.23333 | 1.23333 (+0.0%) | 1.23333 (+0.0%) |  |
+| frames[10000,step 74].cmd_x_m | 0.0933333 | 0.0933333 (+0.0%) | 0.0933333 (+0.0%) |  |
+| frames[10000,step 74].actual_x_m | 0.0883554 | 0.0853334 (-3.4%) | 0.0853336 (-3.4%) |  |
+| frames[10000,step 74].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 74].cube_speed_mps | 7.68303e-06 | 0.000917603 (+11843.2%) | -6.81495e-19 (-100.0%) |  |
+| frames[10000,step 74].frame_mean_luminance | 156.126 | 149.886 (-4.0%) | 128.566 (-17.7%) |  |
+| frames[10000,step 74].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 74].sample_id | 74 | 74 (+0.0%) | 74 (+0.0%) |  |
+| frames[10000,step 74].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 74].backoff_mm | 4.97798 | 7.99995 (+60.7%) | 7.99974 (+60.7%) |  |
+| frames[10000,step 87].i | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 87].t_s | 1.45 | 1.45 (+0.0%) | 1.45 (+0.0%) |  |
+| frames[10000,step 87].cmd_x_m | 0.18 | 0.18 (+0.0%) | 0.18 (+0.0%) |  |
+| frames[10000,step 87].actual_x_m | 0.175022 | 0.172 (-1.7%) | 0.172 (-1.7%) |  |
+| frames[10000,step 87].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 87].cube_speed_mps | 1.86993e-06 | 0.000805216 (+42961.3%) | 1.78036e-14 (-100.0%) |  |
+| frames[10000,step 87].frame_mean_luminance | 156.128 | 149.889 (-4.0%) | 128.55 (-17.7%) |  |
+| frames[10000,step 87].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 87].sample_id | 87 | 87 (+0.0%) | 87 (+0.0%) |  |
+| frames[10000,step 87].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 87].backoff_mm | 4.97795 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 101].i | 3 | 3 (+0.0%) | 3 (+0.0%) |  |
+| frames[10000,step 101].t_s | 1.68333 | 1.68333 (+0.0%) | 1.68333 (+0.0%) |  |
+| frames[10000,step 101].cmd_x_m | 0.273333 | 0.273333 (+0.0%) | 0.273333 (+0.0%) |  |
+| frames[10000,step 101].actual_x_m | 0.268355 | 0.265333 (-1.1%) | 0.265333 (-1.1%) |  |
+| frames[10000,step 101].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 101].cube_speed_mps | 7.67259e-06 | 0.000699528 (+9017.2%) | -3.60718e-15 (-100.0%) |  |
+| frames[10000,step 101].frame_mean_luminance | 156.129 | 149.887 (-4.0%) | 128.533 (-17.7%) |  |
+| frames[10000,step 101].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 101].sample_id | 101 | 101 (+0.0%) | 101 (+0.0%) |  |
+| frames[10000,step 101].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 101].backoff_mm | 4.97793 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 114].i | 4 | 4 (+0.0%) | 4 (+0.0%) |  |
+| frames[10000,step 114].t_s | 1.9 | 1.9 (+0.0%) | 1.9 (+0.0%) |  |
+| frames[10000,step 114].cmd_x_m | 0.36 | 0.36 (+0.0%) | 0.36 (+0.0%) |  |
+| frames[10000,step 114].actual_x_m | 0.355022 | 0.352 (-0.9%) | 0.352 (-0.9%) |  |
+| frames[10000,step 114].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 114].cube_speed_mps | 1.44941e-05 | 0.00061385 (+4135.2%) | 1.32592e-14 (-100.0%) |  |
+| frames[10000,step 114].frame_mean_luminance | 156.132 | 146.934 (-5.9%) | 128.517 (-17.7%) |  |
+| frames[10000,step 114].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 114].sample_id | 114 | 114 (+0.0%) | 114 (+0.0%) |  |
+| frames[10000,step 114].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 114].backoff_mm | 4.97793 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 128].i | 5 | 5 (+0.0%) | 5 (+0.0%) |  |
+| frames[10000,step 128].t_s | 2.13333 | 2.13333 (+0.0%) | 2.13333 (+0.0%) |  |
+| frames[10000,step 128].cmd_x_m | 0.453333 | 0.453333 (+0.0%) | 0.453333 (+0.0%) |  |
+| frames[10000,step 128].actual_x_m | 0.448355 | 0.445333 (-0.7%) | 0.445333 (-0.7%) |  |
+| frames[10000,step 128].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 128].cube_speed_mps | 2.84303e-06 | 0.00053328 (+18657.5%) | 5.05455e-13 (-100.0%) |  |
+| frames[10000,step 128].frame_mean_luminance | 156.134 | 143.999 (-7.8%) | 128.499 (-17.7%) |  |
+| frames[10000,step 128].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 128].sample_id | 128 | 128 (+0.0%) | 128 (+0.0%) |  |
+| frames[10000,step 128].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 128].backoff_mm | 4.97793 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 141].i | 6 | 6 (+0.0%) | 6 (+0.0%) |  |
+| frames[10000,step 141].t_s | 2.35 | 2.35 (+0.0%) | 2.35 (+0.0%) |  |
+| frames[10000,step 141].cmd_x_m | 0.54 | 0.54 (+0.0%) | 0.54 (+0.0%) |  |
+| frames[10000,step 141].actual_x_m | 0.535022 | 0.532 (-0.6%) | 0.532 (-0.6%) |  |
+| frames[10000,step 141].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 141].cube_speed_mps | 7.31957e-06 | 0.000467964 (+6293.3%) | 3.77715e-13 (-100.0%) |  |
+| frames[10000,step 141].frame_mean_luminance | 156.136 | 141.506 (-9.4%) | 128.481 (-17.7%) |  |
+| frames[10000,step 141].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 141].sample_id | 141 | 141 (+0.0%) | 141 (+0.0%) |  |
+| frames[10000,step 141].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 141].backoff_mm | 4.97816 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 155].i | 7 | 7 (+0.0%) | 7 (+0.0%) |  |
+| frames[10000,step 155].t_s | 2.58333 | 2.58333 (+0.0%) | 2.58333 (-0.0%) |  |
+| frames[10000,step 155].cmd_x_m | 0.633333 | 0.633333 (+0.0%) | 0.633333 (+0.0%) |  |
+| frames[10000,step 155].actual_x_m | 0.628355 | 0.625333 (-0.5%) | 0.625333 (-0.5%) |  |
+| frames[10000,step 155].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 155].cube_speed_mps | 2.74069e-06 | 0.000406542 (+14733.6%) | -6.81557e-12 (-100.0%) |  |
+| frames[10000,step 155].frame_mean_luminance | 156.134 | 138.837 (-11.1%) | 128.443 (-17.7%) |  |
+| frames[10000,step 155].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 155].sample_id | 155 | 155 (+0.0%) | 155 (+0.0%) |  |
+| frames[10000,step 155].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 155].backoff_mm | 4.97825 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 168].i | 8 | 8 (+0.0%) | 8 (+0.0%) |  |
+| frames[10000,step 168].t_s | 2.8 | 2.8 (+0.0%) | 2.8 (+0.0%) |  |
+| frames[10000,step 168].cmd_x_m | 0.72 | 0.72 (+0.0%) | 0.72 (+0.0%) |  |
+| frames[10000,step 168].actual_x_m | 0.715022 | 0.712 (-0.4%) | 0.712 (-0.4%) |  |
+| frames[10000,step 168].cube_x_m | 1 | 1 (-0.0%) | 1 (-0.0%) |  |
+| frames[10000,step 168].cube_speed_mps | 7.69864e-06 | 0.000356749 (+4533.9%) | 8.71155e-13 (-100.0%) |  |
+| frames[10000,step 168].frame_mean_luminance | 156.121 | 137.647 (-11.8%) | 128.441 (-17.7%) |  |
+| frames[10000,step 168].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 168].sample_id | 168 | 168 (+0.0%) | 168 (+0.0%) |  |
+| frames[10000,step 168].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 168].backoff_mm | 4.97821 | 8 (+60.7%) | 8 (+60.7%) |  |
+| frames[10000,step 182].i | 9 | 9 (+0.0%) | 9 (+0.0%) |  |
+| frames[10000,step 182].t_s | 3.03333 | 3.03333 (+0.0%) | 3.03333 (+0.0%) |  |
+| frames[10000,step 182].cmd_x_m | 0.813333 | 0.813333 (+0.0%) | 0.813333 (+0.0%) |  |
+| frames[10000,step 182].actual_x_m | 0.80651 | 0.805333 (-0.1%) | 0.805333 (-0.1%) |  |
+| frames[10000,step 182].cube_x_m | 1.00652 | 1 (-0.6%) | 1 (-0.6%) |  |
+| frames[10000,step 182].cube_speed_mps | 0.339075 | 0.000309924 (-99.9%) | 3.02418e-12 (-100.0%) |  |
+| frames[10000,step 182].frame_mean_luminance | 156.102 | 139.766 (-10.5%) | 128.371 (-17.8%) |  |
+| frames[10000,step 182].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 182].sample_id | 182 | 182 (+0.0%) | 182 (+0.0%) |  |
+| frames[10000,step 182].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 182].backoff_mm | 6.82306 | 8 (+17.2%) | 8 (+17.2%) |  |
+| frames[10000,step 195].i | 10 | 10 (+0.0%) | 10 (+0.0%) |  |
+| frames[10000,step 195].t_s | 3.25 | 3.25 (+0.0%) | 3.25 (+0.0%) |  |
+| frames[10000,step 195].cmd_x_m | 0.9 | 0.9 (+0.0%) | 0.9 (+0.0%) |  |
+| frames[10000,step 195].actual_x_m | 0.894472 | 0.888688 (-0.6%) | 0.889415 (-0.6%) |  |
+| frames[10000,step 195].cube_x_m | 1.09451 | 1.08357 (-1.0%) | 1.08863 (-0.5%) |  |
+| frames[10000,step 195].cube_speed_mps | 0.400036 | 0.394254 (-1.4%) | 0.453243 (+13.3%) |  |
+| frames[10000,step 195].frame_mean_luminance | 156.101 | 139.558 (-10.6%) | 128.406 (-17.7%) |  |
+| frames[10000,step 195].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 195].sample_id | 195 | 195 (+0.0%) | 195 (+0.0%) |  |
+| frames[10000,step 195].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 195].backoff_mm | 5.52847 | 11.3123 (+104.6%) | 10.5852 (+91.5%) |  |
+| frames[10000,step 209].i | 11 | 11 (+0.0%) | 11 (+0.0%) |  |
+| frames[10000,step 209].t_s | 3.48333 | 3.48333 (+0.0%) | 3.48333 (+0.0%) |  |
+| frames[10000,step 209].cmd_x_m | 0.993333 | 0.993333 (+0.0%) | 0.993333 (+0.0%) |  |
+| frames[10000,step 209].actual_x_m | 0.987805 | 0.981793 (-0.6%) | 0.985399 (-0.2%) |  |
+| frames[10000,step 209].cube_x_m | 1.18784 | 1.17691 (-0.9%) | 1.19004 (+0.2%) |  |
+| frames[10000,step 209].cube_speed_mps | 0.400057 | 0.400913 (+0.2%) | 0.348601 (-12.9%) |  |
+| frames[10000,step 209].frame_mean_luminance | 156.102 | 139.551 (-10.6%) | 128.442 (-17.7%) |  |
+| frames[10000,step 209].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 209].sample_id | 209 | 209 (+0.0%) | 209 (+0.0%) |  |
+| frames[10000,step 209].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 209].backoff_mm | 5.52868 | 11.54 (+108.7%) | 7.93482 (+43.5%) |  |
+| frames[10000,step 222].i | 12 | 12 (+0.0%) | 12 (+0.0%) |  |
+| frames[10000,step 222].t_s | 3.7 | 3.7 (+0.0%) | 3.7 (+0.0%) |  |
+| frames[10000,step 222].cmd_x_m | 1.08 | 1.08 (-0.0%) | 1.08 (+0.0%) |  |
+| frames[10000,step 222].actual_x_m | 1.07447 | 1.06846 (-0.6%) | 1.07199 (-0.2%) |  |
+| frames[10000,step 222].cube_x_m | 1.2745 | 1.26379 (-0.8%) | 1.26903 (-0.4%) |  |
+| frames[10000,step 222].cube_speed_mps | 0.399922 | 0.401 (+0.3%) | 0.185467 (-53.6%) |  |
+| frames[10000,step 222].frame_mean_luminance | 156.102 | 139.541 (-10.6%) | 128.432 (-17.7%) |  |
+| frames[10000,step 222].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 222].sample_id | 222 | 222 (+0.0%) | 222 (+0.0%) |  |
+| frames[10000,step 222].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 222].backoff_mm | 5.52912 | 11.5449 (+108.8%) | 8.01207 (+44.9%) |  |
+| frames[10000,step 236].i | 13 | 13 (+0.0%) | 13 (+0.0%) |  |
+| frames[10000,step 236].t_s | 3.93333 | 3.93333 (+0.0%) | 3.93333 (+0.0%) |  |
+| frames[10000,step 236].cmd_x_m | 1.17333 | 1.17333 (+0.0%) | 1.17333 (+0.0%) |  |
+| frames[10000,step 236].actual_x_m | 1.1678 | 1.16179 (-0.5%) | 1.16541 (-0.2%) |  |
+| frames[10000,step 236].cube_x_m | 1.36784 | 1.35735 (-0.8%) | 1.36802 (+0.0%) |  |
+| frames[10000,step 236].cube_speed_mps | 0.399957 | 0.400999 (+0.3%) | 0.460012 (+15.0%) |  |
+| frames[10000,step 236].frame_mean_luminance | 156.103 | 139.527 (-10.6%) | 128.415 (-17.7%) |  |
+| frames[10000,step 236].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 236].sample_id | 236 | 236 (+0.0%) | 236 (+0.0%) |  |
+| frames[10000,step 236].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 236].backoff_mm | 5.52897 | 11.545 (+108.8%) | 7.92431 (+43.3%) |  |
+| frames[10000,step 249].i | 14 | 14 (+0.0%) | 14 (+0.0%) |  |
+| frames[10000,step 249].t_s | 4.15 | 4.15 (+0.0%) | 4.15 (+0.0%) |  |
+| frames[10000,step 249].cmd_x_m | 1.26 | 1.26 (+0.0%) | 1.26 (+0.0%) |  |
+| frames[10000,step 249].actual_x_m | 1.25447 | 1.24845 (-0.5%) | 1.25201 (-0.2%) |  |
+| frames[10000,step 249].cube_x_m | 1.4545 | 1.44424 (-0.7%) | 1.46391 (+0.6%) |  |
+| frames[10000,step 249].cube_speed_mps | 0.400036 | 0.400999 (+0.2%) | 0.234147 (-41.5%) |  |
+| frames[10000,step 249].frame_mean_luminance | 156.101 | 139.52 (-10.6%) | 128.404 (-17.7%) |  |
+| frames[10000,step 249].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 249].sample_id | 249 | 249 (+0.0%) | 249 (+0.0%) |  |
+| frames[10000,step 249].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 249].backoff_mm | 5.52858 | 11.545 (+108.8%) | 7.99347 (+44.6%) |  |
+| frames[10000,step 263].i | 15 | 15 (+0.0%) | 15 (+0.0%) |  |
+| frames[10000,step 263].t_s | 4.38333 | 4.38333 (+0.0%) | 4.38333 (+0.0%) |  |
+| frames[10000,step 263].cmd_x_m | 1.35333 | 1.35333 (+0.0%) | 1.35333 (+0.0%) |  |
+| frames[10000,step 263].actual_x_m | 1.34781 | 1.34179 (-0.4%) | 1.34532 (-0.2%) |  |
+| frames[10000,step 263].cube_x_m | 1.54784 | 1.5378 (-0.6%) | 1.55876 (+0.7%) |  |
+| frames[10000,step 263].cube_speed_mps | 0.400065 | 0.400999 (+0.2%) | 0.249449 (-37.6%) |  |
+| frames[10000,step 263].frame_mean_luminance | 156.1 | 139.515 (-10.6%) | 128.38 (-17.8%) |  |
+| frames[10000,step 263].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 263].sample_id | 263 | 263 (+0.0%) | 263 (+0.0%) |  |
+| frames[10000,step 263].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 263].backoff_mm | 5.52831 | 11.545 (+108.8%) | 8.01709 (+45.0%) |  |
+| frames[10000,step 276].i | 16 | 16 (+0.0%) | 16 (+0.0%) |  |
+| frames[10000,step 276].t_s | 4.6 | 4.6 (+0.0%) | 4.6 (+0.0%) |  |
+| frames[10000,step 276].cmd_x_m | 1.44 | 1.44 (+0.0%) | 1.44 (+0.0%) |  |
+| frames[10000,step 276].actual_x_m | 1.43447 | 1.42845 (-0.4%) | 1.43199 (-0.2%) |  |
+| frames[10000,step 276].cube_x_m | 1.6345 | 1.62469 (-0.6%) | 1.62775 (-0.4%) |  |
+| frames[10000,step 276].cube_speed_mps | 0.399943 | 0.400999 (+0.3%) | 0.0620382 (-84.5%) |  |
+| frames[10000,step 276].frame_mean_luminance | 156.101 | 139.507 (-10.6%) | 128.335 (-17.8%) |  |
+| frames[10000,step 276].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 276].sample_id | 276 | 276 (+0.0%) | 276 (+0.0%) |  |
+| frames[10000,step 276].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 276].backoff_mm | 5.52935 | 11.545 (+108.8%) | 8.01066 (+44.9%) |  |
+| frames[10000,step 290].i | 17 | 17 (+0.0%) | 17 (+0.0%) |  |
+| frames[10000,step 290].t_s | 4.83333 | 4.83333 (+0.0%) | 4.83333 (+0.0%) |  |
+| frames[10000,step 290].cmd_x_m | 1.53333 | 1.53333 (-0.0%) | 1.53333 (+0.0%) |  |
+| frames[10000,step 290].actual_x_m | 1.5278 | 1.52179 (-0.4%) | 1.52321 (-0.3%) |  |
+| frames[10000,step 290].cube_x_m | 1.72784 | 1.71825 (-0.6%) | 1.72016 (-0.4%) |  |
+| frames[10000,step 290].cube_speed_mps | 0.399936 | 0.400999 (+0.3%) | 0.365397 (-8.6%) |  |
+| frames[10000,step 290].frame_mean_luminance | 156.1 | 139.484 (-10.6%) | 128.297 (-17.8%) |  |
+| frames[10000,step 290].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 290].sample_id | 290 | 290 (+0.0%) | 290 (+0.0%) |  |
+| frames[10000,step 290].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 290].backoff_mm | 5.52908 | 11.545 (+108.8%) | 10.1218 (+83.1%) |  |
+| frames[10000,step 303].i | 18 | 18 (+0.0%) | 18 (+0.0%) |  |
+| frames[10000,step 303].t_s | 5.05 | 5.05 (+0.0%) | 5.05 (+0.0%) |  |
+| frames[10000,step 303].cmd_x_m | 1.62 | 1.62 (+0.0%) | 1.62 (+0.0%) |  |
+| frames[10000,step 303].actual_x_m | 1.61447 | 1.60845 (-0.4%) | 1.61208 (-0.1%) |  |
+| frames[10000,step 303].cube_x_m | 1.8145 | 1.80514 (-0.5%) | 1.81775 (+0.2%) |  |
+| frames[10000,step 303].cube_speed_mps | 0.40005 | 0.400999 (+0.2%) | 0.41339 (+3.3%) |  |
+| frames[10000,step 303].frame_mean_luminance | 156.099 | 139.477 (-10.6%) | 128.26 (-17.8%) |  |
+| frames[10000,step 303].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 303].sample_id | 303 | 303 (+0.0%) | 303 (+0.0%) |  |
+| frames[10000,step 303].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 303].backoff_mm | 5.52868 | 11.545 (+108.8%) | 7.91515 (+43.2%) |  |
+| frames[10000,step 317].i | 19 | 19 (+0.0%) | 19 (+0.0%) |  |
+| frames[10000,step 317].t_s | 5.28333 | 5.28333 (+0.0%) | 5.28333 (+0.0%) |  |
+| frames[10000,step 317].cmd_x_m | 1.71333 | 1.71333 (+0.0%) | 1.71333 (+0.0%) |  |
+| frames[10000,step 317].actual_x_m | 1.70781 | 1.70179 (-0.4%) | 1.70532 (-0.1%) |  |
+| frames[10000,step 317].cube_x_m | 1.90784 | 1.8987 (-0.5%) | 1.90034 (-0.4%) |  |
+| frames[10000,step 317].cube_speed_mps | 0.400065 | 0.400999 (+0.2%) | 0.0715802 (-82.1%) |  |
+| frames[10000,step 317].frame_mean_luminance | 156.099 | 139.474 (-10.7%) | 128.218 (-17.9%) |  |
+| frames[10000,step 317].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 317].sample_id | 317 | 317 (+0.0%) | 317 (+0.0%) |  |
+| frames[10000,step 317].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 317].backoff_mm | 5.5283 | 11.545 (+108.8%) | 8.01258 (+44.9%) |  |
+| frames[10000,step 330].i | 20 | 20 (+0.0%) | 20 (+0.0%) |  |
+| frames[10000,step 330].t_s | 5.5 | 5.5 (+0.0%) | 5.5 (+0.0%) |  |
+| frames[10000,step 330].cmd_x_m | 1.8 | 1.8 (+0.0%) | 1.8 (+0.0%) |  |
+| frames[10000,step 330].actual_x_m | 1.79447 | 1.78845 (-0.3%) | 1.79046 (-0.2%) |  |
+| frames[10000,step 330].cube_x_m | 1.9945 | 1.98559 (-0.4%) | 1.99279 (-0.1%) |  |
+| frames[10000,step 330].cube_speed_mps | 0.399964 | 0.400999 (+0.3%) | 0.692982 (+73.3%) |  |
+| frames[10000,step 330].frame_mean_luminance | 156.099 | 139.466 (-10.7%) | 128.151 (-17.9%) |  |
+| frames[10000,step 330].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 330].sample_id | 330 | 330 (+0.0%) | 330 (+0.0%) |  |
+| frames[10000,step 330].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 330].backoff_mm | 5.52886 | 11.545 (+108.8%) | 9.54287 (+72.6%) |  |
+| frames[10000,step 344].i | 21 | 21 (+0.0%) | 21 (+0.0%) |  |
+| frames[10000,step 344].t_s | 5.73333 | 5.73333 (+0.0%) | 5.73333 (+0.0%) |  |
+| frames[10000,step 344].cmd_x_m | 1.89333 | 1.89333 (+0.0%) | 1.89333 (+0.0%) |  |
+| frames[10000,step 344].actual_x_m | 1.8878 | 1.88179 (-0.3%) | 1.88535 (-0.1%) |  |
+| frames[10000,step 344].cube_x_m | 2.08784 | 2.07915 (-0.4%) | 2.0871 (-0.0%) |  |
+| frames[10000,step 344].cube_speed_mps | 0.399943 | 0.400999 (+0.3%) | 0.368835 (-7.8%) |  |
+| frames[10000,step 344].frame_mean_luminance | 156.098 | 139.453 (-10.7%) | 128.065 (-18.0%) |  |
+| frames[10000,step 344].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 344].sample_id | 344 | 344 (+0.0%) | 344 (+0.0%) |  |
+| frames[10000,step 344].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 344].backoff_mm | 5.5293 | 11.545 (+108.8%) | 7.98154 (+44.3%) |  |
+| frames[10000,step 357].i | 22 | 22 (+0.0%) | 22 (+0.0%) |  |
+| frames[10000,step 357].t_s | 5.95 | 5.95 (+0.0%) | 5.95 (+0.0%) |  |
+| frames[10000,step 357].cmd_x_m | 1.98 | 1.98 (+0.0%) | 1.98 (+0.0%) |  |
+| frames[10000,step 357].actual_x_m | 1.97447 | 1.96845 (-0.3%) | 1.97008 (-0.2%) |  |
+| frames[10000,step 357].cube_x_m | 2.1745 | 2.16604 (-0.4%) | 2.17189 (-0.1%) |  |
+| frames[10000,step 357].cube_speed_mps | 0.400057 | 0.400999 (+0.2%) | 0.631045 (+57.7%) |  |
+| frames[10000,step 357].frame_mean_luminance | 156.097 | 139.445 (-10.7%) | 128.022 (-18.0%) |  |
+| frames[10000,step 357].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 357].sample_id | 357 | 357 (+0.0%) | 357 (+0.0%) |  |
+| frames[10000,step 357].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 357].backoff_mm | 5.52843 | 11.545 (+108.8%) | 9.92409 (+79.5%) |  |
+| frames[10000,step 371].i | 23 | 23 (+0.0%) | 23 (+0.0%) |  |
+| frames[10000,step 371].t_s | 6.18333 | 6.18333 (+0.0%) | 6.18333 (+0.0%) |  |
+| frames[10000,step 371].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 371].actual_x_m | 2 | 1.9995 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 371].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.2083 (+0.1%) |  |
+| frames[10000,step 371].cube_speed_mps | 1.4433e-05 | 4.64798e-05 (+222.0%) | -0.000419859 (-3009.0%) |  |
+| frames[10000,step 371].frame_mean_luminance | 156.099 | 139.983 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 371].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 371].sample_id | 371 | 371 (+0.0%) | 371 (+0.0%) |  |
+| frames[10000,step 371].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 371].backoff_mm | 0.000357628 | 0.502436 (+140391.3%) | -0.00156076 (-536.4%) |  |
+| frames[10000,step 384].i | 24 | 24 (+0.0%) | 24 (+0.0%) |  |
+| frames[10000,step 384].t_s | 6.4 | 6.4 (+0.0%) | 6.4 (+0.0%) |  |
+| frames[10000,step 384].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 384].actual_x_m | 2 | 1.99949 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 384].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 384].cube_speed_mps | 1.4453e-05 | 4.11986e-05 (+185.1%) | -1.2264e-05 (-184.9%) |  |
+| frames[10000,step 384].frame_mean_luminance | 156.099 | 139.983 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 384].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 384].sample_id | 384 | 384 (+0.0%) | 384 (+0.0%) |  |
+| frames[10000,step 384].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 384].backoff_mm | 0.000357628 | 0.506235 (+141453.5%) | -1.86212e-07 (-100.1%) |  |
+| frames[10000,step 398].i | 25 | 25 (+0.0%) | 25 (+0.0%) |  |
+| frames[10000,step 398].t_s | 6.63333 | 6.63333 (+0.0%) | 6.63333 (+0.0%) |  |
+| frames[10000,step 398].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 398].actual_x_m | 2 | 1.99949 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 398].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 398].cube_speed_mps | 1.44437e-05 | 3.57908e-05 (+147.8%) | -2.8792e-07 (-102.0%) |  |
+| frames[10000,step 398].frame_mean_luminance | 156.098 | 139.983 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 398].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 398].sample_id | 398 | 398 (+0.0%) | 398 (+0.0%) |  |
+| frames[10000,step 398].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 398].backoff_mm | 0.000357628 | 0.509599 (+142394.1%) | -6.21725e-12 (-100.0%) |  |
+| frames[10000,step 411].i | 26 | 26 (+0.0%) | 26 (+0.0%) |  |
+| frames[10000,step 411].t_s | 6.85 | 6.85 (+0.0%) | 6.85 (+0.0%) |  |
+| frames[10000,step 411].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 411].actual_x_m | 2 | 1.99949 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 411].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 411].cube_speed_mps | 1.44706e-05 | 3.10928e-05 (+114.9%) | -8.84678e-09 (-100.1%) |  |
+| frames[10000,step 411].frame_mean_luminance | 156.098 | 139.983 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 411].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 411].sample_id | 411 | 411 (+0.0%) | 411 (+0.0%) |  |
+| frames[10000,step 411].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 411].backoff_mm | 0.000357628 | 0.51304 (+143356.3%) | 0 (-100.0%) |  |
+| frames[10000,step 425].i | 27 | 27 (+0.0%) | 27 (+0.0%) |  |
+| frames[10000,step 425].t_s | 7.08333 | 7.08333 (+0.0%) | 7.08333 (+0.0%) |  |
+| frames[10000,step 425].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 425].actual_x_m | 2 | 1.99948 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 425].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 425].cube_speed_mps | 1.44459e-05 | 2.72843e-05 (+88.9%) | -2.07954e-10 (-100.0%) |  |
+| frames[10000,step 425].frame_mean_luminance | 156.099 | 139.983 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 425].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 425].sample_id | 425 | 425 (+0.0%) | 425 (+0.0%) |  |
+| frames[10000,step 425].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 425].backoff_mm | 0.000357628 | 0.516222 (+144246.2%) | 0 (-100.0%) |  |
+| frames[10000,step 438].i | 28 | 28 (+0.0%) | 28 (+0.0%) |  |
+| frames[10000,step 438].t_s | 7.3 | 7.3 (+0.0%) | 7.3 (+0.0%) |  |
+| frames[10000,step 438].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 438].actual_x_m | 2 | 1.99948 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 438].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 438].cube_speed_mps | 1.43713e-05 | 2.41842e-05 (+68.3%) | -6.38984e-12 (-100.0%) |  |
+| frames[10000,step 438].frame_mean_luminance | 156.098 | 139.983 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 438].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 438].sample_id | 438 | 438 (+0.0%) | 438 (+0.0%) |  |
+| frames[10000,step 438].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 438].backoff_mm | 0.000357628 | 0.518441 (+144866.6%) | 0 (-100.0%) |  |
+| frames[10000,step 452].i | 29 | 29 (+0.0%) | 29 (+0.0%) |  |
+| frames[10000,step 452].t_s | 7.53333 | 7.53333 (+0.0%) | 7.53333 (+0.0%) |  |
+| frames[10000,step 452].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 452].actual_x_m | 2 | 1.99948 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 452].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 452].cube_speed_mps | 1.49201e-05 | 2.07996e-05 (+39.4%) | 4.34589e-10 (-100.0%) |  |
+| frames[10000,step 452].frame_mean_luminance | 156.098 | 139.982 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 452].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 452].sample_id | 452 | 452 (+0.0%) | 452 (+0.0%) |  |
+| frames[10000,step 452].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 452].backoff_mm | 0.000357628 | 0.520558 (+145458.5%) | 0 (-100.0%) |  |
+| frames[10000,step 465].i | 30 | 30 (+0.0%) | 30 (+0.0%) |  |
+| frames[10000,step 465].t_s | 7.75 | 7.75 (+0.0%) | 7.75 (+0.0%) |  |
+| frames[10000,step 465].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 465].actual_x_m | 2 | 1.99948 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 465].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 465].cube_speed_mps | 1.44664e-05 | 1.86225e-05 (+28.7%) | 1.96719e-10 (-100.0%) |  |
+| frames[10000,step 465].frame_mean_luminance | 156.098 | 139.982 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 465].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 465].sample_id | 465 | 465 (+0.0%) | 465 (+0.0%) |  |
+| frames[10000,step 465].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 465].backoff_mm | 0.000357628 | 0.522676 (+146050.8%) | 0 (-100.0%) |  |
+| frames[10000,step 479].i | 31 | 31 (+0.0%) | 31 (+0.0%) |  |
+| frames[10000,step 479].t_s | 7.98333 | 7.98333 (+0.0%) | 7.98333 (+0.0%) |  |
+| frames[10000,step 479].cmd_x_m | 2 | 2 (+0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 479].actual_x_m | 2 | 1.99948 (-0.0%) | 2 (+0.0%) |  |
+| frames[10000,step 479].cube_x_m | 2.20583 | 2.19946 (-0.3%) | 2.20828 (+0.1%) |  |
+| frames[10000,step 479].cube_speed_mps | 1.43366e-05 | 1.58561e-05 (+10.6%) | 1.66581e-10 (-100.0%) |  |
+| frames[10000,step 479].frame_mean_luminance | 156.097 | 139.982 (-10.3%) | 128.013 (-18.0%) |  |
+| frames[10000,step 479].k | 10000 | 10000 (+0.0%) | 10000 (+0.0%) |  |
+| frames[10000,step 479].sample_id | 479 | 479 (+0.0%) | 479 (+0.0%) |  |
+| frames[10000,step 479].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | 0.0166667 (+0.0%) |  |
+| frames[10000,step 479].backoff_mm | 0.000357628 | 0.52368 (+146331.4%) | 0 (-100.0%) |  |
+| frames[1e+06,step 60].i | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 60].step | 60 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 60].t_s | 1 | 1 (+0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 60].cmd_x_m | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 60].actual_x_m | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 60].back_off_mm | 0 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 60].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 60].cube_speed_mps | 7.41737e-06 | 0.000998365 (+13359.8%) | N/A | MuJoCo: unstable (raw 9.05797e-19) |
+| frames[1e+06,step 60].frame_mean_pixel | 156.085 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 60].frame_mean_luminance | 156.123 | 150.427 (-3.6%) | N/A | MuJoCo: unstable (raw 128.597) |
+| frames[1e+06,step 60].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 60].sample_id | 60 | 60 (+0.0%) | N/A | MuJoCo: unstable (raw 60) |
+| frames[1e+06,step 60].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 60].backoff_mm | 0 | 0 (0.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 74].i | 1 | 1 (+0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 74].step | 74 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 74].t_s | 1.23333 | 1.23333 (+0.0%) | N/A | MuJoCo: unstable (raw 1.23333) |
+| frames[1e+06,step 74].cmd_x_m | 0.0933333 | 0.0933333 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0933333) |
+| frames[1e+06,step 74].actual_x_m | 0.0933327 | 0.0925333 (-0.9%) | N/A | MuJoCo: unstable (raw -164.003) |
+| frames[1e+06,step 74].back_off_mm | 0.000677605 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 74].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 74].cube_speed_mps | 7.68303e-06 | 0.000917603 (+11843.2%) | N/A | MuJoCo: unstable (raw -5.30417e-15) |
+| frames[1e+06,step 74].frame_mean_pixel | 156.088 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 74].frame_mean_luminance | 156.127 | 150.393 (-3.7%) | N/A | MuJoCo: unstable (raw 128.824) |
+| frames[1e+06,step 74].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 74].sample_id | 74 | 74 (+0.0%) | N/A | MuJoCo: unstable (raw 74) |
+| frames[1e+06,step 74].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 74].backoff_mm | 0.000677605 | 0.8 (+117962.8%) | N/A | MuJoCo: unstable (raw 164096) |
+| frames[1e+06,step 87].i | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 87].step | 87 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 87].t_s | 1.45 | 1.45 (+0.0%) | N/A | MuJoCo: unstable (raw 1.45) |
+| frames[1e+06,step 87].cmd_x_m | 0.18 | 0.18 (+0.0%) | N/A | MuJoCo: unstable (raw 0.18) |
+| frames[1e+06,step 87].actual_x_m | 0.179999 | 0.1792 (-0.4%) | N/A | MuJoCo: unstable (raw -8.11959) |
+| frames[1e+06,step 87].back_off_mm | 0.000648499 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 87].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 87].cube_speed_mps | 1.86993e-06 | 0.000805216 (+42961.3%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 87].frame_mean_pixel | 156.09 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 87].frame_mean_luminance | 156.129 | 150.391 (-3.7%) | N/A | MuJoCo: unstable (raw 128.825) |
+| frames[1e+06,step 87].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 87].sample_id | 87 | 87 (+0.0%) | N/A | MuJoCo: unstable (raw 87) |
+| frames[1e+06,step 87].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 87].backoff_mm | 0.000648499 | 0.8 (+123261.9%) | N/A | MuJoCo: unstable (raw 8299.59) |
+| frames[1e+06,step 101].i | 3 | 3 (+0.0%) | N/A | MuJoCo: unstable (raw 3) |
+| frames[1e+06,step 101].step | 101 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 101].t_s | 1.68333 | 1.68333 (+0.0%) | N/A | MuJoCo: unstable (raw 1.68333) |
+| frames[1e+06,step 101].cmd_x_m | 0.273333 | 0.273333 (+0.0%) | N/A | MuJoCo: unstable (raw 0.273333) |
+| frames[1e+06,step 101].actual_x_m | 0.273333 | 0.272533 (-0.3%) | N/A | MuJoCo: unstable (raw -12.6968) |
+| frames[1e+06,step 101].back_off_mm | 0.000677903 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 101].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 101].cube_speed_mps | 7.67259e-06 | 0.000699528 (+9017.2%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 101].frame_mean_pixel | 156.09 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 101].frame_mean_luminance | 156.128 | 150.387 (-3.7%) | N/A | MuJoCo: unstable (raw 128.825) |
+| frames[1e+06,step 101].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 101].sample_id | 101 | 101 (+0.0%) | N/A | MuJoCo: unstable (raw 101) |
+| frames[1e+06,step 101].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 101].backoff_mm | 0.000677903 | 0.8 (+117910.9%) | N/A | MuJoCo: unstable (raw 12970.1) |
+| frames[1e+06,step 114].i | 4 | 4 (+0.0%) | N/A | MuJoCo: unstable (raw 4) |
+| frames[1e+06,step 114].step | 114 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 114].t_s | 1.9 | 1.9 (+0.0%) | N/A | MuJoCo: unstable (raw 1.9) |
+| frames[1e+06,step 114].cmd_x_m | 0.36 | 0.36 (+0.0%) | N/A | MuJoCo: unstable (raw 0.36) |
+| frames[1e+06,step 114].actual_x_m | 0.359999 | 0.3592 (-0.2%) | N/A | MuJoCo: unstable (raw 2.85868) |
+| frames[1e+06,step 114].back_off_mm | 0.000671148 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 114].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 114].cube_speed_mps | 1.44941e-05 | 0.00061385 (+4135.2%) | N/A | MuJoCo: unstable (raw -3.58886e-15) |
+| frames[1e+06,step 114].frame_mean_pixel | 156.092 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 114].frame_mean_luminance | 156.131 | 147.436 (-5.6%) | N/A | MuJoCo: unstable (raw 128.217) |
+| frames[1e+06,step 114].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 114].sample_id | 114 | 114 (+0.0%) | N/A | MuJoCo: unstable (raw 114) |
+| frames[1e+06,step 114].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 114].backoff_mm | 0.000671148 | 0.8 (+119098.7%) | N/A | MuJoCo: unstable (raw -2498.68) |
+| frames[1e+06,step 128].i | 5 | 5 (+0.0%) | N/A | MuJoCo: unstable (raw 5) |
+| frames[1e+06,step 128].step | 128 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 128].t_s | 2.13333 | 2.13333 (+0.0%) | N/A | MuJoCo: unstable (raw 2.13333) |
+| frames[1e+06,step 128].cmd_x_m | 0.453333 | 0.453333 (+0.0%) | N/A | MuJoCo: unstable (raw 0.453333) |
+| frames[1e+06,step 128].actual_x_m | 0.453333 | 0.452533 (-0.2%) | N/A | MuJoCo: unstable (raw 3.61381) |
+| frames[1e+06,step 128].back_off_mm | 0.000670751 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 128].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 128].cube_speed_mps | 2.84303e-06 | 0.00053328 (+18657.5%) | N/A | MuJoCo: unstable (raw -3.58886e-15) |
+| frames[1e+06,step 128].frame_mean_pixel | 156.097 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 128].frame_mean_luminance | 156.135 | 144.504 (-7.4%) | N/A | MuJoCo: unstable (raw 128.277) |
+| frames[1e+06,step 128].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 128].sample_id | 128 | 128 (+0.0%) | N/A | MuJoCo: unstable (raw 128) |
+| frames[1e+06,step 128].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 128].backoff_mm | 0.000670751 | 0.8 (+119169.4%) | N/A | MuJoCo: unstable (raw -3160.47) |
+| frames[1e+06,step 141].i | 6 | 6 (+0.0%) | N/A | MuJoCo: unstable (raw 6) |
+| frames[1e+06,step 141].step | 141 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 141].t_s | 2.35 | 2.35 (+0.0%) | N/A | MuJoCo: unstable (raw 2.35) |
+| frames[1e+06,step 141].cmd_x_m | 0.54 | 0.54 (+0.0%) | N/A | MuJoCo: unstable (raw 0.54) |
+| frames[1e+06,step 141].actual_x_m | 0.539999 | 0.5392 (-0.1%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 141].back_off_mm | 0.000693798 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 141].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 141].cube_speed_mps | 7.31957e-06 | 0.000467964 (+6293.3%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 141].frame_mean_pixel | 156.097 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 141].frame_mean_luminance | 156.136 | 142.012 (-9.0%) | N/A | MuJoCo: unstable (raw 128.593) |
+| frames[1e+06,step 141].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 141].sample_id | 141 | 141 (+0.0%) | N/A | MuJoCo: unstable (raw 141) |
+| frames[1e+06,step 141].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 141].backoff_mm | 0.000693798 | 0.8 (+115207.4%) | N/A | MuJoCo: unstable (raw 540) |
+| frames[1e+06,step 155].i | 7 | 7 (+0.0%) | N/A | MuJoCo: unstable (raw 7) |
+| frames[1e+06,step 155].step | 155 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 155].t_s | 2.58333 | 2.58333 (+0.0%) | N/A | MuJoCo: unstable (raw 2.58333) |
+| frames[1e+06,step 155].cmd_x_m | 0.633333 | 0.633333 (+0.0%) | N/A | MuJoCo: unstable (raw 0.633333) |
+| frames[1e+06,step 155].actual_x_m | 0.633333 | 0.632533 (-0.1%) | N/A | MuJoCo: unstable (raw -30.3516) |
+| frames[1e+06,step 155].back_off_mm | 0.000663598 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 155].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 155].cube_speed_mps | 2.74069e-06 | 0.000406542 (+14733.6%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 155].frame_mean_pixel | 156.096 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 155].frame_mean_luminance | 156.134 | 139.338 (-10.8%) | N/A | MuJoCo: unstable (raw 128.812) |
+| frames[1e+06,step 155].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 155].sample_id | 155 | 155 (+0.0%) | N/A | MuJoCo: unstable (raw 155) |
+| frames[1e+06,step 155].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 155].backoff_mm | 0.000663598 | 0.8 (+120454.9%) | N/A | MuJoCo: unstable (raw 30984.9) |
+| frames[1e+06,step 168].i | 8 | 8 (+0.0%) | N/A | MuJoCo: unstable (raw 8) |
+| frames[1e+06,step 168].step | 168 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 168].t_s | 2.8 | 2.8 (+0.0%) | N/A | MuJoCo: unstable (raw 2.8) |
+| frames[1e+06,step 168].cmd_x_m | 0.72 | 0.72 (+0.0%) | N/A | MuJoCo: unstable (raw 0.72) |
+| frames[1e+06,step 168].actual_x_m | 0.719999 | 0.7192 (-0.1%) | N/A | MuJoCo: unstable (raw 247.638) |
+| frames[1e+06,step 168].back_off_mm | 0.000686646 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 168].cube_x_m | 1 | 1 (-0.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 168].cube_speed_mps | 7.69864e-06 | 0.000356749 (+4533.9%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
+| frames[1e+06,step 168].frame_mean_pixel | 156.087 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 168].frame_mean_luminance | 156.12 | 138.148 (-11.5%) | N/A | MuJoCo: unstable (raw 128.812) |
+| frames[1e+06,step 168].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 168].sample_id | 168 | 168 (+0.0%) | N/A | MuJoCo: unstable (raw 168) |
+| frames[1e+06,step 168].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 168].backoff_mm | 0.000686646 | 0.8 (+116408.5%) | N/A | MuJoCo: unstable (raw -246918) |
+| frames[1e+06,step 182].i | 9 | 9 (+0.0%) | N/A | MuJoCo: unstable (raw 9) |
+| frames[1e+06,step 182].step | 182 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 182].t_s | 3.03333 | 3.03333 (+0.0%) | N/A | MuJoCo: unstable (raw 3.03333) |
+| frames[1e+06,step 182].cmd_x_m | 0.813333 | 0.813333 (+0.0%) | N/A | MuJoCo: unstable (raw 0.813333) |
+| frames[1e+06,step 182].actual_x_m | 0.813308 | 0.80851 (-0.6%) | N/A | MuJoCo: unstable (raw 13706.1) |
+| frames[1e+06,step 182].back_off_mm | 0.0250944 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 182].cube_x_m | 1.01323 | 1.00266 (-1.0%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 182].cube_speed_mps | 0.368158 | 0.159624 (-56.6%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
+| frames[1e+06,step 182].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 182].frame_mean_luminance | 156.105 | 139.963 (-10.3%) | N/A | MuJoCo: unstable (raw 128.812) |
+| frames[1e+06,step 182].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 182].sample_id | 182 | 182 (+0.0%) | N/A | MuJoCo: unstable (raw 182) |
+| frames[1e+06,step 182].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 182].backoff_mm | 0.0250944 | 4.82288 (+19119.0%) | N/A | MuJoCo: unstable (raw -1.37053e+07) |
+| frames[1e+06,step 195].i | 10 | 10 (+0.0%) | N/A | MuJoCo: unstable (raw 10) |
+| frames[1e+06,step 195].step | 195 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 195].t_s | 3.25 | 3.25 (+0.0%) | N/A | MuJoCo: unstable (raw 3.25) |
+| frames[1e+06,step 195].cmd_x_m | 0.9 | 0.9 (+0.0%) | N/A | MuJoCo: unstable (raw 0.9) |
+| frames[1e+06,step 195].actual_x_m | 0.900011 | 0.897674 (-0.3%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 195].back_off_mm | 0.0111818 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 195].cube_x_m | 1.10064 | 1.09204 (-0.8%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 195].cube_speed_mps | 0.44369 | 0.403577 (-9.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 195].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 195].frame_mean_luminance | 156.103 | 140.084 (-10.3%) | N/A | MuJoCo: unstable (raw 128.586) |
+| frames[1e+06,step 195].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 195].sample_id | 195 | 195 (+0.0%) | N/A | MuJoCo: unstable (raw 195) |
+| frames[1e+06,step 195].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 195].backoff_mm | 0.0111818 | 2.32633 (+20704.6%) | N/A | MuJoCo: unstable (raw 900) |
+| frames[1e+06,step 209].i | 11 | 11 (+0.0%) | N/A | MuJoCo: unstable (raw 11) |
+| frames[1e+06,step 209].step | 209 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 209].t_s | 3.48333 | 3.48333 (+0.0%) | N/A | MuJoCo: unstable (raw 3.48333) |
+| frames[1e+06,step 209].cmd_x_m | 0.993333 | 0.993333 (+0.0%) | N/A | MuJoCo: unstable (raw 0.993333) |
+| frames[1e+06,step 209].actual_x_m | 0.993347 | 0.990977 (-0.2%) | N/A | MuJoCo: unstable (raw -48.0064) |
+| frames[1e+06,step 209].back_off_mm | 0.0140731 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 209].cube_x_m | 1.1942 | 1.18558 (-0.7%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 209].cube_speed_mps | 0.459551 | 0.400995 (-12.7%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 209].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 209].frame_mean_luminance | 156.103 | 140.084 (-10.3%) | N/A | MuJoCo: unstable (raw 128.812) |
+| frames[1e+06,step 209].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 209].sample_id | 209 | 209 (+0.0%) | N/A | MuJoCo: unstable (raw 209) |
+| frames[1e+06,step 209].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 209].backoff_mm | 0.0140731 | 2.35635 (+16643.7%) | N/A | MuJoCo: unstable (raw 48999.7) |
+| frames[1e+06,step 222].i | 12 | 12 (+0.0%) | N/A | MuJoCo: unstable (raw 12) |
+| frames[1e+06,step 222].step | 222 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 222].t_s | 3.7 | 3.7 (+0.0%) | N/A | MuJoCo: unstable (raw 3.7) |
+| frames[1e+06,step 222].cmd_x_m | 1.08 | 1.08 (-0.0%) | N/A | MuJoCo: unstable (raw 1.08) |
+| frames[1e+06,step 222].actual_x_m | 1.07997 | 1.07764 (-0.2%) | N/A | MuJoCo: unstable (raw 375.135) |
+| frames[1e+06,step 222].back_off_mm | 0.0309515 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 222].cube_x_m | 1.27989 | 1.27246 (-0.6%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 222].cube_speed_mps | 0.344119 | 0.400999 (+16.5%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
+| frames[1e+06,step 222].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 222].frame_mean_luminance | 156.102 | 140.074 (-10.3%) | N/A | MuJoCo: unstable (raw 128.812) |
+| frames[1e+06,step 222].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 222].sample_id | 222 | 222 (+0.0%) | N/A | MuJoCo: unstable (raw 222) |
+| frames[1e+06,step 222].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 222].backoff_mm | 0.0309515 | 2.35592 (+7511.7%) | N/A | MuJoCo: unstable (raw -374055) |
+| frames[1e+06,step 236].i | 13 | 13 (+0.0%) | N/A | MuJoCo: unstable (raw 13) |
+| frames[1e+06,step 236].step | 236 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 236].t_s | 3.93333 | 3.93333 (+0.0%) | N/A | MuJoCo: unstable (raw 3.93333) |
+| frames[1e+06,step 236].cmd_x_m | 1.17333 | 1.17333 (+0.0%) | N/A | MuJoCo: unstable (raw 1.17333) |
+| frames[1e+06,step 236].actual_x_m | 1.1733 | 1.17098 (-0.2%) | N/A | MuJoCo: unstable (raw 20038.7) |
+| frames[1e+06,step 236].back_off_mm | 0.0300868 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 236].cube_x_m | 1.37322 | 1.36603 (-0.5%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 236].cube_speed_mps | 0.343568 | 0.400999 (+16.7%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
+| frames[1e+06,step 236].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 236].frame_mean_luminance | 156.101 | 140.062 (-10.3%) | N/A | MuJoCo: unstable (raw 128.812) |
+| frames[1e+06,step 236].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 236].sample_id | 236 | 236 (+0.0%) | N/A | MuJoCo: unstable (raw 236) |
+| frames[1e+06,step 236].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 236].backoff_mm | 0.0300868 | 2.35593 (+7730.4%) | N/A | MuJoCo: unstable (raw -2.00375e+07) |
+| frames[1e+06,step 249].i | 14 | 14 (+0.0%) | N/A | MuJoCo: unstable (raw 14) |
+| frames[1e+06,step 249].step | 249 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 249].t_s | 4.15 | 4.15 (+0.0%) | N/A | MuJoCo: unstable (raw 4.15) |
+| frames[1e+06,step 249].cmd_x_m | 1.26 | 1.26 (+0.0%) | N/A | MuJoCo: unstable (raw 1.26) |
+| frames[1e+06,step 249].actual_x_m | 1.26001 | 1.25764 (-0.2%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 249].back_off_mm | 0.013938 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 249].cube_x_m | 1.46087 | 1.45291 (-0.5%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 249].cube_speed_mps | 0.459863 | 0.400999 (-12.8%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 249].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 249].frame_mean_luminance | 156.103 | 140.054 (-10.3%) | N/A | MuJoCo: unstable (raw 128.586) |
+| frames[1e+06,step 249].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 249].sample_id | 249 | 249 (+0.0%) | N/A | MuJoCo: unstable (raw 249) |
+| frames[1e+06,step 249].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 249].backoff_mm | 0.013938 | 2.35593 (+16803.0%) | N/A | MuJoCo: unstable (raw 1260) |
+| frames[1e+06,step 263].i | 15 | 15 (+0.0%) | N/A | MuJoCo: unstable (raw 15) |
+| frames[1e+06,step 263].step | 263 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 263].t_s | 4.38333 | 4.38333 (+0.0%) | N/A | MuJoCo: unstable (raw 4.38333) |
+| frames[1e+06,step 263].cmd_x_m | 1.35333 | 1.35333 (+0.0%) | N/A | MuJoCo: unstable (raw 1.35333) |
+| frames[1e+06,step 263].actual_x_m | 1.35334 | 1.35098 (-0.2%) | N/A | MuJoCo: unstable (raw -65.6612) |
+| frames[1e+06,step 263].back_off_mm | 0.011584 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 263].cube_x_m | 1.55394 | 1.54648 (-0.5%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 263].cube_speed_mps | 0.441675 | 0.400999 (-9.2%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 263].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 263].frame_mean_luminance | 156.102 | 140.045 (-10.3%) | N/A | MuJoCo: unstable (raw 128.822) |
+| frames[1e+06,step 263].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 263].sample_id | 263 | 263 (+0.0%) | N/A | MuJoCo: unstable (raw 263) |
+| frames[1e+06,step 263].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 263].backoff_mm | 0.011584 | 2.35593 (+20237.9%) | N/A | MuJoCo: unstable (raw 67014.6) |
+| frames[1e+06,step 276].i | 16 | 16 (+0.0%) | N/A | MuJoCo: unstable (raw 16) |
+| frames[1e+06,step 276].step | 276 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 276].t_s | 4.6 | 4.6 (+0.0%) | N/A | MuJoCo: unstable (raw 4.6) |
+| frames[1e+06,step 276].cmd_x_m | 1.44 | 1.44 (+0.0%) | N/A | MuJoCo: unstable (raw 1.44) |
+| frames[1e+06,step 276].actual_x_m | 1.43997 | 1.43764 (-0.2%) | N/A | MuJoCo: unstable (raw 502.632) |
+| frames[1e+06,step 276].back_off_mm | 0.0297451 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 276].cube_x_m | 1.63989 | 1.63336 (-0.4%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 276].cube_speed_mps | 0.346749 | 0.400999 (+15.6%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
+| frames[1e+06,step 276].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 276].frame_mean_luminance | 156.102 | 140.038 (-10.3%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 276].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 276].sample_id | 276 | 276 (+0.0%) | N/A | MuJoCo: unstable (raw 276) |
+| frames[1e+06,step 276].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 276].backoff_mm | 0.0297451 | 2.35593 (+7820.4%) | N/A | MuJoCo: unstable (raw -501192) |
+| frames[1e+06,step 290].i | 17 | 17 (+0.0%) | N/A | MuJoCo: unstable (raw 17) |
+| frames[1e+06,step 290].step | 290 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 290].t_s | 4.83333 | 4.83333 (+0.0%) | N/A | MuJoCo: unstable (raw 4.83333) |
+| frames[1e+06,step 290].cmd_x_m | 1.53333 | 1.53333 (-0.0%) | N/A | MuJoCo: unstable (raw 1.53333) |
+| frames[1e+06,step 290].actual_x_m | 1.5333 | 1.53098 (-0.2%) | N/A | MuJoCo: unstable (raw 26371.3) |
+| frames[1e+06,step 290].back_off_mm | 0.0304302 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 290].cube_x_m | 1.73322 | 1.72693 (-0.4%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 290].cube_speed_mps | 0.345295 | 0.400999 (+16.1%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
+| frames[1e+06,step 290].frame_mean_pixel | 156.079 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 290].frame_mean_luminance | 156.101 | 140.02 (-10.3%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 290].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 290].sample_id | 290 | 290 (+0.0%) | N/A | MuJoCo: unstable (raw 290) |
+| frames[1e+06,step 290].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 290].backoff_mm | 0.0304302 | 2.35593 (+7642.1%) | N/A | MuJoCo: unstable (raw -2.63698e+07) |
+| frames[1e+06,step 303].i | 18 | 18 (+0.0%) | N/A | MuJoCo: unstable (raw 18) |
+| frames[1e+06,step 303].step | 303 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 303].t_s | 5.05 | 5.05 (+0.0%) | N/A | MuJoCo: unstable (raw 5.05) |
+| frames[1e+06,step 303].cmd_x_m | 1.62 | 1.62 (+0.0%) | N/A | MuJoCo: unstable (raw 1.62) |
+| frames[1e+06,step 303].actual_x_m | 1.62001 | 1.61764 (-0.1%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 303].back_off_mm | 0.0125217 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 303].cube_x_m | 1.82062 | 1.81381 (-0.4%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 303].cube_speed_mps | 0.442867 | 0.400999 (-9.5%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 303].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 303].frame_mean_luminance | 156.103 | 140.014 (-10.3%) | N/A | MuJoCo: unstable (raw 128.597) |
+| frames[1e+06,step 303].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 303].sample_id | 303 | 303 (+0.0%) | N/A | MuJoCo: unstable (raw 303) |
+| frames[1e+06,step 303].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 303].backoff_mm | 0.0125217 | 2.35593 (+18714.7%) | N/A | MuJoCo: unstable (raw 1620) |
+| frames[1e+06,step 317].i | 19 | 19 (+0.0%) | N/A | MuJoCo: unstable (raw 19) |
+| frames[1e+06,step 317].step | 317 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 317].t_s | 5.28333 | 5.28333 (+0.0%) | N/A | MuJoCo: unstable (raw 5.28333) |
+| frames[1e+06,step 317].cmd_x_m | 1.71333 | 1.71333 (+0.0%) | N/A | MuJoCo: unstable (raw 1.71333) |
+| frames[1e+06,step 317].actual_x_m | 1.71335 | 1.71098 (-0.1%) | N/A | MuJoCo: unstable (raw -83.3161) |
+| frames[1e+06,step 317].back_off_mm | 0.0138632 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 317].cube_x_m | 1.91425 | 1.90738 (-0.4%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 317].cube_speed_mps | 0.462318 | 0.400999 (-13.3%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 317].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 317].frame_mean_luminance | 156.103 | 140.006 (-10.3%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 317].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 317].sample_id | 317 | 317 (+0.0%) | N/A | MuJoCo: unstable (raw 317) |
+| frames[1e+06,step 317].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 317].backoff_mm | 0.0138632 | 2.35593 (+16894.1%) | N/A | MuJoCo: unstable (raw 85029.4) |
+| frames[1e+06,step 330].i | 20 | 20 (+0.0%) | N/A | MuJoCo: unstable (raw 20) |
+| frames[1e+06,step 330].step | 330 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 330].t_s | 5.5 | 5.5 (+0.0%) | N/A | MuJoCo: unstable (raw 5.5) |
+| frames[1e+06,step 330].cmd_x_m | 1.8 | 1.8 (+0.0%) | N/A | MuJoCo: unstable (raw 1.8) |
+| frames[1e+06,step 330].actual_x_m | 1.79997 | 1.79764 (-0.1%) | N/A | MuJoCo: unstable (raw 630.129) |
+| frames[1e+06,step 330].back_off_mm | 0.0300884 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 330].cube_x_m | 1.99988 | 1.99426 (-0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 330].cube_speed_mps | 0.354076 | 0.400999 (+13.3%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
+| frames[1e+06,step 330].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 330].frame_mean_luminance | 156.101 | 139.996 (-10.3%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 330].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 330].sample_id | 330 | 330 (+0.0%) | N/A | MuJoCo: unstable (raw 330) |
+| frames[1e+06,step 330].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 330].backoff_mm | 0.0300884 | 2.35594 (+7730.0%) | N/A | MuJoCo: unstable (raw -628329) |
+| frames[1e+06,step 344].i | 21 | 21 (+0.0%) | N/A | MuJoCo: unstable (raw 21) |
+| frames[1e+06,step 344].step | 344 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 344].t_s | 5.73333 | 5.73333 (+0.0%) | N/A | MuJoCo: unstable (raw 5.73333) |
+| frames[1e+06,step 344].cmd_x_m | 1.89333 | 1.89333 (+0.0%) | N/A | MuJoCo: unstable (raw 1.89333) |
+| frames[1e+06,step 344].actual_x_m | 1.8933 | 1.89098 (-0.1%) | N/A | MuJoCo: unstable (raw 32703.9) |
+| frames[1e+06,step 344].back_off_mm | 0.0329192 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 344].cube_x_m | 2.09322 | 2.08782 (-0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 344].cube_speed_mps | 0.354932 | 0.400999 (+13.0%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
+| frames[1e+06,step 344].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 344].frame_mean_luminance | 156.102 | 139.987 (-10.3%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 344].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 344].sample_id | 344 | 344 (+0.0%) | N/A | MuJoCo: unstable (raw 344) |
+| frames[1e+06,step 344].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 344].backoff_mm | 0.0329192 | 2.35594 (+7056.7%) | N/A | MuJoCo: unstable (raw -3.2702e+07) |
+| frames[1e+06,step 357].i | 22 | 22 (+0.0%) | N/A | MuJoCo: unstable (raw 22) |
+| frames[1e+06,step 357].step | 357 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 357].t_s | 5.95 | 5.95 (+0.0%) | N/A | MuJoCo: unstable (raw 5.95) |
+| frames[1e+06,step 357].cmd_x_m | 1.98 | 1.98 (+0.0%) | N/A | MuJoCo: unstable (raw 1.98) |
+| frames[1e+06,step 357].actual_x_m | 1.98001 | 1.97764 (-0.1%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 357].back_off_mm | 0.0146818 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 357].cube_x_m | 2.18079 | 2.17471 (-0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 357].cube_speed_mps | 0.453609 | 0.400999 (-11.6%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 357].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 357].frame_mean_luminance | 156.102 | 139.979 (-10.3%) | N/A | MuJoCo: unstable (raw 128.597) |
+| frames[1e+06,step 357].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 357].sample_id | 357 | 357 (+0.0%) | N/A | MuJoCo: unstable (raw 357) |
+| frames[1e+06,step 357].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 357].backoff_mm | 0.0146818 | 2.35594 (+15946.6%) | N/A | MuJoCo: unstable (raw 1980) |
+| frames[1e+06,step 371].i | 23 | 23 (+0.0%) | N/A | MuJoCo: unstable (raw 23) |
+| frames[1e+06,step 371].step | 371 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 371].t_s | 6.18333 | 6.18333 (+0.0%) | N/A | MuJoCo: unstable (raw 6.18333) |
+| frames[1e+06,step 371].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 371].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw -98.0823) |
+| frames[1e+06,step 371].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 371].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 371].cube_speed_mps | 1.59702e-05 | 4.70117e-05 (+194.4%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 371].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 371].frame_mean_luminance | 156.102 | 139.679 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 371].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 371].sample_id | 371 | 371 (+0.0%) | N/A | MuJoCo: unstable (raw 371) |
+| frames[1e+06,step 371].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 371].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw 100082) |
+| frames[1e+06,step 384].i | 24 | 24 (+0.0%) | N/A | MuJoCo: unstable (raw 24) |
+| frames[1e+06,step 384].step | 384 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 384].t_s | 6.4 | 6.4 (+0.0%) | N/A | MuJoCo: unstable (raw 6.4) |
+| frames[1e+06,step 384].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 384].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw 708.317) |
+| frames[1e+06,step 384].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 384].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 384].cube_speed_mps | 1.45698e-05 | 4.08413e-05 (+180.3%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
+| frames[1e+06,step 384].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 384].frame_mean_luminance | 156.101 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 384].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 384].sample_id | 384 | 384 (+0.0%) | N/A | MuJoCo: unstable (raw 384) |
+| frames[1e+06,step 384].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 384].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw -706317) |
+| frames[1e+06,step 398].i | 25 | 25 (+0.0%) | N/A | MuJoCo: unstable (raw 25) |
+| frames[1e+06,step 398].step | 398 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 398].t_s | 6.63333 | 6.63333 (+0.0%) | N/A | MuJoCo: unstable (raw 6.63333) |
+| frames[1e+06,step 398].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 398].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw 35181.1) |
+| frames[1e+06,step 398].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 398].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 398].cube_speed_mps | 2.87087e-05 | 3.54807e-05 (+23.6%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
+| frames[1e+06,step 398].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 398].frame_mean_luminance | 156.101 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 398].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 398].sample_id | 398 | 398 (+0.0%) | N/A | MuJoCo: unstable (raw 398) |
+| frames[1e+06,step 398].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 398].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw -3.51791e+07) |
+| frames[1e+06,step 411].i | 26 | 26 (+0.0%) | N/A | MuJoCo: unstable (raw 26) |
+| frames[1e+06,step 411].step | 411 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 411].t_s | 6.85 | 6.85 (+0.0%) | N/A | MuJoCo: unstable (raw 6.85) |
+| frames[1e+06,step 411].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 411].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 411].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 411].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 411].cube_speed_mps | 1.44164e-05 | 3.14495e-05 (+118.2%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 411].frame_mean_pixel | 156.081 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 411].frame_mean_luminance | 156.102 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.597) |
+| frames[1e+06,step 411].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 411].sample_id | 411 | 411 (+0.0%) | N/A | MuJoCo: unstable (raw 411) |
+| frames[1e+06,step 411].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 411].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw 2000) |
+| frames[1e+06,step 425].i | 27 | 27 (+0.0%) | N/A | MuJoCo: unstable (raw 27) |
+| frames[1e+06,step 425].step | 425 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 425].t_s | 7.08333 | 7.08333 (+0.0%) | N/A | MuJoCo: unstable (raw 7.08333) |
+| frames[1e+06,step 425].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 425].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw -98.0823) |
+| frames[1e+06,step 425].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 425].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 425].cube_speed_mps | 2.86669e-05 | 2.75976e-05 (-3.7%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 425].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 425].frame_mean_luminance | 156.102 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 425].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 425].sample_id | 425 | 425 (+0.0%) | N/A | MuJoCo: unstable (raw 425) |
+| frames[1e+06,step 425].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 425].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw 100082) |
+| frames[1e+06,step 438].i | 28 | 28 (+0.0%) | N/A | MuJoCo: unstable (raw 28) |
+| frames[1e+06,step 438].step | 438 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 438].t_s | 7.3 | 7.3 (+0.0%) | N/A | MuJoCo: unstable (raw 7.3) |
+| frames[1e+06,step 438].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 438].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw 708.317) |
+| frames[1e+06,step 438].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 438].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 438].cube_speed_mps | 2.86974e-05 | 2.37356e-05 (-17.3%) | N/A | MuJoCo: unstable (raw -8.02246e-15) |
+| frames[1e+06,step 438].frame_mean_pixel | 156.083 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 438].frame_mean_luminance | 156.103 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 438].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 438].sample_id | 438 | 438 (+0.0%) | N/A | MuJoCo: unstable (raw 438) |
+| frames[1e+06,step 438].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 438].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw -706317) |
+| frames[1e+06,step 452].i | 29 | 29 (+0.0%) | N/A | MuJoCo: unstable (raw 29) |
+| frames[1e+06,step 452].step | 452 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 452].t_s | 7.53333 | 7.53333 (+0.0%) | N/A | MuJoCo: unstable (raw 7.53333) |
+| frames[1e+06,step 452].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 452].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw 35181.1) |
+| frames[1e+06,step 452].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 452].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 452].cube_speed_mps | 2.868e-05 | 2.10388e-05 (-26.6%) | N/A | MuJoCo: unstable (raw -2.3404e-15) |
+| frames[1e+06,step 452].frame_mean_pixel | 156.083 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 452].frame_mean_luminance | 156.102 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 452].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 452].sample_id | 452 | 452 (+0.0%) | N/A | MuJoCo: unstable (raw 452) |
+| frames[1e+06,step 452].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 452].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw -3.51791e+07) |
+| frames[1e+06,step 465].i | 30 | 30 (+0.0%) | N/A | MuJoCo: unstable (raw 30) |
+| frames[1e+06,step 465].step | 465 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 465].t_s | 7.75 | 7.75 (+0.0%) | N/A | MuJoCo: unstable (raw 7.75) |
+| frames[1e+06,step 465].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 465].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 465].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 465].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 465].cube_speed_mps | 2.86669e-05 | 1.82774e-05 (-36.2%) | N/A | MuJoCo: unstable (raw 0) |
+| frames[1e+06,step 465].frame_mean_pixel | 156.082 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 465].frame_mean_luminance | 156.102 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.597) |
+| frames[1e+06,step 465].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 465].sample_id | 465 | 465 (+0.0%) | N/A | MuJoCo: unstable (raw 465) |
+| frames[1e+06,step 465].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 465].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw 2000) |
+| frames[1e+06,step 479].i | 31 | 31 (+0.0%) | N/A | MuJoCo: unstable (raw 31) |
+| frames[1e+06,step 479].step | 479 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 479].t_s | 7.98333 | 7.98333 (+0.0%) | N/A | MuJoCo: unstable (raw 7.98333) |
+| frames[1e+06,step 479].cmd_x_m | 2 | 2 (+0.0%) | N/A | MuJoCo: unstable (raw 2) |
+| frames[1e+06,step 479].actual_x_m | 2 | 2 (-0.0%) | N/A | MuJoCo: unstable (raw -98.0823) |
+| frames[1e+06,step 479].back_off_mm | 0.000238419 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 479].cube_x_m | 2.20002 | 2.20769 (+0.3%) | N/A | MuJoCo: unstable (raw 1) |
+| frames[1e+06,step 479].cube_speed_mps | 2.8767e-05 | 1.62008e-05 (-43.7%) | N/A | MuJoCo: unstable (raw -1.165e-14) |
+| frames[1e+06,step 479].frame_mean_pixel | 156.08 | N/A | N/A | MuJoCo: unstable |
+| frames[1e+06,step 479].frame_mean_luminance | 156.101 | 139.678 (-10.5%) | N/A | MuJoCo: unstable (raw 128.823) |
+| frames[1e+06,step 479].k | 1e+06 | 1e+06 (+0.0%) | N/A | MuJoCo: unstable (raw 1e+06) |
+| frames[1e+06,step 479].sample_id | 479 | 479 (+0.0%) | N/A | MuJoCo: unstable (raw 479) |
+| frames[1e+06,step 479].sample_dt_s | 0.0166667 | 0.0166667 (+0.0%) | N/A | MuJoCo: unstable (raw 0.0166667) |
+| frames[1e+06,step 479].backoff_mm | 0.000238419 | 9.99516e-05 (-58.1%) | N/A | MuJoCo: unstable (raw 100082) |
+| — | — | — | — | MuJoCo: unstable evidence at frames[1e+06,step 101], frames[1e+06,step 114], frames[1e+06,step 128], frames[1e+06,step 141], frames[1e+06,step 155], frames[1e+06,step 168], frames[1e+06,step 182], frames[1e+06,step 195], frames[1e+06,step 209], frames[1e+06,step 222], frames[1e+06,step 236], frames[1e+06,step 249], frames[1e+06,step 263], frames[1e+06,step 276], frames[1e+06,step 290], frames[1e+06,step 303], frames[1e+06,step 317], frames[1e+06,step 330], frames[1e+06,step 344], frames[1e+06,step 357], frames[1e+06,step 371], frames[1e+06,step 384], frames[1e+06,step 398], frames[1e+06,step 411], frames[1e+06,step 425], frames[1e+06,step 438], frames[1e+06,step 452], frames[1e+06,step 465], frames[1e+06,step 479], frames[1e+06,step 60], frames[1e+06,step 74], frames[1e+06,step 87] |
 
 Uses the historical camera and the 32 Isaac physics sample indices per gain.
 
@@ -2501,9 +2628,9 @@ Two directional lights represent the key and ambient contribution.
 
 [Isaac measurements](../test/isaac_ref/209-visual-metric.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/209.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/209.json)
 
-[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/artifacts/209-frame.png)
+[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/artifacts/209-frame.png)
 
 [MuJoCo measurements](../test/results/209.json)
 
@@ -2558,7 +2685,7 @@ The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 k
 
 [Isaac measurements](../test/isaac_ref/94-modela-stability.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/7445df795bc7bf0cfe443a78babb172cacab7d63/test/results/94.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/eff763c6be08d585954bc1f880767801b73e5aba/test/results/94.json)
 
 [MuJoCo measurements](../test/results/94.json)
 
@@ -2611,6 +2738,6 @@ Same timing, path and clutter. The primitive forklift and 15 kg pallet are appro
 | C-229 | PASS | PASS | PASS | partial — carriage and acceleration scaling agree. Isaac absolute pendulum peaks remain unexplained. |
 | D1 | FAIL | PASS | PASS | partial — all push the cube. Isaac low-gain following lag differs and its trace lacks steady contact-only back-off. |
 | D2 | FAIL | PASS | PASS | differs — Isaac payload slips at high gain. Its finer step reduces slip at k=1e5, with substantial slip still measured at higher gain. |
-| D1-viz | PASS | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
+| D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
 | #209 | PASS | PASS | PASS | agrees — common measured behavior |
 | #94 | PASS | PASS | PASS | agrees — common measured behavior |

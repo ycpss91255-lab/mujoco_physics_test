@@ -67,7 +67,7 @@ def test_committed_carry_trace_contains_tipping_and_all_boundary_events():
     data = result("B-218")["measurements"]
     assert data["payload_width_m"] == data["payload_height_m"] == 0.2
     cases = [p for p in data["pairs"] if p["mu"] == 1]
-    assert any(p["max_abs_supported_pitch_deg"] > 10 for p in cases)
+    assert any(p["regime_pitch_deg"] > 10 for p in cases)
     for row in data["pairs"]:
         events = row["travel_history"]
         assert set(events) >= {"full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion"}
@@ -97,3 +97,32 @@ def test_effort_uses_backend_telemetry():
 def test_p0_records_zero_teleport_prediction():
     rows = result("P0")["measurements"]["pairs"]
     assert all(row["predicted_payload_travel_m"] == 0 for row in rows if row["recipe"] == "teleport")
+
+
+def test_d1_backoff_ignores_producer_prediction():
+    record = result("D1")
+    data = record["measurements"]
+    for point in data["points"]:
+        point["cube"]["predicted_backoff_mm"] = 100
+    checks = laws.grade("D1", record["params"] | {"cube_damping_N_s_per_m": 0.2}, data)
+    assert all(row["pass"] for row in checks if row["id"].startswith("backoff_"))
+    data["points"][0]["cube"]["contact_backoff_mm"] = 100
+    assert next(row for row in laws.grade("D1", record["params"], data)
+                if row["id"] == "backoff_0")["pass"] is False
+
+
+def test_carry_trace_separates_edge_loss_from_post_edge_tumbling():
+    trace = laws.CarryTrace(1, 0.1, 0.8, 0.7)
+    for time, lag, z, pitch, touching in (
+        (1, 0.7, 0.8, 2, True),
+        (2, 0.91, 0.8, 4, True),
+        (3, 1.01, 0.79, 35, False),
+        (4, 1.1, 0.78, 65, False),
+    ):
+        trace.observe(dict(time_s=time, center_lag_m=lag, payload_z_m=z,
+                           payload_travel_m=time * 0.1, pitch_deg=pitch), touching)
+    assert trace.regime_pitch_deg == 4
+    assert laws.payload_regime(trace.regime_pitch_deg) == "slide"
+    assert trace.supported_displacement_m == 0.1
+    assert [trace.events[key]["time_s"] for key in
+            ("full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion")] == [2, 3, 4, 4]

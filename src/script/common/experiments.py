@@ -36,7 +36,7 @@ _EXPERIMENTS = {
 }
 DIFFERENCES = {
     "P0": ["A mocap plate gives zero solver velocity."],
-    "A-212": ["The explicit proportional drive reproduces mg/k under each damping factor."],
+    "A-212": ["At the law-test step size the explicit proportional drive reproduces mg/k across the damping sweep."],
     "A-227": ["Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values."],
     "A-189": ["Angular gains stay per radian when MJCF joint limits are authored in degrees."],
     "A-216": ["Isaac's overdamped, coarse-step tracking slope is a discretization regime."],
