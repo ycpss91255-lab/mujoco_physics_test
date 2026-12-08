@@ -17,12 +17,14 @@ def position(joint, k, d):
     return f'<position joint="{joint}" kp="{k}" kv="{d}"/>'
 
 
-def model(bodies, actuators="", dt=0.001, iterations=100, angle="radian"):
+def model(bodies, actuators="", dt=0.001, iterations=100, angle="radian", assets="", visual=""):
     return mujoco.MjModel.from_xml_string(f"""
         <mujoco>
           <compiler angle="{angle}"/>
           <option timestep="{dt}" gravity="0 0 -9.81"
                   integrator="implicitfast" iterations="{iterations}"/>
+          {visual}
+          <asset>{assets}</asset>
           <worldbody>{bodies}</worldbody>
           <actuator>{actuators}</actuator>
         </mujoco>

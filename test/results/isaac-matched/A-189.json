@@ -1,0 +1,74 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-189",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_revolute_gain_scaling.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.248372+00:00",
+  "params": {
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "cases": [
+      {
+        "path": "import_path",
+        "joint_kind": "hinge",
+        "config_K": 800.0,
+        "stored_K": 800.0,
+        "stored_D": 40.0
+      },
+      {
+        "path": "runtime_apply_path",
+        "joint_kind": "hinge",
+        "config_K": 800.0,
+        "stored_K": 800.0,
+        "stored_D": 40.0
+      },
+      {
+        "path": "import_path",
+        "joint_kind": "hinge",
+        "config_K": 180.0,
+        "stored_K": 180.0,
+        "stored_D": 90.0
+      },
+      {
+        "path": "runtime_apply_path",
+        "joint_kind": "hinge",
+        "config_K": 180.0,
+        "stored_K": 180.0,
+        "stored_D": 90.0
+      },
+      {
+        "path": "drive_limits",
+        "joint_kind": "slide",
+        "config_K": 800,
+        "stored_K": 800.0
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "MuJoCo stages expose SI gains. Isaac angular readback is converted to SI before computing deviation."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

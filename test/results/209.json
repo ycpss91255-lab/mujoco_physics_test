@@ -1,0 +1,238 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#209",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_visual_metric_acceptance.py",
+  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:42.030496+00:00",
+  "params": {
+    "width": 1280,
+    "height": 720,
+    "fovy_deg": 45.8,
+    "gravity": 9.81
+  },
+  "measurements": {
+    "inventory": {
+      "cubes": 148,
+      "lights": 2,
+      "cameras": 1,
+      "materials": 5
+    },
+    "parts": [
+      {
+        "name": "base",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          -0.028325507645276853,
+          -0.08548170080819499
+        ]
+      },
+      {
+        "name": "mast",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.010755435365021606,
+          0.04772324733512144
+        ]
+      },
+      {
+        "name": "fork_left",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.02812358286772743,
+          -0.16531309166664582
+        ]
+      },
+      {
+        "name": "fork_right",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.0544001567945,
+          -0.14347322847490296
+        ]
+      }
+    ],
+    "frame": {
+      "mean_lum": 88.74538765603303,
+      "nonblack_frac": 0.5986197916666667,
+      "channel_std": 84.1005691214265,
+      "lum_span": 221.80679999999998
+    },
+    "png": "test/results/artifacts/209-frame.png"
+  },
+  "laws": [
+    {
+      "id": "inventory",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_base",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_base",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_base",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_mast",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_mast",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_mast",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_fork_left",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_fork_left",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_fork_left",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "pose_fork_right",
+      "predicted": [
+        0,
+        0.002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "dims_fork_right",
+      "predicted": [
+        0,
+        0.01
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ndc_fork_right",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "mean_lum",
+      "predicted": [
+        12,
+        245
+      ],
+      "observed": 88.74538765603303,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "nonblack_frac",
+      "predicted": [
+        0.5,
+        1
+      ],
+      "observed": 0.5986197916666667,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "channel_std",
+      "predicted": 10,
+      "observed": 84.1005691214265,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "lum_span",
+      "predicted": [
+        40,
+        255
+      ],
+      "observed": 221.80679999999998,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Two directional lights represent the key and ambient contribution."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [
+      "test/results/artifacts/209-frame.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

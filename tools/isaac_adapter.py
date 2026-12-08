@@ -22,6 +22,12 @@ FILES = {
     "B-215": ("hold", "exp_l2_kinematic_substitution"),
     "B-218": ("carry", "exp_l2_carry_speed_limit"),
     "B-220": ("push", "exp_l2_push_dynamic"),
+    "C-221": ("seam", "exp_l2_loop_joint_boundary"),
+    "C-229": ("basecarry", "exp_l2_base_carries_arm"),
+    "D1": ("l25-push", "exp_l25_dynamic_interaction"),
+    "D2": ("l25-carry", "exp_l25_dynamic_interaction"),
+    "#209": ("visual-metric", "exp_visual_metric_acceptance"),
+    "#94": ("modela-stability", "exp_modela_usd_stability"),
 }
 ARTIFACT = "Isaac artifact (implicit drive, dt = 1/60)"
 NOTES = {
@@ -29,6 +35,9 @@ NOTES = {
     "A-216": ["Discretization regime. Coarse steps and overdamping preclude the primary ODE and scaling checks."],
     "A-219": [ARTIFACT + ". Held droop undershoots. Reaction-force read-back includes constraint force."],
     "B-218": ["The high-friction lag deviates from Coulomb slip. The pinned run contains no teleport control."],
+    "D1": [ARTIFACT + ". Maxima include transients and do not isolate steady contact reaction."],
+    "D2": [ARTIFACT + ". The payload slips at high gain. A finer Isaac step reduces slip at k = 1e5."],
+    "#94": ["Isaac used the original USD asset. The primitive analog compares stability across different assets."],
 }
 
 
@@ -119,14 +128,98 @@ def _carry(raw, params):
                 teleport_control=[], friction_monotonic=raw["friction_monotonic"])
 
 
+def _weld(raw, params):
+    rows = [dict(mechanism="loop", mass_kg=p["mass_kg"], lane="default",
+                 static_give_mean_m=p["static_give_norm_m"], static_give_max_m=p["static_give_norm_m"],
+                 motion_give_max_m=p["max_give_norm_motion_m"], follow_ratio=p["follow_ratio"],
+                 lag_m=p["max_lag_x_m"], anchor_travel_m=p["anchor_travel_x_m"],
+                 body_travel_m=p["body_travel_x_m"], stable=p["stable"]) for p in raw["lanes"]]
+    return dict(lanes=rows, mass_independence_ratio={"loop_default": 1.0})
+
+
+def _arm(raw, params):
+    rows = [dict(K=laws.engine_gain(p["stiffness_stored"],"hinge"),
+                 D=laws.engine_gain(p["damping_stored"],"hinge"), inertia=p["axis_inertia_izz"],
+                 accel=p["base_peak_accel_mps2"], base_travel_m=p["base_travel_x_m"],
+                 arm_travel_m=p["arm_travel_x_m"], follow_ratio=p["follow_ratio"],
+                 ride_error_max_m=p["ride_along_anchor_err_max_m"],
+                 peak_dev_accel_rad=p["hold_peak_dev_accel_rad"],
+                 peak_dev_decel_rad=p["hold_peak_dev_decel_rad"],
+                 residual_rad=p["hold_residual_rad"], stable=p["stable"]) for p in raw["lanes"]]
+    ratios = [dict(peak_ratio=p["peak_dev_rad"][1]/p["peak_dev_rad"][0])
+              for p in raw["disturbance_scales_with_accel"].values()]
+    history = json.loads((REFERENCE/"C-229-usd-child-6.0.1.json").read_text())
+    return dict(revolute=rows, accel_monotonic=ratios, hierarchy=dict(
+        engine_mechanism="USD child on Isaac 6.0.1", lanes=[
+            dict(base_driver="physics", base_travel_m=p["base_travel_x_m"],
+                 arm_travel_m=p["arm_root_travel_x_m"], follow_ratio=p["follow_ratio"])
+            for p in history["lanes"]]))
+
+
+def _dynamic_push(raw, params):
+    return dict(points=[dict(stiffness=p["stiffness"], damping=p["damping_critical"],
+                 drive_lane="noFF", control=dict(max_lag_mm=p["control_following_lag_mm"],
+                     predicted_lag_mm=laws.ramp_lag_mm(raw["sweep_velocity_mps"],raw["slider_mass_kg"],p["stiffness"])),
+                 cube=dict(max_lag_mm=p["backoff_overall_mm"], max_contact_lag_mm=p["backoff_contact_mm"],
+                           max_minus_max_mm=p["contact_reaction_mm"], settle_lag_mm=p["steady_lag_mm"],
+                           contact_frames=p["contact_frames"], displacement_m=p["cube_displacement_x_m"],
+                           peak_speed_mps=p["cube_max_speed_mps"], final_z_m=p["cube_final_z_m"]))
+                 for p in raw["points"]], backoff_loglog_slope={})
+
+
+def _dynamic_carry(raw, params):
+    return dict(points=[dict(stiffness=p["stiffness"], damping=p["damping_critical"], drive_lane="noFF",
+                 carrier=dict(travel_m=p["carrier_travel_x_m"], err_max_mm=p["carrier_track_err_max_mm"],
+                              err_plateau_mean_mm=p["carrier_track_err_plateau_mm"],
+                              err_settle_mm=p["carrier_track_err_settle_mm"]),
+                 payload=dict(travel_m=p["payload_travel_x_m"], lag_mm=p["payload_lag_mm"],
+                              final_z_m=p["payload_z_final_m"], riding=p["payload_rode"],
+                              delivery_ok=p["delivery_ok"])) for p in raw["points"]])
+
+
+def _visual(raw, params):
+    frame = raw["frame"]
+    base = raw["key_prims"]["base"]
+    authored = raw["key_prims"]["authored"]
+    parts = [dict(name="base", pose_err_m=max(abs(a-b) for a,b in zip(base["world_pos"], authored["base_pos"])),
+                  dim_err_m=max(abs(a-b) for a,b in zip(base["extent"], authored["base_dims"])),
+                  ndc=raw["camera_framing"][1]["ndc"])]
+    return dict(inventory={k:raw["inventory"][k] for k in raw["inventory_expected"]}, parts=parts,
+                framing=raw["camera_framing"], frame=dict(mean_lum=frame["mean_luminance"],
+                    nonblack_frac=frame["nonblack_fraction"], channel_std=frame["min_channel_std"],
+                    lum_span=frame["luminance_span"]))
+
+
+def _model_a(raw, params):
+    lock = raw["chassis_lock"]
+    bodies = [dict(name=p["name"].lower(), role=p["role"], displacement_m=p["displacement_m"],
+                  settle_speed_mps=p["settle_mean_speed_mps"], settled=p["settled"])
+              for p in raw["obstacles"]]
+    return dict(chassis=dict(track_pos_max_m=max(p["max_pos_track_err_m"] for p in raw["cubes"]),
+                             track_ang_max_deg=max(p["max_ang_track_err_deg"] for p in raw["cubes"]),
+                             z_drift_m=lock["z_lock_max_dev_m"], roll_max_deg=lock["roll_lock_max_dev_deg"],
+                             pitch_max_deg=lock["pitch_lock_max_dev_deg"]),
+                bodies=bodies, pallet_displacement_m=bodies[0]["displacement_m"],
+                max_abs_coord_m=raw["explosion_max_abs_coord_m"], stable=raw["stable"])
+
+
 _ADAPTERS = {"A-212": _sag, "A-227": _serial, "A-189": _gain, "A-216": _tracking,
-             "A-219": _limits, "B-215": _poses, "B-218": _carry, "B-220": _push}
+             "A-219": _limits, "B-215": _poses, "B-218": _carry, "B-220": _push, "C-221": _weld,
+             "C-229": _arm, "D1": _dynamic_push, "D2": _dynamic_carry, "#209": _visual, "#94": _model_a}
+
+
+def reference_name(item):
+    return f"{item.lstrip('#')}-{FILES[item][0]}.json"
+
+
+def load_reference(item):
+    return json.loads((REFERENCE / reference_name(item)).read_text())
 
 
 def adapt(item):
-    suffix, driver = FILES[item]
-    raw = json.loads((REFERENCE / f"{item}-{suffix}.json").read_text())
-    if raw["error"] is not None:
+    _, driver = FILES[item]
+    raw = load_reference(item)
+    if raw.get("error") is not None:
         raise ValueError(f"Isaac reference for {item} contains an error")
     params = {"gravity": raw.get("gravity", laws.G), "dt_s": raw.get("physics_dt")}
     normalized = _ADAPTERS[item](raw, params)

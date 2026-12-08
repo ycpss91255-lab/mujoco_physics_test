@@ -1,0 +1,58 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-220",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_push_dynamic.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.368320+00:00",
+  "params": {
+    "warmup_steps": 60,
+    "push_steps": 300,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "teleport",
+        "plate_max_pos_error_m": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.0,
+        "contact_frames": 182,
+        "plate_fixed_axes_max_error": 0.0,
+        "cube": {
+          "start_x_m": 1.0000000000006812,
+          "final_x_m": 2.1251573131649155,
+          "displacement_m": 1.1251573131642343,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.4883470955302481,
+          "final_z_m": 0.1481271392304402
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "The mocap lane moves the cube by penetration recovery."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

@@ -1,0 +1,232 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:46.873457+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "warmup_s": 2,
+    "drive_s": 40,
+    "pallet_mass_kg": 15,
+    "l2_mass_kg": 1000000.0
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 1.17177734375e-07,
+      "track_ang_max_deg": 4.5179169881695726e-07,
+      "z_drift_m": 2.5228625011835144e-09,
+      "roll_max_deg": 2.984682644847441e-08,
+      "pitch_max_deg": 7.798687847856295e-08
+    },
+    "bodies": [
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.762207259835318,
+        "settle_speed_mps": 1.0027830356195605e-11,
+        "settled": true
+      },
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 0.26074279397597555,
+        "settle_speed_mps": 1.6347098255722651e-10,
+        "settled": true
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.29780382359909213,
+        "settle_speed_mps": 1.6343149332855516e-10,
+        "settled": true
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 5.151775822092497e-09,
+        "settle_speed_mps": 1.287972351136654e-10,
+        "settled": true
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.3474927193195917,
+        "settle_speed_mps": 9.609625861357052e-11,
+        "settled": true
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 5.779583696788135e-10,
+        "settle_speed_mps": 1.4445684095294107e-11,
+        "settled": true
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 5.389224245751027e-09,
+        "settle_speed_mps": 1.3472434854512e-10,
+        "settled": true
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 5.388658616245146e-09,
+        "settle_speed_mps": 1.3475815269344035e-10,
+        "settled": true
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 6.067933354876828e-09,
+        "settle_speed_mps": 1.5166552171942413e-10,
+        "settled": true
+      }
+    ],
+    "pallet_displacement_m": 4.762207259835318,
+    "max_abs_coord_m": 6.8908882638306315,
+    "stable": true
+  },
+  "laws": [
+    {
+      "id": "track_pos_max_m",
+      "predicted": 1e-06,
+      "observed": 1.17177734375e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "track_ang_max_deg",
+      "predicted": 0.0001,
+      "observed": 4.5179169881695726e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "z_drift_m",
+      "predicted": 1e-06,
+      "observed": 2.5228625011835144e-09,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "roll_max_deg",
+      "predicted": 1e-06,
+      "observed": 2.984682644847441e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "pitch_max_deg",
+      "predicted": 1e-06,
+      "observed": 7.798687847856295e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "pallet",
+      "predicted": 0.05,
+      "observed": 1.0027830356195605e-11,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "light_a",
+      "predicted": 0.05,
+      "observed": 1.6347098255722651e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "light_b",
+      "predicted": 0.05,
+      "observed": 1.6343149332855516e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "medium_a",
+      "predicted": 0.05,
+      "observed": 1.287972351136654e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "heavy_backstop",
+      "predicted": 0.05,
+      "observed": 9.609625861357052e-11,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "baffle_wall",
+      "predicted": 0.05,
+      "observed": 1.4445684095294107e-11,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "drop_a",
+      "predicted": 0.05,
+      "observed": 1.3472434854512e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "drop_b",
+      "predicted": 0.05,
+      "observed": 1.3475815269344035e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "drop_c",
+      "predicted": 0.05,
+      "observed": 1.5166552171942413e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "max_abs_coord",
+      "predicted": [
+        0,
+        1000
+      ],
+      "observed": 6.8908882638306315,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "pallet_displacement",
+      "predicted": 0.5,
+      "observed": 4.762207259835318,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "stable",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 kg."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

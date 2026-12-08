@@ -8,18 +8,20 @@ import numpy as np
 from . import drive, laws
 
 
-def _hold(k, d, target, dt=0.001, mass=10, limits="-1 1", attrs="", iterations=100):
-    dt = 10 / math.ceil(10 / dt)
+def _hold(k, d, target, dt=0.001, mass=10, limits="-1 1", attrs="", iterations=100, duration=10, return_health=False):
+    if not return_health:
+        dt = duration / math.ceil(duration / dt)
     model = drive.model(f'<body pos="0 0 0.2">{drive.slide("lift", mass, limits, attrs)}</body>',
                         drive.position("lift", k, d), dt, iterations)
     data = mujoco.MjData(model)
     data.ctrl[0] = target
     positions, forces = [], []
-    for _ in range(drive.steps(10, dt)):
+    for _ in range(drive.steps(duration, dt)):
         mujoco.mj_step(model, data)
         positions.append(float(data.qpos[0]))
         forces.append(float(data.qfrc_actuator[0]))
-    return dt, positions, forces
+    output = (dt, positions, forces)
+    return (*output, not any(data.warning.number)) if return_health else output
 
 
 def sag():
@@ -48,8 +50,13 @@ def sag():
         loglog_slope=laws.slope(stiffnesses, [p["droop_mm"] for p in points]))
 
 
-def serial():
+def serial(reference=None):
     masses, k, dt, target, delta = [5, 5, 5], 5000, 0.001, 0.0, 0.5
+    settle_time, coupling_time = 800/60, 1100/60
+    if reference:
+        masses, k, dt, target, delta = (reference[key] for key in (
+            "masses_kg", "stiffness", "physics_dt", "target_m", "step_delta_m"))
+        settle_time, coupling_time = reference["settle_steps"]*dt, reference["coupling_steps"]*dt
     supported = laws.supported_masses(masses)
     names = [f"joint_{i}" for i in range(len(masses))]
     bodies = ""
@@ -67,16 +74,17 @@ def serial():
             sample[:] = data.qpos
         return trace
 
-    settled = collect(800 / 60)
+    data.ctrl[:] = target
+    settled = collect(settle_time)
     rest = settled[-1]
     rows = [dict(joint=name, supported_mass_kg=mass, settled_position_m=float(rest[i]),
                  sag_mm=float(1000 * (target - rest[i])), predicted_mm=laws.sag_mm(mass, k),
-                 drift_mm=float(1000 * np.ptp(settled[-1000:, i])))
+                 drift_mm=float(1000 * np.ptp(settled[-(60 if reference else 1000):, i])))
             for i, (name, mass) in enumerate(zip(names, supported))]
     tip = sum(row["sag_mm"] for row in rows)
     prediction = sum(row["predicted_mm"] for row in rows)
-    data.ctrl[0] = delta
-    coupled = collect(1100 / 60)
+    data.ctrl[0] = target + delta
+    coupled = collect(coupling_time)
     held = []
     for i in (1, 2):
         dev = np.abs(coupled[:, i] - rest[i]) * 1000
@@ -125,16 +133,20 @@ def gain_units():
     return dict(dt_s=0.001, sim_time_s=15, target_velocity=0), measurements
 
 
-def tracking():
-    inertia, dt, target = 0.1, 0.0001, 0.5
+def tracking(reference=None):
+    inertia, dt, target, amplitude, frequency = 0.1, 0.0001, 0.5, 0.5, 0.5
+    if reference:
+        inertia, dt, target, amplitude, frequency = (reference[key] for key in (
+            "axis_inertia_izz", "physics_dt", "step_rad", "amp_rad", "freq_hz"))
+    omega = math.tau*frequency
     step = np.full(drive.steps(3, dt), target)
     reseat = np.zeros(drive.steps(0.5, dt))
     t = np.arange(drive.steps(4, dt))*dt
-    sine = target*np.sin(np.pi*t)
+    sine = amplitude*np.sin(omega*t)
     command = np.concatenate((step, reseat, sine))
 
-    def run(k, reference=True):
-        d = drive.critical_damping(k, inertia)
+    def run(k, d=None, with_ode=True):
+        d = drive.critical_damping(k, inertia) if d is None else d
         model = drive.model(
             '<body><joint name="arm" type="hinge" axis="0 0 1" range="-3.14159 3.14159"/>'
             '<inertial pos="0 0 0" mass="1" diaginertia="0.1 0.1 0.1"/></body>',
@@ -149,17 +161,21 @@ def tracking():
         outside = np.flatnonzero(np.abs(step_q - target) > 0.02 * target)
         settled = (int(outside[-1]) + 2) * dt if len(outside) else dt
         last = len(sine)//2
-        harmonic = np.exp(-1j*np.pi*t[-last:])
+        harmonic = np.exp(-1j*omega*t[-last:])
         response = np.dot(sine_q[-last:], harmonic) / np.dot(sine[-last:], harmonic)
         err = sine - sine_q
-        row = dict(K_Nm_per_rad=k, D=d, zeta=1, dt_s=dt, step=dict(
+        row = dict(K_Nm_per_rad=k, D=d, zeta=d/drive.critical_damping(k, inertia), dt_s=dt,
+                   stable=not any(data.warning.number), step=dict(
+            settled_rad=float(np.mean(step_q[-drive.steps(0.5, dt):])),
+            settle_step=settled/dt-1,
             steady_state_error_rad=float(target - np.mean(step_q[-drive.steps(0.5, dt):])),
             overshoot_frac=float((np.max(step_q)-target)/target), settle_time_s=settled,
             has_nan=not bool(np.isfinite(q).all())), sine=dict(
             rms_tracking_error_mrad=float(1000*np.sqrt(np.mean(err**2))),
             max_tracking_error_mrad=float(1000*np.max(np.abs(err))),
-            amplitude_ratio=float(abs(response)), phase_lag_deg=float(-np.angle(response, deg=True))))
-        if reference:
+            amplitude_ratio=float(np.ptp(sine_q[-last:])/(2*amplitude)) if reference else float(abs(response)),
+            phase_lag_deg=float(-np.angle(response, deg=True))))
+        if with_ode:
             ref = np.asarray(laws.ode_response(command.tolist(), inertia, k, d, dt))
             ref_error = sine - ref[-len(sine):]
             row["ref"] = dict(rms_mrad=float(1000*np.sqrt(np.mean(ref_error**2))),
@@ -167,13 +183,16 @@ def tracking():
                               ss_rad=float(target-np.mean(ref[:len(step)][-5000:])))
         return row
 
-    rows = [run(k) for k in (500, 5000, 50000)]
-    repeats = [run(5000, reference=False) for _ in range(3)]
+    gains = [(laws.engine_gain(p["stiffness_stored"], "hinge"),
+              laws.engine_gain(p["damping_stored"], "hinge"))
+             for p in reference["stiffness_sweep"]] if reference else [(k,None) for k in (500,5000,50000)]
+    rows = [run(k, d, with_ode=not reference) for k,d in gains]
+    repeats = [run(*gains[1], with_ode=False) for _ in range(3)]
     rms = [r["sine"]["rms_tracking_error_mrad"] for r in repeats]
     ss = [r["step"]["steady_state_error_rad"] for r in repeats]
     spread_rms, spread_ss = float(np.ptp(rms)), float(np.ptp(ss))*1000
     return dict(dt_s=dt, inertia_kg_m2=inertia, step_s=3, reseat_s=0.5, sine_s=4,
-                target_velocity_rad_per_s=0), dict(lane="primary", stiffness_sweep=rows,
+                target_velocity_rad_per_s=0), dict(lane="isaac_mirror" if reference else "primary", stiffness_sweep=rows,
         repeatability=dict(runs=3, rms_per_run=rms, ss_per_run=ss, rms_spread_mrad=spread_rms,
                            ss_spread_mrad=spread_ss, deterministic=max(spread_rms, spread_ss) < 1e-12))
 

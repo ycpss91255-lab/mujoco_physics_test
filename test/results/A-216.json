@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_traj_tracking.py",
-  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
-  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
-  "timestamp_utc": "2026-12-08T00:19:03.332716+00:00",
+  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:56:34.159914+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.0001,
@@ -24,9 +24,12 @@
       {
         "K_Nm_per_rad": 500,
         "D": 14.142135623730951,
-        "zeta": 1,
+        "zeta": 1.0,
         "dt_s": 0.0001,
+        "stable": true,
         "step": {
+          "settled_rad": 0.499999999999998,
+          "settle_step": 821.0,
           "steady_state_error_rad": 1.9984014443252818e-15,
           "overshoot_frac": -4.107825191113079e-15,
           "settle_time_s": 0.08220000000000001,
@@ -47,9 +50,12 @@
       {
         "K_Nm_per_rad": 5000,
         "D": 44.721359549995796,
-        "zeta": 1,
+        "zeta": 1.0,
         "dt_s": 0.0001,
+        "stable": true,
         "step": {
+          "settled_rad": 0.5000000000000017,
+          "settle_step": 257.0,
           "steady_state_error_rad": -1.6653345369377348e-15,
           "overshoot_frac": 7.095841692006388e-10,
           "settle_time_s": 0.0258,
@@ -70,9 +76,12 @@
       {
         "K_Nm_per_rad": 50000,
         "D": 141.4213562373095,
-        "zeta": 1,
+        "zeta": 1.0,
         "dt_s": 0.0001,
+        "stable": true,
         "step": {
+          "settled_rad": 0.5,
+          "settle_step": 79.0,
           "steady_state_error_rad": 0.0,
           "overshoot_frac": 6.7186074650393834e-06,
           "settle_time_s": 0.008,

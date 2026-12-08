@@ -4,3 +4,84 @@ from tools.compare import observation
 def test_observation():
     assert observation({"predicted": 10, "observed": 9, "pass": False}) == "9 (-10.0%) ✘"
     assert observation({"pass": None, "tolerance": "missing"}) == "N/A (missing)"
+
+
+def test_matched_relative_deviation():
+    from tools.compare import deviation
+
+    assert deviation(4, 5) == "-20.0%"
+    assert deviation(0, 0) == "0.0%"
+    assert deviation(1, 0) == "undefined (zero reference)"
+
+
+def test_three_engine_rollup():
+    from tools.compare import report
+
+    rendered = report({}, "test host", peer={}, peer_sha="sample-peer")
+    assert "| Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |" in rendered
+    assert "sample-peer" in rendered
+    assert "Behavioral agreement" in rendered
+
+
+def test_matched_angular_storage_is_reported_in_si():
+    import pytest
+
+    from tools.compare import _matched_measurements
+    from tools.isaac_adapter import adapt
+
+    gains = _matched_measurements(adapt("A-189"))
+    assert gains["cases[import_path,hinge,800].stored_K"] == pytest.approx(800)
+    assert gains["cases[drive_limits,slide,800].stored_K"] == pytest.approx(800)
+
+
+def test_matched_push_pairs_gains_across_drive_implementations():
+    from tools.compare import _matched_measurements
+
+    def measured(lane):
+        return _matched_measurements(dict(item="D1", engine="gazebo", measurements=dict(
+            points=[dict(stiffness=10000, drive_lane=lane, control=dict(max_lag_mm=4))])))
+
+    assert measured("FF") == measured("noFF")
+    assert measured("FF")["points[10000].control.max_lag_mm"] == 4
+
+
+def test_peer_isaac_visual_trace_counts_recorded_frames():
+    from tools.compare import _isaac_viz, _grades, _status
+
+    raw = dict(isaac_variant="6.0.1", per_k={
+        str(k): dict(stiffness=k, frames=[
+            dict(i=i, back_off_mm=0, nonblack=True) for i in range(32)])
+        for k in (10000, 1000000)
+    })
+    visual = _isaac_viz(raw)
+    assert _status(_grades(visual)) == "PASS"
+    assert _grades(visual)["gap"]["pass"] is None
+    raw["per_k"]["10000"]["frames"][0]["nonblack"] = False
+    assert _status(_grades(_isaac_viz(raw))) == "FAIL"
+
+
+def test_report_uses_committed_peer_drive_forms(tmp_path):
+    import json
+
+    from tools.compare import _load_peer_matched, _matched_table
+
+    def record(droop, engine="gazebo"):
+        return dict(item="A-212", engine=engine, measurements=dict(
+            points=[dict(stiffness_N_per_m=5000, droop_mm=droop)]))
+
+    for subdir, droop in (("", 99), ("native-spring", 11), ("explicit-pd", 12)):
+        directory = tmp_path / subdir
+        directory.mkdir(exist_ok=True)
+        (directory / "A-212.json").write_text(json.dumps(record(droop)))
+    (tmp_path / "A-227.json").write_text(json.dumps(record(14) | {"item": "A-227"}))
+
+    peer = _load_peer_matched(tmp_path)
+    lines = []
+    _matched_table(lines, record(10, "isaac"), record(13, "mujoco"), peer["A-212"], "A-212")
+    assert "| Gazebo native spring (Δ vs Isaac) | Gazebo explicit PD (Δ vs Isaac) |" in "\n".join(lines)
+    assert "| points[5000].droop_mm | 10 | 11 (+10.0%) | 12 (+20.0%) | 13 (+30.0%) |" in lines
+    assert list(peer["A-227"]) == ["Gazebo"]
+
+    (tmp_path / "native-spring" / "A-212.json").unlink()
+    peer = _load_peer_matched(tmp_path)
+    assert list(peer["A-212"]) == ["Gazebo explicit PD"]

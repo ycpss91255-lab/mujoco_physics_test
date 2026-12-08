@@ -12,7 +12,7 @@ Use a [MuJoCo simulator image](https://github.com/ycpss91255-lab/mujoco) with Py
 
 | Path | Contents |
 |---|---|
-| [src/script](src/script) | Velocity-semantics probe, eight experiment drivers, and the batch runner |
+| [src/script](src/script) | Velocity-semantics probe, experiment drivers, and the batch runner |
 | [src/script/common](src/script/common) | Shared physics laws, result schema, drive, and L2 recipes |
 | [test/unit](test/unit) | Unit tests and opt-in engine tests |
 | [test/results](test/results) | Measured MuJoCo JSON results |
@@ -21,8 +21,8 @@ Use a [MuJoCo simulator image](https://github.com/ycpss91255-lab/mujoco) with Py
 
 ## Run and inspect
 
-- [Reproduce the experiments and record the carry demo](doc/experiments/REPRODUCE.md)
-- [Compare MuJoCo and Isaac Sim](doc/COMPARISON.md)
+- [Reproduce law and Isaac-matched runs and record the D1 demo](doc/experiments/REPRODUCE.md)
+- [Compare Isaac Sim, Gazebo, and MuJoCo](doc/COMPARISON.md)
 
 Run the engine-independent checks with `python -m pip install pytest pyyaml` and `python -m pytest -q test/unit`.
 

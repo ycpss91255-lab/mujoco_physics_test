@@ -1,0 +1,121 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-216",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_traj_tracking.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.265692+00:00",
+  "params": {
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lane": "isaac_mirror",
+    "stiffness_sweep": [
+      {
+        "K_Nm_per_rad": 28647.88975654116,
+        "D": 810.2846843343422,
+        "zeta": 7.56939756412626,
+        "dt_s": 0.016666666666666666,
+        "stable": true,
+        "step": {
+          "settled_rad": 0.5,
+          "settle_step": 4.0,
+          "steady_state_error_rad": 0.0,
+          "overshoot_frac": 0.0,
+          "settle_time_s": 0.08333333333333333,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 12.766183715724269,
+          "max_tracking_error_mrad": 18.217589094281788,
+          "amplitude_ratio": 0.9982903207799687,
+          "phase_lag_deg": 2.087469424924995
+        }
+      },
+      {
+        "K_Nm_per_rad": 286478.89756541164,
+        "D": 2562.3451392812035,
+        "zeta": 7.5693975157799995,
+        "dt_s": 0.016666666666666666,
+        "stable": true,
+        "step": {
+          "settled_rad": 0.500000000000398,
+          "settle_step": 24.0,
+          "steady_state_error_rad": -3.980149543281186e-13,
+          "overshoot_frac": 0.8590368637499901,
+          "settle_time_s": 0.4166666666666667,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 8.753856281626286,
+          "max_tracking_error_mrad": 25.69761163522166,
+          "amplitude_ratio": 1.0000500316923007,
+          "phase_lag_deg": -1.3900005246244258
+        }
+      },
+      {
+        "K_Nm_per_rad": 2864788.9756541164,
+        "D": 8102.846843343421,
+        "zeta": 7.569397564126259,
+        "dt_s": 0.016666666666666666,
+        "stable": false,
+        "step": {
+          "settled_rad": 193.41512486952976,
+          "settle_step": 180.0,
+          "steady_state_error_rad": -192.91512486952976,
+          "overshoot_frac": 2788.8583215082745,
+          "settle_time_s": 3.0166666666666666,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 429705.8647043903,
+          "max_tracking_error_mrad": 1394638.6855020272,
+          "amplitude_ratio": 2787.7010886080393,
+          "phase_lag_deg": 13.019644490436642
+        }
+      }
+    ],
+    "repeatability": {
+      "runs": 3,
+      "rms_per_run": [
+        8.753856281626286,
+        8.753856281626286,
+        8.753856281626286
+      ],
+      "ss_per_run": [
+        -3.980149543281186e-13,
+        -3.980149543281186e-13,
+        -3.980149543281186e-13
+      ],
+      "rms_spread_mrad": 0.0,
+      "ss_spread_mrad": 0.0,
+      "deterministic": true
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Uses Isaac's stored angular gains converted to SI and the recorded overdamping."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

@@ -1,0 +1,303 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-229",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_base_carries_arm.py",
+  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:56:51.273791+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "warmup_s": 0,
+    "settle_s": 1
+  },
+  "measurements": {
+    "revolute": [
+      {
+        "K": 1000,
+        "D": 36.51483716701107,
+        "inertia": 0.33333333333333337,
+        "accel": 2,
+        "base_travel_m": 1.0,
+        "arm_travel_m": 1.0,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 0.0015875444360628835,
+        "peak_dev_decel_rad": 0.0015875444360628833,
+        "peak_ref_rad": 0.0015875409783880183,
+        "residual_rad": 5.25557238977141e-26,
+        "stable": true
+      },
+      {
+        "K": 1000,
+        "D": 36.51483716701107,
+        "inertia": 0.33333333333333337,
+        "accel": 5,
+        "base_travel_m": 2.5,
+        "arm_travel_m": 2.5,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 0.003968834919983546,
+        "peak_dev_decel_rad": 0.003968834919983545,
+        "peak_ref_rad": 0.0039688524459700536,
+        "residual_rad": 1.3572210324033008e-25,
+        "stable": true
+      },
+      {
+        "K": 10000,
+        "D": 115.47005383792515,
+        "inertia": 0.33333333333333337,
+        "accel": 2,
+        "base_travel_m": 1.0,
+        "arm_travel_m": 1.0,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 0.00015994985705662792,
+        "peak_dev_decel_rad": 0.00015994985705662792,
+        "peak_ref_rad": 0.00015987453046848775,
+        "residual_rad": 1.012058959297739e-68,
+        "stable": true
+      },
+      {
+        "K": 10000,
+        "D": 115.47005383792515,
+        "inertia": 0.33333333333333337,
+        "accel": 5,
+        "base_travel_m": 2.5,
+        "arm_travel_m": 2.5,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 0.00039987461643702213,
+        "peak_dev_decel_rad": 0.00039987461643702213,
+        "peak_ref_rad": 0.00039968632617121965,
+        "residual_rad": 2.5286950500974973e-68,
+        "stable": true
+      }
+    ],
+    "accel_monotonic": [
+      {
+        "K": 1000,
+        "peak_ratio": 2.4999835153126626
+      },
+      {
+        "K": 10000,
+        "peak_ratio": 2.499999836170234
+      }
+    ],
+    "hierarchy": {
+      "engine_mechanism": "top-level independent freejoint",
+      "compile_error": "Error: free joint can only be used on top level\nElement name 'arm', id 2, line 11",
+      "lanes": [
+        {
+          "base_driver": "physics",
+          "base_travel_m": 2.5,
+          "arm_travel_m": 0.0,
+          "follow_ratio": 0.0
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "follow_0",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_0",
+      "predicted": 1e-05,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_0",
+      "predicted": 0.0001,
+      "observed": 5.25557238977141e-26,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_0",
+      "predicted": 0.0015875409783880183,
+      "observed": 0.0015875444360628835,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "follow_1",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_1",
+      "predicted": 1e-05,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_1",
+      "predicted": 0.0001,
+      "observed": 1.3572210324033008e-25,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_1",
+      "predicted": 0.0039688524459700536,
+      "observed": 0.003968834919983546,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "follow_2",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_2",
+      "predicted": 1e-05,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_2",
+      "predicted": 0.0001,
+      "observed": 1.012058959297739e-68,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_2",
+      "predicted": 0.00015987453046848775,
+      "observed": 0.00015994985705662792,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "follow_3",
+      "predicted": [
+        0.9999,
+        1.0001
+      ],
+      "observed": 1.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "ride_3",
+      "predicted": 1e-05,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "residual_3",
+      "predicted": 0.0001,
+      "observed": 2.5286950500974973e-68,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "peak_3",
+      "predicted": 0.00039968632617121965,
+      "observed": 0.00039987461643702213,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "acceleration_ratio_0",
+      "predicted": [
+        2.4,
+        2.6
+      ],
+      "observed": 2.4999835153126626,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "acceleration_ratio_1",
+      "predicted": [
+        2.4,
+        2.6
+      ],
+      "observed": 2.499999836170234,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "independent_follow",
+      "predicted": 0.01,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "nested_freejoint_rejected",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "The solver sees the base acceleration via the applied generalized force."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

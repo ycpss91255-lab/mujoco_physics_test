@@ -1,4 +1,4 @@
-"""Engine-independent round-one predictions and acceptance criteria (SI units)."""
+"""Engine-independent physics predictions and acceptance criteria (SI units)."""
 
 import math
 from itertools import accumulate
@@ -43,12 +43,16 @@ def critical_speed(mu, length):
     return math.sqrt(2 * mu * G * length)
 
 
-def ode_response(targets, inertia, stiffness, damping, dt, initial=(0.0, 0.0)):
+def ode_response(targets, inertia, stiffness, damping, dt, initial=(0.0, 0.0),
+                 target_velocities=None):
     """RK4 with ten substeps for each held command. Sample at step end."""
     position, velocity = initial
     h = dt / 10
     samples = []
     k, d = stiffness / inertia, damping / inertia
+    if target_velocities is not None:
+        targets = (target + damping * velocity / stiffness
+                   for target, velocity in zip(targets, target_velocities, strict=True))
     for target in targets:
         for _ in range(10):
             a = k * (target - position) - d * velocity
@@ -110,7 +114,7 @@ def teleport_check(travel, plate_travel):
 
 
 def grade(item, params, data, engine="mujoco"):
-    """Evaluate the normalized round-one measurements, including available Isaac lanes."""
+    """Evaluate the normalized measurements, including available Isaac lanes."""
     return _GRADERS[item](params, data, engine)
 
 
@@ -268,8 +272,18 @@ def _carry(params, data, engine):
 def _teleports(pairs):
     if not pairs:
         return [unavailable("teleport_control", "Isaac result contains no teleport lane")]
-    return [dict(teleport_check(p["payload_travel_m"], p["plate_travel_m"]),
-                 id=f'teleport_mu_{p["mu"]}_v_{p["commanded_velocity_mps"]}') for p in pairs]
+    checks = []
+    for p in pairs:
+        identifier = f'teleport_mu_{p["mu"]}_v_{p["commanded_velocity_mps"]}'
+        supported = p.get("payload_supported_displacement_m")
+        if supported is None:
+            supported = p.get("travel_history", {}).get("max_abs_payload_travel_with_full_footprint_m")
+        if supported is None:
+            check = unavailable(identifier, "no supported-phase measurement")
+        else:
+            check = dict(teleport_check(supported, p["plate_travel_m"]), id=identifier)
+        checks.append(dict(check, full_travel_fraction=abs(p["payload_travel_m"] / p["plate_travel_m"])))
+    return checks
 
 
 def _probe(params, data, engine):
@@ -283,3 +297,174 @@ def _probe(params, data, engine):
 _GRADERS = {"P0": _probe, "A-212": _sag, "A-227": _serial, "A-189": _gain,
             "A-216": _tracking, "A-219": _limits, "B-215": _poses,
             "B-220": _push, "B-218": _carry}
+
+
+def spring_give(mass, stiffness):
+    return mass * G / stiffness
+
+
+def ramp_lag_mm(speed, mass, stiffness):
+    return 2000 * speed * math.sqrt(mass / stiffness)
+
+
+def push_backoff_mm(mu, mass, damping, speed, stiffness):
+    return 1000 * (mu * mass * G + damping * speed) / stiffness
+
+
+def pendulum_response(accelerations, mass, length, inertia, stiffness, damping, dt):
+    k = stiffness + mass * G * length
+    targets = (-mass * length * a / k for a in accelerations)
+    return ode_response(targets, inertia, k, damping, dt)
+
+
+def _truth(identifier, observed):
+    return verdict(identifier, True, observed, "required", observed)
+
+
+def _weld(params, data, engine):
+    checks = []
+    loops, springs = {}, {}
+    for i, p in enumerate(data["lanes"]):
+        mechanism = p["mechanism"]
+        give = p["static_give_mean_m"]
+        follow = p["follow_ratio"]
+        checks.append(_truth(f"stable_{i}", p["stable"]))
+        if mechanism == "tree":
+            checks.extend((below(f"tree_static_{i}", p["static_give_max_m"], 1e-6),
+                           below(f"tree_motion_{i}", p["motion_give_max_m"], 1e-6),
+                           band(f"tree_follow_{i}", follow, 0.9999, 1.0001)))
+        elif mechanism == "loop":
+            loops.setdefault(p.get("lane", "default"), []).append(give)
+            checks.extend((below(f"loop_static_{i}", p["static_give_max_m"], 1e-3),
+                           band(f"loop_follow_{i}", follow, 0.999, 1.001)))
+        elif mechanism == "spring_control":
+            springs.setdefault(p.get("lane", "default"), []).append((p["mass_kg"], give))
+            checks.append(near(f"spring_{i}", give,
+                               spring_give(p["mass_kg"], params["spring_stiffness_N_per_m"]), 0.05))
+    for lane, values in loops.items():
+        if max(values) < 1e-6:
+            checks.append(below(f"loop_mass_independence_{lane}", max(values), 1e-6))
+        else:
+            ratio = max(values) / min(values) if min(values) > 0 else None
+            checks.append(verdict(f"loop_mass_independence_{lane}", 2, ratio, "upper bound",
+                                  ratio is not None and ratio <= 2))
+    for lane, values in springs.items():
+        checks.append(_truth(f"spring_monotonic_{lane}", all(
+            a[1] < b[1] for a, b in zip(sorted(values), sorted(values)[1:]))))
+    if engine == "isaac":
+        checks += [unavailable("tree", "Articulation variant failed in the backend"),
+                   unavailable("spring_control", "No spring control recorded")]
+    return checks
+
+
+def _arm(params, data, engine):
+    checks = []
+    for i, p in enumerate(data["revolute"]):
+        checks.extend((band(f"follow_{i}", p["follow_ratio"], 0.9999, 1.0001),
+                       below(f"ride_{i}", p["ride_error_max_m"], 1e-5),
+                       below(f"residual_{i}", abs(p["residual_rad"]), 1e-4),
+                       _truth(f"stable_{i}", p["stable"])))
+        peak = max(p["peak_dev_accel_rad"], p["peak_dev_decel_rad"])
+        checks.append(near(f"peak_{i}", peak, p["peak_ref_rad"], 0.1)
+                      if p.get("peak_ref_rad") is not None
+                      else unavailable(f"peak_{i}", "Absolute Isaac peak unexplained"))
+    for i, p in enumerate(data["accel_monotonic"]):
+        checks.append(band(f"acceleration_ratio_{i}", p["peak_ratio"], 2.4, 2.6))
+    hierarchy = data["hierarchy"]
+    for p in hierarchy["lanes"]:
+        if p["base_driver"] == "physics":
+            checks.append(below("independent_follow", abs(p["follow_ratio"]), 0.01))
+    if engine == "mujoco":
+        checks.append(_truth("nested_freejoint_rejected", "top level" in hierarchy["compile_error"]))
+    return checks
+
+
+def _dynamic_push(params, data, engine):
+    checks = []
+    for i, p in enumerate(data["points"]):
+        control, cube = p["control"], p["cube"]
+        lag = control.get("steady_lag_mm", control["max_lag_mm"])
+        prediction = control["predicted_lag_mm"]
+        if p["drive_lane"] == "noFF":
+            checks.append(near(f"control_lag_{i}", lag, prediction, 0.03))
+        else:
+            checks.append(below(f"control_lag_{i}", abs(lag), max(0.001, prediction * 0.01)))
+        checks.extend((band(f"cube_travel_{i}", cube["displacement_m"], 1.18, 1.22),
+                       band(f"cube_height_{i}", cube["final_z_m"], 0.145, 0.155)))
+        if "contact_backoff_mm" in cube:
+            pred = cube["predicted_backoff_mm"]
+            tolerance = max(0.15 * abs(pred), 0.0002 if p["stiffness"] >= 1e7 else 0)
+            checks.append(band(f"backoff_{i}", cube["contact_backoff_mm"],
+                               pred - tolerance, pred + tolerance))
+        else:
+            checks.append(unavailable(f"backoff_{i}", "No steady-window contact back-off"))
+    for lane, value in data["backoff_loglog_slope"].items():
+        checks.append(band(f"slope_{lane}", value, -1.1, -0.9))
+    return checks
+
+
+def _dynamic_carry(params, data, engine):
+    checks, lanes = [], {}
+    for i, p in enumerate(data["points"]):
+        carrier, payload = p["carrier"], p["payload"]
+        checks.extend((below(f"payload_lag_{i}", abs(payload["lag_mm"]), 1),
+                       _truth(f"riding_{i}", payload["riding"]),
+                       below(f"settle_{i}", abs(carrier["err_settle_mm"]), 0.001)))
+        checks.append(near(f"carrier_{i}", carrier["err_max_mm"], carrier["err_ref_max_mm"], 0.1)
+                      if carrier.get("err_ref_max_mm") is not None
+                      else unavailable(f"carrier_{i}", "ODE reference was not measured"))
+        lanes.setdefault(p["drive_lane"], []).append((p["stiffness"], carrier["err_max_mm"]))
+    for lane, points in lanes.items():
+        values = [v for _, v in sorted(points)]
+        checks.append(_truth(f"monotonic_{lane}", all(a > b for a, b in zip(values, values[1:]))))
+    return checks
+
+
+def frame_checks(frame):
+    return [band("mean_lum", frame["mean_lum"], 12, 245),
+            band("nonblack_frac", frame["nonblack_frac"], 0.5, 1),
+            band("channel_std", frame["channel_std"], 10, math.inf) | {"predicted": 10},
+            band("lum_span", frame["lum_span"], 40, 255)]
+
+
+def _visual(params, data, engine):
+    inventory = data["inventory"]
+    rows = [_truth("inventory", inventory == dict(cubes=148, lights=2, cameras=1, materials=5))]
+    for p in data["parts"]:
+        name = p["name"]
+        rows.extend((band(f"pose_{name}", p["pose_err_m"], 0, 0.002),
+                     band(f"dims_{name}", p["dim_err_m"], 0, 0.01),
+                     _truth(f"ndc_{name}", all(-1 <= n <= 1 for n in p["ndc"]))))
+    return rows + frame_checks(data["frame"])
+
+
+def _viz(params, data, engine):
+    checks = []
+    for i, p in enumerate(data["frames"]):
+        checks.extend(dict(row, id=f"{row['id']}_{i}") for row in frame_checks(data["frame_checks"][i]))
+        if p.get("steady"):
+            prediction = ramp_lag_mm(0.4, 1, p["k"])
+            if p.get("in_contact"):
+                prediction += push_backoff_mm(0.5, 1, 0.2, 0.4, p["k"])
+            checks.append(near(f"lag_{i}", p["backoff_mm"], prediction, 0.03))
+            gap = p["gap_px"]
+            checks.append(_truth(f"gap_visible_{i}", False) if gap is None else
+                          band(f"gap_{i}", gap, 0.5*p["expected_gap_px"], 1.5*p["expected_gap_px"])
+                          if p["k"] == 1e4 else below(f"gap_{i}", gap, 1))
+    return checks
+
+
+def _model_a(params, data, engine):
+    chassis = data["chassis"]
+    limits = dict(track_pos_max_m=1e-4 if engine == "isaac" else 1e-6,
+                  track_ang_max_deg=1e-2 if engine == "isaac" else 1e-4,
+                  z_drift_m=1e-6, roll_max_deg=1e-6, pitch_max_deg=1e-6)
+    return ([below(key, chassis[key], limit) for key, limit in limits.items()]
+            + [below(p["name"], p["settle_speed_mps"], 0.05) for p in data["bodies"]]
+            + [band("max_abs_coord", data["max_abs_coord_m"], 0, 1000),
+               above("pallet_displacement", data["pallet_displacement_m"], 0.5),
+               _truth("stable", data["stable"])])
+
+
+_GRADERS.update({"C-221": _weld, "C-229": _arm, "D1": _dynamic_push,
+                 "D2": _dynamic_carry, "D1-viz": _viz, "#209": _visual, "#94": _model_a})

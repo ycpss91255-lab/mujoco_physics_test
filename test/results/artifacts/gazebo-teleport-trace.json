@@ -1,0 +1,102 @@
+{
+  "source_commit": "47ef894a71eb7623bf3fc69e768c55eb5a445dd3",
+  "mu": 0.5,
+  "velocity_mps": 0.6,
+  "dt_s": 0.001,
+  "runs": {
+    "ground": {
+      "trailing_edge_overhang": {
+        "time_s": 2.501,
+        "plate_x_m": 0.9005999999999998,
+        "payload_x_m": -2.585924463109343e-20,
+        "payload_z_m": 0.7999994200272028,
+        "payload_pitch_deg": 1.6911521803795713e-18,
+        "plate_contact": 1,
+        "plate_speed_mps": 0
+      },
+      "first_below_top_support": {
+        "time_s": 2.8000000000000003,
+        "plate_x_m": 1.08,
+        "payload_x_m": -0.01175882403423615,
+        "payload_z_m": 0.7897322620059116,
+        "payload_pitch_deg": -6.99489877354569,
+        "plate_contact": 0,
+        "plate_speed_mps": 0
+      },
+      "first_near_ground": {
+        "time_s": 3.178,
+        "plate_x_m": 1.3068,
+        "payload_x_m": -0.146229877150568,
+        "payload_z_m": 0.10431191259734467,
+        "payload_pitch_deg": -87.910813786484,
+        "plate_contact": 0,
+        "plate_speed_mps": 0
+      },
+      "end": {
+        "time_s": 6.0,
+        "plate_x_m": 3,
+        "payload_x_m": -0.2488459728482735,
+        "payload_z_m": 0.09999988060016726,
+        "payload_pitch_deg": -89.99993720264126,
+        "plate_contact": 0,
+        "plate_speed_mps": 0
+      },
+      "post_edge_contact": {
+        "time_s": 2.7,
+        "plate_x_m": 1.02,
+        "payload_x_m": -0.00023606596093040403,
+        "payload_z_m": 0.7999463355294018,
+        "payload_pitch_deg": -0.13528812138156818,
+        "plate_contact": 1,
+        "plate_speed_mps": 0
+      }
+    },
+    "no_ground": {
+      "trailing_edge_overhang": {
+        "time_s": 2.501,
+        "plate_x_m": 0.9005999999999998,
+        "payload_x_m": -2.585924463109343e-20,
+        "payload_z_m": 0.7999994200272028,
+        "payload_pitch_deg": 1.6911521803795713e-18,
+        "plate_contact": 1,
+        "plate_speed_mps": 0
+      },
+      "first_below_top_support": {
+        "time_s": 2.8000000000000003,
+        "plate_x_m": 1.08,
+        "payload_x_m": -0.01175882403423615,
+        "payload_z_m": 0.7897322620059116,
+        "payload_pitch_deg": -6.99489877354569,
+        "plate_contact": 0,
+        "plate_speed_mps": 0
+      },
+      "first_near_ground": {
+        "time_s": 3.154,
+        "plate_x_m": 1.2924,
+        "payload_x_m": -0.10770858236025944,
+        "payload_z_m": 0.10208439577875197,
+        "payload_pitch_deg": -71.13646934651415,
+        "plate_contact": 0,
+        "plate_speed_mps": 0
+      },
+      "end": {
+        "time_s": 6.0,
+        "plate_x_m": 3,
+        "payload_x_m": -0.8836853764782325,
+        "payload_z_m": -50.08862560147674,
+        "payload_pitch_deg": 50.892253138580614,
+        "plate_contact": 0,
+        "plate_speed_mps": 0
+      },
+      "post_edge_contact": {
+        "time_s": 2.7,
+        "plate_x_m": 1.02,
+        "payload_x_m": -0.00023606596093040403,
+        "payload_z_m": 0.7999463355294018,
+        "payload_pitch_deg": -0.13528812138156818,
+        "plate_contact": 1,
+        "plate_speed_mps": 0
+      }
+    }
+  }
+}

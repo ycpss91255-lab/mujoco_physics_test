@@ -1,0 +1,93 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-227",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_multijoint_sag.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.243254+00:00",
+  "params": {
+    "settle_steps": 800,
+    "coupling_steps": 1100,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chain": {
+      "per_joint": [
+        {
+          "joint": "joint_0",
+          "supported_mass_kg": 15.0,
+          "settled_position_m": -0.029429999999999998,
+          "sag_mm": 29.429999999999996,
+          "predicted_mm": 29.43,
+          "drift_mm": 0.0
+        },
+        {
+          "joint": "joint_1",
+          "supported_mass_kg": 10.0,
+          "settled_position_m": -0.019619999999999995,
+          "sag_mm": 19.619999999999994,
+          "predicted_mm": 19.62,
+          "drift_mm": 0.0
+        },
+        {
+          "joint": "joint_2",
+          "supported_mass_kg": 5.0,
+          "settled_position_m": -0.009809999999999998,
+          "sag_mm": 9.809999999999997,
+          "predicted_mm": 9.81,
+          "drift_mm": 0.0
+        }
+      ],
+      "cumulative_tip_error_mm": 58.859999999999985,
+      "sum_of_predicted_mm": 58.86,
+      "accumulation_ratio": 0.9999999999999998
+    },
+    "coupling": {
+      "moved_target_m": 0.5,
+      "moved_settled_m": 0.47057,
+      "moved_reached_mm_short": 29.43000000000001,
+      "held_joints": [
+        {
+          "joint": "joint_1",
+          "resting_position_m": -0.019619999999999995,
+          "peak_transient_deviation_mm": 43.92115172152021,
+          "peak_at_time_s": 0.06666666666666667,
+          "residual_deviation_mm": 3.469446951953614e-15
+        },
+        {
+          "joint": "joint_2",
+          "resting_position_m": -0.009809999999999998,
+          "peak_transient_deviation_mm": 28.294613505432068,
+          "peak_at_time_s": 0.06666666666666667,
+          "residual_deviation_mm": 3.469446951953614e-15
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#94",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_modela_stability.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:48.366398+00:00",
+  "params": {
+    "steps": 2400,
+    "warmup_steps": 120,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "chassis": {
+      "track_pos_max_m": 3.2506872106481476e-05,
+      "track_ang_max_deg": 0.00012486111111460765,
+      "z_drift_m": 6.35299762440029e-07,
+      "roll_max_deg": 1.74353417540251e-05,
+      "pitch_max_deg": 1.6512871396780034e-05
+    },
+    "bodies": [
+      {
+        "name": "pallet",
+        "role": "pallet",
+        "displacement_m": 4.781160814551397,
+        "settle_speed_mps": 8.417852847442152e-11,
+        "settled": true
+      },
+      {
+        "name": "light_a",
+        "role": "path",
+        "displacement_m": 0.2471913629495186,
+        "settle_speed_mps": 5.739306124237674e-10,
+        "settled": true
+      },
+      {
+        "name": "light_b",
+        "role": "path",
+        "displacement_m": 0.34568424778965906,
+        "settle_speed_mps": 5.744117034089558e-10,
+        "settled": true
+      },
+      {
+        "name": "medium_a",
+        "role": "path",
+        "displacement_m": 1.2785127217969539e-10,
+        "settle_speed_mps": 3.9590151874894293e-10,
+        "settled": true
+      },
+      {
+        "name": "heavy_backstop",
+        "role": "backstop",
+        "displacement_m": 0.9177713839469342,
+        "settle_speed_mps": 1.075533878541659e-10,
+        "settled": true
+      },
+      {
+        "name": "baffle_wall",
+        "role": "baffle",
+        "displacement_m": 0.2475161595031968,
+        "settle_speed_mps": 3.9250727020475744e-11,
+        "settled": true
+      },
+      {
+        "name": "drop_a",
+        "role": "drop",
+        "displacement_m": 3.635886054400295e-11,
+        "settle_speed_mps": 4.213949378855613e-10,
+        "settled": true
+      },
+      {
+        "name": "drop_b",
+        "role": "drop",
+        "displacement_m": 1.0506913012566602e-10,
+        "settle_speed_mps": 4.2303246057059263e-10,
+        "settled": true
+      },
+      {
+        "name": "drop_c",
+        "role": "drop",
+        "displacement_m": 9.079762504011225e-11,
+        "settle_speed_mps": 5.056780117635042e-10,
+        "settled": true
+      }
+    ],
+    "pallet_displacement_m": 4.781160814551397,
+    "max_abs_coord_m": 6.9183004007785165,
+    "stable": true
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Same timing, path and clutter. The primitive forklift and 15 kg pallet are approximations of the unavailable USD."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

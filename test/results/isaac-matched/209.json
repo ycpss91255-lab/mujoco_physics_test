@@ -1,0 +1,91 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#209",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_visual_metric_acceptance.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:48.039667+00:00",
+  "params": {
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "inventory": {
+      "cubes": 148,
+      "lights": 2,
+      "cameras": 1,
+      "materials": 5
+    },
+    "parts": [
+      {
+        "name": "base",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          -0.028325507645276853,
+          -0.08548170080819499
+        ]
+      },
+      {
+        "name": "mast",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.010755435365021606,
+          0.04772324733512144
+        ]
+      },
+      {
+        "name": "fork_left",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.02812358286772743,
+          -0.16531309166664582
+        ]
+      },
+      {
+        "name": "fork_right",
+        "pose_err_m": 0.0,
+        "dim_err_m": 0.0,
+        "ndc": [
+          0.0544001567945,
+          -0.14347322847490296
+        ]
+      }
+    ],
+    "frame": {
+      "mean_lum": 88.74538765603303,
+      "nonblack_frac": 0.5986197916666667,
+      "channel_std": 84.1005691214265,
+      "lum_span": 221.80679999999998
+    },
+    "png": "test/results/isaac-matched/artifacts/209-frame.png"
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Same scene and lens. Pixel statistics vary with lighting and renderer implementation."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [
+      "test/results/isaac-matched/artifacts/209-frame.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

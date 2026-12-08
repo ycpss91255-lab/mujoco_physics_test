@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/probe_velocity_semantics.py",
-  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
-  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
-  "timestamp_utc": "2026-12-08T00:18:58.992880+00:00",
+  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:56:30.003175+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -28,7 +28,6 @@
         "payload_travel_m": 0.935587092355112,
         "lag_m": 0.06441290764500351,
         "predicted_slip_m": 0.063710499490316,
-        "carried_by_teleport": false,
         "predicted_payload_travel_m": 0.9362895005097994
       },
       {
@@ -41,7 +40,6 @@
         "payload_travel_m": 2.773328762611996,
         "lag_m": 0.8266712373880045,
         "predicted_slip_m": 0.8256880733944953,
-        "carried_by_teleport": false,
         "predicted_payload_travel_m": 2.774311926605505
       },
       {
@@ -54,7 +52,6 @@
         "payload_travel_m": 0.9743191280995664,
         "lag_m": 0.025680871900433333,
         "predicted_slip_m": 0.0254841997961264,
-        "carried_by_teleport": false,
         "predicted_payload_travel_m": 0.9745158002038734
       },
       {
@@ -67,7 +64,6 @@
         "payload_travel_m": 3.270293033644163,
         "lag_m": 0.3297069663558374,
         "predicted_slip_m": 0.3302752293577982,
-        "carried_by_teleport": false,
         "predicted_payload_travel_m": 3.2697247706422026
       },
       {
@@ -80,6 +76,8 @@
         "payload_travel_m": -2.6944005050778004e-06,
         "lag_m": 1.0000026944005052,
         "predicted_slip_m": 0.063710499490316,
+        "payload_supported_displacement_m": 1.056744026825582e-12,
+        "payload_travel_fraction": 2.6944005050778004e-06,
         "carried_by_teleport": false,
         "predicted_payload_travel_m": 0.936289500509684
       },
@@ -93,6 +91,8 @@
         "payload_travel_m": 0.09135193572996042,
         "lag_m": 3.5086480642700395,
         "predicted_slip_m": 0.8256880733944953,
+        "payload_supported_displacement_m": 1.8429888788696068e-13,
+        "payload_travel_fraction": 0.025375537702766782,
         "carried_by_teleport": false,
         "predicted_payload_travel_m": 2.7743119266055047
       },
@@ -106,6 +106,8 @@
         "payload_travel_m": -2.019700632372176e-05,
         "lag_m": 1.0000201970063238,
         "predicted_slip_m": 0.0254841997961264,
+        "payload_supported_displacement_m": 6.779050273469135e-11,
+        "payload_travel_fraction": 2.019700632372176e-05,
         "carried_by_teleport": false,
         "predicted_payload_travel_m": 0.9745158002038736
       },
@@ -119,6 +121,8 @@
         "payload_travel_m": 0.07732319916780292,
         "lag_m": 3.522676800832197,
         "predicted_slip_m": 0.3302752293577982,
+        "payload_supported_displacement_m": 1.8827243773999277e-11,
+        "payload_travel_fraction": 0.02147866643550081,
         "carried_by_teleport": false,
         "predicted_payload_travel_m": 3.2697247706422017
       }
@@ -156,30 +160,34 @@
     {
       "id": "teleport_mu_0.2_v_0.5",
       "predicted": 0.05,
-      "observed": 2.6944005050778004e-06,
+      "observed": 1.056744026825582e-12,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 2.6944005050778004e-06
     },
     {
       "id": "teleport_mu_0.2_v_1.8",
       "predicted": 0.05,
-      "observed": 0.025375537702766782,
+      "observed": 5.1194135524155745e-14,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 0.025375537702766782
     },
     {
       "id": "teleport_mu_0.5_v_0.5",
       "predicted": 0.05,
-      "observed": 2.019700632372176e-05,
+      "observed": 6.779050273469135e-11,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 2.019700632372176e-05
     },
     {
       "id": "teleport_mu_0.5_v_1.8",
       "predicted": 0.05,
-      "observed": 0.02147866643550081,
+      "observed": 5.229789937222021e-12,
       "tolerance": "strict upper bound",
-      "pass": true
+      "pass": true,
+      "full_travel_fraction": 0.02147866643550081
     }
   ],
   "checks": [],

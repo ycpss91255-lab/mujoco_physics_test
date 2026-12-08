@@ -21,3 +21,10 @@ def test_isaac_missing_lanes_and_artifacts():
     assert not checks["low_velocity_limit"]["pass"]
     carry = {row["id"]: row for row in adapt("B-218")["laws"]}
     assert carry["teleport_control"]["status"] == "N/A"
+
+
+@pytest.mark.parametrize(("item","expected"), [
+    ("C-221",True), ("C-229",True), ("D1",False), ("D2",False), ("#209",True), ("#94",True),
+])
+def test_round_two_isaac_pass_column(item, expected):
+    assert adapt(item)["pass"] is expected
