@@ -2736,6 +2736,19 @@ Integrate a constant planar twist for four seconds at 60 Hz. The straight case u
 
 [Isaac planar command reference](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py)
 
+## A-212-load · External payload contact precision
+
+A 10 kg cube rests on a 0.1 kg platform. The linear drive holds 0.300 m. The law predicts (10.1 kg)g/k for droop and (10 kg)g for mean contact force. Shared tolerance is ±2%.
+
+| Quantity | Isaac 6.2.0 | Gazebo DART | MuJoCo | Law prediction | Verdict |
+|---|---:|---:|---:|---:|---|
+| Droop at 100,000 N/m | 0.992376 mm (+0.158%) | 0.990810 mm | 0.990810 mm | 0.990810 mm | All pass |
+| Droop at 5,000 N/m | 19.721407 mm (−0.478%) | 19.816200 mm | 19.816200 mm | 19.816200 mm | All pass |
+| Mean contact force at 100,000 N/m | no record | 98.100 N | 98.100 N | 98.100 N | Both port measurements pass |
+| Mean contact force at 5,000 N/m | no record | 98.100 N | 98.100 N | 98.100 N | Both port measurements pass |
+
+[Isaac #184 revalidation](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/184-precision-load.json)
+
 ## Roll-up
 
 | Item | Isaac law | Gazebo law | MuJoCo law | Behavioral agreement with Isaac |
