@@ -4,18 +4,18 @@ MuJoCo 3.12.0 replayed the archived 0.004166667 s triangular carry profile with 
 
 The archive convention compares the measured post-step carrier pose at t+dt with the position command at t. The MuJoCo carrier closely follows the command for t+dt, so the archive-convention error is close to one tick of peak travel, 7.8125 mm. The same-instant metric compares the measured pose with the command for t+dt. Isaac's archive supplies only the archive-convention values.
 
-Peak in-transit displacement is the largest absolute change in cargo x minus carrier x from motion start to motion end. The commanded acceleration of 0.75 m/s² is below the ideal Coulomb limit of 4.905 m/s², yet cargo moves relative to the carrier in every stable MuJoCo lane. The endpoint grade requires retained cargo and absolute final lag strictly below 1 mm. The first two lanes meet the endpoint tolerance after excursions of 6.46 and 20.53 mm. Positive final lag places the cargo behind the carrier.
+Peak in-transit displacement is the largest absolute change in cargo x minus carrier x from motion start to motion end. The commanded acceleration of 0.75 m/s² is below the ideal Coulomb limit of 4.905 m/s², yet cargo moves relative to the carrier in every stable MuJoCo lane. Isaac's archived `delivery_ok` requires final cargo height above 0.45 m and absolute final lag strictly below 10 mm. The three stable MuJoCo lanes pass that same rule. The MuJoCo regression check uses a 1 mm tolerance to flag departures from near-zero final lag. The first two lanes meet it after excursions of 6.46 and 20.53 mm. At 1,000,000 N/m, the cargo's 5.154 mm lead passes the archive rule and fails the regression check. Positive final lag places the cargo behind the carrier. [Isaac grading source](https://github.com/ycpss91255-lab/isaac_physics_test/blob/bb43a85bc0a900540d59d8c2e39f1869e8986bb9/src/script/exp_l25_dynamic_interaction.py#L837)
 
 MuJoCo feeds v(t+dt) for implicitfast damping. Isaac feeds v(t). Changing just the velocity sample to v(t) at 1,000,000 N/m shifts final lag from −5.154 mm to −29.859 mm. The archive-convention tracking peak stays near one tick at 7.808 mm, and the same-instant peak is 0.013 mm.
 
-At 10,000,000 N/m, the MuJoCo solver warned and reset and the cargo finished at 271.397 m elevation. The JSON preserves raw diagnostics and marks retention and delivery false. The charts omit the unstable MuJoCo point. The driver exits zero when the endpoint verdicts match the measured baseline pattern (Pass, Pass, Fail, N/A) and exits nonzero when any verdict changes.
+At 10,000,000 N/m, the MuJoCo solver warned and reset and the cargo finished at 271.397 m elevation. The JSON preserves raw diagnostics and marks retention and delivery false. The charts omit the unstable MuJoCo point. The driver exits zero when the 1 mm regression verdicts match the measured baseline pattern (Pass, Pass, Fail, N/A) and exits nonzero when any verdict changes.
 
-| Stiffness (N/m) | MuJoCo archive-convention peak (mm) | Isaac archive-convention peak (mm) | MuJoCo same-instant peak (mm) | MuJoCo peak cargo excursion (mm) | MuJoCo final lag (mm) | Isaac final lag (mm) | Cargo retained (MuJoCo / Isaac) | MuJoCo endpoint grade |
-|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|
-| 10,000 | 7.808 | 3.881 | 0.138 | 6.46 | +5.09646e-08 | -0.001 | Yes / Yes | Pass |
-| 100,000 | 7.804 | 3.627 | 0.018 | 20.53 | -1.17512e-05 | +18.700 | Yes / Yes | Pass |
-| 1,000,000 | 7.801 | 2.893 | 0.012 | 32.08 | -5.15447 | +151.482 | Yes / Yes | Fail |
-| 10,000,000 | Unstable | 1.181 | — | — | — | +243.720 | No / Yes | N/A |
+| Stiffness (N/m) | MuJoCo archive-convention peak (mm) | Isaac archive-convention peak (mm) | MuJoCo same-instant peak (mm) | MuJoCo peak cargo excursion (mm) | MuJoCo final lag (mm) | Isaac final lag (mm) | Cargo retained (MuJoCo / Isaac) | MuJoCo regression grade (1 mm) | Isaac archived `delivery_ok` (10 mm) | MuJoCo archive verdict (10 mm) |
+|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|:---:|:---:|
+| 10,000 | 7.808 | 3.881 | 0.138 | 6.46 | +5.09646e-08 | -0.001 | Yes / Yes | Pass | true | Pass |
+| 100,000 | 7.804 | 3.627 | 0.018 | 20.53 | -1.17512e-05 | +18.700 | Yes / Yes | Pass | false | Pass |
+| 1,000,000 | 7.801 | 2.893 | 0.012 | 32.08 | -5.15447 | +151.482 | Yes / Yes | Fail | false | Pass |
+| 10,000,000 | Unstable | 1.181 | — | — | — | +243.720 | No / Yes | N/A | false | N/A |
 
 ![Peak carrier tracking error by stiffness](D2-fine-tracking.png)
 

@@ -189,8 +189,11 @@ def carry_fine():
     for stiffness in STIFFNESSES:
         point = trial(stiffness, "FF", "carry", dt=FINE_TIMESTEP, matched=True, sweep=sweep)
         point["solver_health"] = laws.solver_health(point)
+        payload = point["payload"]
         if point["solver_health"] == "unstable":
-            point["payload"].update(riding=False, delivery_ok=False)
+            payload.update(riding=False, delivery_ok=False, archive_delivery_ok=None)
+        else:
+            payload["archive_delivery_ok"] = payload["final_z_m"] > 0.45 and abs(payload["lag_mm"]) < 10
         points.append(point)
     sensitivity = trial(1000000, "FF", "carry", dt=FINE_TIMESTEP, matched=True, sweep=sweep,
                         step_end_feed_forward=False)

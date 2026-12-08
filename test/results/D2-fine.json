@@ -52,7 +52,8 @@
           "final_z_m": 0.7999994570759199,
           "riding": true,
           "delivery_ok": true,
-          "peak_relative_displacement_mm": 6.4615883654002495
+          "peak_relative_displacement_mm": 6.4615883654002495,
+          "archive_delivery_ok": true
         },
         "solver_health": "ok"
       },
@@ -76,7 +77,8 @@
           "final_z_m": 0.7999994570759199,
           "riding": true,
           "delivery_ok": true,
-          "peak_relative_displacement_mm": 20.52851535548599
+          "peak_relative_displacement_mm": 20.52851535548599,
+          "archive_delivery_ok": true
         },
         "solver_health": "ok"
       },
@@ -100,7 +102,8 @@
           "final_z_m": 0.7999474220867308,
           "riding": true,
           "delivery_ok": false,
-          "peak_relative_displacement_mm": 32.08263310683773
+          "peak_relative_displacement_mm": 32.08263310683773,
+          "archive_delivery_ok": true
         },
         "solver_health": "ok"
       },
@@ -124,7 +127,8 @@
           "final_z_m": 271.39715542656404,
           "riding": false,
           "delivery_ok": false,
-          "peak_relative_displacement_mm": 4269631.282852357
+          "peak_relative_displacement_mm": 4269631.282852357,
+          "archive_delivery_ok": null
         },
         "solver_health": "unstable"
       }
@@ -192,7 +196,7 @@
   "expected_engine_differences": [
     "Both engines compare the post-step pose at t+dt against the command at t for err_max_mm. The MuJoCo carrier follows the next tick closely, so this error is near one tick of peak travel. err_same_instant_max_mm compares that pose against the command at t+dt.",
     "MuJoCo feeds the step-end velocity for implicitfast damping. Isaac feeds the step-start velocity. The sensitivity run changes only this sample at 1,000,000 N/m and increases the cargo lead.",
-    "Delivery grades use retained cargo and absolute final lag below 1 mm. Peak relative displacement during motion measures transient slip separately."
+    "The MuJoCo regression grade checks retained cargo and absolute final lag below 1 mm. Isaac delivery_ok and MuJoCo archive_delivery_ok require final payload height above 0.45 m and absolute final lag below 10 mm. The archive verdict is unavailable after MuJoCo solver instability. Peak relative displacement during motion measures transient slip separately."
   ],
   "pass": false,
   "artifacts": {

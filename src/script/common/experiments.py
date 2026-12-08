@@ -58,7 +58,9 @@ DIFFERENCES = {
         "err_same_instant_max_mm compares that pose against the command at t+dt.",
         "MuJoCo feeds the step-end velocity for implicitfast damping. Isaac feeds the step-start velocity. "
         "The sensitivity run changes only this sample at 1,000,000 N/m and increases the cargo lead.",
-        "Delivery grades use retained cargo and absolute final lag below 1 mm. "
+        "The MuJoCo regression grade checks retained cargo and absolute final lag below 1 mm. "
+        "Isaac delivery_ok and MuJoCo archive_delivery_ok require final payload height above 0.45 m "
+        "and absolute final lag below 10 mm. The archive verdict is unavailable after MuJoCo solver instability. "
         "Peak relative displacement during motion measures transient slip separately.",
     ],
     "D1-viz": ["The green bar marks the commanded front face. Contact adds the steady cube reaction."],

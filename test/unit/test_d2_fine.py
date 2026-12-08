@@ -32,6 +32,10 @@ class FineCarryTest(unittest.TestCase):
         self.assertEqual(points[-1]["solver_health"], "unstable")
         self.assertFalse(points[-1]["payload"]["riding"])
         self.assertFalse(points[-1]["payload"]["delivery_ok"])
+        self.assertEqual(
+            [point["payload"].get("archive_delivery_ok") for point in points],
+            [True, True, True, None],
+        )
         checks = {check["id"]: check["pass"]
                   for check in interaction.fine_carry_grade(measurements)}
         self.assertEqual(checks, {
