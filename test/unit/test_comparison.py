@@ -183,3 +183,29 @@ def test_matched_visual_keys_use_physics_step():
         return _matched_measurements(record).keys()
 
     assert keys(1).isdisjoint(keys(60))
+
+
+def test_report_preserves_the_peer_b220_teleport_agreement(tmp_path, monkeypatch):
+    import json
+    import sys
+
+    from tools.compare import main
+
+    evidence = {"trials": [
+        {"configuration": "bullet-featherstone-1ms", "dt_s": 0.001,
+         "lanes": [{"carrier": "static", "within_5_percent": True,
+                    "relative_displacement_error": -0.01}]},
+        {"configuration": "bullet-featherstone-60hz", "dt_s": 1 / 60,
+         "lanes": [{"carrier": "static", "within_5_percent": False,
+                    "relative_displacement_error": -0.92}]},
+    ]}
+    peer = tmp_path / "peer"
+    peer.mkdir()
+    (peer / "B-220-teleport.json").write_text(json.dumps(evidence))
+    out = tmp_path / "comparison.md"
+    monkeypatch.setattr(sys, "argv", ["compare.py", "--peer", str(peer), "--peer-sha", "frozen",
+                                     "--out", str(out)])
+    main()
+    rollup = out.read_text().split("## Roll-up", 1)[1]
+    assert ("Gazebo Bullet Featherstone static pose teleport matches Isaac displacement "
+            "within 5% at 1 ms. The 60 Hz trials do not agree.") in rollup
