@@ -67,3 +67,13 @@ def test_pocket_chart_uses_only_recorded_heights():
         assert line.x == tuple(row["t_s"] for row in samples)
         assert line.y == tuple(row["probe_z_m"][index] for row in samples)
     assert plot.series[3].y == (result["enter_z_threshold_m"],) * 2
+
+
+def test_pallet_entry_map_plots_archived_open_counts_by_height():
+    result = read("test/results/pallet-entry-map.json")
+    isaac = read("test/isaac_ref/pallet-entry-map.json")
+    plots = charts(result, isaac)
+    assert [plot.name for plot in plots] == ["boundingCube", "convexHull", "convexDecomposition"]
+    for plot, counts in zip(plots, [(0, 13), (13, 3), (68, 50)]):
+        assert [sum(series.y) for series in plot.series] == list(counts)
+        assert all(series.x == tuple(reversed(result["zs"])) for series in plot.series)
