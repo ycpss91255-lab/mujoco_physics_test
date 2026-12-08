@@ -1,0 +1,165 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D2-fine",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "cea1f14cf3373f5b1255cf37bd3517b0ca3528f3",
+  "image": null,
+  "timestamp_utc": "2026-12-08T17:00:45.458218+00:00",
+  "params": {
+    "gravity": 9.81,
+    "physics_dt": 0.004166667,
+    "warmup_steps": 240,
+    "move_steps": 1200,
+    "settle_steps": 480,
+    "carrier_mass_kg": 1,
+    "payload_mass_kg": 1,
+    "friction_mu": 0.5,
+    "plate_dims_m": [
+      2,
+      0.6,
+      0.2
+    ],
+    "payload_size_m": 0.2,
+    "commanded_acceleration_mps2": 0.75,
+    "commanded_travel_m": 4.687500750000028,
+    "sliding_acceleration_mps2": 4.905
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000,
+        "damping": 200.0,
+        "dt_s": 0.004166667,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500750000144,
+          "err_max_mm": 7.807562308441707,
+          "err_plateau_mean_mm": 4.1781256899843395,
+          "err_settle_mm": 0.0012769950350396038,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 4.687500749949179,
+          "lag_mm": 5.0964565900812886e-08,
+          "final_z_m": 0.7999994570759199,
+          "riding": true,
+          "delivery_ok": true
+        },
+        "solver_health": "ok"
+      },
+      {
+        "stiffness": 100000,
+        "damping": 632.4555320336759,
+        "dt_s": 0.004166667,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500750000032,
+          "err_max_mm": 7.804421397035632,
+          "err_plateau_mean_mm": 4.2917578059787544,
+          "err_settle_mm": 8.224723480424838e-05,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 4.687500761751193,
+          "lag_mm": -1.1751160933215488e-05,
+          "final_z_m": 0.7999994570759199,
+          "riding": true,
+          "delivery_ok": true
+        },
+        "solver_health": "ok"
+      },
+      {
+        "stiffness": 1000000,
+        "damping": 2000.0,
+        "dt_s": 0.004166667,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687510444393935,
+          "err_max_mm": 7.801261024905859,
+          "err_plateau_mean_mm": 4.2985006877500425,
+          "err_settle_mm": 0.005460699574479551,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 4.692664917050028,
+          "lag_mm": -5.154472656093034,
+          "final_z_m": 0.7999474220867308,
+          "riding": true,
+          "delivery_ok": false
+        },
+        "solver_health": "ok"
+      },
+      {
+        "stiffness": 10000000,
+        "damping": 6324.555320336759,
+        "dt_s": 0.004166667,
+        "drive_lane": "FF",
+        "stable": false,
+        "carrier": {
+          "travel_m": 24.8060717046355,
+          "err_max_mm": 4435435.6392271435,
+          "err_plateau_mean_mm": 489907.3610900456,
+          "err_settle_mm": 739579.7129843959,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 135.29883242831283,
+          "lag_mm": -110492.76072367733,
+          "final_z_m": 271.39715542656404,
+          "riding": false,
+          "delivery_ok": false
+        },
+        "solver_health": "unstable"
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "payload_lag_10000",
+      "predicted": 0,
+      "observed": 5.0964565900812886e-08,
+      "tolerance": "Payload retained and absolute lag < 1 mm",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_100000",
+      "predicted": 0,
+      "observed": -1.1751160933215488e-05,
+      "tolerance": "Payload retained and absolute lag < 1 mm",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_1000000",
+      "predicted": 0,
+      "observed": -5.154472656093034,
+      "tolerance": "Payload retained and absolute lag < 1 mm",
+      "pass": false
+    },
+    {
+      "id": "payload_lag_10000000",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Solver instability invalidates delivery lag",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Matched timestep and step counts. The law check compares final cargo lag with ideal no-slip delivery."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

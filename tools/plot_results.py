@@ -18,6 +18,7 @@ class Chart:
     ylabel: str
     series: list[Series]
     logarithmic: bool = False
+    log_y: bool = True
 
 
 PANELS = {
@@ -72,7 +73,28 @@ def trace_value(row, key):
     return row.get(key)
 
 
+def fine_carry_charts(result, isaac):
+    stable = [point for point in result["measurements"]["points"]
+              if point["solver_health"] == "ok"]
+    for name, ylabel, group, key, reference_key in (
+        ("tracking", "Peak carrier error (mm)", "carrier", "err_max_mm", "carrier_track_err_max_mm"),
+        ("lag", "Final cargo lag (mm)", "payload", "lag_mm", "payload_lag_mm"),
+    ):
+        series = [Series("MuJoCo", tuple(point["stiffness"] for point in stable),
+                         tuple(point[group][key] for point in stable))]
+        if isaac is not None:
+            points = isaac["points"]
+            series.append(Series("Isaac", tuple(point["stiffness"] for point in points),
+                                 tuple(point[reference_key] for point in points)))
+        if name == "lag":
+            series.append(Series("Ideal no slip", series[0].x, (0,) * len(stable)))
+        yield Chart(name, "Stiffness (N/m)", ylabel, series, logarithmic=True, log_y=False)
+
+
 def charts(result, isaac=None):
+    if result.get("item") == "D2-fine":
+        return list(fine_carry_charts(result, isaac))
+
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
 
@@ -106,7 +128,7 @@ def render(plot, title, path):
     for line in plot.series:
         axis.plot(line.x, line.y, label=line.label, marker="." if plot.logarithmic else None)
     if plot.logarithmic:
-        axis.set(xscale="log", yscale="log")
+        axis.set(xscale="log", yscale="log" if plot.log_y else "linear")
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
     axis.grid(alpha=0.25)
     axis.legend()
