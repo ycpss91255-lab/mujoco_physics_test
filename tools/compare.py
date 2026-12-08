@@ -124,6 +124,8 @@ def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
             if failed_aggregate and key in {"droop_spread_mm", "loglog_slope"}:
                 diagnostics[f"{prefix}.{key}" if prefix else key] = child
                 continue
+            if key == "points" and "fixed_stiffness" in data:
+                child = [{"stiffness_N_per_m": data["fixed_stiffness"]} | row for row in child]
             yield from _quantities(child, item, diagnostics, f"{prefix}.{key}" if prefix else key,
                                    unhealthy)
     elif isinstance(data, list):
@@ -161,6 +163,8 @@ def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
                     label = f'{child["K_Nm_per_rad"]:.9g}'
                 elif "damping_factor" in child:
                     label = f'{child["damping_factor"]:g}×'
+                    if "stiffness_N_per_m" in child:
+                        label += f',{child["stiffness_N_per_m"]:g}'
                 elif "stiffness_N_per_m" in child:
                     label = f'{child["stiffness_N_per_m"]:g}'
                 elif "mu" in child:
