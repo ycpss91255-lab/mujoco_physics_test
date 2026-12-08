@@ -13,6 +13,15 @@ PINS = {
     "gazebo": "d59dbad15f43ff590ca9001c26f795abf0a46cf9",
     "mujoco": "c973e30df5f4d86d95128ba224101f2715abbef2",
 }
+MUJOCO_ROS_PIN = "e2b94c33fda12235b714c6afb580c46ba312e43f"
+MUJOCO_ROS_RESULT = "test/results/planar-cmd-vel.json"
+MUJOCO_ROS_CHART = "doc/experiments/charts/planar-cmd-vel.svg"
+MUJOCO_ROS_IDS = {
+    "world_translation_position_error_m": "straight position",
+    "world_translation_heading_error_rad": "straight heading",
+    "body_arc_position_error_m": "arc position",
+    "body_arc_heading_error_rad": "arc heading",
+}
 ENGINES = ("Isaac", "Gazebo", "MuJoCo")
 ISAAC_HISTORY = {
     "D1-viz-6.0.1.json": "test/.l25-viz-trace.json",
@@ -21,13 +30,13 @@ EXTRAS = {
     "C-221-artic": ("Articulated seam at 60 Hz", "Stable follow ratio near 1, with rigid internal links."),
     "A-212-load": ("Load precision (#184)", "Droop = (10.1 kg)g/k and mean contact force = (10 kg)g, both within 2%."),
     "planar-drive": ("Planar chassis twist", "Integrate the world-frame straight and body-frame arc twists for four seconds at 60 Hz. Position error ≤ 1 cm, heading error ≤ 1 µrad."),
-    "planar-cmd-vel": ("Planar chassis ROS command path", "Straight and arc tracking satisfy the recorded position, heading and vertical drift bounds."),
+    "planar-cmd-vel": ("Planar chassis ROS command path", "Track the straight and arc ROS commands at 60 Hz for four seconds and apply each engine’s recorded bounds for position, heading, and its additional observables."),
 }
 EXTRA_NOTES = {
     "C-221-artic": "differs — Isaac 6.2.0 reports a backend kinematic-target error before measuring the seam. Gazebo's impulse lane follows at 1.0 in an informational lane without a law verdict. MuJoCo's articulated weld follows with finite seam give and rigid internal links.",
     "A-212-load": "agrees — measured droop meets the 2% law in all three engines. Isaac records nominal payload weight only, while the ports measure contact force.",
-    "planar-drive": "no Isaac record — Isaac provides the straight command but no timed trajectory. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).",
-    "planar-cmd-vel": "no Isaac record — the Gazebo ROS command-path recording is the only evidence for this lane.",
+    "planar-drive": "no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).",
+    "planar-cmd-vel": "no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.",
 }
 
 
@@ -35,12 +44,18 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
 
+def revision(engine, path):
+    if engine == "mujoco" and path in (MUJOCO_ROS_RESULT, MUJOCO_ROS_CHART):
+        return MUJOCO_ROS_PIN
+    return PINS[engine]
+
+
 def raw(root, engine, path):
-    return git(root, "show", f"{PINS[engine]}:{path}")
+    return git(root, "show", f"{revision(engine, path)}:{path}")
 
 
 def link(engine, path, label):
-    return f"[{label}](https://github.com/ycpss91255-lab/{engine}_physics_test/blob/{PINS[engine]}/{path})"
+    return f"[{label}](https://github.com/ycpss91255-lab/{engine}_physics_test/blob/{revision(engine, path)}/{path})"
 
 
 def format_value(value):
@@ -117,9 +132,13 @@ def isaac_normalized(roots, comparison):
 
 def read_result(roots, engine, item):
     path = f"test/results/{item.lstrip('#')}.json"
+    result = json.loads(raw(roots[engine], engine, path))
     if engine == "mujoco" and item == "planar-cmd-vel":
-        return None, None
-    return path, json.loads(raw(roots[engine], engine, path))
+        if result["params"]["command_source"] != "/cmd_vel":
+            raise ValueError("The MuJoCo planar ROS evidence must record /cmd_vel as its command source.")
+        for row in result["laws"]:
+            row["id"] = MUJOCO_ROS_IDS.get(row["id"], row["id"])
+    return path, result
 
 
 def record(observations, passed, verdict=None, checks=()):
@@ -200,6 +219,8 @@ def evidence_links(engine, path, result, tracked, item):
         candidates["test/.l25-dynamic-carry-finedt.json"] = "fine-step JSON"
     if engine == "isaac" and item == "#209":
         candidates["test/.reval-6.2.0/visual_metric_frame.png"] = "frame"
+    if engine == "mujoco" and item == "planar-cmd-vel":
+        links.append(link(engine, MUJOCO_ROS_CHART, "MuJoCo line chart"))
     artifacts = (result or {}).get("artifacts", {})
     candidates.update({p: "video" for p in (artifacts.get("mp4"),) if p})
     candidates.update({p: "frame" for p in artifacts.get("png", [])[:1]})
@@ -222,6 +243,7 @@ def render(roots):
                for engine in PINS}
     lines = ["# Simulator differences", "", "## Evidence revisions", ""]
     lines.extend(f"- {engine} `{PINS[engine.lower()]}`" for engine in ENGINES)
+    lines.append(f"- MuJoCo R14 ROS trace and tracking chart `{MUJOCO_ROS_PIN}`")
     lines += ["", "Law verdicts apply to each engine's recorded test. Agreement describes behavior across engines. "
               "Max − min is the absolute cross-engine spread for reported numeric observations in the row's units. "
               "A dash marks unavailable or nonnumeric evidence.", ""]
@@ -239,6 +261,9 @@ def render(roots):
             agreement = "partial — velocity-bearing push meets the law. Static pose-only Bullet Featherstone at 1 ms agrees with Isaac and MuJoCo. DART and the 60 Hz Bullet trials differ. Hypothesis: timestep-dependent solver and contact handling."
         if item == "B-218":
             law = "Sliding: critical speed = √(2μgL), lag = v²/(2μg), with L = 1.1 m. At μ ≥ w/h classify sliding versus tipping."
+            agreement = "partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation."
+        if item == "D1":
+            agreement = "partial — all push the cube and Isaac low-gain following lag differs. D1 steady contact window: no Isaac record because the pinned trace provides maxima without the matched free-control and steady contact samples needed to isolate back-off."
         notes = comparison.NOTES.get(item, "")
         notes = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", notes)
         details += [f"## {item} · {name}", "", law, "", f"**Agreement** {agreement}", ""]
