@@ -54,3 +54,16 @@ def test_writes_png(tmp_path):
     pytest.importorskip("matplotlib")
     main([str(ROOT / "test/results/A-212.json"), "--out-dir", str(tmp_path)])
     assert (tmp_path / "A-212-droop.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_pocket_chart_uses_only_recorded_heights():
+    result = read("test/results/decomp-pocket.json")
+    plot, = charts(result)
+    samples = result["samples"]
+    assert [line.label for line in plot.series] == [
+        "Single hull", "V-HACD (cap 8)", "V-HACD (cap 64)", "Pocket entry threshold",
+    ]
+    for index, line in enumerate(plot.series[:3]):
+        assert line.x == tuple(row["t_s"] for row in samples)
+        assert line.y == tuple(row["probe_z_m"][index] for row in samples)
+    assert plot.series[3].y == (result["enter_z_threshold_m"],) * 2
