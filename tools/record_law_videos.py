@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
+from hashlib import sha256
 import json
 import math
 import os
@@ -66,6 +67,10 @@ CASES = {
     "C-229": (Case(1, 0.001, 2.5, "Hinged arm follows accelerating base | a = 5 m/s^2", (1.25, 0, 0.35), 4.2),),
     "D1": (Case(0, 1, 8, "L2.5 push | k = 10,000 N/m | no feed-forward", (1.1, 0, 0.35), 3.6),),
     "D2": (Case(0, 1, 8, "L2.5 carry | k = 10,000 N/m | no feed-forward", (2.35, 0, 0.45), 6.4),),
+    "D2-fine": tuple(
+        Case(index, 1, 6, f"240 Hz physics | k = {gain:,} N/m", (2.35, 0, 0.45), 6.4)
+        for index, gain in enumerate((10_000, 100_000, 1_000_000))
+    ),
     "D1-viz": (Case(0, 0, 5, "Command marker versus plate face | k = 10^4 and 10^6 N/m"),),
     "#209": (Case(0, 0, 6, "Static acceptance camera | primitive forklift"),),
     "#94": (Case(0, 0.001, 42, "Primitive Model A | fork engagement, turn and settling", (3.0, 0, 0.7), 13),),
@@ -138,6 +143,10 @@ METRICS = {
         "Payload travel {v:.4f} m": "points.0.payload.travel_m",
         "Delivery lag {v:.2g} mm": "points.0.payload.lag_mm",
     },
+    "D2-fine": {
+        f"k = {gain:,} lag {{v:+.3g}} mm": f"points.{index}.payload.lag_mm"
+        for index, gain in enumerate((10_000, 100_000, 1_000_000))
+    },
     "#209": {
         "{v:d} boxes": "inventory.cubes", "{v:d} lights": "inventory.lights",
         "{v:d} camera": "inventory.cameras", "{v:d} materials": "inventory.materials",
@@ -209,7 +218,7 @@ def metrics_summary(metrics):
 
 def sample_detail(item, case, data, view):
     t = data.time
-    if item in {"P0", "B-218", "B-220", "D1", "D2"}:
+    if item in {"P0", "B-218", "B-220", "D1", "D2", "D2-fine"}:
         plate, cube = (view.body(name).xpos for name in ("plate", "cube"))
         detail = f"Motion {max(0, t-1):.3f} s   |   plate x {plate[0]:.3f} m   |   payload x {cube[0]:.3f} m, z {cube[2]:.3f} m"
         if item == "B-218" and case.trial == 55:
@@ -217,7 +226,7 @@ def sample_detail(item, case, data, view):
             pitch = math.degrees(math.atan2(-matrix[2, 0], matrix[2, 2]))
             detail = (f"Motion {t-1:.3f} s   |   simulation {t:.3f} s   |   lag {plate[0]-cube[0]:.3f} m"
                       f"   |   pitch {pitch:.1f} deg")
-        if item == "D1" or item == "D2":
+        if item in {"D1", "D2", "D2-fine"}:
             detail = f"Motion {max(0, t-1):.3f} s   |   drive error {(data.ctrl[0]-plate[0])*1000:+.3f} mm   |   payload x {cube[0]:.3f} m"
         return detail
     if item in {"A-212", "A-227"}:
@@ -292,6 +301,7 @@ class StepCapture:
         self.renderer = None
         self.step = mujoco.mj_step
         self.frames = 0
+        self.source_hashes = []
 
     def __call__(self, model, data):
         if data is not self.data:
@@ -350,6 +360,8 @@ class StepCapture:
         self.renderer.update_scene(self.view, camera=camera)
         decorate(self.mujoco, self.np, self.renderer, self.item, model, self.view, self.view)
         image = self.image.fromarray(self.renderer.render())
+        if self.item == "D2-fine":
+            self.source_hashes.append(sha256(image.tobytes()).hexdigest())
         detail = sample_detail(self.item, case, self.view, self.view)
         self.emit(hud(image, self.item, case.label, detail, self.summary).tobytes())
         self.frames += 1
@@ -445,6 +457,8 @@ def record(item, path, results, cases=None):
                     raise ValueError(f"{item}: incomplete capture ({capture.frames} frames)")
             verify_metrics(values(item, measurements), expected)
         temporary.replace(path)
+    if item == "D2-fine":
+        path.with_suffix(".source-sha256.txt").write_text("\n".join(capture.source_hashes) + "\n")
     print(f"{item} matches {reference['item']} JSON | {summary.replace(chr(10), ' | ')}", flush=True)
 
 
