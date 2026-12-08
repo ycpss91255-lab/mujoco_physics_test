@@ -40,7 +40,9 @@ def trial(stiffness, emit):
     samples, settled_forces = [], []
     duration = 1000 / 60
     sample_step = max(1, round(0.01 / dt))
-    frame_step = max(1, round(0.025 / dt))
+    frame = 1
+    if emit:
+        from tools.record_law_videos import FPS
     with context as renderer:
         for index in range(drive.steps(duration, dt)):
             mujoco.mj_step(model, data)
@@ -54,7 +56,7 @@ def trial(stiffness, emit):
                     mujoco.mj_contactForce(model, data, contact, force)
                     total += force[0]
                 settled_forces.append(total)
-            if renderer and data.time <= 3 and index % frame_step == 0:
+            if renderer and frame <= 3 * FPS and (index + 1) * dt >= frame / FPS:
                 from PIL import Image
 
                 from tools.record_law_videos import hud
@@ -64,6 +66,7 @@ def trial(stiffness, emit):
                 detail = f"t = {data.time:.3f} s | droop = {1000 * (target - data.qpos[0]):.3f} mm"
                 prediction = f"Static prediction = {laws.sag_mm(mass + payload_mass, stiffness):.3f} mm"
                 emit(hud(image, "#184", f"External load | k = {stiffness:g} N/m", detail, prediction).tobytes())
+                frame += 1
     row = dict(stiffness=stiffness, dt_s=dt, droop_mm=1000 * (target - float(data.qpos[0])),
                contact_force_N=float(np.mean(settled_forces)))
     return row, samples
