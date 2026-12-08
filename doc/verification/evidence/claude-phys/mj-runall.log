@@ -1,0 +1,27 @@
+P0 PASS out/P0.json
+A-212 PASS out/A-212.json
+A-227 PASS out/A-227.json
+A-189 PASS out/A-189.json
+A-216 PASS out/A-216.json
+A-219 PASS out/A-219.json
+B-215 PASS out/B-215.json
+B-220 PASS out/B-220.json
+B-218 PASS out/B-218.json
+C-221 PASS out/C-221.json
+C-229 PASS out/C-229.json
+D1 PASS out/D1.json
+D2 PASS out/D2.json
+Traceback (most recent call last):
+  File "/work/src/script/run_all.py", line 24, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/work/src/script/run_all.py", line 17, in main
+    if not save(item, root / f"{item.lstrip('#')}.json", matched=args.isaac_matched)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/script/common/experiments.py", line 84, in save
+    params, data, artifacts = run(artifact_dir)
+                              ^^^^^^^^^^^^^^^^^
+  File "/work/src/script/common/visual_runs.py", line 152, in viz
+    from imageio_ffmpeg import write_frames
+ModuleNotFoundError: No module named 'imageio_ffmpeg'
+exit 1

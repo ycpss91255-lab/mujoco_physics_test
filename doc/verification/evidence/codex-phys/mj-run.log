@@ -1,0 +1,66 @@
+P0 PASS /audit/mj-law/P0.json
+A-212 PASS /audit/mj-law/A-212.json
+A-227 PASS /audit/mj-law/A-227.json
+A-189 PASS /audit/mj-law/A-189.json
+A-216 PASS /audit/mj-law/A-216.json
+A-219 PASS /audit/mj-law/A-219.json
+B-215 PASS /audit/mj-law/B-215.json
+B-220 PASS /audit/mj-law/B-220.json
+B-218 PASS /audit/mj-law/B-218.json
+C-221 PASS /audit/mj-law/C-221.json
+C-229 PASS /audit/mj-law/C-229.json
+D1 PASS /audit/mj-law/D1.json
+D2 PASS /audit/mj-law/D2.json
+Traceback (most recent call last):
+  File "/audit/mujoco_physics_test/src/script/run_all.py", line 24, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/audit/mujoco_physics_test/src/script/run_all.py", line 17, in main
+    if not save(item, root / f"{item.lstrip('#')}.json", matched=args.isaac_matched)]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/audit/mujoco_physics_test/src/script/common/experiments.py", line 84, in save
+    params, data, artifacts = run(artifact_dir)
+                              ^^^^^^^^^^^^^^^^^
+  File "/audit/mujoco_physics_test/src/script/common/visual_runs.py", line 152, in viz
+    from imageio_ffmpeg import write_frames
+ModuleNotFoundError: No module named 'imageio_ffmpeg'
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.9000.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.1167.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.1833.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.9000.
+
+A-212 MEASURED /audit/mj-matched/isaac-matched/A-212.json
+A-227 MEASURED /audit/mj-matched/isaac-matched/A-227.json
+A-189 MEASURED /audit/mj-matched/isaac-matched/A-189.json
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0833.
+
+A-216 MEASURED /audit/mj-matched/isaac-matched/A-216.json
+A-219 MEASURED /audit/mj-matched/isaac-matched/A-219.json
+B-215 MEASURED /audit/mj-matched/isaac-matched/B-215.json
+B-220 MEASURED /audit/mj-matched/isaac-matched/B-220.json
+B-218 MEASURED /audit/mj-matched/isaac-matched/B-218.json
+C-221 MEASURED /audit/mj-matched/isaac-matched/C-221.json
+C-229 MEASURED /audit/mj-matched/isaac-matched/C-229.json
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 2.2500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 2.2500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.1500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.1500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.0833.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.0833.
+
+D1 MEASURED /audit/mj-matched/isaac-matched/D1.json
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.1833.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.3333.
+
+D2 MEASURED /audit/mj-matched/isaac-matched/D2.json
+#209 MEASURED /audit/mj-matched/isaac-matched/209.json
+#94 MEASURED /audit/mj-matched/isaac-matched/94.json
