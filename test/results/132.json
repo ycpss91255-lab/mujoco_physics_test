@@ -6,13 +6,18 @@
     "mujoco": "4.1.0"
   },
   "driver": "in-process Python PI",
-  "git_sha": "df477bb78b7ab286b6b4a0db1d895c3d305ad95a",
+  "git_sha": "6c3396cd395371b2575a4729043b4d736ad8abc9",
   "image": null,
-  "timestamp_utc": "2026-12-08T17:37:10.120211+00:00",
+  "timestamp_utc": "2026-12-08T18:26:41.530574+00:00",
   "params": {
     "host": "core.cyc-nuc-004",
     "model": "NVIDIA Isaac 4.2 Jetbot",
     "integrator": "implicitfast",
+    "solvers": [
+      "Newton",
+      "PGS",
+      "CG"
+    ],
     "frequencies_hz": [
       480,
       1000,
@@ -35,19 +40,20 @@
   "measurements": {
     "trials": [
       {
+        "solver": "Newton",
         "control_hz": 480,
         "physics_hz": 480,
         "substeps": 1,
         "timestep_s": 0.0020833333333333333,
         "physics_steps": 480,
         "control_ticks": 480,
-        "wall_s": 0.013076111004920676,
+        "wall_s": 0.006675693002762273,
         "sim_s": 1.0000000000000098,
-        "rtf": 76.47533732496606,
-        "wall_ms_per_physics_step": 0.027241897926918075,
+        "rtf": 149.79718204330683,
+        "wall_ms_per_physics_step": 0.013907693755754735,
         "sensor_samples": 480,
         "sensor_sim_hz": 479.99999999999534,
-        "sensor_wall_hz": 36708.16191598336,
+        "sensor_wall_hz": 71902.64738078657,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -69,19 +75,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 480,
         "physics_hz": 480,
         "substeps": 1,
         "timestep_s": 0.0020833333333333333,
         "physics_steps": 480,
         "control_ticks": 480,
-        "wall_s": 0.01277015300001949,
+        "wall_s": 0.008313020982313901,
         "sim_s": 1.0000000000000098,
-        "rtf": 78.30759741081282,
-        "wall_ms_per_physics_step": 0.026604485416707273,
+        "rtf": 120.29321255504195,
+        "wall_ms_per_physics_step": 0.017318793713153962,
         "sensor_samples": 480,
         "sensor_sim_hz": 479.99999999999534,
-        "sensor_wall_hz": 37587.64675718978,
+        "sensor_wall_hz": 57740.742026419575,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.0020833333333333333,
+        "initial_wheel_rad_s": [
+          0.02242258186785709,
+          -0.0070076150037935115
+        ],
+        "final_wheel_rad_s": [
+          4.994706388428455,
+          4.950135095741326
+        ],
+        "final_wheel_position_rad": [
+          4.9938746868710595,
+          5.001123602030418
+        ],
+        "forward_displacement_m": 0.16629733621803378,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 480,
+        "physics_hz": 480,
+        "substeps": 1,
+        "timestep_s": 0.0020833333333333333,
+        "physics_steps": 480,
+        "control_ticks": 480,
+        "wall_s": 0.006586759001947939,
+        "sim_s": 1.0000000000000098,
+        "rtf": 151.81973406105706,
+        "wall_ms_per_physics_step": 0.01372241458739154,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999999534,
+        "sensor_wall_hz": 72873.47234930667,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.0020833333333333333,
+        "initial_wheel_rad_s": [
+          0.022390114758928475,
+          -0.006995137324224869
+        ],
+        "final_wheel_rad_s": [
+          4.99466000152814,
+          4.950146670099095
+        ],
+        "final_wheel_position_rad": [
+          4.993873892488882,
+          5.001124502963258
+        ],
+        "forward_displacement_m": 0.16629715953268143,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 480,
+        "physics_hz": 480,
+        "substeps": 1,
+        "timestep_s": 0.0020833333333333333,
+        "physics_steps": 480,
+        "control_ticks": 480,
+        "wall_s": 0.006961859995499253,
+        "sim_s": 1.0000000000000098,
+        "rtf": 143.63977452096077,
+        "wall_ms_per_physics_step": 0.014503874990623444,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999999534,
+        "sensor_wall_hz": 68947.0917700605,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -103,19 +180,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 480,
         "physics_hz": 480,
         "substeps": 1,
         "timestep_s": 0.0020833333333333333,
         "physics_steps": 480,
         "control_ticks": 480,
-        "wall_s": 0.013027299981331453,
+        "wall_s": 0.011313189985230565,
         "sim_s": 1.0000000000000098,
-        "rtf": 76.76187709141898,
-        "wall_ms_per_physics_step": 0.027140208294440527,
+        "rtf": 88.39239872268702,
+        "wall_ms_per_physics_step": 0.02356914580256368,
         "sensor_samples": 480,
         "sensor_sim_hz": 479.99999999999534,
-        "sensor_wall_hz": 36845.70100388075,
+        "sensor_wall_hz": 42428.35138688936,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.0020833333333333333,
+        "initial_wheel_rad_s": [
+          0.02242258186785709,
+          -0.0070076150037935115
+        ],
+        "final_wheel_rad_s": [
+          4.994706388428455,
+          4.950135095741326
+        ],
+        "final_wheel_position_rad": [
+          4.9938746868710595,
+          5.001123602030418
+        ],
+        "forward_displacement_m": 0.16629733621803378,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 480,
+        "physics_hz": 480,
+        "substeps": 1,
+        "timestep_s": 0.0020833333333333333,
+        "physics_steps": 480,
+        "control_ticks": 480,
+        "wall_s": 0.011083240009611472,
+        "sim_s": 1.0000000000000098,
+        "rtf": 90.22632363215106,
+        "wall_ms_per_physics_step": 0.023090083353357233,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999999534,
+        "sensor_wall_hz": 43308.635343432084,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.0020833333333333333,
+        "initial_wheel_rad_s": [
+          0.022390114758928475,
+          -0.006995137324224869
+        ],
+        "final_wheel_rad_s": [
+          4.99466000152814,
+          4.950146670099095
+        ],
+        "final_wheel_position_rad": [
+          4.993873892488882,
+          5.001124502963258
+        ],
+        "forward_displacement_m": 0.16629715953268143,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 480,
+        "physics_hz": 480,
+        "substeps": 1,
+        "timestep_s": 0.0020833333333333333,
+        "physics_steps": 480,
+        "control_ticks": 480,
+        "wall_s": 0.0066034730116371065,
+        "sim_s": 1.0000000000000098,
+        "rtf": 151.43546407136657,
+        "wall_ms_per_physics_step": 0.01375723544091064,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999999534,
+        "sensor_wall_hz": 72689.02275425523,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -137,19 +285,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 480,
+        "physics_hz": 480,
+        "substeps": 1,
+        "timestep_s": 0.0020833333333333333,
+        "physics_steps": 480,
+        "control_ticks": 480,
+        "wall_s": 0.007000037003308535,
+        "sim_s": 1.0000000000000098,
+        "rtf": 142.85638769157427,
+        "wall_ms_per_physics_step": 0.014583410423559448,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999999534,
+        "sensor_wall_hz": 68571.06609195498,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.0020833333333333333,
+        "initial_wheel_rad_s": [
+          0.02242258186785709,
+          -0.0070076150037935115
+        ],
+        "final_wheel_rad_s": [
+          4.994706388428455,
+          4.950135095741326
+        ],
+        "final_wheel_position_rad": [
+          4.9938746868710595,
+          5.001123602030418
+        ],
+        "forward_displacement_m": 0.16629733621803378,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 480,
+        "physics_hz": 480,
+        "substeps": 1,
+        "timestep_s": 0.0020833333333333333,
+        "physics_steps": 480,
+        "control_ticks": 480,
+        "wall_s": 0.00774392401217483,
+        "sim_s": 1.0000000000000098,
+        "rtf": 129.13349852449886,
+        "wall_ms_per_physics_step": 0.016133175025364228,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999999534,
+        "sensor_wall_hz": 61984.079291758855,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.0020833333333333333,
+        "initial_wheel_rad_s": [
+          0.022390114758928475,
+          -0.006995137324224869
+        ],
+        "final_wheel_rad_s": [
+          4.99466000152814,
+          4.950146670099095
+        ],
+        "final_wheel_position_rad": [
+          4.993873892488882,
+          5.001124502963258
+        ],
+        "forward_displacement_m": 0.16629715953268143,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 480,
         "physics_hz": 4800,
         "substeps": 10,
         "timestep_s": 0.00020833333333333332,
         "physics_steps": 4800,
         "control_ticks": 480,
-        "wall_s": 0.06781490499270149,
+        "wall_s": 0.03684382399660535,
         "sim_s": 1.0000000000000897,
-        "rtf": 14.746020806306722,
-        "wall_ms_per_physics_step": 0.01412810520681281,
+        "rtf": 27.141590951368833,
+        "wall_ms_per_physics_step": 0.0076757966659594485,
         "sensor_samples": 480,
         "sensor_sim_hz": 479.99999999995697,
-        "sensor_wall_hz": 7078.089987026591,
+        "sensor_wall_hz": 13027.963656655871,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -171,19 +390,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 480,
         "physics_hz": 4800,
         "substeps": 10,
         "timestep_s": 0.00020833333333333332,
         "physics_steps": 4800,
         "control_ticks": 480,
-        "wall_s": 0.0680298029910773,
+        "wall_s": 0.03848052097600885,
         "sim_s": 1.0000000000000897,
-        "rtf": 14.699439893001724,
-        "wall_ms_per_physics_step": 0.014172875623141104,
+        "rtf": 25.987174150359138,
+        "wall_ms_per_physics_step": 0.008016775203335177,
         "sensor_samples": 480,
         "sensor_sim_hz": 479.99999999995697,
-        "sensor_wall_hz": 7055.731148640194,
+        "sensor_wall_hz": 12473.843592171268,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006249999999999999,
+        "initial_wheel_rad_s": [
+          0.02278599399745712,
+          -0.006628303332678796
+        ],
+        "final_wheel_rad_s": [
+          4.994707420873657,
+          4.9501417184727625
+        ],
+        "final_wheel_position_rad": [
+          4.989156963631212,
+          4.996450088175132
+        ],
+        "forward_displacement_m": 0.16614284606596513,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 480,
+        "physics_hz": 4800,
+        "substeps": 10,
+        "timestep_s": 0.00020833333333333332,
+        "physics_steps": 4800,
+        "control_ticks": 480,
+        "wall_s": 0.03381138000986539,
+        "sim_s": 1.0000000000000897,
+        "rtf": 29.575841024776643,
+        "wall_ms_per_physics_step": 0.007044037502055289,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999995697,
+        "sensor_wall_hz": 14196.403691891515,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006249999999999999,
+        "initial_wheel_rad_s": [
+          0.022810367354614367,
+          -0.006598420980755963
+        ],
+        "final_wheel_rad_s": [
+          4.99472334941669,
+          4.950130843828279
+        ],
+        "final_wheel_position_rad": [
+          4.9891539264431115,
+          4.996449236590443
+        ],
+        "forward_displacement_m": 0.16614266665809826,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 480,
+        "physics_hz": 4800,
+        "substeps": 10,
+        "timestep_s": 0.00020833333333333332,
+        "physics_steps": 4800,
+        "control_ticks": 480,
+        "wall_s": 0.0409160649869591,
+        "sim_s": 1.0000000000000897,
+        "rtf": 24.440277927968218,
+        "wall_ms_per_physics_step": 0.00852418020561648,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999995697,
+        "sensor_wall_hz": 11731.333405423693,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -205,19 +495,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 480,
         "physics_hz": 4800,
         "substeps": 10,
         "timestep_s": 0.00020833333333333332,
         "physics_steps": 4800,
         "control_ticks": 480,
-        "wall_s": 0.06782200100133196,
+        "wall_s": 0.05575859101372771,
         "sim_s": 1.0000000000000897,
-        "rtf": 14.744477975228875,
-        "wall_ms_per_physics_step": 0.014129583541944157,
+        "rtf": 17.934456050976802,
+        "wall_ms_per_physics_step": 0.011616373127859939,
         "sensor_samples": 480,
         "sensor_sim_hz": 479.99999999995697,
-        "sensor_wall_hz": 7077.349428109225,
+        "sensor_wall_hz": 8608.538904468092,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006249999999999999,
+        "initial_wheel_rad_s": [
+          0.02278599399745712,
+          -0.006628303332678796
+        ],
+        "final_wheel_rad_s": [
+          4.994707420873657,
+          4.9501417184727625
+        ],
+        "final_wheel_position_rad": [
+          4.989156963631212,
+          4.996450088175132
+        ],
+        "forward_displacement_m": 0.16614284606596513,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 480,
+        "physics_hz": 4800,
+        "substeps": 10,
+        "timestep_s": 0.00020833333333333332,
+        "physics_steps": 4800,
+        "control_ticks": 480,
+        "wall_s": 0.05175767402397469,
+        "sim_s": 1.0000000000000897,
+        "rtf": 19.32080640905307,
+        "wall_ms_per_physics_step": 0.010782848754994726,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999995697,
+        "sensor_wall_hz": 9273.987076344642,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006249999999999999,
+        "initial_wheel_rad_s": [
+          0.022810367354614367,
+          -0.006598420980755963
+        ],
+        "final_wheel_rad_s": [
+          4.99472334941669,
+          4.950130843828279
+        ],
+        "final_wheel_position_rad": [
+          4.9891539264431115,
+          4.996449236590443
+        ],
+        "forward_displacement_m": 0.16614266665809826,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 480,
+        "physics_hz": 4800,
+        "substeps": 10,
+        "timestep_s": 0.00020833333333333332,
+        "physics_steps": 4800,
+        "control_ticks": 480,
+        "wall_s": 0.05452666399651207,
+        "sim_s": 1.0000000000000897,
+        "rtf": 18.339651222089383,
+        "wall_ms_per_physics_step": 0.011359721665940015,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999995697,
+        "sensor_wall_hz": 8803.032586602114,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -239,19 +600,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 480,
+        "physics_hz": 4800,
+        "substeps": 10,
+        "timestep_s": 0.00020833333333333332,
+        "physics_steps": 4800,
+        "control_ticks": 480,
+        "wall_s": 0.047564629989210516,
+        "sim_s": 1.0000000000000897,
+        "rtf": 21.024025630535295,
+        "wall_ms_per_physics_step": 0.009909297914418858,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999995697,
+        "sensor_wall_hz": 10091.532302656036,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006249999999999999,
+        "initial_wheel_rad_s": [
+          0.02278599399745712,
+          -0.006628303332678796
+        ],
+        "final_wheel_rad_s": [
+          4.994707420873657,
+          4.9501417184727625
+        ],
+        "final_wheel_position_rad": [
+          4.989156963631212,
+          4.996450088175132
+        ],
+        "forward_displacement_m": 0.16614284606596513,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 480,
+        "physics_hz": 4800,
+        "substeps": 10,
+        "timestep_s": 0.00020833333333333332,
+        "physics_steps": 4800,
+        "control_ticks": 480,
+        "wall_s": 0.03333067600033246,
+        "sim_s": 1.0000000000000897,
+        "rtf": 30.002391790376983,
+        "wall_ms_per_physics_step": 0.0069438908334025955,
+        "sensor_samples": 480,
+        "sensor_sim_hz": 479.99999999995697,
+        "sensor_wall_hz": 14401.14805937966,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006249999999999999,
+        "initial_wheel_rad_s": [
+          0.022810367354614367,
+          -0.006598420980755963
+        ],
+        "final_wheel_rad_s": [
+          4.99472334941669,
+          4.950130843828279
+        ],
+        "final_wheel_position_rad": [
+          4.9891539264431115,
+          4.996449236590443
+        ],
+        "forward_displacement_m": 0.16614266665809826,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 1000,
         "physics_hz": 1000,
         "substeps": 1,
         "timestep_s": 0.001,
         "physics_steps": 1000,
         "control_ticks": 1000,
-        "wall_s": 0.025635688012698665,
+        "wall_s": 0.02023259099223651,
         "sim_s": 0.9999999999999729,
-        "rtf": 39.008120223050845,
-        "wall_ms_per_physics_step": 0.025635688012698665,
+        "rtf": 49.425207101931974,
+        "wall_ms_per_physics_step": 0.02023259099223651,
         "sensor_samples": 1000,
         "sensor_sim_hz": 1000.0000000000271,
-        "sensor_wall_hz": 39008.1202230519,
+        "sensor_wall_hz": 49425.207101933316,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -273,19 +705,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 1000,
         "physics_hz": 1000,
         "substeps": 1,
         "timestep_s": 0.001,
         "physics_steps": 1000,
         "control_ticks": 1000,
-        "wall_s": 0.02637448100722395,
+        "wall_s": 0.02247480198275298,
         "sim_s": 0.9999999999999729,
-        "rtf": 37.91543802230928,
-        "wall_ms_per_physics_step": 0.02637448100722395,
+        "rtf": 44.49427411050681,
+        "wall_ms_per_physics_step": 0.02247480198275298,
         "sensor_samples": 1000,
         "sensor_sim_hz": 1000.0000000000271,
-        "sensor_wall_hz": 37915.43802231031,
+        "sensor_wall_hz": 44494.27411050801,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.02155204945024999,
+          -0.00794416829432906
+        ],
+        "final_wheel_rad_s": [
+          4.994323396146721,
+          4.94955553072606
+        ],
+        "final_wheel_position_rad": [
+          4.9989044488052405,
+          5.001223756998417
+        ],
+        "forward_displacement_m": 0.16638156585819705,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000,
+        "physics_hz": 1000,
+        "substeps": 1,
+        "timestep_s": 0.001,
+        "physics_steps": 1000,
+        "control_ticks": 1000,
+        "wall_s": 0.01576376601587981,
+        "sim_s": 0.9999999999999729,
+        "rtf": 63.43661781027525,
+        "wall_ms_per_physics_step": 0.01576376601587981,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.0000000000271,
+        "sensor_wall_hz": 63436.61781027697,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.021413465329748613,
+          -0.008005071243237611
+        ],
+        "final_wheel_rad_s": [
+          4.994196679177156,
+          4.949404144378073
+        ],
+        "final_wheel_position_rad": [
+          4.998906414836785,
+          5.001223494530187
+        ],
+        "forward_displacement_m": 0.1663814172692982,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000,
+        "physics_hz": 1000,
+        "substeps": 1,
+        "timestep_s": 0.001,
+        "physics_steps": 1000,
+        "control_ticks": 1000,
+        "wall_s": 0.01635230300598778,
+        "sim_s": 0.9999999999999729,
+        "rtf": 61.15346563929249,
+        "wall_ms_per_physics_step": 0.01635230300598778,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.0000000000271,
+        "sensor_wall_hz": 61153.46563929415,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -307,19 +810,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 1000,
         "physics_hz": 1000,
         "substeps": 1,
         "timestep_s": 0.001,
         "physics_steps": 1000,
         "control_ticks": 1000,
-        "wall_s": 0.026460674009285867,
+        "wall_s": 0.020764097018400207,
         "sim_s": 0.9999999999999729,
-        "rtf": 37.79193227085002,
-        "wall_ms_per_physics_step": 0.026460674009285867,
+        "rtf": 48.16005237857529,
+        "wall_ms_per_physics_step": 0.020764097018400207,
         "sensor_samples": 1000,
         "sensor_sim_hz": 1000.0000000000271,
-        "sensor_wall_hz": 37791.932270851044,
+        "sensor_wall_hz": 48160.05237857659,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.02155204945024999,
+          -0.00794416829432906
+        ],
+        "final_wheel_rad_s": [
+          4.994323396146721,
+          4.94955553072606
+        ],
+        "final_wheel_position_rad": [
+          4.9989044488052405,
+          5.001223756998417
+        ],
+        "forward_displacement_m": 0.16638156585819705,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000,
+        "physics_hz": 1000,
+        "substeps": 1,
+        "timestep_s": 0.001,
+        "physics_steps": 1000,
+        "control_ticks": 1000,
+        "wall_s": 0.01346764899790287,
+        "sim_s": 0.9999999999999729,
+        "rtf": 74.25200940087531,
+        "wall_ms_per_physics_step": 0.01346764899790287,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.0000000000271,
+        "sensor_wall_hz": 74252.00940087733,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.021413465329748613,
+          -0.008005071243237611
+        ],
+        "final_wheel_rad_s": [
+          4.994196679177156,
+          4.949404144378073
+        ],
+        "final_wheel_position_rad": [
+          4.998906414836785,
+          5.001223494530187
+        ],
+        "forward_displacement_m": 0.1663814172692982,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000,
+        "physics_hz": 1000,
+        "substeps": 1,
+        "timestep_s": 0.001,
+        "physics_steps": 1000,
+        "control_ticks": 1000,
+        "wall_s": 0.014114994992269203,
+        "sim_s": 0.9999999999999729,
+        "rtf": 70.84664220906022,
+        "wall_ms_per_physics_step": 0.014114994992269203,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.0000000000271,
+        "sensor_wall_hz": 70846.64220906213,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -341,19 +915,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 1000,
+        "physics_hz": 1000,
+        "substeps": 1,
+        "timestep_s": 0.001,
+        "physics_steps": 1000,
+        "control_ticks": 1000,
+        "wall_s": 0.023213948006741703,
+        "sim_s": 0.9999999999999729,
+        "rtf": 43.077549743350716,
+        "wall_ms_per_physics_step": 0.023213948006741703,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.0000000000271,
+        "sensor_wall_hz": 43077.54974335188,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.02155204945024999,
+          -0.00794416829432906
+        ],
+        "final_wheel_rad_s": [
+          4.994323396146721,
+          4.94955553072606
+        ],
+        "final_wheel_position_rad": [
+          4.9989044488052405,
+          5.001223756998417
+        ],
+        "forward_displacement_m": 0.16638156585819705,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000,
+        "physics_hz": 1000,
+        "substeps": 1,
+        "timestep_s": 0.001,
+        "physics_steps": 1000,
+        "control_ticks": 1000,
+        "wall_s": 0.014707700000144541,
+        "sim_s": 0.9999999999999729,
+        "rtf": 67.99159623803486,
+        "wall_ms_per_physics_step": 0.014707700000144541,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.0000000000271,
+        "sensor_wall_hz": 67991.5962380367,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 1,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.021413465329748613,
+          -0.008005071243237611
+        ],
+        "final_wheel_rad_s": [
+          4.994196679177156,
+          4.949404144378073
+        ],
+        "final_wheel_position_rad": [
+          4.998906414836785,
+          5.001223494530187
+        ],
+        "forward_displacement_m": 0.1663814172692982,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 1000,
         "physics_hz": 10000,
         "substeps": 10,
         "timestep_s": 0.0001,
         "physics_steps": 10000,
         "control_ticks": 1000,
-        "wall_s": 0.1421653350116685,
+        "wall_s": 0.08663537399843335,
         "sim_s": 0.99999999999989,
-        "rtf": 7.034063542408654,
-        "wall_ms_per_physics_step": 0.014216533501166851,
+        "rtf": 11.542629226924943,
+        "wall_ms_per_physics_step": 0.008663537399843334,
         "sensor_samples": 1000,
         "sensor_sim_hz": 1000.00000000011,
-        "sensor_wall_hz": 7034.063542409428,
+        "sensor_wall_hz": 11542.629226926212,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -375,19 +1020,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 1000,
         "physics_hz": 10000,
         "substeps": 10,
         "timestep_s": 0.0001,
         "physics_steps": 10000,
         "control_ticks": 1000,
-        "wall_s": 0.1310238029982429,
+        "wall_s": 0.09728254398214631,
         "sim_s": 0.99999999999989,
-        "rtf": 7.63220099796142,
-        "wall_ms_per_physics_step": 0.01310238029982429,
+        "rtf": 10.279336446869792,
+        "wall_ms_per_physics_step": 0.00972825439821463,
         "sensor_samples": 1000,
         "sensor_sim_hz": 1000.00000000011,
-        "sensor_wall_hz": 7632.20099796226,
+        "sensor_wall_hz": 10279.336446870922,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022952809843537713,
+          -0.006554212118768835
+        ],
+        "final_wheel_rad_s": [
+          4.994326255215631,
+          4.949558656309139
+        ],
+        "final_wheel_position_rad": [
+          4.99665692204158,
+          4.998998919071348
+        ],
+        "forward_displacement_m": 0.16630903833872698,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000,
+        "physics_hz": 10000,
+        "substeps": 10,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 1000,
+        "wall_s": 0.06857594198663719,
+        "sim_s": 0.99999999999989,
+        "rtf": 14.582373512196908,
+        "wall_ms_per_physics_step": 0.006857594198663719,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.00000000011,
+        "sensor_wall_hz": 14582.373512198512,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02296205126004733,
+          -0.0065545395516375645
+        ],
+        "final_wheel_rad_s": [
+          4.994336030062346,
+          4.949569543058723
+        ],
+        "final_wheel_position_rad": [
+          4.996659800231635,
+          4.998998942625367
+        ],
+        "forward_displacement_m": 0.1663109263912021,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000,
+        "physics_hz": 10000,
+        "substeps": 10,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 1000,
+        "wall_s": 0.07321562801371329,
+        "sim_s": 0.99999999999989,
+        "rtf": 13.658286176451153,
+        "wall_ms_per_physics_step": 0.007321562801371329,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.00000000011,
+        "sensor_wall_hz": 13658.286176452657,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -409,19 +1125,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 1000,
         "physics_hz": 10000,
         "substeps": 10,
         "timestep_s": 0.0001,
         "physics_steps": 10000,
         "control_ticks": 1000,
-        "wall_s": 0.11493307500495575,
+        "wall_s": 0.08380388599471189,
         "sim_s": 0.99999999999989,
-        "rtf": 8.700715611731187,
-        "wall_ms_per_physics_step": 0.011493307500495575,
+        "rtf": 11.932620881840622,
+        "wall_ms_per_physics_step": 0.008380388599471189,
         "sensor_samples": 1000,
         "sensor_sim_hz": 1000.00000000011,
-        "sensor_wall_hz": 8700.715611732145,
+        "sensor_wall_hz": 11932.620881841935,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022952809843537713,
+          -0.006554212118768835
+        ],
+        "final_wheel_rad_s": [
+          4.994326255215631,
+          4.949558656309139
+        ],
+        "final_wheel_position_rad": [
+          4.99665692204158,
+          4.998998919071348
+        ],
+        "forward_displacement_m": 0.16630903833872698,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000,
+        "physics_hz": 10000,
+        "substeps": 10,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 1000,
+        "wall_s": 0.08011407899903134,
+        "sim_s": 0.99999999999989,
+        "rtf": 12.482200538209783,
+        "wall_ms_per_physics_step": 0.008011407899903133,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.00000000011,
+        "sensor_wall_hz": 12482.200538211157,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02296205126004733,
+          -0.0065545395516375645
+        ],
+        "final_wheel_rad_s": [
+          4.994336030062346,
+          4.949569543058723
+        ],
+        "final_wheel_position_rad": [
+          4.996659800231635,
+          4.998998942625367
+        ],
+        "forward_displacement_m": 0.1663109263912021,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000,
+        "physics_hz": 10000,
+        "substeps": 10,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 1000,
+        "wall_s": 0.0838509890018031,
+        "sim_s": 0.99999999999989,
+        "rtf": 11.925917772757414,
+        "wall_ms_per_physics_step": 0.00838509890018031,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.00000000011,
+        "sensor_wall_hz": 11925.917772758725,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -443,19 +1230,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 1000,
+        "physics_hz": 10000,
+        "substeps": 10,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 1000,
+        "wall_s": 0.08445143699645996,
+        "sim_s": 0.99999999999989,
+        "rtf": 11.84112474062233,
+        "wall_ms_per_physics_step": 0.008445143699645996,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.00000000011,
+        "sensor_wall_hz": 11841.124740623633,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022952809843537713,
+          -0.006554212118768835
+        ],
+        "final_wheel_rad_s": [
+          4.994326255215631,
+          4.949558656309139
+        ],
+        "final_wheel_position_rad": [
+          4.99665692204158,
+          4.998998919071348
+        ],
+        "forward_displacement_m": 0.16630903833872698,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000,
+        "physics_hz": 10000,
+        "substeps": 10,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 1000,
+        "wall_s": 0.07631638200837187,
+        "sim_s": 0.99999999999989,
+        "rtf": 13.103346538233303,
+        "wall_ms_per_physics_step": 0.007631638200837188,
+        "sensor_samples": 1000,
+        "sensor_sim_hz": 1000.00000000011,
+        "sensor_wall_hz": 13103.346538234746,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02296205126004733,
+          -0.0065545395516375645
+        ],
+        "final_wheel_rad_s": [
+          4.994336030062346,
+          4.949569543058723
+        ],
+        "final_wheel_position_rad": [
+          4.996659800231635,
+          4.998998942625367
+        ],
+        "forward_displacement_m": 0.1663109263912021,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 2000,
         "physics_hz": 2000,
         "substeps": 1,
         "timestep_s": 0.0005,
         "physics_steps": 2000,
         "control_ticks": 2000,
-        "wall_s": 0.035830731998430565,
+        "wall_s": 0.031396993988892063,
         "sim_s": 0.9999999999999176,
-        "rtf": 27.909002809200743,
-        "wall_ms_per_physics_step": 0.017915365999215282,
+        "rtf": 31.850182866350437,
+        "wall_ms_per_physics_step": 0.015698496994446032,
         "sensor_samples": 2000,
         "sensor_sim_hz": 2000.0000000001648,
-        "sensor_wall_hz": 55818.00561840609,
+        "sensor_wall_hz": 63700.365732706116,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -477,19 +1335,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 2000,
         "physics_hz": 2000,
         "substeps": 1,
         "timestep_s": 0.0005,
         "physics_steps": 2000,
         "control_ticks": 2000,
-        "wall_s": 0.0397575419920031,
+        "wall_s": 0.030468642013147473,
         "sim_s": 0.9999999999999176,
-        "rtf": 25.152460386033408,
-        "wall_ms_per_physics_step": 0.01987877099600155,
+        "rtf": 32.820629142854784,
+        "wall_ms_per_physics_step": 0.015234321006573737,
         "sensor_samples": 2000,
         "sensor_sim_hz": 2000.0000000001648,
-        "sensor_wall_hz": 50304.92077207096,
+        "sensor_wall_hz": 65641.25828571498,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 2,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.02286566094872662,
+          -0.006708208493552763
+        ],
+        "final_wheel_rad_s": [
+          4.99405495007345,
+          4.949338658181131
+        ],
+        "final_wheel_position_rad": [
+          4.996426938077752,
+          4.998803704166883
+        ],
+        "forward_displacement_m": 0.16630203098053475,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 2000,
+        "physics_hz": 2000,
+        "substeps": 1,
+        "timestep_s": 0.0005,
+        "physics_steps": 2000,
+        "control_ticks": 2000,
+        "wall_s": 0.029013712017331272,
+        "sim_s": 0.9999999999999176,
+        "rtf": 34.46646190610047,
+        "wall_ms_per_physics_step": 0.014506856008665636,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 2000.0000000001648,
+        "sensor_wall_hz": 68932.92381220662,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 2,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.022742353541139324,
+          -0.006704745074630917
+        ],
+        "final_wheel_rad_s": [
+          4.993902715927403,
+          4.949341540336324
+        ],
+        "final_wheel_position_rad": [
+          4.996426998955686,
+          4.998801993566627
+        ],
+        "forward_displacement_m": 0.16630178126705025,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 2000,
+        "physics_hz": 2000,
+        "substeps": 1,
+        "timestep_s": 0.0005,
+        "physics_steps": 2000,
+        "control_ticks": 2000,
+        "wall_s": 0.04044514399720356,
+        "sim_s": 0.9999999999999176,
+        "rtf": 24.72484706863843,
+        "wall_ms_per_physics_step": 0.02022257199860178,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 2000.0000000001648,
+        "sensor_wall_hz": 49449.69413728094,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -511,19 +1440,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 2000,
         "physics_hz": 2000,
         "substeps": 1,
         "timestep_s": 0.0005,
         "physics_steps": 2000,
         "control_ticks": 2000,
-        "wall_s": 0.03938761699828319,
+        "wall_s": 0.03367502399487421,
         "sim_s": 0.9999999999999176,
-        "rtf": 25.3886900556463,
-        "wall_ms_per_physics_step": 0.019693808499141596,
+        "rtf": 29.695598736681852,
+        "wall_ms_per_physics_step": 0.016837511997437105,
         "sensor_samples": 2000,
         "sensor_sim_hz": 2000.0000000001648,
-        "sensor_wall_hz": 50777.38011129678,
+        "sensor_wall_hz": 59391.1974733686,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 2,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.02286566094872662,
+          -0.006708208493552763
+        ],
+        "final_wheel_rad_s": [
+          4.99405495007345,
+          4.949338658181131
+        ],
+        "final_wheel_position_rad": [
+          4.996426938077752,
+          4.998803704166883
+        ],
+        "forward_displacement_m": 0.16630203098053475,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 2000,
+        "physics_hz": 2000,
+        "substeps": 1,
+        "timestep_s": 0.0005,
+        "physics_steps": 2000,
+        "control_ticks": 2000,
+        "wall_s": 0.03275306898285635,
+        "sim_s": 0.9999999999999176,
+        "rtf": 30.531490057415347,
+        "wall_ms_per_physics_step": 0.016376534491428174,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 2000.0000000001648,
+        "sensor_wall_hz": 61062.98011483573,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 2,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.022742353541139324,
+          -0.006704745074630917
+        ],
+        "final_wheel_rad_s": [
+          4.993902715927403,
+          4.949341540336324
+        ],
+        "final_wheel_position_rad": [
+          4.996426998955686,
+          4.998801993566627
+        ],
+        "forward_displacement_m": 0.16630178126705025,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 2000,
+        "physics_hz": 2000,
+        "substeps": 1,
+        "timestep_s": 0.0005,
+        "physics_steps": 2000,
+        "control_ticks": 2000,
+        "wall_s": 0.03207720199134201,
+        "sim_s": 0.9999999999999176,
+        "rtf": 31.174788881830427,
+        "wall_ms_per_physics_step": 0.016038600995671004,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 2000.0000000001648,
+        "sensor_wall_hz": 62349.577763665984,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -545,19 +1545,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 2000,
+        "physics_hz": 2000,
+        "substeps": 1,
+        "timestep_s": 0.0005,
+        "physics_steps": 2000,
+        "control_ticks": 2000,
+        "wall_s": 0.03460476599866524,
+        "sim_s": 0.9999999999999176,
+        "rtf": 28.89775356488436,
+        "wall_ms_per_physics_step": 0.01730238299933262,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 2000.0000000001648,
+        "sensor_wall_hz": 57795.50712977348,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 2,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.02286566094872662,
+          -0.006708208493552763
+        ],
+        "final_wheel_rad_s": [
+          4.99405495007345,
+          4.949338658181131
+        ],
+        "final_wheel_position_rad": [
+          4.996426938077752,
+          4.998803704166883
+        ],
+        "forward_displacement_m": 0.16630203098053475,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 2000,
+        "physics_hz": 2000,
+        "substeps": 1,
+        "timestep_s": 0.0005,
+        "physics_steps": 2000,
+        "control_ticks": 2000,
+        "wall_s": 0.027107786998385563,
+        "sim_s": 0.9999999999999176,
+        "rtf": 36.88976898259802,
+        "wall_ms_per_physics_step": 0.013553893499192782,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 2000.0000000001648,
+        "sensor_wall_hz": 73779.53796520212,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 2,
+        "reaction_sim_s": 0.001,
+        "initial_wheel_rad_s": [
+          0.022742353541139324,
+          -0.006704745074630917
+        ],
+        "final_wheel_rad_s": [
+          4.993902715927403,
+          4.949341540336324
+        ],
+        "final_wheel_position_rad": [
+          4.996426998955686,
+          4.998801993566627
+        ],
+        "forward_displacement_m": 0.16630178126705025,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 2000,
         "physics_hz": 20000,
         "substeps": 10,
         "timestep_s": 5e-05,
         "physics_steps": 20000,
         "control_ticks": 2000,
-        "wall_s": 0.21699465397978202,
+        "wall_s": 0.18031359199085273,
         "sim_s": 1.000000000000445,
-        "rtf": 4.608408463803065,
-        "wall_ms_per_physics_step": 0.0108497326989891,
+        "rtf": 5.545893623211581,
+        "wall_ms_per_physics_step": 0.009015679599542636,
         "sensor_samples": 2000,
         "sensor_sim_hz": 1999.99999999911,
-        "sensor_wall_hz": 9216.816927602029,
+        "sensor_wall_hz": 11091.787246418227,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -579,19 +1650,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 2000,
         "physics_hz": 20000,
         "substeps": 10,
         "timestep_s": 5e-05,
         "physics_steps": 20000,
         "control_ticks": 2000,
-        "wall_s": 0.23132657000678591,
+        "wall_s": 0.21217015400179662,
         "sim_s": 1.000000000000445,
-        "rtf": 4.322892955924217,
-        "wall_ms_per_physics_step": 0.011566328500339295,
+        "rtf": 4.713198256866878,
+        "wall_ms_per_physics_step": 0.010608507700089831,
         "sensor_samples": 2000,
         "sensor_sim_hz": 1999.99999999911,
-        "sensor_wall_hz": 8645.785911844587,
+        "sensor_wall_hz": 9426.396513729562,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 12,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02290997009281784,
+          -0.006634914948994517
+        ],
+        "final_wheel_rad_s": [
+          4.994057525718411,
+          4.949339549742413
+        ],
+        "final_wheel_position_rad": [
+          4.995305367050318,
+          4.997692610953839
+        ],
+        "forward_displacement_m": 0.16626467660491637,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 2000,
+        "physics_hz": 20000,
+        "substeps": 10,
+        "timestep_s": 5e-05,
+        "physics_steps": 20000,
+        "control_ticks": 2000,
+        "wall_s": 0.1644953130162321,
+        "sim_s": 1.000000000000445,
+        "rtf": 6.079200566047537,
+        "wall_ms_per_physics_step": 0.008224765650811604,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 1999.99999999911,
+        "sensor_wall_hz": 12158.401132089664,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 12,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022923945537038366,
+          -0.006638169554596791
+        ],
+        "final_wheel_rad_s": [
+          4.994063275903936,
+          4.949347926289284
+        ],
+        "final_wheel_position_rad": [
+          4.995308945288735,
+          4.99769291231425
+        ],
+        "forward_displacement_m": 0.16626732924460255,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 2000,
+        "physics_hz": 20000,
+        "substeps": 10,
+        "timestep_s": 5e-05,
+        "physics_steps": 20000,
+        "control_ticks": 2000,
+        "wall_s": 0.1992561490042135,
+        "sim_s": 1.000000000000445,
+        "rtf": 5.0186656973848205,
+        "wall_ms_per_physics_step": 0.009962807450210675,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 1999.99999999911,
+        "sensor_wall_hz": 10037.331394765175,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -613,19 +1755,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 2000,
         "physics_hz": 20000,
         "substeps": 10,
         "timestep_s": 5e-05,
         "physics_steps": 20000,
         "control_ticks": 2000,
-        "wall_s": 0.22541265698964708,
+        "wall_s": 0.16289312101434916,
         "sim_s": 1.000000000000445,
-        "rtf": 4.436308117544499,
-        "wall_ms_per_physics_step": 0.011270632849482353,
+        "rtf": 6.1389946596477545,
+        "wall_ms_per_physics_step": 0.008144656050717458,
         "sensor_samples": 2000,
         "sensor_sim_hz": 1999.99999999911,
-        "sensor_wall_hz": 8872.616235085048,
+        "sensor_wall_hz": 12277.989319290045,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 12,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02290997009281784,
+          -0.006634914948994517
+        ],
+        "final_wheel_rad_s": [
+          4.994057525718411,
+          4.949339549742413
+        ],
+        "final_wheel_position_rad": [
+          4.995305367050318,
+          4.997692610953839
+        ],
+        "forward_displacement_m": 0.16626467660491637,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 2000,
+        "physics_hz": 20000,
+        "substeps": 10,
+        "timestep_s": 5e-05,
+        "physics_steps": 20000,
+        "control_ticks": 2000,
+        "wall_s": 0.17507339199073613,
+        "sim_s": 1.000000000000445,
+        "rtf": 5.71189024573968,
+        "wall_ms_per_physics_step": 0.008753669599536806,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 1999.99999999911,
+        "sensor_wall_hz": 11423.780491474276,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 12,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022923945537038366,
+          -0.006638169554596791
+        ],
+        "final_wheel_rad_s": [
+          4.994063275903936,
+          4.949347926289284
+        ],
+        "final_wheel_position_rad": [
+          4.995308945288735,
+          4.99769291231425
+        ],
+        "forward_displacement_m": 0.16626732924460255,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 2000,
+        "physics_hz": 20000,
+        "substeps": 10,
+        "timestep_s": 5e-05,
+        "physics_steps": 20000,
+        "control_ticks": 2000,
+        "wall_s": 0.2023720620200038,
+        "sim_s": 1.000000000000445,
+        "rtf": 4.941393540288177,
+        "wall_ms_per_physics_step": 0.01011860310100019,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 1999.99999999911,
+        "sensor_wall_hz": 9882.787080571956,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -647,19 +1860,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 2000,
+        "physics_hz": 20000,
+        "substeps": 10,
+        "timestep_s": 5e-05,
+        "physics_steps": 20000,
+        "control_ticks": 2000,
+        "wall_s": 0.1982680989895016,
+        "sim_s": 1.000000000000445,
+        "rtf": 5.043675735517066,
+        "wall_ms_per_physics_step": 0.009913404949475079,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 1999.99999999911,
+        "sensor_wall_hz": 10087.351471029644,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 12,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02290997009281784,
+          -0.006634914948994517
+        ],
+        "final_wheel_rad_s": [
+          4.994057525718411,
+          4.949339549742413
+        ],
+        "final_wheel_position_rad": [
+          4.995305367050318,
+          4.997692610953839
+        ],
+        "forward_displacement_m": 0.16626467660491637,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 2000,
+        "physics_hz": 20000,
+        "substeps": 10,
+        "timestep_s": 5e-05,
+        "physics_steps": 20000,
+        "control_ticks": 2000,
+        "wall_s": 0.16312193701742217,
+        "sim_s": 1.000000000000445,
+        "rtf": 6.1303833088595585,
+        "wall_ms_per_physics_step": 0.008156096850871108,
+        "sensor_samples": 2000,
+        "sensor_sim_hz": 1999.99999999911,
+        "sensor_wall_hz": 12260.766617713662,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 12,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022923945537038366,
+          -0.006638169554596791
+        ],
+        "final_wheel_rad_s": [
+          4.994063275903936,
+          4.949347926289284
+        ],
+        "final_wheel_position_rad": [
+          4.995308945288735,
+          4.99769291231425
+        ],
+        "forward_displacement_m": 0.16626732924460255,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 5000,
         "physics_hz": 5000,
         "substeps": 1,
         "timestep_s": 0.0002,
         "physics_steps": 5000,
         "control_ticks": 5000,
-        "wall_s": 0.11561206699116156,
+        "wall_s": 0.08402594499057159,
         "sim_s": 0.9999999999998899,
-        "rtf": 8.649616134588607,
-        "wall_ms_per_physics_step": 0.02312241339823231,
+        "rtf": 11.901086028989,
+        "wall_ms_per_physics_step": 0.01680518899811432,
         "sensor_samples": 5000,
         "sensor_sim_hz": 5000.00000000055,
-        "sensor_wall_hz": 43248.0806729478,
+        "sensor_wall_hz": 59505.430144951555,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -681,19 +1965,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 5000,
         "physics_hz": 5000,
         "substeps": 1,
         "timestep_s": 0.0002,
         "physics_steps": 5000,
         "control_ticks": 5000,
-        "wall_s": 0.10562954097986221,
+        "wall_s": 0.08865398599300534,
         "sim_s": 0.9999999999998899,
-        "rtf": 9.467048618440321,
-        "wall_ms_per_physics_step": 0.021125908195972442,
+        "rtf": 11.279808671871656,
+        "wall_ms_per_physics_step": 0.017730797198601066,
         "sensor_samples": 5000,
         "sensor_sim_hz": 5000.00000000055,
-        "sensor_wall_hz": 47335.243092206816,
+        "sensor_wall_hz": 56399.04335936449,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022748307570722506,
+          -0.006839693980566552
+        ],
+        "final_wheel_rad_s": [
+          4.993889786267891,
+          4.949172907606847
+        ],
+        "final_wheel_position_rad": [
+          4.994941822314636,
+          4.999318113923559
+        ],
+        "forward_displacement_m": 0.16628576848505985,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 5000,
+        "physics_hz": 5000,
+        "substeps": 1,
+        "timestep_s": 0.0002,
+        "physics_steps": 5000,
+        "control_ticks": 5000,
+        "wall_s": 0.07896010097465478,
+        "sim_s": 0.9999999999998899,
+        "rtf": 12.664624128594738,
+        "wall_ms_per_physics_step": 0.015792020194930957,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.00000000055,
+        "sensor_wall_hz": 63323.12064298067,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022674621280110517,
+          -0.006881521558358651
+        ],
+        "final_wheel_rad_s": [
+          4.9938857803281795,
+          4.949169055743699
+        ],
+        "final_wheel_position_rad": [
+          4.9949418534820875,
+          4.999318363077467
+        ],
+        "forward_displacement_m": 0.16628646954638138,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 5000,
+        "physics_hz": 5000,
+        "substeps": 1,
+        "timestep_s": 0.0002,
+        "physics_steps": 5000,
+        "control_ticks": 5000,
+        "wall_s": 0.08585801799199544,
+        "sim_s": 0.9999999999998899,
+        "rtf": 11.647135857400297,
+        "wall_ms_per_physics_step": 0.017171603598399088,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.00000000055,
+        "sensor_wall_hz": 58235.67928700789,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -715,19 +2070,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 5000,
         "physics_hz": 5000,
         "substeps": 1,
         "timestep_s": 0.0002,
         "physics_steps": 5000,
         "control_ticks": 5000,
-        "wall_s": 0.10825542599195614,
+        "wall_s": 0.07705542701296508,
         "sim_s": 0.9999999999998899,
-        "rtf": 9.23741226674582,
-        "wall_ms_per_physics_step": 0.021651085198391228,
+        "rtf": 12.977671252559968,
+        "wall_ms_per_physics_step": 0.015411085402593016,
         "sensor_samples": 5000,
         "sensor_sim_hz": 5000.00000000055,
-        "sensor_wall_hz": 46187.061333734186,
+        "sensor_wall_hz": 64888.35626280699,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022748307570722506,
+          -0.006839693980566552
+        ],
+        "final_wheel_rad_s": [
+          4.993889786267891,
+          4.949172907606847
+        ],
+        "final_wheel_position_rad": [
+          4.994941822314636,
+          4.999318113923559
+        ],
+        "forward_displacement_m": 0.16628576848505985,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 5000,
+        "physics_hz": 5000,
+        "substeps": 1,
+        "timestep_s": 0.0002,
+        "physics_steps": 5000,
+        "control_ticks": 5000,
+        "wall_s": 0.07156691400450654,
+        "sim_s": 0.9999999999998899,
+        "rtf": 13.972937270103895,
+        "wall_ms_per_physics_step": 0.014313382800901308,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.00000000055,
+        "sensor_wall_hz": 69864.68635052718,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022674621280110517,
+          -0.006881521558358651
+        ],
+        "final_wheel_rad_s": [
+          4.9938857803281795,
+          4.949169055743699
+        ],
+        "final_wheel_position_rad": [
+          4.9949418534820875,
+          4.999318363077467
+        ],
+        "forward_displacement_m": 0.16628646954638138,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 5000,
+        "physics_hz": 5000,
+        "substeps": 1,
+        "timestep_s": 0.0002,
+        "physics_steps": 5000,
+        "control_ticks": 5000,
+        "wall_s": 0.07521043997257948,
+        "sim_s": 0.9999999999998899,
+        "rtf": 13.296026460747655,
+        "wall_ms_per_physics_step": 0.015042087994515896,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.00000000055,
+        "sensor_wall_hz": 66480.1323037456,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -749,19 +2175,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 5000,
+        "physics_hz": 5000,
+        "substeps": 1,
+        "timestep_s": 0.0002,
+        "physics_steps": 5000,
+        "control_ticks": 5000,
+        "wall_s": 0.07096281001577154,
+        "sim_s": 0.9999999999998899,
+        "rtf": 14.091888409966279,
+        "wall_ms_per_physics_step": 0.014192562003154307,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.00000000055,
+        "sensor_wall_hz": 70459.44204983916,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022748307570722506,
+          -0.006839693980566552
+        ],
+        "final_wheel_rad_s": [
+          4.993889786267891,
+          4.949172907606847
+        ],
+        "final_wheel_position_rad": [
+          4.994941822314636,
+          4.999318113923559
+        ],
+        "forward_displacement_m": 0.16628576848505985,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 5000,
+        "physics_hz": 5000,
+        "substeps": 1,
+        "timestep_s": 0.0002,
+        "physics_steps": 5000,
+        "control_ticks": 5000,
+        "wall_s": 0.07059786299942061,
+        "sim_s": 0.9999999999998899,
+        "rtf": 14.164734703203363,
+        "wall_ms_per_physics_step": 0.014119572599884122,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.00000000055,
+        "sensor_wall_hz": 70823.67351602462,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 3,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022674621280110517,
+          -0.006881521558358651
+        ],
+        "final_wheel_rad_s": [
+          4.9938857803281795,
+          4.949169055743699
+        ],
+        "final_wheel_position_rad": [
+          4.9949418534820875,
+          4.999318363077467
+        ],
+        "forward_displacement_m": 0.16628646954638138,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 5000,
         "physics_hz": 50000,
         "substeps": 10,
         "timestep_s": 2e-05,
         "physics_steps": 50000,
         "control_ticks": 5000,
-        "wall_s": 0.5885829409817234,
+        "wall_s": 0.3720361969899386,
         "sim_s": 0.9999999999996123,
-        "rtf": 1.6989958939884808,
-        "wall_ms_per_physics_step": 0.011771658819634467,
+        "rtf": 2.6879104992750382,
+        "wall_ms_per_physics_step": 0.0074407239397987724,
         "sensor_samples": 5000,
         "sensor_sim_hz": 5000.000000001938,
-        "sensor_wall_hz": 8494.979469945698,
+        "sensor_wall_hz": 13439.5524963804,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -783,19 +2280,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 5000,
         "physics_hz": 50000,
         "substeps": 10,
         "timestep_s": 2e-05,
         "physics_steps": 50000,
         "control_ticks": 5000,
-        "wall_s": 0.5781186870008241,
+        "wall_s": 0.3851199130003806,
         "sim_s": 0.9999999999996123,
-        "rtf": 1.7297486182075044,
-        "wall_ms_per_physics_step": 0.011562373740016483,
+        "rtf": 2.5965938562066095,
+        "wall_ms_per_physics_step": 0.007702398260007613,
         "sensor_samples": 5000,
         "sensor_sim_hz": 5000.000000001938,
-        "sensor_wall_hz": 8648.743091040875,
+        "sensor_wall_hz": 12982.969281038082,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 30,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022831102119833007,
+          -0.006737889806489324
+        ],
+        "final_wheel_rad_s": [
+          4.993886535883021,
+          4.949173673042142
+        ],
+        "final_wheel_position_rad": [
+          4.9944917293381526,
+          4.99887229821286
+        ],
+        "forward_displacement_m": 0.16627090285486393,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 5000,
+        "physics_hz": 50000,
+        "substeps": 10,
+        "timestep_s": 2e-05,
+        "physics_steps": 50000,
+        "control_ticks": 5000,
+        "wall_s": 0.33776481897803023,
+        "sim_s": 0.9999999999996123,
+        "rtf": 2.960639900346332,
+        "wall_ms_per_physics_step": 0.006755296379560604,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.000000001938,
+        "sensor_wall_hz": 14803.1995017374,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 30,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.0228599829521463,
+          -0.006721938776600009
+        ],
+        "final_wheel_rad_s": [
+          4.993889359335646,
+          4.949174599997122
+        ],
+        "final_wheel_position_rad": [
+          4.994492700108043,
+          4.998872431598988
+        ],
+        "forward_displacement_m": 0.16627291377717823,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 5000,
+        "physics_hz": 50000,
+        "substeps": 10,
+        "timestep_s": 2e-05,
+        "physics_steps": 50000,
+        "control_ticks": 5000,
+        "wall_s": 0.3707242730015423,
+        "sim_s": 0.9999999999996123,
+        "rtf": 2.6974225127024583,
+        "wall_ms_per_physics_step": 0.007414485460030846,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.000000001938,
+        "sensor_wall_hz": 13487.11256351752,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -817,19 +2385,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 5000,
         "physics_hz": 50000,
         "substeps": 10,
         "timestep_s": 2e-05,
         "physics_steps": 50000,
         "control_ticks": 5000,
-        "wall_s": 0.6552360920177307,
+        "wall_s": 0.4454019660188351,
         "sim_s": 0.9999999999996123,
-        "rtf": 1.5261674565578605,
-        "wall_ms_per_physics_step": 0.013104721840354614,
+        "rtf": 2.2451629680442955,
+        "wall_ms_per_physics_step": 0.008908039320376702,
         "sensor_samples": 5000,
         "sensor_sim_hz": 5000.000000001938,
-        "sensor_wall_hz": 7630.837282792261,
+        "sensor_wall_hz": 11225.81484022583,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 30,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022831102119833007,
+          -0.006737889806489324
+        ],
+        "final_wheel_rad_s": [
+          4.993886535883021,
+          4.949173673042142
+        ],
+        "final_wheel_position_rad": [
+          4.9944917293381526,
+          4.99887229821286
+        ],
+        "forward_displacement_m": 0.16627090285486393,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 5000,
+        "physics_hz": 50000,
+        "substeps": 10,
+        "timestep_s": 2e-05,
+        "physics_steps": 50000,
+        "control_ticks": 5000,
+        "wall_s": 0.34456000302452594,
+        "sim_s": 0.9999999999996123,
+        "rtf": 2.902252122189678,
+        "wall_ms_per_physics_step": 0.006891200060490519,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.000000001938,
+        "sensor_wall_hz": 14511.260610954016,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 30,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.0228599829521463,
+          -0.006721938776600009
+        ],
+        "final_wheel_rad_s": [
+          4.993889359335646,
+          4.949174599997122
+        ],
+        "final_wheel_position_rad": [
+          4.994492700108043,
+          4.998872431598988
+        ],
+        "forward_displacement_m": 0.16627291377717823,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 5000,
+        "physics_hz": 50000,
+        "substeps": 10,
+        "timestep_s": 2e-05,
+        "physics_steps": 50000,
+        "control_ticks": 5000,
+        "wall_s": 0.39922322900383733,
+        "sim_s": 0.9999999999996123,
+        "rtf": 2.504864264774534,
+        "wall_ms_per_physics_step": 0.007984464580076747,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.000000001938,
+        "sensor_wall_hz": 12524.321323877524,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -851,19 +2490,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 5000,
+        "physics_hz": 50000,
+        "substeps": 10,
+        "timestep_s": 2e-05,
+        "physics_steps": 50000,
+        "control_ticks": 5000,
+        "wall_s": 0.39452444200287573,
+        "sim_s": 0.9999999999996123,
+        "rtf": 2.5346972038612585,
+        "wall_ms_per_physics_step": 0.007890488840057514,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.000000001938,
+        "sensor_wall_hz": 12673.486019311205,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 30,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022831102119833007,
+          -0.006737889806489324
+        ],
+        "final_wheel_rad_s": [
+          4.993886535883021,
+          4.949173673042142
+        ],
+        "final_wheel_position_rad": [
+          4.9944917293381526,
+          4.99887229821286
+        ],
+        "forward_displacement_m": 0.16627090285486393,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 5000,
+        "physics_hz": 50000,
+        "substeps": 10,
+        "timestep_s": 2e-05,
+        "physics_steps": 50000,
+        "control_ticks": 5000,
+        "wall_s": 0.34782712199375965,
+        "sim_s": 0.9999999999996123,
+        "rtf": 2.8749914447946736,
+        "wall_ms_per_physics_step": 0.006956542439875193,
+        "sensor_samples": 5000,
+        "sensor_sim_hz": 5000.000000001938,
+        "sensor_wall_hz": 14374.957223978941,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 30,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.0228599829521463,
+          -0.006721938776600009
+        ],
+        "final_wheel_rad_s": [
+          4.993889359335646,
+          4.949174599997122
+        ],
+        "final_wheel_position_rad": [
+          4.994492700108043,
+          4.998872431598988
+        ],
+        "forward_displacement_m": 0.16627291377717823,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 10000,
         "physics_hz": 10000,
         "substeps": 1,
         "timestep_s": 0.0001,
         "physics_steps": 10000,
         "control_ticks": 10000,
-        "wall_s": 0.2120699500082992,
+        "wall_s": 0.18225322299986146,
         "sim_s": 0.99999999999989,
-        "rtf": 4.715425263978964,
-        "wall_ms_per_physics_step": 0.02120699500082992,
+        "rtf": 5.486871417361163,
+        "wall_ms_per_physics_step": 0.018225322299986146,
         "sensor_samples": 10000,
         "sensor_sim_hz": 10000.0000000011,
-        "sensor_wall_hz": 47154.25263979483,
+        "sensor_wall_hz": 54868.71417361766,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -885,19 +2595,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 10000,
         "physics_hz": 10000,
         "substeps": 1,
         "timestep_s": 0.0001,
         "physics_steps": 10000,
         "control_ticks": 10000,
-        "wall_s": 0.19152505899546668,
+        "wall_s": 0.15950136902392842,
         "sim_s": 0.99999999999989,
-        "rtf": 5.221248881189796,
-        "wall_ms_per_physics_step": 0.019152505899546667,
+        "rtf": 6.269538663645387,
+        "wall_ms_per_physics_step": 0.01595013690239284,
         "sensor_samples": 10000,
         "sensor_sim_hz": 10000.0000000011,
-        "sensor_wall_hz": 52212.4888119037,
+        "sensor_wall_hz": 62695.386636460775,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02283046168024046,
+          -0.006755362362880725
+        ],
+        "final_wheel_rad_s": [
+          4.9938322000108,
+          4.949120583695066
+        ],
+        "final_wheel_position_rad": [
+          4.994446753853718,
+          4.999325763884228
+        ],
+        "forward_displacement_m": 0.1662777389848437,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 10000,
+        "physics_hz": 10000,
+        "substeps": 1,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 10000,
+        "wall_s": 0.13341554297949187,
+        "sim_s": 0.99999999999989,
+        "rtf": 7.4953785568567985,
+        "wall_ms_per_physics_step": 0.013341554297949188,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.0000000011,
+        "sensor_wall_hz": 74953.78556857623,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022773366658398627,
+          -0.006799993468202278
+        ],
+        "final_wheel_rad_s": [
+          4.993826603003469,
+          4.949112057711978
+        ],
+        "final_wheel_position_rad": [
+          4.994447354339885,
+          4.999326338950213
+        ],
+        "forward_displacement_m": 0.16627851839971353,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 10000,
+        "physics_hz": 10000,
+        "substeps": 1,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 10000,
+        "wall_s": 0.13969008199637756,
+        "sim_s": 0.99999999999989,
+        "rtf": 7.158704366898589,
+        "wall_ms_per_physics_step": 0.013969008199637756,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.0000000011,
+        "sensor_wall_hz": 71587.04366899376,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -919,19 +2700,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 10000,
         "physics_hz": 10000,
         "substeps": 1,
         "timestep_s": 0.0001,
         "physics_steps": 10000,
         "control_ticks": 10000,
-        "wall_s": 0.19327206100570038,
+        "wall_s": 0.1424886470194906,
         "sim_s": 0.99999999999989,
-        "rtf": 5.174053584342933,
-        "wall_ms_per_physics_step": 0.019327206100570038,
+        "rtf": 7.018102992185075,
+        "wall_ms_per_physics_step": 0.01424886470194906,
         "sensor_samples": 10000,
         "sensor_sim_hz": 10000.0000000011,
-        "sensor_wall_hz": 51740.53584343502,
+        "sensor_wall_hz": 70181.02992185847,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02283046168024046,
+          -0.006755362362880725
+        ],
+        "final_wheel_rad_s": [
+          4.9938322000108,
+          4.949120583695066
+        ],
+        "final_wheel_position_rad": [
+          4.994446753853718,
+          4.999325763884228
+        ],
+        "forward_displacement_m": 0.1662777389848437,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 10000,
+        "physics_hz": 10000,
+        "substeps": 1,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 10000,
+        "wall_s": 0.1383529620070476,
+        "sim_s": 0.99999999999989,
+        "rtf": 7.227890068222397,
+        "wall_ms_per_physics_step": 0.01383529620070476,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.0000000011,
+        "sensor_wall_hz": 72278.90068223192,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022773366658398627,
+          -0.006799993468202278
+        ],
+        "final_wheel_rad_s": [
+          4.993826603003469,
+          4.949112057711978
+        ],
+        "final_wheel_position_rad": [
+          4.994447354339885,
+          4.999326338950213
+        ],
+        "forward_displacement_m": 0.16627851839971353,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 10000,
+        "physics_hz": 10000,
+        "substeps": 1,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 10000,
+        "wall_s": 0.15490978499292396,
+        "sim_s": 0.99999999999989,
+        "rtf": 6.45537013717738,
+        "wall_ms_per_physics_step": 0.015490978499292396,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.0000000011,
+        "sensor_wall_hz": 64553.7013717809,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -953,19 +2805,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 10000,
+        "physics_hz": 10000,
+        "substeps": 1,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 10000,
+        "wall_s": 0.15542642699438147,
+        "sim_s": 0.99999999999989,
+        "rtf": 6.433912297527364,
+        "wall_ms_per_physics_step": 0.015542642699438147,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.0000000011,
+        "sensor_wall_hz": 64339.12297528072,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02283046168024046,
+          -0.006755362362880725
+        ],
+        "final_wheel_rad_s": [
+          4.9938322000108,
+          4.949120583695066
+        ],
+        "final_wheel_position_rad": [
+          4.994446753853718,
+          4.999325763884228
+        ],
+        "forward_displacement_m": 0.1662777389848437,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 10000,
+        "physics_hz": 10000,
+        "substeps": 1,
+        "timestep_s": 0.0001,
+        "physics_steps": 10000,
+        "control_ticks": 10000,
+        "wall_s": 0.1263093849993311,
+        "sim_s": 0.99999999999989,
+        "rtf": 7.9170680785531955,
+        "wall_ms_per_physics_step": 0.012630938499933108,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.0000000011,
+        "sensor_wall_hz": 79170.68078554067,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 6,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.022773366658398627,
+          -0.006799993468202278
+        ],
+        "final_wheel_rad_s": [
+          4.993826603003469,
+          4.949112057711978
+        ],
+        "final_wheel_position_rad": [
+          4.994447354339885,
+          4.999326338950213
+        ],
+        "forward_displacement_m": 0.16627851839971353,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 10000,
         "physics_hz": 100000,
         "substeps": 10,
         "timestep_s": 1e-05,
         "physics_steps": 100000,
         "control_ticks": 10000,
-        "wall_s": 1.1019906270084903,
+        "wall_s": 0.7817109400057234,
         "sim_s": 0.9999999999996123,
-        "rtf": 0.9074487345815763,
-        "wall_ms_per_physics_step": 0.011019906270084902,
+        "rtf": 1.2792452412042368,
+        "wall_ms_per_physics_step": 0.007817109400057233,
         "sensor_samples": 10000,
         "sensor_sim_hz": 10000.000000003876,
-        "sensor_wall_hz": 9074.487345819281,
+        "sensor_wall_hz": 12792.452412047327,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -987,19 +2910,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 10000,
         "physics_hz": 100000,
         "substeps": 10,
         "timestep_s": 1e-05,
         "physics_steps": 100000,
         "control_ticks": 10000,
-        "wall_s": 1.0503896570007782,
+        "wall_s": 0.7412407520168927,
         "sim_s": 0.9999999999996123,
-        "rtf": 0.9520276531044245,
-        "wall_ms_per_physics_step": 0.010503896570007783,
+        "rtf": 1.3490893441552476,
+        "wall_ms_per_physics_step": 0.007412407520168926,
         "sensor_samples": 10000,
         "sensor_sim_hz": 10000.000000003876,
-        "sensor_wall_hz": 9520.276531047935,
+        "sensor_wall_hz": 13490.893441557708,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 60,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02282364844478575,
+          -0.006756005739324055
+        ],
+        "final_wheel_rad_s": [
+          4.99383161799995,
+          4.94912091562209
+        ],
+        "final_wheel_position_rad": [
+          4.994221990398801,
+          4.999103106355292
+        ],
+        "forward_displacement_m": 0.16627027225319516,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 10000,
+        "physics_hz": 100000,
+        "substeps": 10,
+        "timestep_s": 1e-05,
+        "physics_steps": 100000,
+        "control_ticks": 10000,
+        "wall_s": 0.7099349339841865,
+        "sim_s": 0.9999999999996123,
+        "rtf": 1.4085797896823695,
+        "wall_ms_per_physics_step": 0.007099349339841865,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.000000003876,
+        "sensor_wall_hz": 14085.797896829155,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 60,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02284182719987961,
+          -0.0067494907242199986
+        ],
+        "final_wheel_rad_s": [
+          4.9938371958947245,
+          4.949126133817412
+        ],
+        "final_wheel_position_rad": [
+          4.994222966837198,
+          4.9991028662209915
+        ],
+        "forward_displacement_m": 0.16627040434083473,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 10000,
+        "physics_hz": 100000,
+        "substeps": 10,
+        "timestep_s": 1e-05,
+        "physics_steps": 100000,
+        "control_ticks": 10000,
+        "wall_s": 0.7415945429820567,
+        "sim_s": 0.9999999999996123,
+        "rtf": 1.348445736909647,
+        "wall_ms_per_physics_step": 0.007415945429820567,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.000000003876,
+        "sensor_wall_hz": 13484.457369101698,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1021,19 +3015,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 10000,
         "physics_hz": 100000,
         "substeps": 10,
         "timestep_s": 1e-05,
         "physics_steps": 100000,
         "control_ticks": 10000,
-        "wall_s": 1.1017531670222525,
+        "wall_s": 0.7617923700017855,
         "sim_s": 0.9999999999996123,
-        "rtf": 0.9076443162876018,
-        "wall_ms_per_physics_step": 0.011017531670222524,
+        "rtf": 1.31269364117846,
+        "wall_ms_per_physics_step": 0.007617923700017855,
         "sensor_samples": 10000,
         "sensor_sim_hz": 10000.000000003876,
-        "sensor_wall_hz": 9076.443162879537,
+        "sensor_wall_hz": 13126.936411789688,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 60,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02282364844478575,
+          -0.006756005739324055
+        ],
+        "final_wheel_rad_s": [
+          4.99383161799995,
+          4.94912091562209
+        ],
+        "final_wheel_position_rad": [
+          4.994221990398801,
+          4.999103106355292
+        ],
+        "forward_displacement_m": 0.16627027225319516,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 10000,
+        "physics_hz": 100000,
+        "substeps": 10,
+        "timestep_s": 1e-05,
+        "physics_steps": 100000,
+        "control_ticks": 10000,
+        "wall_s": 0.7557922870037146,
+        "sim_s": 0.9999999999996123,
+        "rtf": 1.3231148520502134,
+        "wall_ms_per_physics_step": 0.0075579228700371455,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.000000003876,
+        "sensor_wall_hz": 13231.148520507264,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 60,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02284182719987961,
+          -0.0067494907242199986
+        ],
+        "final_wheel_rad_s": [
+          4.9938371958947245,
+          4.949126133817412
+        ],
+        "final_wheel_position_rad": [
+          4.994222966837198,
+          4.9991028662209915
+        ],
+        "forward_displacement_m": 0.16627040434083473,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 10000,
+        "physics_hz": 100000,
+        "substeps": 10,
+        "timestep_s": 1e-05,
+        "physics_steps": 100000,
+        "control_ticks": 10000,
+        "wall_s": 1.074332399002742,
+        "sim_s": 0.9999999999996123,
+        "rtf": 0.9308106140407482,
+        "wall_ms_per_physics_step": 0.01074332399002742,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.000000003876,
+        "sensor_wall_hz": 9308.10614041109,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1055,19 +3120,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 10000,
+        "physics_hz": 100000,
+        "substeps": 10,
+        "timestep_s": 1e-05,
+        "physics_steps": 100000,
+        "control_ticks": 10000,
+        "wall_s": 0.9162384259980172,
+        "sim_s": 0.9999999999996123,
+        "rtf": 1.0914189708976214,
+        "wall_ms_per_physics_step": 0.009162384259980172,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.000000003876,
+        "sensor_wall_hz": 10914.189708980444,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 60,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02282364844478575,
+          -0.006756005739324055
+        ],
+        "final_wheel_rad_s": [
+          4.99383161799995,
+          4.94912091562209
+        ],
+        "final_wheel_position_rad": [
+          4.994221990398801,
+          4.999103106355292
+        ],
+        "forward_displacement_m": 0.16627027225319516,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 10000,
+        "physics_hz": 100000,
+        "substeps": 10,
+        "timestep_s": 1e-05,
+        "physics_steps": 100000,
+        "control_ticks": 10000,
+        "wall_s": 0.7338764719897881,
+        "sim_s": 0.9999999999996123,
+        "rtf": 1.3626271425329566,
+        "wall_ms_per_physics_step": 0.007338764719897881,
+        "sensor_samples": 10000,
+        "sensor_sim_hz": 10000.000000003876,
+        "sensor_wall_hz": 13626.271425334848,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 60,
+        "reaction_sim_s": 0.0006000000000000001,
+        "initial_wheel_rad_s": [
+          0.02284182719987961,
+          -0.0067494907242199986
+        ],
+        "final_wheel_rad_s": [
+          4.9938371958947245,
+          4.949126133817412
+        ],
+        "final_wheel_position_rad": [
+          4.994222966837198,
+          4.9991028662209915
+        ],
+        "forward_displacement_m": 0.16627040434083473,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 1000000,
         "physics_hz": 1000000,
         "substeps": 1,
         "timestep_s": 1e-06,
         "physics_steps": 55000,
         "control_ticks": 55000,
-        "wall_s": 1.0838748670066707,
+        "wall_s": 0.8864970960130449,
         "sim_s": 0.05499999999852845,
-        "rtf": 0.05074386506481283,
-        "wall_ms_per_physics_step": 0.01970681576375765,
+        "rtf": 0.06204194040328714,
+        "wall_ms_per_physics_step": 0.016118129018418997,
         "sensor_samples": 55000,
         "sensor_sim_hz": 1000000.0000267555,
-        "sensor_wall_hz": 50743.8650661705,
+        "sensor_wall_hz": 62041.9404049471,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1089,19 +3225,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 1000000,
         "physics_hz": 1000000,
         "substeps": 1,
         "timestep_s": 1e-06,
         "physics_steps": 55000,
         "control_ticks": 55000,
-        "wall_s": 1.1087192370032426,
+        "wall_s": 0.9643295200075954,
         "sim_s": 0.05499999999852845,
-        "rtf": 0.04960678787101048,
-        "wall_ms_per_physics_step": 0.020158531581877137,
+        "rtf": 0.057034446065796315,
+        "wall_ms_per_physics_step": 0.017533264000138098,
         "sensor_samples": 55000,
         "sensor_sim_hz": 1000000.0000267555,
-        "sensor_wall_hz": 49606.787872337736,
+        "sensor_wall_hz": 57034.4460673223,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 600,
+        "reaction_sim_s": 0.0006,
+        "initial_wheel_rad_s": [
+          0.02280682924040643,
+          -0.006789428766924519
+        ],
+        "final_wheel_rad_s": [
+          2.907572278798546,
+          2.879390266803759
+        ],
+        "final_wheel_position_rad": [
+          0.09350728719677291,
+          0.08333996202208442
+        ],
+        "forward_displacement_m": 0.0027954464756330174,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000000,
+        "physics_hz": 1000000,
+        "substeps": 1,
+        "timestep_s": 1e-06,
+        "physics_steps": 55000,
+        "control_ticks": 55000,
+        "wall_s": 0.8110657859942876,
+        "sim_s": 0.05499999999852845,
+        "rtf": 0.06781200853036085,
+        "wall_ms_per_physics_step": 0.014746650654441593,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 1000000.0000267555,
+        "sensor_wall_hz": 67812.00853217518,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 600,
+        "reaction_sim_s": 0.0006,
+        "initial_wheel_rad_s": [
+          0.022818793860401598,
+          -0.00678459927714146
+        ],
+        "final_wheel_rad_s": [
+          2.9075364164698954,
+          2.879344450506015
+        ],
+        "final_wheel_position_rad": [
+          0.09350859720406,
+          0.08334097906471237
+        ],
+        "forward_displacement_m": 0.0027954279328698487,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000000,
+        "physics_hz": 1000000,
+        "substeps": 1,
+        "timestep_s": 1e-06,
+        "physics_steps": 55000,
+        "control_ticks": 55000,
+        "wall_s": 0.9205284769996069,
+        "sim_s": 0.05499999999852845,
+        "rtf": 0.059748287394428896,
+        "wall_ms_per_physics_step": 0.016736881399992853,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 1000000.0000267555,
+        "sensor_wall_hz": 59748.287396027496,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1123,19 +3330,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 1000000,
         "physics_hz": 1000000,
         "substeps": 1,
         "timestep_s": 1e-06,
         "physics_steps": 55000,
         "control_ticks": 55000,
-        "wall_s": 1.1662426739931107,
+        "wall_s": 0.9901677349989768,
         "sim_s": 0.05499999999852845,
-        "rtf": 0.04715999613546413,
-        "wall_ms_per_physics_step": 0.021204412254420192,
+        "rtf": 0.05554614441015419,
+        "wall_ms_per_physics_step": 0.018003049727254125,
         "sensor_samples": 55000,
         "sensor_sim_hz": 1000000.0000267555,
-        "sensor_wall_hz": 47159.99613672592,
+        "sensor_wall_hz": 55546.14441164035,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 600,
+        "reaction_sim_s": 0.0006,
+        "initial_wheel_rad_s": [
+          0.02280682924040643,
+          -0.006789428766924519
+        ],
+        "final_wheel_rad_s": [
+          2.907572278798546,
+          2.879390266803759
+        ],
+        "final_wheel_position_rad": [
+          0.09350728719677291,
+          0.08333996202208442
+        ],
+        "forward_displacement_m": 0.0027954464756330174,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000000,
+        "physics_hz": 1000000,
+        "substeps": 1,
+        "timestep_s": 1e-06,
+        "physics_steps": 55000,
+        "control_ticks": 55000,
+        "wall_s": 0.8552156630030368,
+        "sim_s": 0.05499999999852845,
+        "rtf": 0.06431126367049846,
+        "wall_ms_per_physics_step": 0.015549375690964304,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 1000000.0000267555,
+        "sensor_wall_hz": 64311.26367221914,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 600,
+        "reaction_sim_s": 0.0006,
+        "initial_wheel_rad_s": [
+          0.022818793860401598,
+          -0.00678459927714146
+        ],
+        "final_wheel_rad_s": [
+          2.9075364164698954,
+          2.879344450506015
+        ],
+        "final_wheel_position_rad": [
+          0.09350859720406,
+          0.08334097906471237
+        ],
+        "forward_displacement_m": 0.0027954279328698487,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000000,
+        "physics_hz": 1000000,
+        "substeps": 1,
+        "timestep_s": 1e-06,
+        "physics_steps": 55000,
+        "control_ticks": 55000,
+        "wall_s": 0.9330717900011223,
+        "sim_s": 0.05499999999852845,
+        "rtf": 0.058945089314577065,
+        "wall_ms_per_physics_step": 0.01696494163638404,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 1000000.0000267555,
+        "sensor_wall_hz": 58945.08931615417,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1157,19 +3435,90 @@
         "repeat": 3
       },
       {
+        "solver": "PGS",
+        "control_hz": 1000000,
+        "physics_hz": 1000000,
+        "substeps": 1,
+        "timestep_s": 1e-06,
+        "physics_steps": 55000,
+        "control_ticks": 55000,
+        "wall_s": 0.8849612519843504,
+        "sim_s": 0.05499999999852845,
+        "rtf": 0.062149613754502626,
+        "wall_ms_per_physics_step": 0.016090204581533644,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 1000000.0000267555,
+        "sensor_wall_hz": 62149.61375616547,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 600,
+        "reaction_sim_s": 0.0006,
+        "initial_wheel_rad_s": [
+          0.02280682924040643,
+          -0.006789428766924519
+        ],
+        "final_wheel_rad_s": [
+          2.907572278798546,
+          2.879390266803759
+        ],
+        "final_wheel_position_rad": [
+          0.09350728719677291,
+          0.08333996202208442
+        ],
+        "forward_displacement_m": 0.0027954464756330174,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000000,
+        "physics_hz": 1000000,
+        "substeps": 1,
+        "timestep_s": 1e-06,
+        "physics_steps": 55000,
+        "control_ticks": 55000,
+        "wall_s": 0.9049316570162773,
+        "sim_s": 0.05499999999852845,
+        "rtf": 0.06077807044553327,
+        "wall_ms_per_physics_step": 0.016453302854841406,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 1000000.0000267555,
+        "sensor_wall_hz": 60778.07044715941,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 600,
+        "reaction_sim_s": 0.0006,
+        "initial_wheel_rad_s": [
+          0.022818793860401598,
+          -0.00678459927714146
+        ],
+        "final_wheel_rad_s": [
+          2.9075364164698954,
+          2.879344450506015
+        ],
+        "final_wheel_position_rad": [
+          0.09350859720406,
+          0.08334097906471237
+        ],
+        "forward_displacement_m": 0.0027954279328698487,
+        "repeat": 3
+      },
+      {
+        "solver": "Newton",
         "control_hz": 1000000,
         "physics_hz": 10000000,
         "substeps": 10,
         "timestep_s": 1e-07,
         "physics_steps": 550000,
         "control_ticks": 55000,
-        "wall_s": 4.62535310399835,
+        "wall_s": 4.169839398993645,
         "sim_s": 0.05500000000158156,
-        "rtf": 0.011890984053528205,
-        "wall_ms_per_physics_step": 0.008409732916360636,
+        "rtf": 0.01318995643210032,
+        "wall_ms_per_physics_step": 0.007581526179988445,
         "sensor_samples": 55000,
         "sensor_sim_hz": 999999.9999712444,
-        "sensor_wall_hz": 11890.984053186272,
+        "sensor_wall_hz": 13189.956431721035,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1191,19 +3540,90 @@
         "repeat": 1
       },
       {
+        "solver": "PGS",
         "control_hz": 1000000,
         "physics_hz": 10000000,
         "substeps": 10,
         "timestep_s": 1e-07,
         "physics_steps": 550000,
         "control_ticks": 55000,
-        "wall_s": 4.525229703984223,
+        "wall_s": 3.955375025019748,
         "sim_s": 0.05500000000158156,
-        "rtf": 0.012154079151641075,
-        "wall_ms_per_physics_step": 0.008227690370880406,
+        "rtf": 0.013905129008925508,
+        "wall_ms_per_physics_step": 0.0071915909545813604,
         "sensor_samples": 55000,
         "sensor_sim_hz": 999999.9999712444,
-        "sensor_wall_hz": 12154.079151291577,
+        "sensor_wall_hz": 13905.129008525659,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 5995,
+        "reaction_sim_s": 0.0005995,
+        "initial_wheel_rad_s": [
+          0.022808940852736558,
+          -0.006789058272974064
+        ],
+        "final_wheel_rad_s": [
+          2.907573168653076,
+          2.8793874377494433
+        ],
+        "final_wheel_position_rad": [
+          0.09350610339918204,
+          0.08333859797091199
+        ],
+        "forward_displacement_m": 0.0027954042001250897,
+        "repeat": 1
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000000,
+        "physics_hz": 10000000,
+        "substeps": 10,
+        "timestep_s": 1e-07,
+        "physics_steps": 550000,
+        "control_ticks": 55000,
+        "wall_s": 4.024810645991238,
+        "sim_s": 0.05500000000158156,
+        "rtf": 0.013665239147675744,
+        "wall_ms_per_physics_step": 0.007317837538165887,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 999999.9999712444,
+        "sensor_wall_hz": 13665.239147282791,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 5994,
+        "reaction_sim_s": 0.0005993999999999999,
+        "initial_wheel_rad_s": [
+          0.022820001905635667,
+          -0.006783362866164182
+        ],
+        "final_wheel_rad_s": [
+          2.9075530344523135,
+          2.8793650782340645
+        ],
+        "final_wheel_position_rad": [
+          0.09350602122186023,
+          0.08333857001602536
+        ],
+        "forward_displacement_m": 0.0027954189235042774,
+        "repeat": 1
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000000,
+        "physics_hz": 10000000,
+        "substeps": 10,
+        "timestep_s": 1e-07,
+        "physics_steps": 550000,
+        "control_ticks": 55000,
+        "wall_s": 4.65212466698722,
+        "sim_s": 0.05500000000158156,
+        "rtf": 0.011822555055731196,
+        "wall_ms_per_physics_step": 0.008458408485431309,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 999999.9999712444,
+        "sensor_wall_hz": 11822.55505539123,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1225,19 +3645,90 @@
         "repeat": 2
       },
       {
+        "solver": "PGS",
         "control_hz": 1000000,
         "physics_hz": 10000000,
         "substeps": 10,
         "timestep_s": 1e-07,
         "physics_steps": 550000,
         "control_ticks": 55000,
-        "wall_s": 3.6699729609827045,
+        "wall_s": 3.9646549850003794,
         "sim_s": 0.05500000000158156,
-        "rtf": 0.01498648643636172,
-        "wall_ms_per_physics_step": 0.006672678110877644,
+        "rtf": 0.013872581652039086,
+        "wall_ms_per_physics_step": 0.007208463609091599,
         "sensor_samples": 55000,
         "sensor_sim_hz": 999999.9999712444,
-        "sensor_wall_hz": 14986.486435930774,
+        "sensor_wall_hz": 13872.58165164017,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 5995,
+        "reaction_sim_s": 0.0005995,
+        "initial_wheel_rad_s": [
+          0.022808940852736558,
+          -0.006789058272974064
+        ],
+        "final_wheel_rad_s": [
+          2.907573168653076,
+          2.8793874377494433
+        ],
+        "final_wheel_position_rad": [
+          0.09350610339918204,
+          0.08333859797091199
+        ],
+        "forward_displacement_m": 0.0027954042001250897,
+        "repeat": 2
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000000,
+        "physics_hz": 10000000,
+        "substeps": 10,
+        "timestep_s": 1e-07,
+        "physics_steps": 550000,
+        "control_ticks": 55000,
+        "wall_s": 3.9272286820050795,
+        "sim_s": 0.05500000000158156,
+        "rtf": 0.014004786696938883,
+        "wall_ms_per_physics_step": 0.007140415785463781,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 999999.9999712444,
+        "sensor_wall_hz": 14004.786696536166,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 5994,
+        "reaction_sim_s": 0.0005993999999999999,
+        "initial_wheel_rad_s": [
+          0.022820001905635667,
+          -0.006783362866164182
+        ],
+        "final_wheel_rad_s": [
+          2.9075530344523135,
+          2.8793650782340645
+        ],
+        "final_wheel_position_rad": [
+          0.09350602122186023,
+          0.08333857001602536
+        ],
+        "forward_displacement_m": 0.0027954189235042774,
+        "repeat": 2
+      },
+      {
+        "solver": "Newton",
+        "control_hz": 1000000,
+        "physics_hz": 10000000,
+        "substeps": 10,
+        "timestep_s": 1e-07,
+        "physics_steps": 550000,
+        "control_ticks": 55000,
+        "wall_s": 3.412664353993023,
+        "sim_s": 0.05500000000158156,
+        "rtf": 0.01611643991218423,
+        "wall_ms_per_physics_step": 0.006204844279987314,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 999999.9999712444,
+        "sensor_wall_hz": 16116.43991172079,
         "missing_stamps": 0,
         "duplicate_stamps": 0,
         "command_age_ticks": 0,
@@ -1256,6 +3747,76 @@
           0.08333865915110658
         ],
         "forward_displacement_m": 0.0027954034042240276,
+        "repeat": 3
+      },
+      {
+        "solver": "PGS",
+        "control_hz": 1000000,
+        "physics_hz": 10000000,
+        "substeps": 10,
+        "timestep_s": 1e-07,
+        "physics_steps": 550000,
+        "control_ticks": 55000,
+        "wall_s": 3.239857637003297,
+        "sim_s": 0.05500000000158156,
+        "rtf": 0.01697605455666063,
+        "wall_ms_per_physics_step": 0.005890650249096904,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 999999.9999712444,
+        "sensor_wall_hz": 16976.054556172472,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 5995,
+        "reaction_sim_s": 0.0005995,
+        "initial_wheel_rad_s": [
+          0.022808940852736558,
+          -0.006789058272974064
+        ],
+        "final_wheel_rad_s": [
+          2.907573168653076,
+          2.8793874377494433
+        ],
+        "final_wheel_position_rad": [
+          0.09350610339918204,
+          0.08333859797091199
+        ],
+        "forward_displacement_m": 0.0027954042001250897,
+        "repeat": 3
+      },
+      {
+        "solver": "CG",
+        "control_hz": 1000000,
+        "physics_hz": 10000000,
+        "substeps": 10,
+        "timestep_s": 1e-07,
+        "physics_steps": 550000,
+        "control_ticks": 55000,
+        "wall_s": 2.817387855000561,
+        "sim_s": 0.05500000000158156,
+        "rtf": 0.019521628839267714,
+        "wall_ms_per_physics_step": 0.005122523372728293,
+        "sensor_samples": 55000,
+        "sensor_sim_hz": 999999.9999712444,
+        "sensor_wall_hz": 19521.628838706358,
+        "missing_stamps": 0,
+        "duplicate_stamps": 0,
+        "command_age_ticks": 0,
+        "reaction_physics_steps": 5994,
+        "reaction_sim_s": 0.0005993999999999999,
+        "initial_wheel_rad_s": [
+          0.022820001905635667,
+          -0.006783362866164182
+        ],
+        "final_wheel_rad_s": [
+          2.9075530344523135,
+          2.8793650782340645
+        ],
+        "final_wheel_position_rad": [
+          0.09350602122186023,
+          0.08333857001602536
+        ],
+        "forward_displacement_m": 0.0027954189235042774,
         "repeat": 3
       }
     ],
@@ -4402,7 +6963,7 @@
     "png": [
       "doc/experiments/charts/132-jetbot-control-ceiling.png"
     ],
-    "mp4": null,
+    "mp4": "https://github.com/user-attachments/assets/38fbb4d6-fc73-4b33-91b5-f41f96c34338",
     "trace": null
   },
   "error": null

@@ -120,10 +120,12 @@ MUJOCO_GL=egl python -m src.script.exp_jetbot_control_ceiling \
 
 The sweep uses one joint position and velocity sample per control tick and
 applies PI wheel torque using the previous step's current state. Each control
-tick advances one or ten MuJoCo integrations. The measured interval starts at
+tick advances one or ten MuJoCo integrations. The sweep repeats every combination
+for the Newton, PGS, and CG constraint solvers. The measured interval starts at
 the 5 rad/s command after 250 ms of settling. The 1 MHz lane measures 55 ms of
 simulation and the other lanes measure 1 s. Reaction is the first integration
 step when both wheel velocities exceed their pre-command values by 0.05 rad/s.
-The command age measures state sample to torque write, which happen on the same
-tick. The renderer runs a separate 1 kHz trial and displays the measured wheel
-velocities at 60 frames per simulated second.
+The loop pairs each sample with a torque write in the same control tick and
+derives stamps from simulation time. These are properties of the in-process
+loop. The renderer runs a separate Newton trial at 1 kHz with one substep
+and displays the measured wheel velocities at 60 frames per simulated second.
