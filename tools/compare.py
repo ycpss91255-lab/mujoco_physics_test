@@ -190,32 +190,46 @@ def _artifact_links(lines, record, base):
 
 
 def _matched_table(lines, reference, local, peer, item):
-    if reference is None or (local is None and peer is None):
+    if reference is None or (local is None and not peer):
         return
-    left, middle, right = map(_matched_measurements, (reference, peer, local))
-    keys = [key for key in left if key in middle or key in right]
+    records = dict(peer)
+    records["MuJoCo"] = local
+    left = _matched_measurements(reference)
+    readings = [_matched_measurements(record) for record in records.values()]
+    keys = [key for key in left if any(key in values for values in readings)]
     if not keys:
         return
+    heading = ["Quantity", "Isaac", *(f"{label} (Δ vs Isaac)" for label in records)]
     lines.extend(["### Isaac-matched measurements", "",
-                  "| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |", "|---|---|---|---|"])
+                  "| " + " | ".join(heading) + " |", "|" + "---|" * len(heading)])
     for key in keys:
         want = left[key]
         formatted = [f"{value(values[key])} ({deviation(values[key], want)})" if key in values else "N/A"
-                     for values in (middle, right)]
+                     for values in readings]
         lines.append(f"| {key} | {value(want)} | {' | '.join(formatted)} |")
     lines.append("")
     if item in ("D1", "D2") and peer and local:
         lines.extend(["The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "
                       "The MuJoCo matched lane uses zero target velocity to model the inert feed-forward "
                       "observed in PhysX. Rows pair runs by stiffness.", ""])
-    for record in (peer, local):
+    if "Gazebo native spring" in records:
+        lines.extend(["Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. "
+                      "Gazebo explicit PD computes the feedback force from the prior state.", ""])
+        if item == "A-219":
+            lines.extend(["The passive spring tests equilibrium droop without an actuator effort cap.", ""])
+    for record in records.values():
         if record:
             lines.extend(record.get("expected_engine_differences", []))
     lines.append("")
-    for name, record in (("Gazebo",peer), ("MuJoCo",local)):
+    for name, record in records.items():
         if record:
-            candidates = record["measurements"].get("points", record["measurements"].get("revolute",
-                         record["measurements"].get("stiffness_sweep", [])))
+            measurements = record["measurements"]
+            if failure := measurements.get("solver_failure"):
+                lines.extend([f"{name} diverged ({failure}).", ""])
+            for failure in measurements.get("solver_failures", []):
+                lines.extend([f"{name} diverged at k = {failure['stiffness']:g} ({failure['reason']}).", ""])
+            candidates = measurements.get("points", measurements.get("revolute",
+                         measurements.get("stiffness_sweep", [])))
             unstable = [value(p.get("stiffness",p.get("K",p.get("K_Nm_per_rad",p.get("stiffness_N_per_m")))))
                         for p in candidates if p.get("stable") is False]
             if unstable:
@@ -294,7 +308,7 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
             _artifact_links(lines,local,"../test/results/")
         if item == "B-218" and other:
             _teleport_trace(lines, other)
-        _matched_table(lines,reference,matched.get(item),peer_matched.get(item),item)
+        _matched_table(lines,reference,matched.get(item),peer_matched.get(item, {}),item)
         matrix.append((item, statuses))
     lines.extend(["## Roll-up", "", "| Item | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 | Behavioral agreement |",
                   "|---|---|---|---|---|"])
@@ -352,6 +366,15 @@ def _load(directory):
     return records
 
 
+def _load_peer_matched(directory):
+    records = {item: {"Gazebo": result} for item, result in _load(directory).items()}
+    forms = {}
+    for subdir, label in (("native-spring", "Gazebo native spring"), ("explicit-pd", "Gazebo explicit PD")):
+        for item, result in _load(directory / subdir).items():
+            forms.setdefault(item, {})[label] = result
+    return records | forms
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("test/results"))
@@ -363,7 +386,7 @@ def main():
     peer, peer_matched, peer_sha, isaac_viz = {}, {}, args.peer_sha, None
     if args.peer:
         peer = _load(args.peer)
-        peer_matched = _load(args.peer/"isaac-matched")
+        peer_matched = _load_peer_matched(args.peer/"isaac-matched")
         peer_viz_path = args.peer.parent / "isaac_ref" / "D1-viz-6.0.1.json"
         if peer_viz_path.is_file():
             isaac_viz = _isaac_viz(json.loads(peer_viz_path.read_text()))
