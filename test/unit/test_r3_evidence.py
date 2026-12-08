@@ -1,0 +1,99 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from src.script.common import laws
+
+
+def result(item):
+    return json.loads(Path(f"test/results/{item.lstrip('#')}.json").read_text())
+
+
+@pytest.mark.parametrize(("item", "path"), [
+    ("P0", "pairs"), ("A-212", "damping_control.points"),
+    ("A-227", "chain.per_joint"), ("A-189", "cases"),
+    ("A-216", "stiffness_sweep"), ("A-219", "effort_clamp.points"),
+    ("B-215", "lanes.0.shapes"), ("B-220", "lanes"),
+    ("B-218", "pairs"), ("C-221", "lanes"), ("C-229", "revolute"),
+    ("D1", "points"), ("D2", "points"), ("D1-viz", "frames"),
+    ("#209", "parts"), ("#94", "bodies"),
+])
+def test_missing_prescribed_case_fails(item, path):
+    record = result(item)
+    data = record["measurements"]
+    rows = data
+    for key in path.split("."):
+        rows = rows[int(key)] if isinstance(rows, list) else rows[key]
+    rows.pop()
+    assert any(row["id"] == "incomplete_evidence" and row["pass"] is False
+               for row in laws.grade(item, record["params"], data))
+
+
+@pytest.mark.parametrize(("item", "path", "field"), [
+    ("B-220", ("lanes", 0), "plate_fixed_axes_max_error"),
+    ("D1", ("points", 0, "cube"), "contact_backoff_mm"),
+    ("D2", ("points", 0, "payload"), "final_z_m"),
+    ("D2", ("points", 0), "stable"),
+    ("C-229", ("revolute", 0), "peak_ref_rad"),
+    ("A-189", ("cases", 0), "stored_bias_K"),
+    ("D1-viz", ("frames", 0), "marker_edge_px"),
+])
+def test_missing_measurement_fails(item, path, field):
+    record = result(item)
+    data = record["measurements"]
+    row = data
+    for key in path:
+        row = row[key]
+    row.pop(field, None)
+    assert any(check["pass"] is False for check in laws.grade(item, record["params"], data))
+
+
+def test_p0_uses_full_travel():
+    record = result("P0")
+    data = record["measurements"]
+    point = next(p for p in data["pairs"] if p["recipe"] == "teleport")
+    point["payload_travel_m"] = 0.06 * point["plate_travel_m"]
+    assert any(row["id"].startswith("teleport_") and row["pass"] is False
+               for row in laws.grade("P0", record["params"], data))
+
+
+def test_payload_regime_uses_pitch_while_supported():
+    assert laws.payload_regime(3) == "slide"
+    assert laws.payload_regime(11) == "tip"
+
+
+def test_committed_carry_trace_contains_tipping_and_all_boundary_events():
+    data = result("B-218")["measurements"]
+    assert data["payload_width_m"] == data["payload_height_m"] == 0.2
+    cases = [p for p in data["pairs"] if p["mu"] == 1]
+    assert any(p["max_abs_supported_pitch_deg"] > 10 for p in cases)
+    for row in data["pairs"]:
+        events = row["travel_history"]
+        assert set(events) >= {"full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion"}
+        assert events["final_excursion"]["time_s"] == 5
+
+
+def test_pose_overwrite_lands_on_next_command():
+    data = result("B-215")["measurements"]
+    assert all(p["max_position_error_m"] < 1e-9
+               for lane in data["lanes"] for p in lane["shapes"])
+
+
+def test_visual_gap_is_calibrated_from_two_edges_in_one_sample():
+    data = result("D1-viz")["measurements"]
+    frames = [p for p in data["frames"] if 2.5 <= p["t_s"] <= 4.98]
+    for row in frames:
+        assert row["t_s"] == pytest.approx(row["sample_id"] * row["sample_dt_s"])
+        gap = row["marker_edge_px"] - row["plate_edge_px"]
+        assert gap >= 10 if row["k"] == 1e4 else abs(gap) <= 2
+
+
+def test_effort_uses_backend_telemetry():
+    rows = result("A-219")["measurements"]["effort_clamp"]["points"]
+    assert {row["effort_source"] for row in rows} == {"qfrc_actuator"}
+
+
+def test_p0_records_zero_teleport_prediction():
+    rows = result("P0")["measurements"]["pairs"]
+    assert all(row["predicted_payload_travel_m"] == 0 for row in rows if row["recipe"] == "teleport")

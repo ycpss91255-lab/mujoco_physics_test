@@ -10,8 +10,10 @@ import subprocess
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.script.common.laws import engine_gain, grade, unavailable, verdict
-from tools.isaac_adapter import ARTIFACT, FILES, adapt, reference_name
+from src.script.common.laws import (
+    ROLLUP_HEADER, agreement_with_isaac, engine_gain, grade, solver_health, unavailable, verdict,
+)
+from tools.isaac_adapter import FILES, adapt, load_reference, reference_name
 
 ITEMS = {
     "P0": ("Velocity semantics", "Payload travel = plate travel − v²/(2μg). Teleport travel < 5%."),
@@ -72,13 +74,8 @@ def _grades(result):
     item, data = result["item"], result["measurements"]
     rows = {}
     recorded = result.get("laws", [])
-    try:
-        graded = recorded if item == "D1-viz" and result["engine"] == "isaac" else (
-            grade(item, result["params"], data, result["engine"]))
-    except (KeyError, TypeError):
-        if result["engine"] != "gazebo":
-            raise
-        graded = recorded  # Older peer commits may use a different measurement shape.
+    graded = recorded if item == "D1-viz" and result["engine"] == "isaac" else (
+        grade(item, result["params"], data, result["engine"]))
     for row in graded:
         name = row["id"]
         if item == "A-212":
@@ -102,24 +99,21 @@ def _status(grades):
     return ("PASS" if all(applicable) else "FAIL") if applicable else "N/A"
 
 
-def _note(item, name, row):
-    if row and row["pass"] is False:
-        if item == "A-212" or (item == "A-219" and name.startswith("hold_droop")):
-            return f" · [{ARTIFACT}](experiments/REPRODUCE.md#isaac-reference-artifacts)"
-    return ""
-
-
 def deviation(observed, reference):
     if reference == 0:
         return "0.0%" if observed == 0 else "undefined (zero reference)"
     return f"{100*(observed-reference)/abs(reference):+.1f}%"
 
 
-def _quantities(data, item, prefix=""):
+def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
     """Name repeated measurements by their input case, not their list offset."""
     if isinstance(data, dict):
-        if data.get("stable") is False and item != "#94":
-            return
+        health = solver_health(data)
+        if health == "unstable":
+            diagnostics[prefix or "whole run"] = None
+        unhealthy = unhealthy or health == "unstable"
+        failed_aggregate = any(solver_health(row) == "unstable"
+                               for row in data.get("points", []))
         for key, child in data.items():
             if (key.startswith(("predicted", "err_ref")) or key in
                     {"dt_s", "physics_dt", "solver_params", "damping", "stiffness", "K", "D",
@@ -127,25 +121,50 @@ def _quantities(data, item, prefix=""):
                      "predicted_mm", "damping_Ns_per_m", "stiffness_N_per_m", "damping_critical",
                      "K_Nm_per_rad", "config_K", "config_D", "inertia_kg_m2", "damping_factor"}):
                 continue
-            yield from _quantities(child, item, f"{prefix}.{key}" if prefix else key)
+            if failed_aggregate and key in {"droop_spread_mm", "loglog_slope"}:
+                diagnostics[f"{prefix}.{key}" if prefix else key] = child
+                continue
+            if key == "points" and "fixed_stiffness" in data:
+                child = [{"stiffness_N_per_m": data["fixed_stiffness"]} | row for row in child]
+            yield from _quantities(child, item, diagnostics, f"{prefix}.{key}" if prefix else key,
+                                   unhealthy)
     elif isinstance(data, list):
+        labels = set()
         for i, child in enumerate(data):
             label = str(i)
             if isinstance(child, dict):
                 if "commanded_velocity_mps" in child:
-                    label = f'{child["mu"]:g}μ,{child["commanded_velocity_mps"]:.6g}m/s'
+                    label = f'{child["mu"]:g}μ,{child["commanded_velocity_mps"]:.9g}m/s'
+                    if child.get("recipe") not in (None, "velocity"):
+                        label += f',{child["recipe"]}'
                 elif "drive_lane" in child:
-                    label = f'{child["stiffness"]:g}'
+                    label = f'{child["stiffness"]:g},{child.get("reference_drive_lane", child["drive_lane"])}'
                 elif "joint_kind" in child:
                     label = f'{child.get("path","drive")},{child["joint_kind"]},{child["config_K"]:g}'
                 elif "mass_kg" in child:
                     label = f'{child["mass_kg"]:g}kg'
+                    if child.get("mechanism"):
+                        profile = child.get("profile", child.get("lane", "default"))
+                        profile = {"default": "impulse", "default_ramp": "ramp"}.get(profile, profile)
+                        label += f',{child["mechanism"]},{profile}'
                 elif item == "D1-viz" and "k" in child:
                     label = f'{child["k"]:g},{child["i"]}'
                 elif "K" in child:
                     label = f'{child["K"]:.7g},{child["accel"]:g}'
+                elif "base_driver" in child:
+                    label = child["base_driver"]
+                elif "max_force_N" in child:
+                    label = f'{child["max_force_N"]:g}N'
+                elif "iterations" in child:
+                    label = f'{child["iterations"]:g}'
+                elif "recipe" in child:
+                    label = child["recipe"]
+                elif "K_Nm_per_rad" in child:
+                    label = f'{child["K_Nm_per_rad"]:.9g}'
                 elif "damping_factor" in child:
                     label = f'{child["damping_factor"]:g}×'
+                    if "stiffness_N_per_m" in child:
+                        label += f',{child["stiffness_N_per_m"]:g}'
                 elif "stiffness_N_per_m" in child:
                     label = f'{child["stiffness_N_per_m"]:g}'
                 elif "mu" in child:
@@ -154,12 +173,18 @@ def _quantities(data, item, prefix=""):
                     label = child["name"]
                     if item == "B-215":
                         label = label.removesuffix("_link").removesuffix("_shape")
-            yield from _quantities(child, item, f"{prefix}[{label}]")
+            if label in labels:
+                raise ValueError(f"duplicate matched case {prefix}[{label}]")
+            labels.add(label)
+            yield from _quantities(child, item, diagnostics, f"{prefix}[{label}]", unhealthy)
     elif type(data) in (int, float):
-        yield prefix, data
+        if unhealthy:
+            diagnostics[prefix] = data
+        else:
+            yield prefix, data
 
 
-def _matched_measurements(record):
+def _matched_measurements(record, diagnostics=None):
     if not record:
         return {}
     item, data = record["item"], record["measurements"]
@@ -174,7 +199,7 @@ def _matched_measurements(record):
         frames = [frame | {"frame_mean_luminance": stats["mean_lum"]}
                   for frame, stats in zip(data["frames"], data["frame_checks"], strict=True)]
         data = data | {"frames": frames}
-    return dict(_quantities(data, item))
+    return dict(_quantities(data, item, {} if diagnostics is None else diagnostics))
 
 
 def _artifact_links(lines, record, base):
@@ -195,23 +220,42 @@ def _matched_table(lines, reference, local, peer, item):
     records = dict(peer)
     records["MuJoCo"] = local
     left = _matched_measurements(reference)
-    readings = [_matched_measurements(record) for record in records.values()]
+    diagnostics = [{} for _ in records]
+    readings = [_matched_measurements(record, notes)
+                for record, notes in zip(records.values(), diagnostics, strict=True)]
     keys = [key for key in left if any(key in values for values in readings)]
-    if not keys:
+    if not keys and not any(diagnostics):
         return
     heading = ["Quantity", "Isaac", *(f"{label} (Δ vs Isaac)" for label in records)]
+    if any(diagnostics):
+        heading.append("Solver diagnostics")
     lines.extend(["### Isaac-matched measurements", "",
                   "| " + " | ".join(heading) + " |", "|" + "---|" * len(heading)])
-    for key in keys:
+    for key in left:
         want = left[key]
+        issues = []
+        for name, notes in zip(records, diagnostics, strict=True):
+            if key in notes and notes[key] is not None:
+                issues.append(f"{name}: unstable (raw {value(notes[key])})")
+            elif any(note == "whole run" or key == note or key.startswith((note + ".", note + "["))
+                     for note in notes):
+                issues.append(f"{name}: unstable")
+        if key not in keys and not issues:
+            continue
         formatted = [f"{value(values[key])} ({deviation(values[key], want)})" if key in values else "N/A"
                      for values in readings]
+        if any(diagnostics):
+            formatted.append("; ".join(issues))
         lines.append(f"| {key} | {value(want)} | {' | '.join(formatted)} |")
+    for name, notes in zip(records, diagnostics, strict=True):
+        if notes:
+            lines.append("| — | — | " + "— | " * len(records)
+                         + f"{name}: unstable evidence at {', '.join(sorted(k for k, v in notes.items() if v is None)) or 'sweep aggregate'} |")
     lines.append("")
     if item in ("D1", "D2") and peer and local:
         lines.extend(["The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "
                       "The MuJoCo matched lane uses zero target velocity to model the inert feed-forward "
-                      "observed in PhysX. Rows pair runs by stiffness.", ""])
+                      "observed in PhysX. Rows use stiffness and the matched command profile.", ""])
     if "Gazebo native spring" in records:
         lines.extend(["Gazebo native spring uses DART’s implicit spring and damper with a target-force offset. "
                       "Gazebo explicit PD computes the feedback force from the prior state.", ""])
@@ -258,6 +302,7 @@ def _isaac_viz(raw):
 
 def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None, local_sha=None, isaac_viz=None):
     peer, matched, peer_matched = peer or {}, matched or {}, peer_matched or {}
+    isaac_viz = isaac_viz or _isaac_viz(load_reference("D1-viz"))
     sample = next(iter(results.values()), None)
     peer_sample = next(iter(peer.values()), None)
     lines = [
@@ -287,7 +332,6 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
             prediction = value(active[0][1]) if active and all(p == active[0][1] for _,p in active) else (
                 " / ".join(f"{engine} {value(p)}" for engine,p in active) or "—")
             cells = [observation(r) for r in rows]
-            cells[0] += _note(item,name,rows[0])
             lines.append(f"| {name} | {prediction} | {' | '.join(cells)} |")
         statuses = [_status(rows) for rows in grades]
         lines.extend(["| **Law pass** | | " + " | ".join(f"**{status}**" for status in statuses) + " |", ""])
@@ -298,8 +342,8 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
         peer_base = f"https://github.com/ycpss91255-lab/gazebo_physics_test/blob/{peer_sha}/test/results/"
         if item in FILES:
             lines.extend([f"[Isaac measurements](../test/isaac_ref/{reference_name(item)})", ""])
-        elif reference and peer_sha:
-            lines.extend([f"[Isaac 6.0.1 visual trace]({peer_base.removesuffix('results/')}isaac_ref/D1-viz-6.0.1.json)", ""])
+        elif reference:
+            lines.extend(["[Isaac 6.0.1 visual trace](../test/isaac_ref/D1-viz-6.0.1.json)", ""])
         if other and peer_sha:
             lines.extend([f"[Gazebo measurements]({peer_base}{_name(item)})", ""])
             _artifact_links(lines,other,peer_base)
@@ -310,29 +354,10 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
             _teleport_trace(lines, other)
         _matched_table(lines,reference,matched.get(item),peer_matched.get(item, {}),item)
         matrix.append((item, statuses))
-    lines.extend(["## Roll-up", "", "| Item | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 | Behavioral agreement |",
-                  "|---|---|---|---|---|"])
-    reasons = {
-        "A-212":"Isaac high-gain sag and damping independence deviate.",
-        "A-219":"Isaac held droop and low velocity limit deviate.",
-        "B-218":"Isaac high-friction slip deviates. The teleport control is available from the two ports.",
-        "C-229":"Carriage and acceleration scaling agree where measured. Isaac's absolute peak is unexplained.",
-        "D1":"Isaac low-gain following lag deviates and contact back-off is unmeasured.",
-        "D2":"Isaac high-gain runs slip and fail delivery.",
-        "D1-viz":"All engines pass the recorded visual checks. Isaac has no pixel-gap measurement.",
-    }
+    lines.extend(["## Roll-up", "", ROLLUP_HEADER, "|---|---|---|---|---|"])
     for item, statuses in matrix:
-        failed = [engine for engine, status in zip(("Isaac", "Gazebo", "MuJoCo"), statuses) if status == "FAIL"]
-        if failed:
-            verdict = f'{", ".join(failed)} deviates. ' + reasons.get(item, "See the failing checks above.")
-        elif "N/A" in statuses:
-            verdict = "Available engines pass their applicable checks. Three-engine agreement is unmeasured."
-        else:
-            verdict = reasons.get(item, "All engines show the law in their applicable lanes.")
-        absent = ("No pinned numeric record", "No committed peer result", "No committed local result")
-        rendered = [f"N/A ({reason})" if status == "N/A" else status
-                    for status, reason in zip(statuses, absent)]
-        lines.append(f"| {item} | {' | '.join(rendered)} | {verdict} |")
+        agreement = agreement_with_isaac(item, item in peer, item in results)
+        lines.append(f"| {item} | {' | '.join(statuses)} | {agreement} |")
     return "\n".join(lines) + "\n"
 
 

@@ -86,79 +86,77 @@ class PushCapture:
                   + '<light directional="true" dir=".3 .4 -1" diffuse=".65 .65 .65" '
                     'ambient=".35 .35 .35"/>')
     assets = ('<material name="marker" rgba="0 1 0 1" emission="1"/>'
+              '<material name="plate_edge" rgba="0 .1 1 1" emission="1"/>'
               '<texture name="ground_grid" type="2d" builtin="checker" rgb1=".24 .24 .24" '
               'rgb2=".64 .64 .64" width="128" height="128"/>'
               '<material name="grid" texture="ground_grid" texrepeat="1 1" texuniform="true"/>')
-    scale = 2
+    inset_width, inset_height = 330, 180
     visual = '<visual><global offwidth="1920" offheight="1080"/></visual>'
 
-    def __init__(self, k, output):
+    def __init__(self, k, output, reference=None):
         self.k = k
         self.output = output
-        dt = drive.stable_step(k, 1)
-        self.ticks = set(np.rint(np.linspace(0, 4.98, 32)/dt).astype(int))
+        self.dt = reference["physics_dt"] if reference else drive.stable_step(k, 1)
+        self.offset = reference["warmup_steps"] if reference else 0
+        if reference:
+            source = next(row for row in reference["per_k"].values() if row["stiffness"] == k)
+            self.ticks = {p["step"] - self.offset for p in source["frames"]}
+        else:
+            self.ticks = set(np.rint(np.linspace(0, 4.98, 32)/self.dt).astype(int))
         self.renderer = None
+        self.inset = None
         self.frames, self.stats, self.images = [], [], []
 
-    def __call__(self, t, model, data, cmd, actual, cube, speed, *, steady, in_contact):
+    def __call__(self, t, model, data, cmd, actual, cube, speed, *, sample_id, in_contact):
         from PIL import Image, ImageDraw
 
         if self.renderer is None:
-            self.renderer = mujoco.Renderer(model, self.height*self.scale, self.width*self.scale)
-
-        def render():
-            self.renderer.update_scene(data, camera="view")
-            return self.renderer.render()
-
-        def marker_center(pixels):
-            red, green, blue = np.moveaxis(pixels.astype(int), -1, 0)
-            green_mask = (green > red+50) & (green > blue+50)
-            columns = np.nonzero(green_mask)[1]
-            return float(columns.mean()/self.scale) if columns.size else None
-
-        measured = render()
-        frame = Image.fromarray(measured).resize((self.width,self.height), Image.Resampling.LANCZOS)
+            self.renderer = mujoco.Renderer(model, self.height, self.width)
+            self.inset = mujoco.Renderer(model, self.inset_height, self.inset_width)
+        self.renderer.update_scene(data, camera="view")
+        frame = Image.fromarray(self.renderer.render())
         self.stats.append(frame_statistics(np.asarray(frame)))
-        # A second render puts the very same marker on the actual plate face.
-        # The difference of the segmented marker centroids cancels its width
-        # and the perspective offset from the near-side plate silhouette.
-        data.mocap_pos[0, 0] = actual + 0.05
-        mujoco.mj_forward(model, data)
-        aligned = render()
-        reference_x, aligned_x = marker_center(measured), marker_center(aligned)
-        gap = abs(reference_x-aligned_x) if reference_x is not None and aligned_x is not None else None
-        data.mocap_pos[0, 0] = cmd + 0.05
-        view = data.camera("view")
-
-        def project(x):
-            local = (np.array((x,-.502,.58))-view.xpos) @ view.xmat.reshape(3,3)
-            return self.width/2 + self.height/2*local[0]/(-local[2]*math.tan(math.radians(self.fovy/2)))
-
-        expected_gap = project(cmd+.05) - project(cmd+.05-.8/math.sqrt(self.k))
+        self.inset.update_scene(data, camera="gap")
+        pixels = self.inset.render()
+        # Both colored edges lie on the same image plane and come from this state.
+        red, green, blue = np.moveaxis(pixels.astype(int), -1, 0)
+        marker = np.nonzero((green > red+60) & (green > blue+60))[1]
+        plate = np.nonzero((blue > red+60) & (blue > green+60))[1]
+        marker_edge = float(marker.min()) if marker.size else None
+        plate_edge = float(plate.max()+1) if plate.size else None
+        pixels_per_m = (self.inset_height/2) / (0.997 * math.tan(math.radians(3)))
+        frame.paste(Image.fromarray(pixels), (12, self.height-self.inset_height-12))
         draw = ImageDraw.Draw(frame)
         draw.rectangle((0,0,self.width,54), fill=(15,23,36))
         draw.text((12,8), f"k = {self.k:.0e} N/m | t = {t:.2f} s", fill="white")
+        draw.text((20, self.height-self.inset_height), "Plate edge (blue)     Command (green)", fill="white")
         draw.text((12,31), f"cmd_x {cmd:.5f} m | actual_x {actual:.5f} m | back-off {(cmd-actual)*1000:.3f} mm"
                   f" | cube_x {cube:.4f} m | cube speed {speed:.3f} m/s", fill="white")
         png = self.output / f"D1-{self.k:.0e}-{len(self.frames):02}.png"
         _png(png, np.asarray(frame))
-        self.frames.append(dict(i=len(self.frames), t_s=t, k=self.k, cmd_x_m=cmd, actual_x_m=actual,
+        self.frames.append(dict(i=len(self.frames), t_s=t + self.offset*self.dt, k=self.k, cmd_x_m=cmd, actual_x_m=actual,
                                 backoff_mm=(cmd-actual)*1000, cube_x_m=cube, cube_speed_mps=speed,
-                                png=str(png), steady=steady, in_contact=in_contact, gap_px=gap, expected_gap_px=expected_gap))
+                                png=str(png), in_contact=in_contact, sample_id=sample_id+self.offset, sample_dt_s=self.dt,
+                                marker_edge_px=marker_edge, plate_edge_px=plate_edge, pixels_per_m=pixels_per_m))
         self.images.append(frame)
 
 
-def viz(output):
+def viz(output, reference=None):
     from imageio_ffmpeg import write_frames
     from PIL import Image
 
-    captures = [PushCapture(k, output / "D1-frames") for k in (10000,1000000)]
+    captures = [PushCapture(k, output / "D1-frames", reference) for k in (10000,1000000)]
     for capture in captures:
         try:
-            interaction.trial(capture.k, "noFF", "push", capture=capture)
+            row, _, _, _, _ = interaction.trial(
+                capture.k, "noFF", "push", dt=capture.dt, capture=capture, matched=bool(reference))
+            for frame in capture.frames:
+                frame["stable"] = row["stable"]
         finally:
             if capture.renderer:
                 capture.renderer.close()
+            if capture.inset:
+                capture.inset.close()
     mp4, gif = output / "D1-viz.mp4", output / "D1-viz.gif"
     size = (1920,540)
     writer = write_frames(str(mp4), size, fps=8, quality=7, macro_block_size=2,

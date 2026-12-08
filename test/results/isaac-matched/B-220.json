@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_push_dynamic.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:47.368320+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:42.693258+00:00",
   "params": {
     "warmup_steps": 60,
     "push_steps": 300,
@@ -30,7 +30,8 @@
           "geometric_expected_m": 1.2000000000000002,
           "peak_speed_mps": 0.4883470955302481,
           "final_z_m": 0.1481271392304402
-        }
+        },
+        "solver_health": "ok"
       }
     ]
   },

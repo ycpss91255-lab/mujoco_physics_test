@@ -28,10 +28,11 @@ def record(path):
                               macro_block_size=2, codec="libx264", output_params=["-movflags", "+faststart"])
         writer.send(None)
         try:
-            for label, speed, recipe in (
-                ("Below critical", 0.9*critical, "velocity"),
-                ("Above critical", 1.1*critical, "velocity"),
-                ("Teleport control", 1.8, "teleport"),
+            for label, speed, recipe, mu, limit in (
+                ("Sliding regime below critical", 0.9*critical, "velocity", 0.5, critical),
+                ("Sliding regime above critical", 1.1*critical, "velocity", 0.5, critical),
+                ("Teleport control", 1.8, "teleport", 0.5, critical),
+                ("Tipping regime", 3.6, "velocity", 1, critical_speed(1, 1.1)),
             ):
                 renderer = None
                 camera = mujoco.MjvCamera()
@@ -55,13 +56,16 @@ def record(path):
                     frame = Image.fromarray(pixels)
                     draw = ImageDraw.Draw(frame)
                     draw.rectangle((0, 0, width, 43), fill=(17, 27, 41))
-                    draw.text((12, 6), "B-218 | MuJoCo 3.12.0 | friction 0.50", fill="white")
-                    draw.text((12, 24), scenario_caption(label, speed, critical, float(payload[2]))
+                    rotation = data.body("cube").xmat.reshape(3, 3)
+                    pitch = np.degrees(np.arctan2(-rotation[2, 0], rotation[2, 2]))
+                    draw.text((12, 6), f"B-218 | MuJoCo 3.12.0 | friction {mu:.2f} | pitch {pitch:+.1f}°",
+                              fill="white")
+                    draw.text((12, 24), scenario_caption(label, speed, limit, float(payload[2]))
                               + f" | {tick/1000:.2f} s", fill="white")
                     writer.send(frame.tobytes())
 
                 try:
-                    carry_trial(0.5, speed, recipe, frame=capture, plate_impedance=CARRY_SOLIMP)
+                    carry_trial(mu, speed, recipe, frame=capture, plate_impedance=CARRY_SOLIMP)
                     if not changed:
                         raise RuntimeError(f"Identical simulation frames for {label}")
                 finally:

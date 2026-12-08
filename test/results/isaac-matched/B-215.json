@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_kinematic_substitution.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:47.350933+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:42.681430+00:00",
   "params": {
     "steps": 360,
     "physics_dt": 0.016666666666666666,
@@ -31,7 +31,8 @@
             "finite": true,
             "pusher_carried": false,
             "pusher_final_z_m": 0.059724165379411824,
-            "zero_error": true
+            "zero_error": true,
+            "solver_health": "ok"
           },
           {
             "name": "internal_link",
@@ -45,7 +46,8 @@
             "finite": true,
             "pusher_carried": false,
             "pusher_final_z_m": 0.05972416537941179,
-            "zero_error": true
+            "zero_error": true,
+            "solver_health": "ok"
           },
           {
             "name": "base_link",
@@ -59,7 +61,8 @@
             "finite": true,
             "pusher_carried": false,
             "pusher_final_z_m": 0.05972416537941173,
-            "zero_error": true
+            "zero_error": true,
+            "solver_health": "ok"
           },
           {
             "name": "odd_shape",
@@ -73,9 +76,11 @@
             "finite": true,
             "pusher_carried": false,
             "pusher_final_z_m": 0.05972416537941165,
-            "zero_error": true
+            "zero_error": true,
+            "solver_health": "ok"
           }
-        ]
+        ],
+        "solver_health": "ok"
       }
     ],
     "all_zero_error": true

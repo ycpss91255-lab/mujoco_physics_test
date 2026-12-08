@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_drive_limits.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:47.286821+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:42.627709+00:00",
   "params": {
     "physics_dt": 0.016666666666666666,
     "settle_steps": 600,
@@ -23,7 +23,8 @@
           "stable": true,
           "peak_position_m": 0.5459689660985519,
           "drift_mm": 5.551115123125783e-14,
-          "max_force_N": 1000000.0
+          "max_force_N": 1000000.0,
+          "solver_health": "ok"
         },
         {
           "settled_position_m": 0.499019,
@@ -31,7 +32,8 @@
           "stable": true,
           "peak_position_m": 0.5312492307692311,
           "drift_mm": 5.551115123125783e-14,
-          "max_force_N": 117.72
+          "max_force_N": 117.72,
+          "solver_health": "ok"
         },
         {
           "settled_position_m": -2.000458154770992,
@@ -39,7 +41,8 @@
           "stable": true,
           "peak_position_m": -0.0003144230769230769,
           "drift_mm": 3.2107649872159527e-09,
-          "max_force_N": 49.050000000000004
+          "max_force_N": 49.050000000000004,
+          "solver_health": "ok"
         }
       ]
     },
@@ -50,7 +53,8 @@
       "peak_position_m": 2.187095755154335,
       "drift_mm": 1.319833131674386e-09,
       "overshoot_past_limit_mm": 1687.095755154335,
-      "settled_error_from_limit_mm": 535.3639285725728
+      "settled_error_from_limit_mm": 535.3639285725728,
+      "solver_health": "ok"
     },
     "solver_iterations": {
       "points": [
@@ -60,7 +64,8 @@
           "stable": true,
           "peak_position_m": 0.482759794373053,
           "drift_mm": 0.0,
-          "iterations": 1
+          "iterations": 1,
+          "solver_health": "ok"
         },
         {
           "settled_position_m": 0.48038000000000003,
@@ -68,7 +73,8 @@
           "stable": true,
           "peak_position_m": 0.482759794373053,
           "drift_mm": 0.0,
-          "iterations": 4
+          "iterations": 4,
+          "solver_health": "ok"
         },
         {
           "settled_position_m": 0.48038000000000003,
@@ -76,7 +82,8 @@
           "stable": true,
           "peak_position_m": 0.482759794373053,
           "drift_mm": 0.0,
-          "iterations": 32
+          "iterations": 32,
+          "solver_health": "ok"
         }
       ],
       "droop_spread_mm": 0.0

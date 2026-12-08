@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:23.685649+00:00",
+  "git_sha": "3ff24633f9c16a3a7ca7499314bd8b78ab6f4074",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:11:14.346868+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -189,6 +189,13 @@
   },
   "laws": [
     {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_0",
       "predicted": 1,
       "observed": 2.0312640458541864e-09,
@@ -197,9 +204,9 @@
     },
     {
       "id": "riding_0",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.799999874910241,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -217,6 +224,13 @@
       "pass": true
     },
     {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_1",
       "predicted": 1,
       "observed": 5.0960125008714385e-08,
@@ -225,9 +239,9 @@
     },
     {
       "id": "riding_1",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102406,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -245,6 +259,13 @@
       "pass": true
     },
     {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_2",
       "predicted": 1,
       "observed": 4.4933834431049036e-08,
@@ -253,9 +274,9 @@
     },
     {
       "id": "riding_2",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102423,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -273,6 +294,13 @@
       "pass": true
     },
     {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_3",
       "predicted": 1,
       "observed": 5.1597837114059075e-08,
@@ -281,9 +309,9 @@
     },
     {
       "id": "riding_3",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102548,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -301,6 +329,13 @@
       "pass": true
     },
     {
+      "id": "stable_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_4",
       "predicted": 1,
       "observed": 1.7061907442439406e-09,
@@ -309,9 +344,9 @@
     },
     {
       "id": "riding_4",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102412,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -329,6 +364,13 @@
       "pass": true
     },
     {
+      "id": "stable_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_5",
       "predicted": 1,
       "observed": 1.81598736048727e-07,
@@ -337,9 +379,9 @@
     },
     {
       "id": "riding_5",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102409,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -357,6 +399,13 @@
       "pass": true
     },
     {
+      "id": "stable_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_6",
       "predicted": 1,
       "observed": 4.511413465024816e-08,
@@ -365,9 +414,9 @@
     },
     {
       "id": "riding_6",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102423,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {
@@ -385,6 +434,13 @@
       "pass": true
     },
     {
+      "id": "stable_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_7",
       "predicted": 1,
       "observed": 5.1731952055433794e-08,
@@ -393,9 +449,9 @@
     },
     {
       "id": "riding_7",
-      "predicted": true,
-      "observed": true,
-      "tolerance": "required",
+      "predicted": 0.45,
+      "observed": 0.7999998749102548,
+      "tolerance": "strict lower bound",
       "pass": true
     },
     {

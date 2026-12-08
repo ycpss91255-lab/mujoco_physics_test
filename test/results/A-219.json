@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_drive_limits.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:56:34.935588+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:46.105401+00:00",
   "params": {
     "gravity": 9.81,
     "mass_kg": 10,
@@ -27,6 +27,7 @@
           "max_force_vs_load": 10193.67991845056,
           "settled_position_m": 0.49901900000000016,
           "droop_mm": 0.9809999999998431,
+          "effort_source": "qfrc_actuator",
           "applied_drive_force_N": 98.10000000000001,
           "held_target": true,
           "stalled_at_lower_limit": false
@@ -36,6 +37,7 @@
           "max_force_vs_load": 1.2,
           "settled_position_m": 0.4990190000000003,
           "droop_mm": 0.9809999999996766,
+          "effort_source": "qfrc_actuator",
           "applied_drive_force_N": 98.10000000000001,
           "held_target": true,
           "stalled_at_lower_limit": false
@@ -45,6 +47,7 @@
           "max_force_vs_load": 0.5,
           "settled_position_m": -2.000207234782176,
           "droop_mm": 2500.207234782176,
+          "effort_source": "qfrc_actuator",
           "applied_drive_force_N": 49.04999999999999,
           "held_target": false,
           "stalled_at_lower_limit": true
@@ -114,6 +117,13 @@
       "pass": true
     },
     {
+      "id": "effort_source_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "drive_force_0",
       "predicted": 98.10000000000001,
       "observed": 98.10000000000001,
@@ -135,6 +145,13 @@
       "pass": true
     },
     {
+      "id": "effort_source_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "drive_force_1",
       "predicted": 98.10000000000001,
       "observed": 98.10000000000001,
@@ -149,6 +166,13 @@
       ],
       "observed": -2.000207234782176,
       "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "effort_source_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {

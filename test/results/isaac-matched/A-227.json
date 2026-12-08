@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_multijoint_sag.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:47.243254+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:42.595480+00:00",
   "params": {
     "settle_steps": 800,
     "coupling_steps": 1100,
@@ -24,7 +24,8 @@
           "settled_position_m": -0.029429999999999998,
           "sag_mm": 29.429999999999996,
           "predicted_mm": 29.43,
-          "drift_mm": 0.0
+          "drift_mm": 0.0,
+          "solver_health": "ok"
         },
         {
           "joint": "joint_1",
@@ -32,7 +33,8 @@
           "settled_position_m": -0.019619999999999995,
           "sag_mm": 19.619999999999994,
           "predicted_mm": 19.62,
-          "drift_mm": 0.0
+          "drift_mm": 0.0,
+          "solver_health": "ok"
         },
         {
           "joint": "joint_2",
@@ -40,7 +42,8 @@
           "settled_position_m": -0.009809999999999998,
           "sag_mm": 9.809999999999997,
           "predicted_mm": 9.81,
-          "drift_mm": 0.0
+          "drift_mm": 0.0,
+          "solver_health": "ok"
         }
       ],
       "cumulative_tip_error_mm": 58.859999999999985,
@@ -57,14 +60,16 @@
           "resting_position_m": -0.019619999999999995,
           "peak_transient_deviation_mm": 43.92115172152021,
           "peak_at_time_s": 0.06666666666666667,
-          "residual_deviation_mm": 3.469446951953614e-15
+          "residual_deviation_mm": 3.469446951953614e-15,
+          "solver_health": "ok"
         },
         {
           "joint": "joint_2",
           "resting_position_m": -0.009809999999999998,
           "peak_transient_deviation_mm": 28.294613505432068,
           "peak_at_time_s": 0.06666666666666667,
-          "residual_deviation_mm": 3.469446951953614e-15
+          "residual_deviation_mm": 3.469446951953614e-15,
+          "solver_health": "ok"
         }
       ]
     }

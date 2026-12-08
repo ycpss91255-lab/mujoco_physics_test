@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_modela_stability.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:48.366398+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:51.227017+00:00",
   "params": {
     "steps": 2400,
     "warmup_steps": 120,
@@ -29,68 +29,78 @@
         "role": "pallet",
         "displacement_m": 4.781160814551397,
         "settle_speed_mps": 8.417852847442152e-11,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "light_a",
         "role": "path",
         "displacement_m": 0.2471913629495186,
         "settle_speed_mps": 5.739306124237674e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "light_b",
         "role": "path",
         "displacement_m": 0.34568424778965906,
         "settle_speed_mps": 5.744117034089558e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "medium_a",
         "role": "path",
         "displacement_m": 1.2785127217969539e-10,
         "settle_speed_mps": 3.9590151874894293e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "heavy_backstop",
         "role": "backstop",
         "displacement_m": 0.9177713839469342,
         "settle_speed_mps": 1.075533878541659e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "baffle_wall",
         "role": "baffle",
         "displacement_m": 0.2475161595031968,
         "settle_speed_mps": 3.9250727020475744e-11,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "drop_a",
         "role": "drop",
         "displacement_m": 3.635886054400295e-11,
         "settle_speed_mps": 4.213949378855613e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "drop_b",
         "role": "drop",
         "displacement_m": 1.0506913012566602e-10,
         "settle_speed_mps": 4.2303246057059263e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       },
       {
         "name": "drop_c",
         "role": "drop",
         "displacement_m": 9.079762504011225e-11,
         "settle_speed_mps": 5.056780117635042e-10,
-        "settled": true
+        "settled": true,
+        "solver_health": "ok"
       }
     ],
     "pallet_displacement_m": 4.781160814551397,
     "max_abs_coord_m": 6.9183004007785165,
-    "stable": true
+    "stable": true,
+    "solver_health": "ok"
   },
   "laws": [
     {

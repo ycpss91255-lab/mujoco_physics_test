@@ -44,24 +44,44 @@ def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None, plate_i
     data = mujoco.MjData(model)
     motion = l2.Kinematic(model, "plate", recipe)
     cube = model.body("cube").id
+    plate_geom, cube_geom = model.geom("plate").id, model.geom("cube").id
     for _ in range(drive.steps(warmup, dt)):
         mujoco.mj_step(model, data)
     l2.refresh_pose(model, data)
     initial = float(data.xpos[cube, 0])
     supported_displacement = 0.0
-    supported = recipe == "teleport"
+    supported = True
+    peak_pitch = 0.0
+    events = dict(full_footprint_loss=None, top_contact_loss=None, first_fall=None)
+    had_top_contact = False
     for tick in range(drive.steps(duration, dt)):
         # A mocap pose is placed at step end. A velocity-bearing pose integrates there.
         x = (tick + (recipe == "teleport")) * dt * speed
         motion.slide(data, x, speed, height)
         mujoco.mj_step(model, data)
+        touched = l2.touching(data, plate_geom, cube_geom)
+        l2.refresh_pose(model, data)
+        dx = float(data.xpos[cube, 0]) - initial
+        center_gap = float(data.xpos[motion.body_id, 0] - data.xpos[cube, 0])
+        z = float(data.xpos[cube, 2])
+        # Track the travel-axis tilt continuously through 90° and up to inversion.
+        rotation = data.xmat[cube].reshape(3, 3)
+        pitch = math.degrees(math.atan2(-rotation[2, 0], rotation[2, 2]))
+        event = dict(time_s=(tick+1)*dt, center_lag_m=center_gap,
+                     payload_travel_m=dx, payload_z_m=z, pitch_deg=pitch)
+        if events["first_fall"] is None:
+            peak_pitch = max(peak_pitch, abs(pitch))
+            if z <= 0.45:
+                events["first_fall"] = event
+        if supported and abs(center_gap) > 0.9:
+            supported = False
+            events["full_footprint_loss"] = event
         if supported:
-            l2.refresh_pose(model, data)
-            dx = float(data.xpos[cube, 0]) - initial
-            center_gap = abs(float(data.xpos[motion.body_id, 0] - data.xpos[cube, 0]))
-            supported = center_gap <= 0.9
-            if supported:
-                supported_displacement = max(supported_displacement, abs(dx))
+            supported_displacement = max(supported_displacement, abs(dx))
+        on_top = touched and z >= height + 0.1
+        if had_top_contact and not on_top and not supported and events["top_contact_loss"] is None:
+            events["top_contact_loss"] = event
+        had_top_contact |= on_top
         if frame is not None and tick % 40 == 0:
             mujoco.mj_forward(model, data)
             frame(tick, model, data)
@@ -69,7 +89,8 @@ def carry_trial(mu, speed, recipe, duration=5, damping=0.05, frame=None, plate_i
     travel = float(data.xpos[motion.body_id, 0])
     payload = float(data.xpos[cube, 0]) - initial
     final_z = float(data.xpos[cube, 2])
-    return dict(recipe=recipe, mu=mu, commanded_velocity_mps=speed, payload_carried=final_z > 0.45,
+    events["final_excursion"] = event
+    return dict(recipe=recipe, mu=mu, max_abs_supported_pitch_deg=peak_pitch, travel_history=events, commanded_velocity_mps=speed, payload_carried=final_z > 0.45,
                 payload_final_z_m=final_z, plate_travel_m=travel, payload_travel_m=payload,
                 lag_m=travel-payload, predicted_slip_m=laws.slip(speed, mu),
                 **(dict(payload_supported_displacement_m=supported_displacement,
@@ -82,19 +103,17 @@ def probe():
     rows = [carry_trial(mu, v, recipe, duration=2, damping=0)
             for recipe in RECIPES for mu in (0.2, 0.5) for v in (0.5, 1.8)]
     for row in rows:
-        row["predicted_payload_travel_m"] = row["plate_travel_m"] - row["predicted_slip_m"]
+        row["predicted_payload_travel_m"] = 0 if row["recipe"] == "teleport" else row["plate_travel_m"] - row["predicted_slip_m"]
     return dict(dt_s=DT, warmup_s=1, sim_time_s=2, half_length_m=1.1), dict(pairs=rows)
 
 
 def carry():
     length = 1.1
-    nominal = (0.18, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6, 4.5, 6.0, 12.0)
     rows, thresholds, teleport = [], [], []
-    for mu in (0.2, 0.5, 1.0):
+    for mu in laws.CARRY_MU:
         pred = laws.critical_speed(mu, length)
-        fine = [pred * ratio for ratio in (0.85, 0.9, 0.95, 1, 1.05, 1.1)]
         cases = [carry_trial(mu, v, "velocity", plate_impedance=CARRY_SOLIMP)
-                 for v in sorted((*nominal, *fine))]
+                 for v in laws.carry_speeds(mu)]
         rows.extend(cases)
         carried = max((r["commanded_velocity_mps"] for r in cases if r["payload_carried"]), default=None)
         failed = min((r["commanded_velocity_mps"] for r in cases if not r["payload_carried"]), default=None)
@@ -108,7 +127,7 @@ def carry():
     baseline = carry_trial(1.0, 0.85*laws.critical_speed(1, length), "velocity")
     return dict(dt_s=DT, warmup_s=1, carry_s=5, payload_free_joint_damping=0.05,
                 cone="pyramidal", plate_solimp=list(CARRY_SOLIMP)), dict(
-        half_length_m=length, dt_s=DT, pairs=rows, thresholds=thresholds,
+        half_length_m=length, payload_width_m=0.2, payload_height_m=0.2, dt_s=DT, pairs=rows, thresholds=thresholds,
         friction_monotonic=monotonic, teleport_control=teleport, default_contact_control=baseline)
 
 
@@ -210,7 +229,11 @@ def poses(reference=None):
         for tick in range(steps):
             t = (tick + (recipe == "teleport" and not reference)) * dt
             for index, motion in enumerate(motions):
-                motion.free(data, *_trajectory(index, t))
+                position, quaternion, velocity = _trajectory(index, t)
+                if recipe == "velocity" and reference is None:
+                    end, _, _ = _trajectory(index, (tick+1)*dt)
+                    velocity = (*((np.asarray(end) - position)/dt), *velocity[3:])
+                motion.free(data, position, quaternion, velocity)
             mujoco.mj_step(model, data)
             contacts = [l2.touching(data, *pair) for pair in geom_pairs]
             l2.refresh_pose(model, data)

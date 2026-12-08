@@ -61,7 +61,7 @@ def test_teleport_grades_supported_phase_only():
     assert row["full_travel_fraction"] == pytest.approx(0.25 / 3)
     del point["payload_supported_displacement_m"]
     row, = laws._teleports([point])
-    assert row["pass"] is None
+    assert row["pass"] is False
 
 
 def test_weld_spring_and_ramp_laws():
@@ -86,7 +86,9 @@ def test_visual_thresholds_and_model_a():
         mean_lum=100, nonblack_frac=0.9, channel_std=0, lum_span=50)))
     data = dict(chassis=dict(track_pos_max_m=0, track_ang_max_deg=0, z_drift_m=0,
                              roll_max_deg=0, pitch_max_deg=0),
-                bodies=[dict(name="pallet", settle_speed_mps=0.01)],
+                bodies=[dict(name=name, settle_speed_mps=0.01) for name in (
+                    "pallet", "light_a", "light_b", "medium_a", "heavy_backstop",
+                    "baffle_wall", "drop_a", "drop_b", "drop_c")],
                 pallet_displacement_m=1, max_abs_coord_m=10, stable=True)
     assert all(r["pass"] for r in laws.grade("#94", {}, data))
     data["pallet_displacement_m"] = 0
@@ -94,7 +96,9 @@ def test_visual_thresholds_and_model_a():
 
 
 def test_viz_steady_contact_adds_cube_reaction_to_ramp_lag():
-    p = dict(k=10000, steady=True, in_contact=True, gap_px=1.1, expected_gap_px=1.2,
-             backoff_mm=8.4985)
+    p = dict(k=10000, t_s=3, sample_id=3000, sample_dt_s=0.001, in_contact=True,
+             marker_edge_px=14, plate_edge_px=0, pixels_per_m=1700, cmd_x_m=1,
+             actual_x_m=1-0.0084985)
     frame = dict(mean_lum=100, nonblack_frac=0.9, channel_std=20, lum_span=50)
-    assert all(r["pass"] for r in laws.grade("D1-viz", {}, dict(frames=[p], frame_checks=[frame])))
+    checks = laws._viz({}, dict(frames=[p], frame_checks=[frame]), "mujoco")
+    assert all(r["pass"] for r in checks)

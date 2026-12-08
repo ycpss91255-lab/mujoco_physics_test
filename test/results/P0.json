@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/probe_velocity_semantics.py",
-  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:56:30.003175+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:42.791529+00:00",
   "params": {
     "gravity": 9.81,
     "dt_s": 0.001,
@@ -21,6 +21,19 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
+        "max_abs_supported_pitch_deg": 0.03734586576684297,
+        "travel_history": {
+          "full_footprint_loss": null,
+          "top_contact_loss": null,
+          "first_fall": null,
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 0.06455352460882025,
+            "payload_travel_m": 0.935587092355112,
+            "payload_z_m": 0.7999775030150948,
+            "pitch_deg": -0.00010342852431452391
+          }
+        },
         "commanded_velocity_mps": 0.5,
         "payload_carried": true,
         "payload_final_z_m": 0.7999775030150948,
@@ -33,6 +46,19 @@
       {
         "recipe": "velocity",
         "mu": 0.2,
+        "max_abs_supported_pitch_deg": 0.06951857429922384,
+        "travel_history": {
+          "full_footprint_loss": null,
+          "top_contact_loss": null,
+          "first_fall": null,
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 0.8268118543518215,
+            "payload_travel_m": 2.773328762611996,
+            "payload_z_m": 0.7999972573116078,
+            "pitch_deg": -3.791348454237847e-05
+          }
+        },
         "commanded_velocity_mps": 1.8,
         "payload_carried": true,
         "payload_final_z_m": 0.7999972573116078,
@@ -45,6 +71,19 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
+        "max_abs_supported_pitch_deg": 0.031816320255169,
+        "travel_history": {
+          "full_footprint_loss": null,
+          "top_contact_loss": null,
+          "first_fall": null,
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 0.025660213397032727,
+            "payload_travel_m": 0.9743191280995664,
+            "payload_z_m": 0.7999829274246623,
+            "pitch_deg": 0.0009612751395775525
+          }
+        },
         "commanded_velocity_mps": 0.5,
         "payload_carried": true,
         "payload_final_z_m": 0.7999829274246623,
@@ -57,6 +96,19 @@
       {
         "recipe": "velocity",
         "mu": 0.5,
+        "max_abs_supported_pitch_deg": 0.20498426705365594,
+        "travel_history": {
+          "full_footprint_loss": null,
+          "top_contact_loss": null,
+          "first_fall": null,
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 0.329686307852437,
+            "payload_travel_m": 3.270293033644163,
+            "payload_z_m": 0.7999829273898086,
+            "pitch_deg": -0.0007070877912806938
+          }
+        },
         "commanded_velocity_mps": 1.8,
         "payload_carried": true,
         "payload_final_z_m": 0.7999829273898086,
@@ -69,6 +121,25 @@
       {
         "recipe": "teleport",
         "mu": 0.2,
+        "max_abs_supported_pitch_deg": 0.0015475586685231024,
+        "travel_history": {
+          "full_footprint_loss": {
+            "time_s": 1.8,
+            "center_lag_m": 0.9000000000181201,
+            "payload_travel_m": 1.057461738063245e-12,
+            "payload_z_m": 0.7999977265165837,
+            "pitch_deg": -1.692422925686188e-11
+          },
+          "top_contact_loss": null,
+          "first_fall": null,
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 1.0000026944196827,
+            "payload_travel_m": -2.6944005050778004e-06,
+            "payload_z_m": 0.799996580019593,
+            "pitch_deg": -0.0015475586685231024
+          }
+        },
         "commanded_velocity_mps": 0.5,
         "payload_carried": true,
         "payload_final_z_m": 0.799996580019593,
@@ -79,11 +150,42 @@
         "payload_supported_displacement_m": 1.056744026825582e-12,
         "payload_travel_fraction": 2.6944005050778004e-06,
         "carried_by_teleport": false,
-        "predicted_payload_travel_m": 0.936289500509684
+        "predicted_payload_travel_m": 0
       },
       {
         "recipe": "teleport",
         "mu": 0.2,
+        "max_abs_supported_pitch_deg": 19.591312742517964,
+        "travel_history": {
+          "full_footprint_loss": {
+            "time_s": 0.5,
+            "center_lag_m": 0.9000000000189926,
+            "payload_travel_m": 1.8495453786571453e-13,
+            "payload_z_m": 0.7999977265165777,
+            "pitch_deg": -1.7917464124224457e-11
+          },
+          "top_contact_loss": {
+            "time_s": 0.5680000000000001,
+            "center_lag_m": 1.0224420897362672,
+            "payload_travel_m": -4.2089717089367096e-05,
+            "payload_z_m": 0.7999815166308397,
+            "pitch_deg": -0.02518360502798131
+          },
+          "first_fall": {
+            "time_s": 0.859,
+            "center_lag_m": 1.5617722989062701,
+            "payload_travel_m": -0.0155722988870925,
+            "payload_z_m": 0.44777037500177747,
+            "pitch_deg": -19.591312742517964
+          },
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 3.508648064289217,
+            "payload_travel_m": 0.09135193572996042,
+            "payload_z_m": 0.09998292752500376,
+            "pitch_deg": 3.37538062500804e-09
+          }
+        },
         "commanded_velocity_mps": 1.8,
         "payload_carried": false,
         "payload_final_z_m": 0.09998292752500376,
@@ -94,11 +196,30 @@
         "payload_supported_displacement_m": 1.8429888788696068e-13,
         "payload_travel_fraction": 0.025375537702766782,
         "carried_by_teleport": false,
-        "predicted_payload_travel_m": 2.7743119266055047
+        "predicted_payload_travel_m": 0
       },
       {
         "recipe": "teleport",
         "mu": 0.5,
+        "max_abs_supported_pitch_deg": 0.01160503855924806,
+        "travel_history": {
+          "full_footprint_loss": {
+            "time_s": 1.8,
+            "center_lag_m": 0.9000000032540095,
+            "payload_travel_m": 6.782613021504596e-11,
+            "payload_z_m": 0.799982927524667,
+            "pitch_deg": -8.11465858890906e-10
+          },
+          "top_contact_loss": null,
+          "first_fall": null,
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 1.0000202003281593,
+            "payload_travel_m": -2.019700632372176e-05,
+            "payload_z_m": 0.7999743315014954,
+            "pitch_deg": -0.01160503855924806
+          }
+        },
         "commanded_velocity_mps": 0.5,
         "payload_carried": true,
         "payload_final_z_m": 0.7999743315014954,
@@ -109,11 +230,42 @@
         "payload_supported_displacement_m": 6.779050273469135e-11,
         "payload_travel_fraction": 2.019700632372176e-05,
         "carried_by_teleport": false,
-        "predicted_payload_travel_m": 0.9745158002038736
+        "predicted_payload_travel_m": 0
       },
       {
         "recipe": "teleport",
         "mu": 0.5,
+        "max_abs_supported_pitch_deg": 16.650653399231484,
+        "travel_history": {
+          "full_footprint_loss": {
+            "time_s": 0.5,
+            "center_lag_m": 0.9000000033029703,
+            "payload_travel_m": 1.886546152907107e-11,
+            "payload_z_m": 0.799982927524667,
+            "pitch_deg": -8.572643875056382e-10
+          },
+          "top_contact_loss": {
+            "time_s": 0.5760000000000001,
+            "center_lag_m": 1.0369802844270772,
+            "payload_travel_m": -0.00018028110524131956,
+            "payload_z_m": 0.7999252173004714,
+            "pitch_deg": -0.10753860474305127
+          },
+          "first_fall": {
+            "time_s": 0.862,
+            "center_lag_m": 1.5785101185631092,
+            "payload_travel_m": -0.026910115241273458,
+            "payload_z_m": 0.4488313248009015,
+            "pitch_deg": -16.650653399231484
+          },
+          "final_excursion": {
+            "time_s": 2.0,
+            "center_lag_m": 3.522676804154033,
+            "payload_travel_m": 0.07732319916780292,
+            "payload_z_m": 0.09998292752494892,
+            "pitch_deg": 3.2589218120884116e-09
+          }
+        },
         "commanded_velocity_mps": 1.8,
         "payload_carried": false,
         "payload_final_z_m": 0.09998292752494892,
@@ -124,7 +276,7 @@
         "payload_supported_displacement_m": 1.8827243773999277e-11,
         "payload_travel_fraction": 0.02147866643550081,
         "carried_by_teleport": false,
-        "predicted_payload_travel_m": 3.2697247706422017
+        "predicted_payload_travel_m": 0
       }
     ]
   },
@@ -160,34 +312,30 @@
     {
       "id": "teleport_mu_0.2_v_0.5",
       "predicted": 0.05,
-      "observed": 1.056744026825582e-12,
+      "observed": 2.6944005050778004e-06,
       "tolerance": "strict upper bound",
-      "pass": true,
-      "full_travel_fraction": 2.6944005050778004e-06
+      "pass": true
     },
     {
       "id": "teleport_mu_0.2_v_1.8",
       "predicted": 0.05,
-      "observed": 5.1194135524155745e-14,
+      "observed": 0.025375537702766782,
       "tolerance": "strict upper bound",
-      "pass": true,
-      "full_travel_fraction": 0.025375537702766782
+      "pass": true
     },
     {
       "id": "teleport_mu_0.5_v_0.5",
       "predicted": 0.05,
-      "observed": 6.779050273469135e-11,
+      "observed": 2.019700632372176e-05,
       "tolerance": "strict upper bound",
-      "pass": true,
-      "full_travel_fraction": 2.019700632372176e-05
+      "pass": true
     },
     {
       "id": "teleport_mu_0.5_v_1.8",
       "predicted": 0.05,
-      "observed": 5.229789937222021e-12,
+      "observed": 0.02147866643550081,
       "tolerance": "strict upper bound",
-      "pass": true,
-      "full_travel_fraction": 0.02147866643550081
+      "pass": true
     }
   ],
   "checks": [],

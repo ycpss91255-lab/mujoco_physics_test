@@ -12,7 +12,7 @@ def main():
     parser.add_argument("--isaac-matched", action="store_true")
     args = parser.parse_args()
     root = args.out_dir / "isaac-matched" if args.isaac_matched else args.out_dir
-    items = (item for item in DRIVERS if not args.isaac_matched or item not in ("P0", "D1-viz"))
+    items = (item for item in DRIVERS if not args.isaac_matched or item != "P0")
     failures = [item for item in items
                 if not save(item, root / f"{item.lstrip('#')}.json", matched=args.isaac_matched)]
     if failures:

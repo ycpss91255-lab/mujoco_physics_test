@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_visual_metric_acceptance.py",
-  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
-  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
-  "timestamp_utc": "2026-12-08T00:57:48.039667+00:00",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
+  "image": "mujoco-physics-r3:065da2adb311",
+  "timestamp_utc": "2026-12-08T02:09:50.958338+00:00",
   "params": {
     "lane": "isaac-matched"
   },
@@ -27,7 +27,8 @@
         "ndc": [
           -0.028325507645276853,
           -0.08548170080819499
-        ]
+        ],
+        "solver_health": "ok"
       },
       {
         "name": "mast",
@@ -36,7 +37,8 @@
         "ndc": [
           0.010755435365021606,
           0.04772324733512144
-        ]
+        ],
+        "solver_health": "ok"
       },
       {
         "name": "fork_left",
@@ -45,7 +47,8 @@
         "ndc": [
           0.02812358286772743,
           -0.16531309166664582
-        ]
+        ],
+        "solver_health": "ok"
       },
       {
         "name": "fork_right",
@@ -54,7 +57,8 @@
         "ndc": [
           0.0544001567945,
           -0.14347322847490296
-        ]
+        ],
+        "solver_health": "ok"
       }
     ],
     "frame": {

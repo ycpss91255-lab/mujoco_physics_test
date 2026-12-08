@@ -5,7 +5,7 @@ from tools.isaac_adapter import adapt
 
 @pytest.mark.parametrize(("item", "expected"), [
     ("A-212", False), ("A-227", True), ("A-189", True), ("A-216", True),
-    ("A-219", False), ("B-215", True), ("B-220", True), ("B-218", False),
+    ("A-219", False), ("B-215", True), ("B-220", True), ("B-218", True),
 ])
 def test_isaac_pass_column(item, expected):
     result = adapt(item)
@@ -21,6 +21,7 @@ def test_isaac_missing_lanes_and_artifacts():
     assert not checks["low_velocity_limit"]["pass"]
     carry = {row["id"]: row for row in adapt("B-218")["laws"]}
     assert carry["teleport_control"]["status"] == "N/A"
+    assert carry["critical_speed_mu_1.0"]["status"] == "N/A"
 
 
 @pytest.mark.parametrize(("item","expected"), [
