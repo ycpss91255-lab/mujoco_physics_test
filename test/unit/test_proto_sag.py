@@ -16,3 +16,37 @@ def test_measures_final_position_and_last_second_drift():
     result = exp_proto_sag.settled_metrics(positions, 0.3)
     assert result["droop_mm"] == pytest.approx(0.98)
     assert result["drift_mm"] == pytest.approx(0.02)
+
+
+def test_prototype_video_keeps_the_lift_inside_the_visible_frame(monkeypatch, tmp_path):
+    import os
+    from contextlib import contextmanager
+    from src.script import exp_proto_sag
+
+    try:
+        fixture = exp_proto_sag.fixture_path()
+    except FileNotFoundError as error:
+        pytest.skip(str(error))
+
+    if os.environ.get("MUJOCO_GL") != "egl":
+        pytest.skip("needs EGL capture")
+    mujoco = pytest.importorskip("mujoco")
+    pytest.importorskip("PIL")
+    import numpy as np
+    from tools import record_law_videos as recorder
+
+    @contextmanager
+    def capture(*_):
+        yield lambda _: None
+
+    def check_visible(image, *_):
+        pixels = np.asarray(image)
+        object_rows = np.where(pixels[:, :, 2] > 12)[0]
+        assert object_rows.min() >= 68
+        assert object_rows.max() < image.height - 38
+        return image
+
+    monkeypatch.setattr(recorder, "encoder", capture)
+    monkeypatch.setattr(recorder, "hud", check_visible)
+    model = mujoco.MjModel.from_xml_path(str(fixture))
+    exp_proto_sag.render_video(tmp_path / "test.mp4", model, [{"actual_m": 0.3143, "t_s": 0.067}])

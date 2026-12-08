@@ -66,8 +66,8 @@ def render_video(path, model, samples):
     from tools.record_law_videos import SIZE, encoder, hud
 
     camera = mujoco.MjvCamera()
-    camera.lookat[:] = (0, 0, 0.24)
-    camera.distance = 0.95
+    camera.lookat[:] = (0, 0, 0.29)
+    camera.distance = 1.3
     camera.azimuth = 130
     camera.elevation = -15
     data = mujoco.MjData(model)
