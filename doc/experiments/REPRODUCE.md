@@ -46,6 +46,14 @@ Each row runs the indicated driver and emits one `physics_test.result.v1` docume
 | #209 | `mj_run src/script/exp_visual_metric_acceptance.py --out test/results/209.json` | 148 boxes, 2 lights, 1 camera, 5 materials. Mean luminance 88.75. | [JSON](../../test/results/209.json), [PNG](../../test/results/artifacts/209-frame.png) |
 | #94 | `mj_run src/script/exp_modela_stability.py --out test/results/94.json` | Primitive chassis track error 0.117 μm. The assumed 15 kg pallet moves 4.762 m and all bodies settle. | [JSON](../../test/results/94.json) |
 
+Run the planar experiment through ROS 2 Jazzy from a simulator container after sourcing the Jazzy environment. Use a dedicated ROS domain because the experiment publishes both scripted twists on `/cmd_vel`. The simulation applies the values received by its subscriber and records the command source in the report.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+export ROS_DOMAIN_ID=81
+/opt/mujoco-venv/bin/python -m src.script.exp_planar_drive --ros --out planar-ros.json
+```
+
 Run the law suite with `mj_run src/script/run_all.py --out-dir test/results`. PNG output requires Pillow and video output also requires imageio-ffmpeg. For a disposable container with both dependencies, use the script in §3.
 
 ### Isaac-matched lane

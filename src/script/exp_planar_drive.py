@@ -1,5 +1,5 @@
 import argparse
-from contextlib import nullcontext
+from contextlib import ExitStack, nullcontext
 import math
 from pathlib import Path
 
@@ -19,7 +19,7 @@ CASES = {
 }
 
 
-def trial(name, body_frame, segments, emit):
+def trial(name, body_frame, segments, emit, command=None):
     model = mujoco.MjModel.from_xml_string(f"""
     <mujoco model="Planar base">
       <option timestep="{DT}"/>
@@ -46,6 +46,8 @@ def trial(name, body_frame, segments, emit):
     samples = []
     with context as renderer:
         for duration, twist in segments:
+            if command is not None:
+                twist = command(twist)
             for index in range(round(duration / DT)):
                 vx, vy, wz = twist
                 if body_frame:
@@ -62,7 +64,7 @@ def trial(name, body_frame, segments, emit):
                                     actual_x_m=x, actual_y_m=y, yaw_rad=yaw,
                                     cmd_vx_mps=vx, cmd_vy_mps=vy, cmd_wz_radps=wz,
                                     vx_mps=actual_vx, vy_mps=actual_vy, wz_radps=actual_wz))
-                if renderer and index % 3 == 0:
+                if renderer and (command is not None or index % 3 == 0):
                     from PIL import Image
 
                     from tools.record_law_videos import hud
@@ -86,6 +88,7 @@ def main():
     parser = argparse.ArgumentParser(description="Verify prescribed planar twists against SE(2) integration.")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--video", type=Path)
+    parser.add_argument("--ros", action="store_true")
     args = parser.parse_args()
     if args.video:
         from tools.record_law_videos import encoder
@@ -93,12 +96,19 @@ def main():
         context = encoder(args.video, (768, 432))
     else:
         context = nullcontext()
-    with context as emit:
-        runs = [trial(name, *spec, emit) for name, spec in CASES.items()]
+    with ExitStack() as stack:
+        emit = stack.enter_context(context)
+        command = None
+        if args.ros:
+            from .common.planar_ros import planar_cmd_vel
+
+            command = stack.enter_context(planar_cmd_vel())
+        runs = [trial(name, body_frame, segments, emit, command)
+                for name, (body_frame, segments) in CASES.items()]
     rows = [row for row, _ in runs]
     payload = result("planar-drive", "mujoco", engine_version(), "src/script/exp_planar_drive.py",
                      {"dt_s": DT, "chassis_mass_kg": MASS, "chassis_inertia_kg_m2": INERTIA,
-                      "segments": CASES},
+                      "segments": CASES, "command_source": "/cmd_vel" if args.ros else "direct"},
                      {"cases": rows, "samples": [sample for _, trace in runs for sample in trace]},
                      laws.planar_drive(rows), [])
     write(args.out, payload)
