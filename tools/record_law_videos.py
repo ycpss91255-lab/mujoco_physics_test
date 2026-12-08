@@ -179,7 +179,7 @@ def values(item, measurements):
         value = measurements
         for key in path.split("."):
             value = value[int(key)] if isinstance(value, list) else value[key]
-        metrics[label] = value
+        metrics[label] = round(value, 2) if path == "frame.mean_lum" else value
     return metrics
 
 
