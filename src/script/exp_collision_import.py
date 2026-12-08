@@ -10,12 +10,25 @@ def fixture_path():
     return root / "tmp" / "urdf-collision-import" / "multibox.urdf"
 
 
+def collision_geoms(model):
+    for index in range(model.ngeom):
+        geom = model.geom(index)
+        if geom.contype[0] or geom.conaffinity[0]:
+            yield index, geom
+
+
 def measure(path):
     import mujoco
 
+    default_model = mujoco.MjModel.from_xml_path(str(path))
+    default_owners = [
+        default_model.body(int(geom.bodyid[0])).name
+        for _, geom in collision_geoms(default_model)
+    ]
+    import_settings = {"fusestatic": False}
     robot = ET.parse(path).getroot()
     compiler = ET.SubElement(ET.SubElement(robot, "mujoco"), "compiler")
-    compiler.set("fusestatic", "false")
+    compiler.set("fusestatic", str(import_settings["fusestatic"]).lower())
 
     authored = {}
     names = ("cb_a", "cb_b", "cb_c")
@@ -29,10 +42,7 @@ def measure(path):
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
     colliders = []
-    for index in range(model.ngeom):
-        geom = model.geom(index)
-        if not (geom.contype[0] or geom.conaffinity[0]):
-            continue
+    for index, geom in collision_geoms(model):
         center, size = authored[geom.name]
         kind = mujoco.mjtGeom(geom.type[0]).name.removeprefix("mjGEOM_").lower()
         colliders.append(dict(name=geom.name, geom_type=kind,
@@ -41,6 +51,10 @@ def measure(path):
                               world_center_m=data.geom_xpos[index].tolist(),
                               size_m=(2 * geom.size).tolist()))
     return dict(item="urdf-collision-import", engine="mujoco", version=mujoco.__version__,
+                import_settings=import_settings,
+                default_import=dict(n_bodies=default_model.nbody,
+                                    n_colliders=len(default_owners),
+                                    collider_owners=sorted(set(default_owners))),
                 n_colliders=len(colliders), n_mesh_assets=model.nmesh, colliders=colliders)
 
 

@@ -2,6 +2,16 @@
   "item": "urdf-collision-import",
   "engine": "mujoco",
   "version": "3.12.0",
+  "import_settings": {
+    "fusestatic": false
+  },
+  "default_import": {
+    "n_bodies": 1,
+    "n_colliders": 3,
+    "collider_owners": [
+      "world"
+    ]
+  },
   "n_colliders": 3,
   "n_mesh_assets": 0,
   "colliders": [
