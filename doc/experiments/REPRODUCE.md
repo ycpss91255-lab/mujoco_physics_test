@@ -102,3 +102,28 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+## #132 Jetbot control frequency ceiling
+
+On a MuJoCo test host, stage the converted NVIDIA Isaac 4.2 Jetbot at
+`$ISAAC_TEST_MODELS/converted/jetbot-4.2.xml`. The default model root is
+`~/isaac_test_models`. The MJCF must expose the floating body `jetbot` and the
+two positive-forward wheel torque motors `left_motor` and `right_motor` with
+symmetric control limits. Keep all USD, meshes, and MJCF on the test host.
+
+```sh
+MUJOCO_GL=egl python -m src.script.exp_jetbot_control_ceiling \
+  --host core.cyc-nuc-004 --out test/results/132.json \
+  --chart doc/experiments/charts/132-jetbot-control-ceiling.png \
+  --video /tmp/jetbot-1khz.mp4
+```
+
+The sweep uses one joint position and velocity sample per control tick and
+applies PI wheel torque using the previous step's current state. Each control
+tick advances one or ten MuJoCo integrations. The measured interval starts at
+the 5 rad/s command after 250 ms of settling. The 1 MHz lane measures 55 ms of
+simulation and the other lanes measure 1 s. Reaction is the first integration
+step when both wheel velocities exceed their pre-command values by 0.05 rad/s.
+The command age measures state sample to torque write, which happen on the same
+tick. The renderer runs a separate 1 kHz trial and displays the measured wheel
+velocities at 60 frames per simulated second.
