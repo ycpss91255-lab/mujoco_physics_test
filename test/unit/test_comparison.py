@@ -149,3 +149,14 @@ def test_matched_weld_normalizes_impulse_and_keeps_ramp_distinct():
         lanes=[dict(trial, lane="impulse"), dict(trial, lane="ramp")]))
     matches = _matched_measurements(reference).keys() & _matched_measurements(result).keys()
     assert matches == {"lanes[1kg,loop,impulse].static_give_mean_m"}
+
+
+def test_matched_damping_factor_and_gain_both_identify_case():
+    from tools.compare import _matched_measurements
+
+    first = dict(damping_factor=0.5, stiffness_N_per_m=5000, droop_mm=1)
+    second = dict(first, stiffness_N_per_m=10000, droop_mm=2)
+    record = dict(item="A-212", engine="mujoco", measurements=dict(points=[first, second]))
+    assert _matched_measurements(record) == {
+        "points[0.5×,5000].droop_mm": 1, "points[0.5×,10000].droop_mm": 2,
+    }
