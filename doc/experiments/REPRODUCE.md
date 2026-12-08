@@ -102,3 +102,23 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+### Jetbot wheel velocity convergence at 240 Hz (#137)
+
+Use MuJoCo 4.1.0 with NumPy, Matplotlib, Pillow and imageio-ffmpeg on a MuJoCo
+experiment host. Set `ISAAC_TEST_MODELS` to the local model root (default
+`~/isaac_test_models`). The runner uses the Jetbot 4.2 conversion from #132
+at `converted/jetbot-4.2.xml`, with its adjacent mesh directory.
+
+```sh
+MPLBACKEND=Agg MUJOCO_GL=egl python -m src.script.exp_jetbot_240hz \
+  --host core.cyc-nuc-004 --out 137.json --chart 137-jetbot-240hz.png \
+  --video 137-jetbot-240hz.mp4
+```
+
+Each case steps from rest to 10 rad/s after a one-second settling interval. The
+reported signed errors use measured minus commanded wheel velocity, separately
+for each wheel, during the final 20 seconds. The spectrum uses the mean of the
+two wheel traces over all 80 seconds and a Hann window. Its strongest bin in
+the 12–30 second period band must reach 0.01 rad/s to be reported. A peak in
+this full-run spectrum can describe a decaying transient.
