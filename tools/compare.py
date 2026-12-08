@@ -110,7 +110,7 @@ def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
     if isinstance(data, dict):
         health = solver_health(data)
         if health == "unstable":
-            diagnostics.add(prefix or "whole run")
+            diagnostics[prefix or "whole run"] = None
         unhealthy = unhealthy or health == "unstable"
         failed_aggregate = any(solver_health(row) == "unstable"
                                for row in data.get("points", []))
@@ -122,7 +122,7 @@ def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
                      "K_Nm_per_rad", "config_K", "config_D", "inertia_kg_m2", "damping_factor"}):
                 continue
             if failed_aggregate and key in {"droop_spread_mm", "loglog_slope"}:
-                diagnostics.add(f"{prefix}.{key}" if prefix else key)
+                diagnostics[f"{prefix}.{key}" if prefix else key] = child
                 continue
             yield from _quantities(child, item, diagnostics, f"{prefix}.{key}" if prefix else key,
                                    unhealthy)
@@ -173,8 +173,11 @@ def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
                 raise ValueError(f"duplicate matched case {prefix}[{label}]")
             labels.add(label)
             yield from _quantities(child, item, diagnostics, f"{prefix}[{label}]", unhealthy)
-    elif not unhealthy and type(data) in (int, float):
-        yield prefix, data
+    elif type(data) in (int, float):
+        if unhealthy:
+            diagnostics[prefix] = data
+        else:
+            yield prefix, data
 
 
 def _matched_measurements(record, diagnostics=None):
@@ -192,7 +195,7 @@ def _matched_measurements(record, diagnostics=None):
         frames = [frame | {"frame_mean_luminance": stats["mean_lum"]}
                   for frame, stats in zip(data["frames"], data["frame_checks"], strict=True)]
         data = data | {"frames": frames}
-    return dict(_quantities(data, item, set() if diagnostics is None else diagnostics))
+    return dict(_quantities(data, item, {} if diagnostics is None else diagnostics))
 
 
 def _artifact_links(lines, record, base):
@@ -213,7 +216,7 @@ def _matched_table(lines, reference, local, peer, item):
     records = dict(peer)
     records["MuJoCo"] = local
     left = _matched_measurements(reference)
-    diagnostics = [set() for _ in records]
+    diagnostics = [{} for _ in records]
     readings = [_matched_measurements(record, notes)
                 for record, notes in zip(records.values(), diagnostics, strict=True)]
     keys = [key for key in left if any(key in values for values in readings)]
@@ -226,9 +229,13 @@ def _matched_table(lines, reference, local, peer, item):
                   "| " + " | ".join(heading) + " |", "|" + "---|" * len(heading)])
     for key in left:
         want = left[key]
-        issues = [f"{name}: unstable" for name, notes in zip(records, diagnostics, strict=True)
-                  if any(note == "whole run" or key == note or key.startswith((note + ".", note + "["))
-                         for note in notes)]
+        issues = []
+        for name, notes in zip(records, diagnostics, strict=True):
+            if key in notes and notes[key] is not None:
+                issues.append(f"{name}: unstable (raw {value(notes[key])})")
+            elif any(note == "whole run" or key == note or key.startswith((note + ".", note + "["))
+                     for note in notes):
+                issues.append(f"{name}: unstable")
         if key not in keys and not issues:
             continue
         formatted = [f"{value(values[key])} ({deviation(values[key], want)})" if key in values else "N/A"
@@ -239,7 +246,7 @@ def _matched_table(lines, reference, local, peer, item):
     for name, notes in zip(records, diagnostics, strict=True):
         if notes:
             lines.append("| — | — | " + "— | " * len(records)
-                         + f"{name}: unstable evidence at {', '.join(sorted(notes))} |")
+                         + f"{name}: unstable evidence at {', '.join(sorted(k for k, v in notes.items() if v is None)) or 'sweep aggregate'} |")
     lines.append("")
     if item in ("D1", "D2") and peer and local:
         lines.extend(["The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "
