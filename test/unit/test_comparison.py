@@ -21,3 +21,14 @@ def test_three_engine_rollup():
     assert "| Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |" in rendered
     assert "sample-peer" in rendered
     assert "Behavioral agreement" in rendered
+
+
+def test_matched_angular_storage_is_reported_in_si():
+    import pytest
+
+    from tools.compare import _matched_measurements
+    from tools.isaac_adapter import adapt
+
+    gains = _matched_measurements(adapt("A-189"))
+    assert gains["cases[import_path,hinge,800].stored_K"] == pytest.approx(800)
+    assert gains["cases[drive_limits,slide,800].stored_K"] == pytest.approx(800)
