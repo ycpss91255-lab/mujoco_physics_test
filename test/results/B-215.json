@@ -1,0 +1,334 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-215",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_kinematic_substitution.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:19:06.488134+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "sim_time_s": 6,
+    "l2_mass_kg": 1000000.0
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "velocity",
+        "shapes": [
+          {
+            "name": "leaf_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.05 0.05 0.05"
+            },
+            "max_position_error_m": 6.91101821276349e-07,
+            "max_angle_error_deg": 7.818703432643742e-08,
+            "contact_frames": 5959,
+            "finite": true,
+            "pusher_carried": true,
+            "pusher_final_z_m": 1.1098121444133784,
+            "zero_error": true
+          },
+          {
+            "name": "internal_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.2 0.05 0.05"
+            },
+            "max_position_error_m": 6.911018255280237e-07,
+            "max_angle_error_deg": 6.329537783008307e-08,
+            "contact_frames": 5979,
+            "finite": true,
+            "pusher_carried": true,
+            "pusher_final_z_m": 1.1098232348939123,
+            "zero_error": true
+          },
+          {
+            "name": "base_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.3 0.3 0.1"
+            },
+            "max_position_error_m": 6.911018385781659e-07,
+            "max_angle_error_deg": 5.822196946493049e-09,
+            "contact_frames": 5959,
+            "finite": true,
+            "pusher_carried": true,
+            "pusher_final_z_m": 1.159887588405872,
+            "zero_error": true
+          },
+          {
+            "name": "odd_shape",
+            "geometry": {
+              "type": "cylinder",
+              "half_sizes_m": "0.15 0.15"
+            },
+            "max_position_error_m": 6.911017949598178e-07,
+            "max_angle_error_deg": 1.9610214546261646e-08,
+            "contact_frames": 5957,
+            "finite": true,
+            "pusher_carried": true,
+            "pusher_final_z_m": 1.209908366551995,
+            "zero_error": true
+          }
+        ]
+      },
+      {
+        "recipe": "teleport",
+        "shapes": [
+          {
+            "name": "leaf_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.05 0.05 0.05"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 190,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.05989224457978384,
+            "zero_error": true
+          },
+          {
+            "name": "internal_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.2 0.05 0.05"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 265,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.059892244579783684,
+            "zero_error": true
+          },
+          {
+            "name": "base_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.3 0.3 0.1"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 557,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.059892244579783704,
+            "zero_error": true
+          },
+          {
+            "name": "odd_shape",
+            "geometry": {
+              "type": "cylinder",
+              "half_sizes_m": "0.15 0.15"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 298,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.05989224457978381,
+            "zero_error": true
+          }
+        ]
+      }
+    ],
+    "all_zero_error": true
+  },
+  "laws": [
+    {
+      "id": "velocity_leaf_link_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        6.91101821276349e-07,
+        7.818703432643742e-08,
+        5959
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "velocity_leaf_link_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "velocity_internal_link_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        6.911018255280237e-07,
+        6.329537783008307e-08,
+        5979
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "velocity_internal_link_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "velocity_base_link_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        6.911018385781659e-07,
+        5.822196946493049e-09,
+        5959
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "velocity_base_link_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "velocity_odd_shape_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        6.911017949598178e-07,
+        1.9610214546261646e-08,
+        5957
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "velocity_odd_shape_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "teleport_leaf_link_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        0.0,
+        0.0,
+        190
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "teleport_leaf_link_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "teleport_internal_link_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        0.0,
+        0.0,
+        265
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "teleport_internal_link_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "teleport_base_link_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        0.0,
+        0.0,
+        557
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "teleport_base_link_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    },
+    {
+      "id": "teleport_odd_shape_pose",
+      "predicted": [
+        1e-06,
+        0.0001,
+        0
+      ],
+      "observed": [
+        0.0,
+        0.0,
+        298
+      ],
+      "tolerance": "position and angle strictly below bounds, contact frames > 0",
+      "pass": true
+    },
+    {
+      "id": "teleport_odd_shape_finite",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "finite",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Frictional transport depends on solver velocity and geometry."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

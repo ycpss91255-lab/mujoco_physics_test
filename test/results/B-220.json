@@ -1,0 +1,151 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-220",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_push_dynamic.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:19:07.483314+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2,
+    "speed_mps": 0.4,
+    "plate_solref": [
+      0.004,
+      2
+    ],
+    "plate_solimp": [
+      0.95,
+      0.99,
+      0.001
+    ]
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "velocity",
+        "plate_max_pos_error_m": 4.5184411767706933e-10,
+        "plate_max_pos_error_during_contact_m": 4.5184411767706933e-10,
+        "contact_frames": 1509,
+        "plate_fixed_axes_max_error": 0.0,
+        "cube": {
+          "start_x_m": 1.0000000191724228,
+          "final_x_m": 2.2183253786629877,
+          "displacement_m": 1.218325359490565,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.45155011633577274,
+          "final_z_m": 0.14998292752466816
+        }
+      },
+      {
+        "recipe": "teleport",
+        "plate_max_pos_error_m": 0.0,
+        "plate_max_pos_error_during_contact_m": 0.0,
+        "contact_frames": 3034,
+        "plate_fixed_axes_max_error": 0.0,
+        "cube": {
+          "start_x_m": 1.0000000191750091,
+          "final_x_m": 2.2066579962222916,
+          "displacement_m": 1.2066579770472825,
+          "geometric_expected_m": 1.2000000000000002,
+          "peak_speed_mps": 0.4432490079246867,
+          "final_z_m": 0.14998292752466816
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "velocity_plate_error",
+      "predicted": 1e-06,
+      "observed": 4.5184411767706933e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "velocity_contact_frames",
+      "predicted": 0,
+      "observed": 1509,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "velocity_cube_height",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292752466816,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_displacement",
+      "predicted": [
+        1.18,
+        1.22
+      ],
+      "observed": 1.218325359490565,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_peak_speed",
+      "predicted": [
+        0.36,
+        0.48
+      ],
+      "observed": 0.45155011633577274,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "plate_fixed_axes",
+      "predicted": 0,
+      "observed": 0.0,
+      "tolerance": "rel 0",
+      "pass": true
+    },
+    {
+      "id": "teleport_plate_error",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_contact_frames",
+      "predicted": 0,
+      "observed": 3034,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_cube_height",
+      "predicted": [
+        0.145,
+        0.155
+      ],
+      "observed": 0.14998292752466816,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "The mocap lane moves the cube by penetration recovery."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

@@ -59,8 +59,20 @@ def observation(row):
 def _grades(result):
     if result is None:
         return {}
-    return {row["id"]: row for row in grade(result["item"], result["params"],
-                                            result["measurements"], result["engine"])}
+    item, data = result["item"], result["measurements"]
+    rows = {}
+    for row in grade(item, result["params"], data, result["engine"]):
+        name = row["id"]
+        if item == "A-212":
+            name = name.removesuffix(".0")
+        if item == "A-189" and name.startswith(("stored_", "bias_K_")):
+            prefix, index = name.rsplit("_", 1)
+            case = data["cases"][int(index)]
+            name = f'{prefix}_{case["joint_kind"]}_{case["config_K"]:g}'
+            if case.get("path") == "runtime_apply_path":
+                name += "_runtime"
+        rows[name] = row
+    return rows
 
 
 def _status(grades):
@@ -103,6 +115,7 @@ def report(results, hardware):
                          f" | {observation(mujoco)} |")
         left_status, right_status = _status(left), _status(right)
         lines.extend([f"| **Law pass** | | **{left_status}** | **{right_status}** |", ""])
+        lines.extend([*local["expected_engine_differences"], ""])
         if reference:
             lines.extend([*reference["expected_engine_differences"], "",
                           f'[Isaac measurements](../test/isaac_ref/{item}-{FILES[item][0]}.json) · '
@@ -110,7 +123,11 @@ def report(results, hardware):
         else:
             lines.extend([f"[MuJoCo measurements](../test/results/{item}.json)", ""])
         if item == "B-218":
-            lines.extend(["B-218 includes the subcritical, supercritical, and teleport render in the round-one PR.", ""])
+            control = local["measurements"]["default_contact_control"]
+            delta = 100*(control["lag_m"]/control["predicted_slip_m"]-1)
+            lines.extend([f'Default-impedance control at μ = 1 and {control["commanded_velocity_mps"]:.3f} m/s '
+                          f'gave {control["lag_m"]:.5f} m slip ({delta:+.2f}%).',
+                          "", "[Carry demo](../test/results/artifacts/B-218.mp4)", ""])
         matrix.append((item, left_status, right_status))
     lines.extend(["## Roll-up", "", "| Item | Isaac 6.2.0 | MuJoCo 3.12 | Behavioral agreement |",
                   "|---|---|---|---|"])
