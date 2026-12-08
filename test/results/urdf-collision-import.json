@@ -1,0 +1,84 @@
+{
+  "item": "urdf-collision-import",
+  "engine": "mujoco",
+  "version": "3.12.0",
+  "n_colliders": 3,
+  "n_mesh_assets": 0,
+  "colliders": [
+    {
+      "name": "cb_a",
+      "geom_type": "box",
+      "body": "base_link",
+      "authored_center_m": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "authored_size_m": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "world_center_m": [
+        0.3,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.2,
+        0.2,
+        0.2
+      ]
+    },
+    {
+      "name": "cb_b",
+      "geom_type": "box",
+      "body": "base_link",
+      "authored_center_m": [
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "authored_size_m": [
+        0.1,
+        0.4,
+        0.1
+      ],
+      "world_center_m": [
+        -0.3,
+        0.0,
+        0.0
+      ],
+      "size_m": [
+        0.1,
+        0.4,
+        0.1
+      ]
+    },
+    {
+      "name": "cb_c",
+      "geom_type": "box",
+      "body": "base_link",
+      "authored_center_m": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "authored_size_m": [
+        0.15,
+        0.15,
+        0.3
+      ],
+      "world_center_m": [
+        0.0,
+        0.0,
+        0.3
+      ],
+      "size_m": [
+        0.15,
+        0.15,
+        0.3
+      ]
+    }
+  ]
+}
