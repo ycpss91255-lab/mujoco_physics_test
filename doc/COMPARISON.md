@@ -2733,7 +2733,7 @@ Same timing, path and clutter. The primitive forklift and 15 kg pallet are appro
 | A-189 | PASS | PASS | PASS | agrees — common measured behavior |
 | B-215 | PASS | PASS | PASS | agrees — common measured behavior |
 | B-218 | PASS | PASS | PASS | partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. Isaac orientation is unavailable. |
-| B-220 | PASS | PASS | PASS | Gazebo differs — Isaac and MuJoCo push by pose teleport. Gazebo static-model teleport imparts negligible displacement. |
+| B-220 | PASS | PASS | PASS | Gazebo Bullet Featherstone static pose teleport matches Isaac displacement within 5% at 1 ms. The 60 Hz trials do not agree. |
 | C-221 | PASS | PASS | PASS | partial — jointed carriage agrees. Isaac tree and spring controls are unavailable. |
 | C-229 | PASS | PASS | PASS | partial — carriage and acceleration scaling agree. Isaac absolute pendulum peaks remain unexplained. |
 | D1 | FAIL | PASS | PASS | partial — all push the cube. Isaac low-gain following lag differs and its trace lacks steady contact-only back-off. |
