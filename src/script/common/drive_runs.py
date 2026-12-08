@@ -27,14 +27,24 @@ def _hold(k, d, target, dt=0.001, mass=10, limits="-1 1", attrs="", iterations=1
 def sag():
     mass, target = 10, 0.3
     stiffnesses = [5000, 10000, 100000, 500000, 1000000]
+    transient_s, transient_interval_s, tail_interval_s = 0.5, 0.002, 0.05
 
     def point(k, factor):
         damping = factor * drive.critical_damping(k, mass)
         dt, q, _ = _hold(k, damping, target, drive.stable_step(k, mass))
+        transient_end = int(transient_s / dt)
+        transient_stride = math.ceil(transient_interval_s / dt)
+        tail_stride = math.ceil(tail_interval_s / dt)
+        steps = [*range(1, transient_end + 1, transient_stride),
+                 *range(transient_end + 1, len(q), tail_stride), len(q)]
+        predicted_mm = laws.sag_mm(mass, k)
         return dict(stiffness_N_per_m=k, damping_Ns_per_m=damping, dt_s=dt,
                     settled_position_m=q[-1], droop_mm=1000 * (target - q[-1]),
-                    predicted_mm=laws.sag_mm(mass, k),
-                    drift_mm=1000 * float(np.ptp(q[-drive.steps(1, dt):])))
+                    predicted_mm=predicted_mm,
+                    drift_mm=1000 * float(np.ptp(q[-drive.steps(1, dt):])),
+                    time_series=dict(sim_time_s=[0.0, *(step * dt for step in steps)],
+                                     joint_displacement_m=[0.0, *(q[step - 1] for step in steps)],
+                                     mg_over_k_m=predicted_mm / 1000))
 
     points = [point(k, 1) for k in stiffnesses]
     k = stiffnesses[-1]
@@ -42,6 +52,9 @@ def sag():
     spread = float(np.ptp([row["droop_mm"] for row in control]))
     prediction = laws.sag_mm(mass, k)
     return dict(mass_kg=mass, target_m=target, sim_time_s=10, target_velocity_mps=0,
+                time_series_sampling=dict(transient_end_s=transient_s,
+                                          transient_min_interval_s=transient_interval_s,
+                                          tail_min_interval_s=tail_interval_s),
                 largest_stable_stiffness_N_per_m=k), dict(
         points=points, damping_control=dict(fixed_stiffness=k, predicted_mm=prediction,
         points=control, droop_spread_mm=spread,
