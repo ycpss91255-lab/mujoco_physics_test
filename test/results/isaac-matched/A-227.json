@@ -7,7 +7,7 @@
   },
   "driver": "src/script/exp_multijoint_sag.py",
   "git_sha": "64e1ff81e0efc59ed8fb12d1033b2ae966b3fe63",
-  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "image": "mujoco-physics-r3:065da2adb311",
   "timestamp_utc": "2026-12-08T02:05:02.160751+00:00",
   "params": {
     "settle_steps": 800,

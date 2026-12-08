@@ -86,7 +86,7 @@ class PushCapture:
                   + '<light directional="true" dir=".3 .4 -1" diffuse=".65 .65 .65" '
                     'ambient=".35 .35 .35"/>')
     assets = ('<material name="marker" rgba="0 1 0 1" emission="1"/>'
-              '<material name="plate_edge" rgba="0 .1 1 1" emission="1"/>' 
+              '<material name="plate_edge" rgba="0 .1 1 1" emission="1"/>'
               '<texture name="ground_grid" type="2d" builtin="checker" rgb1=".24 .24 .24" '
               'rgb2=".64 .64 .64" width="128" height="128"/>'
               '<material name="grid" texture="ground_grid" texrepeat="1 1" texuniform="true"/>')

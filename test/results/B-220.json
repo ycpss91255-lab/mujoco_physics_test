@@ -7,7 +7,7 @@
   },
   "driver": "src/script/exp_l2_push_dynamic.py",
   "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
-  "image": "physics-codex-679669/mujoco:065da2adb311",
+  "image": "mujoco-physics-r3:065da2adb311",
   "timestamp_utc": "2026-12-08T02:02:50.764758+00:00",
   "params": {
     "gravity": 9.81,
