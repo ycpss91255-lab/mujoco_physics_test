@@ -142,7 +142,9 @@ def _quantities(data, item, diagnostics, prefix="", unhealthy=False):
                 elif "mass_kg" in child:
                     label = f'{child["mass_kg"]:g}kg'
                     if child.get("mechanism"):
-                        label += f',{child["mechanism"]},{child.get("profile", child.get("lane", "default"))}'
+                        profile = child.get("profile", child.get("lane", "default"))
+                        profile = {"default": "impulse", "default_ramp": "ramp"}.get(profile, profile)
+                        label += f',{child["mechanism"]},{profile}'
                 elif item == "D1-viz" and "k" in child:
                     label = f'{child["k"]:g},{child["i"]}'
                 elif "K" in child:
