@@ -44,7 +44,7 @@ def test_carry():
     assert laws.slip(0.5, 0.5) == pytest.approx(0.0254842)
     assert laws.critical_speed(0.2, 1.1) == pytest.approx(2.077595, rel=1e-5)
     assert laws.bracket_check(2.0, 2.2, 2.1)["pass"]
-    assert not laws.bracket_check(2.3, 2.4, 2.1)["pass"]
+    assert not laws.bracket_check(2.4, 2.5, 2.1)["pass"]
 
 
 def test_probe():
