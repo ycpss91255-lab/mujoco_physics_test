@@ -102,3 +102,20 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 ```
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
+
+### Jetbot wheel velocity readback (#146)
+
+On a MuJoCo host with the NVIDIA 4.2 conversion staged at
+`$ISAAC_TEST_MODELS/converted/jetbot-4.2.xml` (default root
+`~/isaac_test_models`), run:
+
+```sh
+MUJOCO_GL=egl python -m src.script.exp_jetbot_wheel_readback \
+  --out test/results/146.json \
+  --chart doc/experiments/charts/146-jetbot-wheel-readback.png \
+  --video jetbot-146.mp4 --trace jetbot-146-trace.json.gz
+```
+
+The optional trace stores both wheels' angles, rates and contacts at every
+step. The video samples the first four seconds of the 60 Hz implicitfast
+ground run and displays both the immediate and refreshed jointvel readings.
