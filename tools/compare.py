@@ -122,8 +122,14 @@ def _push_teleport_agreement(evidence):
         return None
     trial, lane = min(matches, key=lambda match: abs(match[1]["relative_displacement_error"]))
     engine = "Bullet Featherstone" if trial["configuration"].startswith("bullet-featherstone") else "DART"
-    agreement = (f"Gazebo {engine} {lane['carrier']} pose teleport matches Isaac displacement "
+    agreement = (f"Gazebo {engine} {lane['carrier']} pose-only teleport matches Isaac displacement "
                  f"within 5% at {trial['dt_s'] * 1000:.6g} ms.")
+    dart = next((entry for entry in trials if entry["configuration"] == "dart-1ms"), None)
+    if dart:
+        static = next(lane for lane in dart["lanes"] if lane["carrier"] == "static")
+        displacement_um = static["cube_displacement_m"] * 1e6
+        agreement += (f" The default DART pose-only lane moves the cube ~{displacement_um:.0f} µm "
+                      "(engine/solver dependent).")
     if any(entry["configuration"].endswith("-60hz") for entry in trials) and not any(
             entry["configuration"].endswith("-60hz") for entry, _ in matches):
         agreement += " The 60 Hz trials do not agree."
@@ -256,8 +262,7 @@ def main():
     peer_push_teleport = None
     if args.peer:
         attempts = args.peer / "B-220-teleport.json"
-        if attempts.is_file():
-            peer_push_teleport = json.loads(attempts.read_text())
+        peer_push_teleport = json.loads(attempts.read_text())
         peer = _load(args.peer)
         peer_matched = _load_peer_matched(args.peer/"isaac-matched")
         if peer_sha is None:

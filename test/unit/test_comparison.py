@@ -195,6 +195,9 @@ def test_report_preserves_the_peer_b220_teleport_agreement(tmp_path, monkeypatch
         {"configuration": "bullet-featherstone-1ms", "dt_s": 0.001,
          "lanes": [{"carrier": "static", "within_5_percent": True,
                     "relative_displacement_error": -0.01}]},
+        {"configuration": "dart-1ms", "dt_s": 0.001,
+         "lanes": [{"carrier": "static", "cube_displacement_m": 2.97e-6,
+                    "within_5_percent": False}]},
         {"configuration": "bullet-featherstone-60hz", "dt_s": 1 / 60,
          "lanes": [{"carrier": "static", "within_5_percent": False,
                     "relative_displacement_error": -0.92}]},
@@ -207,5 +210,19 @@ def test_report_preserves_the_peer_b220_teleport_agreement(tmp_path, monkeypatch
                                      "--out", str(out)])
     main()
     rollup = out.read_text().split("## Roll-up", 1)[1]
-    assert ("Gazebo Bullet Featherstone static pose teleport matches Isaac displacement "
-            "within 5% at 1 ms. The 60 Hz trials do not agree.") in rollup
+    assert ("Gazebo Bullet Featherstone static pose-only teleport matches Isaac displacement "
+            "within 5% at 1 ms. The default DART pose-only lane moves the cube ~3 µm (engine/solver dependent). The 60 Hz trials do not agree.") in rollup
+
+
+def test_main_rejects_peer_missing_b220_teleport(tmp_path, monkeypatch):
+    import sys
+    import pytest
+
+    from tools.compare import main
+
+    out = tmp_path / "comparison.md"
+    monkeypatch.setattr(sys, "argv", ["compare.py", "--peer", str(tmp_path),
+                                     "--peer-sha", "frozen", "--out", str(out)])
+    with pytest.raises(FileNotFoundError, match="B-220-teleport.json"):
+        main()
+    assert not out.exists()
