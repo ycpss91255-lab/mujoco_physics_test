@@ -2,7 +2,7 @@
 
 - Isaac Sim 6.2.0 · 30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f · pinned benchmark records
 - Gazebo (dartsim) · 47ef894a71eb7623bf3fc69e768c55eb5a445dd3 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
-- MuJoCo 3.12 · ec9b4606b63311a3682362987173f606c2e521e4 · cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test
+- MuJoCo 3.12 · bb8706a49d5047ab45ad5b866e0fdbdddf009dd8 · cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test
 - MuJoCo hardware Linux x86-64, AMD Ryzen 9 5950X · run date 2026-12-08
 
 Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.
@@ -320,14 +320,14 @@ Angular gains stay per radian when MJCF joint limits are authored in degrees.
 
 | Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |
 |---|---|---|---|
-| cases[import_path,hinge,800].stored_K | 13.9626 | N/A | 800 (+5629.6%) |
-| cases[import_path,hinge,800].stored_D | 0.698132 | N/A | 40 (+5629.6%) |
-| cases[runtime_apply_path,hinge,800].stored_K | 13.9626 | N/A | 800 (+5629.6%) |
-| cases[runtime_apply_path,hinge,800].stored_D | 0.698132 | N/A | 40 (+5629.6%) |
-| cases[import_path,hinge,180].stored_K | 3.14159 | N/A | 180 (+5629.6%) |
-| cases[import_path,hinge,180].stored_D | 1.5708 | N/A | 90 (+5629.6%) |
-| cases[runtime_apply_path,hinge,180].stored_K | 3.14159 | N/A | 180 (+5629.6%) |
-| cases[runtime_apply_path,hinge,180].stored_D | 1.5708 | N/A | 90 (+5629.6%) |
+| cases[import_path,hinge,800].stored_K | 800 | N/A | 800 (-0.0%) |
+| cases[import_path,hinge,800].stored_D | 40 | N/A | 40 (+0.0%) |
+| cases[runtime_apply_path,hinge,800].stored_K | 800 | N/A | 800 (-0.0%) |
+| cases[runtime_apply_path,hinge,800].stored_D | 40 | N/A | 40 (+0.0%) |
+| cases[import_path,hinge,180].stored_K | 180 | N/A | 180 (-0.0%) |
+| cases[import_path,hinge,180].stored_D | 90 | N/A | 90 (-0.0%) |
+| cases[runtime_apply_path,hinge,180].stored_K | 180 | N/A | 180 (-0.0%) |
+| cases[runtime_apply_path,hinge,180].stored_D | 90 | N/A | 90 (-0.0%) |
 | cases[drive_limits,slide,800].stored_K | 800 | N/A | 800 (+0.0%) |
 
 MuJoCo stages expose SI gains. Isaac angular readback is converted to SI before computing deviation.
