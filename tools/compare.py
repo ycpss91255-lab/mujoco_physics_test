@@ -143,6 +143,7 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
     peer_sample = next(iter(peer.values()), None)
     lines = [
         "# Three-engine physics comparison", "",
+             "Simulator differences · [Isaac Sim](https://github.com/ycpss91255-lab/isaac_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [MuJoCo](SIM_DIFFERENCES.md)", "",
         f'- Isaac Sim 6.2.0 · {adapt("A-189")["git_sha"]} · pinned benchmark records',
         f'- Gazebo (dartsim) · {peer_sha or "no peer commit supplied"}'
         + (f' · {value(peer_sample["engine_version"])}' if peer_sample else ""),
