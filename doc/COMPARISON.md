@@ -2741,3 +2741,17 @@ Same timing, path and clutter. The primitive forklift and 15 kg pallet are appro
 | D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
 | #209 | PASS | PASS | PASS | agrees — common measured behavior |
 | #94 | PASS | PASS | PASS | agrees — common measured behavior |
+
+## Planar vehicle control
+
+The comparison uses a 1/60 s clock. The straight lane commands 0.5 m/s along world x. The body-frame turn commands 0.5 m/s forward and 0.5 rad/s yaw. Isaac's subscriber examples accept live commands, and no reference trajectory is committed.
+
+| Quantity | Isaac | Gazebo (DART) | MuJoCo | Law prediction | Verdict |
+|---|---|---:|---:|---:|---|
+| Straight final position error (m) | no record | 3.34e-10 | 0 | ≤0.01 | Gazebo and MuJoCo pass |
+| Turn final position error (m) | no record | 3.34e-10 | 0.0070123 | ≤0.01 | Gazebo and MuJoCo pass |
+| Turn final heading error (rad) | no record | 3.42e-10 | 0 | ≤1e-6 | Gazebo and MuJoCo pass |
+| Maximum linear velocity error (m/s) | no record | 2.05e-8 | 0 | ≤1e-6 | Gazebo and MuJoCo pass |
+| Maximum angular velocity error (rad/s) | no record | 2.05e-8 | 5.55e-17 | ≤1e-6 | Gazebo and MuJoCo pass |
+
+The MuJoCo turn uses the Isaac L2 explicit Euler update and is graded against continuous SE(2) integration.
