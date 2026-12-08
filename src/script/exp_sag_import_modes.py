@@ -155,8 +155,8 @@ def render_video(path, streamed):
             model.geom_rgba[:, :] = (0.28, 0.55, 0.9, 1)
             data = mujoco.MjData(model)
             camera = mujoco.MjvCamera()
-            camera.lookat[:] = (0, 0, 0.24)
-            camera.distance = 0.95
+            camera.lookat[:] = (0, 0, 0.29)
+            camera.distance = 1.3
             camera.azimuth = 130
             camera.elevation = -15
             with mujoco.Renderer(model, width=SIZE[0], height=SIZE[1]) as renderer:
