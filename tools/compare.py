@@ -10,7 +10,7 @@ import subprocess
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.script.common.laws import engine_gain, grade
+from src.script.common.laws import engine_gain, grade, unavailable, verdict
 from tools.isaac_adapter import ARTIFACT, FILES, adapt, reference_name
 
 ITEMS = {
@@ -73,7 +73,8 @@ def _grades(result):
     rows = {}
     recorded = result.get("laws", [])
     try:
-        graded = grade(item, result["params"], data, result["engine"])
+        graded = recorded if item == "D1-viz" and result["engine"] == "isaac" else (
+            grade(item, result["params"], data, result["engine"]))
     except (KeyError, TypeError):
         if result["engine"] != "gazebo":
             raise
@@ -134,11 +135,13 @@ def _quantities(data, item, prefix=""):
                 if "commanded_velocity_mps" in child:
                     label = f'{child["mu"]:g}μ,{child["commanded_velocity_mps"]:.6g}m/s'
                 elif "drive_lane" in child:
-                    label = f'{child["drive_lane"]},{child["stiffness"]:g}'
+                    label = f'{child["stiffness"]:g}'
                 elif "joint_kind" in child:
                     label = f'{child.get("path","drive")},{child["joint_kind"]},{child["config_K"]:g}'
                 elif "mass_kg" in child:
                     label = f'{child["mass_kg"]:g}kg'
+                elif item == "D1-viz" and "k" in child:
+                    label = f'{child["k"]:g},{child["i"]}'
                 elif "K" in child:
                     label = f'{child["K"]:.7g},{child["accel"]:g}'
                 elif "damping_factor" in child:
@@ -167,6 +170,10 @@ def _matched_measurements(record):
             for case in data["cases"]
         ]
         data = data | {"cases": cases}
+    if item == "D1-viz" and data.get("frame_checks"):
+        frames = [frame | {"frame_mean_luminance": stats["mean_lum"]}
+                  for frame, stats in zip(data["frames"], data["frame_checks"], strict=True)]
+        data = data | {"frames": frames}
     return dict(_quantities(data, item))
 
 
@@ -196,7 +203,15 @@ def _matched_table(lines, reference, local, peer, item):
         formatted = [f"{value(values[key])} ({deviation(values[key], want)})" if key in values else "N/A"
                      for values in (middle, right)]
         lines.append(f"| {key} | {value(want)} | {' | '.join(formatted)} |")
-    lines.extend(["", *(local or peer).get("expected_engine_differences", []), ""])
+    lines.append("")
+    if item in ("D1", "D2") and peer and local:
+        lines.extend(["The Isaac driver requested feed-forward. Gazebo applies the requested velocity term. "
+                      "The MuJoCo matched lane uses zero target velocity to model the inert feed-forward "
+                      "observed in PhysX. Rows pair runs by stiffness.", ""])
+    for record in (peer, local):
+        if record:
+            lines.extend(record.get("expected_engine_differences", []))
+    lines.append("")
     for name, record in (("Gazebo",peer), ("MuJoCo",local)):
         if record:
             candidates = record["measurements"].get("points", record["measurements"].get("revolute",
@@ -212,7 +227,22 @@ def _name(item):
     return item.lstrip("#") + ".json"
 
 
-def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None, local_sha=None):
+def _isaac_viz(raw):
+    frames, checks = [], []
+    for point in sorted(raw["per_k"].values(), key=lambda row: row["stiffness"]):
+        k = point["stiffness"]
+        samples = point["frames"]
+        nonblack = sum(sample["nonblack"] for sample in samples)
+        checks.append(verdict(f"nonblack_{k:g}", 32, nonblack, "all 32 frames",
+                              len(samples) == nonblack == 32))
+        frames.extend(sample | {"k": k, "backoff_mm": sample["back_off_mm"]} for sample in samples)
+    checks.append(unavailable("gap", "The Isaac trace has no pixel-gap measurement"))
+    return dict(item="D1-viz", engine="isaac", params={}, measurements={"frames": frames}, laws=checks,
+                expected_engine_differences=[f'Isaac {raw["isaac_variant"]} passes the recorded nonblack '
+                                             "checks. Pixel-gap and steady-law checks are unavailable."])
+
+
+def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None, local_sha=None, isaac_viz=None):
     peer, matched, peer_matched = peer or {}, matched or {}, peer_matched or {}
     sample = next(iter(results.values()), None)
     peer_sample = next(iter(peer.values()), None)
@@ -231,7 +261,7 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
     matrix = []
     for item, (title, law) in ITEMS.items():
         local, other = results.get(item), peer.get(item)
-        reference = adapt(item) if item in FILES else None
+        reference = adapt(item) if item in FILES else isaac_viz if item == "D1-viz" else None
         grades = [_grades(record) for record in (reference, other, local)]
         lines.extend([f"## {item} — {title}", "", law, "",
                       "| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |",
@@ -252,8 +282,10 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
                 lines.extend(record["expected_engine_differences"])
         lines.append("")
         peer_base = f"https://github.com/ycpss91255-lab/gazebo_physics_test/blob/{peer_sha}/test/results/"
-        if reference:
+        if item in FILES:
             lines.extend([f"[Isaac measurements](../test/isaac_ref/{reference_name(item)})", ""])
+        elif reference and peer_sha:
+            lines.extend([f"[Isaac 6.0.1 visual trace]({peer_base.removesuffix('results/')}isaac_ref/D1-viz-6.0.1.json)", ""])
         if other and peer_sha:
             lines.extend([f"[Gazebo measurements]({peer_base}{_name(item)})", ""])
             _artifact_links(lines,other,peer_base)
@@ -273,6 +305,7 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
         "C-229":"Carriage and acceleration scaling agree where measured. Isaac's absolute peak is unexplained.",
         "D1":"Isaac low-gain following lag deviates and contact back-off is unmeasured.",
         "D2":"Isaac high-gain runs slip and fail delivery.",
+        "D1-viz":"All engines pass the recorded visual checks. Isaac has no pixel-gap measurement.",
     }
     for item, statuses in matrix:
         failed = [engine for engine, status in zip(("Isaac", "Gazebo", "MuJoCo"), statuses) if status == "FAIL"]
@@ -327,17 +360,20 @@ def main():
     parser.add_argument("--out", type=Path, default=Path("doc/COMPARISON.md"))
     parser.add_argument("--hardware", default=platform.machine())
     args = parser.parse_args()
-    peer, peer_matched, peer_sha = {}, {}, args.peer_sha
+    peer, peer_matched, peer_sha, isaac_viz = {}, {}, args.peer_sha, None
     if args.peer:
         peer = _load(args.peer)
         peer_matched = _load(args.peer/"isaac-matched")
+        peer_viz_path = args.peer.parent / "isaac_ref" / "D1-viz-6.0.1.json"
+        if peer_viz_path.is_file():
+            isaac_viz = _isaac_viz(json.loads(peer_viz_path.read_text()))
         if peer_sha is None:
             peer_sha = subprocess.check_output(
                 ["git", "-C", str(args.peer), "rev-parse", "HEAD"], text=True).strip()
     local_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report(_load(args.results), args.hardware, peer, peer_sha,
-                               _load(args.results/"isaac-matched"), peer_matched, local_sha))
+                               _load(args.results/"isaac-matched"), peer_matched, local_sha, isaac_viz))
 
 
 if __name__ == "__main__":
