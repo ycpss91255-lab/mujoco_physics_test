@@ -1,8 +1,8 @@
 # Three-engine physics comparison
 
 - Isaac Sim 6.2.0 · 30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f · pinned benchmark records
-- Gazebo (dartsim) · 689f4b443e701040ced8d6ef12fb1254b2dbbfa8 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
-- MuJoCo 3.12 · b3b844a4be4186f9f26cda376a989c064b9d85dd · mujoco-physics-r3:065da2adb311
+- Gazebo (dartsim) · d746657d94ce840acbf51f64fa313ef565a82581 · {'gz_sim': '8.11.0', 'gz_physics': '7.6.0', 'physics_plugin': 'dartsim'}
+- MuJoCo 3.12 · bea1736495c3f454a5ad199a2149b3cc6e3cb8e0 · mujoco-physics-r3:065da2adb311
 - MuJoCo hardware AMD Ryzen 9 5950X, x86-64 Linux · run date 2026-12-08
 
 Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.
@@ -25,7 +25,7 @@ Payload travel = plate travel − v²/(2μg). Teleport travel < 5%.
 
 A mocap plate gives zero solver velocity.
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/P0.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/P0.json)
 
 [MuJoCo measurements](../test/results/P0.json)
 
@@ -54,7 +54,7 @@ At the law-test step size the explicit proportional drive reproduces mg/k across
 
 [Isaac measurements](../test/isaac_ref/A-212-sag.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/A-212.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-212.json)
 
 [MuJoCo measurements](../test/results/A-212.json)
 
@@ -138,7 +138,7 @@ Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values.
 
 [Isaac measurements](../test/isaac_ref/A-227-multijoint.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/A-227.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-227.json)
 
 [MuJoCo measurements](../test/results/A-227.json)
 
@@ -214,7 +214,7 @@ Isaac's overdamped, coarse-step tracking slope is a discretization regime.
 
 [Isaac measurements](../test/isaac_ref/A-216-tracking.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/A-216.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-216.json)
 
 [MuJoCo measurements](../test/results/A-216.json)
 
@@ -321,7 +321,7 @@ MuJoCo has no native joint velocity limit.
 
 [Isaac measurements](../test/isaac_ref/A-219-limits.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/A-219.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-219.json)
 
 [MuJoCo measurements](../test/results/A-219.json)
 
@@ -410,7 +410,7 @@ Angular gains stay per radian when MJCF joint limits are authored in degrees.
 
 [Isaac measurements](../test/isaac_ref/A-189-gain.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/A-189.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/A-189.json)
 
 [MuJoCo measurements](../test/results/A-189.json)
 
@@ -466,7 +466,7 @@ Frictional transport depends on solver velocity and geometry.
 
 [Isaac measurements](../test/isaac_ref/B-215-hold.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/B-215.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/B-215.json)
 
 [MuJoCo measurements](../test/results/B-215.json)
 
@@ -557,7 +557,7 @@ Teleport acceptance uses peak horizontal excursion before trailing-edge overhang
 
 [Isaac measurements](../test/isaac_ref/B-218-carry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/B-218.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/B-218.json)
 
 [MuJoCo measurements](../test/results/B-218.json)
 
@@ -771,7 +771,7 @@ The mocap lane moves the cube by penetration recovery.
 
 [Isaac measurements](../test/isaac_ref/B-220-push.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/B-220.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/B-220.json)
 
 [MuJoCo measurements](../test/results/B-220.json)
 
@@ -975,7 +975,7 @@ The reduced tree is exact. Equality-weld compliance is solver impedance.
 
 [Isaac measurements](../test/isaac_ref/C-221-seam.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/C-221.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/C-221.json)
 
 [MuJoCo measurements](../test/results/C-221.json)
 
@@ -1050,7 +1050,7 @@ The solver sees the base acceleration via the applied generalized force.
 
 [Isaac measurements](../test/isaac_ref/C-229-basecarry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/C-229.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/C-229.json)
 
 [MuJoCo measurements](../test/results/C-229.json)
 
@@ -1158,7 +1158,7 @@ Matched steady windows isolate cube reaction from command following.
 
 [Isaac measurements](../test/isaac_ref/D1-l25-push.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/D1.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/D1.json)
 
 [MuJoCo measurements](../test/results/D1.json)
 
@@ -1270,7 +1270,7 @@ The carry reference uses the combined slider and payload inertia.
 
 [Isaac measurements](../test/isaac_ref/D2-l25-carry.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/D2.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/D2.json)
 
 [MuJoCo measurements](../test/results/D2.json)
 
@@ -1783,9 +1783,9 @@ The green bar marks the commanded front face. Contact adds the steady cube react
 
 [Isaac 6.0.1 visual trace](../test/isaac_ref/D1-viz-6.0.1.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/D1-viz.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/D1-viz.json)
 
-[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/artifacts/D1-10000-08.png)
+[D1-side-by-side.mp4](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/artifacts/D1-side-by-side.mp4) · [D1-10000-08.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/artifacts/D1-10000-08.png)
 
 [MuJoCo measurements](../test/results/D1-viz.json)
 
@@ -2628,9 +2628,9 @@ Two directional lights represent the key and ambient contribution.
 
 [Isaac measurements](../test/isaac_ref/209-visual-metric.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/209.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/209.json)
 
-[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/artifacts/209-frame.png)
+[209-frame.png](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/artifacts/209-frame.png)
 
 [MuJoCo measurements](../test/results/209.json)
 
@@ -2685,7 +2685,7 @@ The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 k
 
 [Isaac measurements](../test/isaac_ref/94-modela-stability.json)
 
-[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/689f4b443e701040ced8d6ef12fb1254b2dbbfa8/test/results/94.json)
+[Gazebo measurements](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/d746657d94ce840acbf51f64fa313ef565a82581/test/results/94.json)
 
 [MuJoCo measurements](../test/results/94.json)
 
@@ -2733,7 +2733,7 @@ Same timing, path and clutter. The primitive forklift and 15 kg pallet are appro
 | A-189 | PASS | PASS | PASS | agrees — common measured behavior |
 | B-215 | PASS | PASS | PASS | agrees — common measured behavior |
 | B-218 | PASS | PASS | PASS | partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. Isaac orientation is unavailable. |
-| B-220 | PASS | PASS | PASS | Gazebo Bullet Featherstone static pose teleport matches Isaac displacement within 5% at 1 ms. The 60 Hz trials do not agree. |
+| B-220 | PASS | PASS | PASS | Gazebo Bullet Featherstone static pose-only teleport matches Isaac displacement within 5% at 1 ms. The default DART pose-only lane moves the cube ~3 µm (engine/solver dependent). The 60 Hz trials do not agree. |
 | C-221 | PASS | PASS | PASS | partial — jointed carriage agrees. Isaac tree and spring controls are unavailable. |
 | C-229 | PASS | PASS | PASS | partial — carriage and acceleration scaling agree. Isaac absolute pendulum peaks remain unexplained. |
 | D1 | FAIL | PASS | PASS | partial — all push the cube. Isaac low-gain following lag differs and its trace lacks steady contact-only back-off. |
