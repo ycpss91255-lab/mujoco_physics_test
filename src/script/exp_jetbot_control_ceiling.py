@@ -11,6 +11,7 @@ from .common.schema import result, write
 
 FREQUENCIES = (480, 1000, 2000, 5000, 10000, 1000000)
 SUBSTEPS = (1, 10)
+SOLVERS = ("Newton", "PGS", "CG")
 REPEATS = 3
 KP, KI = 0.02, 0.1
 TARGET_RAD_S = 5.0
@@ -39,10 +40,11 @@ class WheelController:
         return limited
 
 
-def trial(model, frequency, substeps, duration, on_tick=None):
+def trial(model, frequency, substeps, duration, on_tick=None, *, solver="Newton"):
     import mujoco
     import numpy as np
 
+    model.opt.solver = getattr(mujoco.mjtSolver, f"mjSOL_{solver.upper()}")
     data = mujoco.MjData(model)
     dt = 1 / frequency
     model.opt.timestep = dt / substeps
@@ -102,7 +104,7 @@ def trial(model, frequency, substeps, duration, on_tick=None):
         raise RuntimeError(f"MuJoCo reported invalid state at {frequency} Hz, {substeps} substeps")
     if not math.isclose(sim, ticks * dt, abs_tol=1e-9):
         raise RuntimeError(f"Simulated duration {sim} differs from requested {ticks * dt}")
-    return dict(control_hz=frequency, physics_hz=frequency * substeps, substeps=substeps,
+    return dict(solver=solver, control_hz=frequency, physics_hz=frequency * substeps, substeps=substeps,
                 timestep_s=float(model.opt.timestep), physics_steps=ticks * substeps,
                 control_ticks=ticks, wall_s=wall, sim_s=sim, rtf=sim / wall,
                 wall_ms_per_physics_step=1000 * wall / (ticks * substeps),
@@ -150,14 +152,17 @@ def chart(rows, path):
     import matplotlib.pyplot as plt
 
     figure, axes = plt.subplots(figsize=(9, 5.4), layout="constrained")
-    for substeps in SUBSTEPS:
-        groups = [[row["rtf"] for row in rows
-                   if (row["control_hz"], row["substeps"]) == (frequency, substeps)]
-                  for frequency in FREQUENCIES]
-        axes.loglog(FREQUENCIES, [median(group) for group in groups], "o-",
-                    label=f"MuJoCo, {substeps} substeps per tick")
-        axes.fill_between(FREQUENCIES, [min(group) for group in groups],
-                          [max(group) for group in groups], alpha=0.15)
+    for solver in SOLVERS:
+        for substeps in SUBSTEPS:
+            groups = [[row["rtf"] for row in rows
+                       if (row["solver"], row["control_hz"], row["substeps"])
+                       == (solver, frequency, substeps)]
+                      for frequency in FREQUENCIES]
+            unit = "substep" if substeps == 1 else "substeps"
+            line, = axes.loglog(FREQUENCIES, [median(group) for group in groups], "o-",
+                                label=f"MuJoCo {solver}, {substeps} {unit} per tick")
+            axes.fill_between(FREQUENCIES, [min(group) for group in groups],
+                              [max(group) for group in groups], color=line.get_color(), alpha=0.15)
     axes.loglog(FREQUENCIES, PHYSX, "s--", label="Isaac PhysX, ROS closed loop")
     axes.loglog((1000, 10000, 1000000), (0.462, 0.054, 0.0006), "^--",
                 label="Isaac Newton, ROS closed loop (10 substeps)")
@@ -166,7 +171,7 @@ def chart(rows, path):
     axes.set(title="Jetbot closed-loop wheel velocity", xlabel="Control frequency (Hz)",
              ylabel="Real-time factor (simulation time / wall time)")
     axes.grid(alpha=0.25, which="both")
-    axes.legend()
+    axes.legend(fontsize="small", ncol=2)
     figure.savefig(path, dpi=160)
     plt.close(figure)
 
@@ -186,8 +191,10 @@ def main():
     import mujoco
 
     model = mujoco.MjModel.from_xml_path(str(path))
-    rows = [trial(model, hz, substeps, 0.055 if hz == 1000000 else 1.0) | {"repeat": repeat}
-            for hz in FREQUENCIES for substeps in SUBSTEPS for repeat in range(1, REPEATS + 1)]
+    rows = [trial(model, hz, substeps, 0.055 if hz == 1000000 else 1.0, solver=solver)
+            | {"repeat": repeat}
+            for hz in FREQUENCIES for substeps in SUBSTEPS
+            for repeat in range(1, REPEATS + 1) for solver in SOLVERS]
     frames = record(model, args.video) if args.video else []
     if args.chart:
         chart(rows, args.chart)
@@ -200,12 +207,13 @@ def main():
     payload = result(
         "#132", "mujoco", engine_version(), "in-process Python PI",
         dict(host=args.host, model="NVIDIA Isaac 4.2 Jetbot", integrator="implicitfast",
-             frequencies_hz=FREQUENCIES, substeps=SUBSTEPS, repeats=REPEATS, settle_s=SETTLE_S,
+             solvers=SOLVERS, frequencies_hz=FREQUENCIES, substeps=SUBSTEPS, repeats=REPEATS, settle_s=SETTLE_S,
              target_rad_s=TARGET_RAD_S, reaction_threshold_rad_s=REACTION_RAD_S, kp=KP, ki=KI),
         dict(trials=rows, video_source_frames=frames), [], checks,
         differences=["Direct joint state reads and torque writes use the same control tick.",
                      "MuJoCo integrates explicit substeps while holding the control output."],
-        artifacts={"png": [CHART] if args.chart else []},
+        artifacts={"png": [CHART] if args.chart else [],
+                   "mp4": args.video.name if args.video else None},
     )
     write(args.out, payload)
     if not payload["pass"]:
