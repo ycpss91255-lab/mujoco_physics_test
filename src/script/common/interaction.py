@@ -11,16 +11,20 @@ from .contact_runs import FLOOR, _box, _cube, _linear_damping
 STIFFNESSES = (10000, 100000, 1000000, 10000000)
 DRIVE_LANES = ("noFF", "FF")
 SWEEP, SETTLE, WARMUP = 5, 2, 1
+FINE_TIMESTEP = 0.004166667
+CARRY_ACCELERATION = 0.75
 
 
-def command(t, mode):
+def command(t, mode, sweep=SWEEP):
     if mode == "push":
         return min(2, 0.4*t), 0.4 if t < SWEEP else 0
-    up, down = min(t, 2.5), min(max(t-2.5, 0), 2.5)
-    return 0.75*(up**2/2 + 2.5*down - down**2/2), 0.75*(up-down)
+    midpoint = sweep / 2
+    up, down = min(t, midpoint), min(max(t-midpoint, 0), midpoint)
+    return CARRY_ACCELERATION*(up**2/2 + midpoint*down - down**2/2), CARRY_ACCELERATION*(up-down)
 
 
-def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
+def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False, sweep=SWEEP,
+          step_end_feed_forward=True):
     dt = drive.stable_step(k, 1) if dt is None else dt
     damping = drive.critical_damping(k, 1)
     carry = mode == "carry"
@@ -59,21 +63,23 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
         mujoco.mj_step(model, data)
     l2.refresh_pose(model, data)
     start = float(cube.xpos[0]) if with_cube else 0.0
+    measure_carry = carry and matched and with_cube
+    start_relative = start - float(plate_body.xpos[0])
+    same_instant_max = peak_relative_displacement = 0.0
     errors, disturbances = [], []
     first_contact, contacts = None, 0
     contact_errors = []
     previous = data.body("cube").xpos.copy() if with_cube else None
     peak_speed = 0.0
-    sweep_steps = drive.steps(SWEEP, dt)
-    for tick in range(drive.steps(SWEEP+SETTLE, dt)):
+    sweep_steps = drive.steps(sweep, dt)
+    for tick in range(drive.steps(sweep+SETTLE, dt)):
         t = tick * dt
-        x, v = command(t, mode)
-        # implicitfast evaluates actuator damping at the step-end velocity.
-        desired_velocity = command(t+dt, mode)[1] if carry else v
+        x, v = command(t, mode, sweep)
+        desired_velocity = command(t+dt, mode, sweep)[1] if carry and step_end_feed_forward else v
         data.ctrl[:] = x, desired_velocity if lane == "FF" else 0
         actual = float(plate_body.xpos[0])
         errors.append(1000*(x-actual))
-        acceleration = 0.75 if t < 2.5 else -0.75 if t < 5 else 0
+        acceleration = CARRY_ACCELERATION if t < sweep/2 else -CARRY_ACCELERATION if t < sweep else 0
         disturbances.append((2*acceleration + (damping*v if lane == "noFF" else 0))/k)
         if capture and tick in capture.ticks:
             data.mocap_pos[0, 0] = x + 0.05
@@ -85,6 +91,14 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
         l2.refresh_pose(model, data)
         if matched:
             errors[-1] = abs(1000*(x-float(plate_body.xpos[0])))
+        if measure_carry:
+            end_x = float(plate_body.xpos[0])
+            end_command = command((tick+1)*dt, mode, sweep)[0]
+            same_instant_max = max(same_instant_max, abs(1000*(end_command-end_x)))
+            if tick < sweep_steps:
+                relative = float(cube.xpos[0]) - end_x
+                peak_relative_displacement = max(peak_relative_displacement,
+                                                 abs(1000*(relative-start_relative)))
         if with_cube:
             if matched and not carry:
                 touched = plate_body.xpos[0]+0.05 >= cube.xpos[0]-0.15-0.02
@@ -107,13 +121,17 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False):
         if dt <= drive.stable_step(k, 1):
             response = laws.ode_response(disturbances, 2, k, damping, dt)
             ref = 1000 * max(map(abs, response))
-        return row | dict(
+        row.update(
             carrier=dict(travel_m=final_x, err_max_mm=max(map(abs, errors)),
                          err_plateau_mean_mm=float(np.mean(errors[int(0.15*sweep_steps):int(0.4*sweep_steps)])),
                          err_settle_mm=(float(np.mean(errors[sweep_steps:])) if matched
-                                        else 1000*(command(SWEEP, mode)[0]-final_x)), err_ref_max_mm=ref),
+                                        else 1000*(command(sweep, mode, sweep)[0]-final_x)), err_ref_max_mm=ref),
             payload=dict(travel_m=travel, lag_mm=lag, final_z_m=float(cube.xpos[2]),
                          riding=riding, delivery_ok=riding and abs(lag)<1))
+        if measure_carry:
+            row["carrier"]["err_same_instant_max_mm"] = same_instant_max
+            row["payload"]["peak_relative_displacement_mm"] = peak_relative_displacement
+        return row
     stats = dict(max_lag_mm=max(errors), stable=row["stable"])
     if with_cube:
         stats.update(contact_frames=contacts, displacement_m=float(cube.xpos[0])-start,
@@ -152,3 +170,47 @@ def push():
 def carry():
     rows = [trial(k, lane, "carry") for lane in DRIVE_LANES for k in STIFFNESSES]
     return dict(warmup_s=WARMUP, sweep_s=SWEEP, settle_s=SETTLE), dict(points=rows)
+
+
+def carry_fine():
+    move_steps = 1200
+    sweep = move_steps * FINE_TIMESTEP
+    parameters = dict(
+        physics_dt=FINE_TIMESTEP, warmup_steps=240, move_steps=move_steps,
+        settle_steps=480, carrier_mass_kg=1, payload_mass_kg=1, friction_mu=0.5,
+        plate_dims_m=[2, 0.6, 0.2], payload_size_m=0.2,
+        commanded_acceleration_mps2=CARRY_ACCELERATION,
+        commanded_travel_m=command(sweep, "carry", sweep)[0],
+        sliding_acceleration_mps2=0.5*laws.G,
+        feed_forward_velocity_sample="step_end",
+        peak_travel_per_tick_mm=1000 * command(sweep/2, "carry", sweep)[1] * FINE_TIMESTEP,
+    )
+    points = []
+    for stiffness in STIFFNESSES:
+        point = trial(stiffness, "FF", "carry", dt=FINE_TIMESTEP, matched=True, sweep=sweep)
+        point["solver_health"] = laws.solver_health(point)
+        payload = point["payload"]
+        if point["solver_health"] == "unstable":
+            payload.update(riding=False, delivery_ok=False, archive_delivery_ok=None)
+        else:
+            payload["archive_delivery_ok"] = payload["final_z_m"] > 0.45 and abs(payload["lag_mm"]) < 10
+        points.append(point)
+    sensitivity = trial(1000000, "FF", "carry", dt=FINE_TIMESTEP, matched=True, sweep=sweep,
+                        step_end_feed_forward=False)
+    sensitivity.update(solver_health=laws.solver_health(sensitivity),
+                       feed_forward_velocity_sample="step_start")
+    return parameters, dict(points=points, feed_forward_sensitivity=[sensitivity])
+
+
+def fine_carry_grade(measurements):
+    checks = []
+    for point in measurements["points"]:
+        identifier = f"payload_lag_{point['stiffness']:.0f}"
+        if point["solver_health"] == "unstable":
+            checks.append(laws.unavailable(identifier, "Solver instability invalidates delivery lag"))
+            continue
+        payload = point["payload"]
+        lag = payload["lag_mm"]
+        checks.append(laws.verdict(identifier, 0, lag, "Payload retained and absolute lag < 1 mm",
+                                   payload["riding"] and abs(lag) < 1))
+    return checks

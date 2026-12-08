@@ -18,6 +18,7 @@ class Chart:
     ylabel: str
     series: list[Series]
     logarithmic: bool = False
+    log_y: bool = True
 
 
 PANELS = {
@@ -72,7 +73,35 @@ def trace_value(row, key):
     return row.get(key)
 
 
+def fine_carry_charts(result, isaac):
+    stable = [point for point in result["measurements"]["points"]
+              if point["solver_health"] == "ok"]
+    stiffnesses = tuple(point["stiffness"] for point in stable)
+    for name, ylabel, group, measurements, reference_key in (
+        ("tracking", "Peak carrier error (mm)", "carrier",
+         (("MuJoCo archive convention", "err_max_mm"),
+          ("MuJoCo same instant", "err_same_instant_max_mm")), "carrier_track_err_max_mm"),
+        ("lag", "Final cargo lag (mm)", "payload",
+         (("MuJoCo", "lag_mm"),), "payload_lag_mm"),
+        ("slip", "Peak cargo displacement relative to carrier (mm)", "payload",
+         (("MuJoCo", "peak_relative_displacement_mm"),), None),
+    ):
+        series = [Series(label, stiffnesses, tuple(point[group][key] for point in stable))
+                  for label, key in measurements]
+        if isaac is not None and reference_key is not None:
+            points = isaac["points"]
+            label = "Isaac archive convention" if name == "tracking" else "Isaac"
+            series.append(Series(label, tuple(point["stiffness"] for point in points),
+                                 tuple(point[reference_key] for point in points)))
+        if name == "lag":
+            series.append(Series("Ideal final lag", stiffnesses, (0,) * len(stable)))
+        yield Chart(name, "Stiffness (N/m)", ylabel, series, logarithmic=True, log_y=False)
+
+
 def charts(result, isaac=None):
+    if result.get("item") == "D2-fine":
+        return list(fine_carry_charts(result, isaac))
+
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
 
@@ -106,7 +135,7 @@ def render(plot, title, path):
     for line in plot.series:
         axis.plot(line.x, line.y, label=line.label, marker="." if plot.logarithmic else None)
     if plot.logarithmic:
-        axis.set(xscale="log", yscale="log")
+        axis.set(xscale="log", yscale="log" if plot.log_y else "linear")
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
     axis.grid(alpha=0.25)
     axis.legend()

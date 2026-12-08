@@ -10,7 +10,7 @@ from tools.record_law_videos import CASES, case_times, values, verify_metrics
 def test_all_law_items_have_video_cases():
     assert set(CASES) == {
         "P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
-        "B-220", "C-221", "C-229", "D1", "D2", "D1-viz", "#209", "#94",
+        "B-220", "C-221", "C-229", "D1", "D2", "D2-fine", "D1-viz", "#209", "#94",
     }
     for cases in CASES.values():
         assert all(case_times(case) for case in cases)
@@ -43,3 +43,11 @@ def test_static_video_checks_luminance_at_display_precision():
     measurements["frame"]["mean_lum"] = 88.76
     with pytest.raises(ValueError, match="luminance"):
         verify_metrics(values("#209", measurements), expected)
+
+
+def test_fine_carry_video_covers_three_stable_motion_lanes():
+    from tools.record_law_videos import CASES, case_times
+
+    cases = CASES["D2-fine"]
+    assert [case.trial for case in cases] == [0, 1, 2]
+    assert all(len(case_times(case)) == 300 for case in cases)

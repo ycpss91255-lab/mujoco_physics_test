@@ -25,6 +25,7 @@ DRIVERS = {
     "C-229": "exp_l2_base_carries_arm",
     "D1": "exp_l25_dynamic_interaction", "D2": "exp_l25_dynamic_interaction",
     "D1-viz": "exp_l25_dynamic_interaction",
+    "D2-fine": "exp_l25_dynamic_interaction",
     "#209": "exp_visual_metric_acceptance", "#94": "exp_modela_stability",
 }
 _EXPERIMENTS = {
@@ -33,6 +34,7 @@ _EXPERIMENTS = {
     "B-215": contact_runs.poses, "B-220": contact_runs.push, "B-218": contact_runs.carry,
     "C-221": coexistence.weld, "C-229": coexistence.arm,
     "D1": interaction.push, "D2": interaction.carry, "#94": model_a.run,
+    "D2-fine": interaction.carry_fine,
 }
 DIFFERENCES = {
     "P0": ["A mocap plate gives zero solver velocity."],
@@ -50,6 +52,17 @@ DIFFERENCES = {
     "C-229": ["The solver sees the base acceleration via the applied generalized force."],
     "D1": ["Matched steady windows isolate cube reaction from command following."],
     "D2": ["The carry reference uses the combined slider and payload inertia."],
+    "D2-fine": [
+        "Both engines compare the post-step pose at t+dt against the command at t for err_max_mm. "
+        "The MuJoCo carrier follows the next tick closely, so this error is near one tick of peak travel. "
+        "err_same_instant_max_mm compares that pose against the command at t+dt.",
+        "MuJoCo feeds the step-end velocity for implicitfast damping. Isaac feeds the step-start velocity. "
+        "The sensitivity run changes only this sample at 1,000,000 N/m and increases the cargo lead.",
+        "The MuJoCo regression grade checks retained cargo and absolute final lag below 1 mm. "
+        "Isaac delivery_ok and MuJoCo archive_delivery_ok require final payload height above 0.45 m "
+        "and absolute final lag below 10 mm. The archive verdict is unavailable after MuJoCo solver instability. "
+        "Peak relative displacement during motion measures transient slip separately.",
+    ],
     "D1-viz": ["The green bar marks the commanded front face. Contact adds the steady cube reaction."],
     "#209": ["Two directional lights represent the key and ambient contribution."],
     "#94": ["The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 kg."],
@@ -85,16 +98,24 @@ def save(item, output, artifacts=None, matched=False):
             params["gravity"] = laws.G
         else:
             params, data = RUNNERS[item]()
-        grades = grade(item, params, data)
+        grades = (interaction.fine_carry_grade(data) if item == "D2-fine"
+                  else grade(item, params, data))
     payload = result(item, "mujoco", engine_version(), f"src/script/{DRIVERS[item]}.py",
                      params, data, grades, [], differences, artifacts)
     write(output, payload)
-    status = "MEASURED" if matched else "PASS" if payload["pass"] else "FAIL"
+    success = payload["pass"]
+    if item == "D2-fine":
+        expected = dict(zip((f"payload_lag_{k}" for k in interaction.STIFFNESSES),
+                            (True, True, False, None)))
+        success = {entry["id"]: entry["pass"] for entry in grades} == expected
+        status = "EXPECTED VERDICTS" if success else "UNEXPECTED VERDICTS"
+    else:
+        status = "MEASURED" if matched else "PASS" if success else "FAIL"
     print(f"{item} {status} {output}", flush=True)
     for entry in grades:
         if entry["pass"] is False:
             print(f"  {entry['id']}: {entry['observed']} versus {entry['predicted']} ({entry['tolerance']})")
-    return matched or payload["pass"]
+    return matched or success
 
 
 def main(item):
@@ -102,14 +123,14 @@ def main(item):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--isaac-matched", action="store_true")
     if item == "dynamic":
-        parser.add_argument("--mode", choices=("push", "carry", "viz"), required=True)
+        parser.add_argument("--mode", choices=("push", "carry", "carry-fine", "viz"), required=True)
     if item == "B-218":
         parser.add_argument("--video", type=Path)
     args = parser.parse_args()
     if item == "dynamic":
-        item = {"push": "D1", "carry": "D2", "viz": "D1-viz"}[args.mode]
-    if args.isaac_matched and item in ("P0", "D1-viz"):
-        parser.error(f"{item} has no committed Isaac numeric reference")
+        item = {"push": "D1", "carry": "D2", "carry-fine": "D2-fine", "viz": "D1-viz"}[args.mode]
+    if args.isaac_matched and item in ("P0", "D1-viz", "D2-fine"):
+        parser.error(f"{item} does not support the Isaac-matched switch")
     artifacts = None
     if item == "B-218" and args.video and not args.isaac_matched:
         from .render import record
