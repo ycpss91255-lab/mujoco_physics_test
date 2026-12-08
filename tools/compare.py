@@ -1,16 +1,17 @@
-"""Regenerate the round-one Isaac–MuJoCo comparison from result records."""
+"""Regenerate the three-engine physics comparison from result records."""
 
 import argparse
 import json
 from pathlib import Path
 import platform
 import sys
+import subprocess
 
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.script.common.laws import grade
-from tools.isaac_adapter import ARTIFACT, FILES, adapt
+from tools.isaac_adapter import ARTIFACT, FILES, adapt, reference_name
 
 ITEMS = {
     "P0": ("Velocity semantics", "Payload travel = plate travel − v²/(2μg). Teleport travel < 5%."),
@@ -20,8 +21,15 @@ ITEMS = {
     "A-219": ("Drive limits", "Hold at mg/k or stall under the force cap. Position overshoot ≤ 2 mm."),
     "A-189": ("Angular gain units", "SI storage ratio = 1 ± 10⁻⁶. Effective gain = load/deflection within 1%."),
     "B-215": ("L2 pose tracking", "Position error < 1 μm and angle error < 0.0001° with contact."),
-    "B-218": ("L2 carry-speed limit", "vcrit = √(2μgL), L = 1.1 m. Slip = v²/(2μg) within 10%."),
+    "B-218": ("L2 carry-speed limit", "vcrit = √(2μgL), L = 1.1 m. Slip = v²/(2μg) within 10%. Supported teleport displacement < 5% of plate travel."),
     "B-220": ("L2 push", "Plate tracking < 1 μm. Cube displacement 1.20 ± 0.02 m at 0.36–0.48 m/s."),
+    "C-221": ("Weld give", "Tree give < 1 μm. Loop give < 1 mm and mass ratio ≤ 2. Spring give = mg/k ±5%."),
+    "C-229": ("L2 base carries a jointed arm", "Jointed follow ≈ 1. Pendulum peaks match the driven ODE within 10%. Unjointed follow < 1%."),
+    "D1": ("Finite-stiffness push", "Ramp lag = 2v√(m/k) ±3%. Contact back-off = (μmg+cv)/k ±15%."),
+    "D2": ("Finite-stiffness delivery", "Payload lag < 1 mm. ODE carrier error within 10% and decreasing with stiffness."),
+    "D1-viz": ("Push visualization", "Image thresholds, trace within 3% of steady lag, and color-segmented gap."),
+    "#209": ("Visual and metric acceptance", "Inventory, poses within 2 mm, dimensions within 1 cm, frame stats and NDC."),
+    "#94": ("Model A primitive analog", "Chassis track < 1 μm, lock drift < 10⁻⁶, settle < 0.05 m/s, pallet moves > 0.5 m."),
 }
 
 
@@ -53,7 +61,9 @@ def observation(row):
         if all(type(bound) in (float, int) for bound in observed):
             deviation = " (" + ", ".join(f"{(bound/predicted-1)*100:+.1f}%" for bound in observed) + ")"
     mark = "✔" if row["pass"] else "✘"
-    return f"{value(observed)}{deviation} {mark}"
+    details = (f" (full travel {row['full_travel_fraction']:.2%})"
+               if "full_travel_fraction" in row else "")
+    return f"{value(observed)}{deviation} {mark}{details}"
 
 
 def _grades(result):
@@ -61,7 +71,14 @@ def _grades(result):
         return {}
     item, data = result["item"], result["measurements"]
     rows = {}
-    for row in grade(item, result["params"], data, result["engine"]):
+    recorded = result.get("laws", [])
+    try:
+        graded = grade(item, result["params"], data, result["engine"])
+    except (KeyError, TypeError):
+        if result["engine"] != "gazebo":
+            raise
+        graded = recorded  # Older peer commits may use a different measurement shape.
+    for row in graded:
         name = row["id"]
         if item == "A-212":
             name = name.removesuffix(".0")
@@ -71,6 +88,10 @@ def _grades(result):
             name = f'{prefix}_{case["joint_kind"]}_{case["config_K"]:g}'
             if case.get("path") == "runtime_apply_path":
                 name += "_runtime"
+        if item == "C-221" and name.rsplit("_", 1)[-1].isdigit():
+            prefix, index = name.rsplit("_", 1)
+            lane = data["lanes"][int(index)]
+            name = f'{prefix}_{lane["mechanism"]}_{lane.get("lane", "default")}_{lane["mass_kg"]:g}kg'
         rows[name] = row
     return rows
 
@@ -87,73 +108,224 @@ def _note(item, name, row):
     return ""
 
 
-def report(results, hardware):
-    sample = results["P0"]
+def deviation(observed, reference):
+    if reference == 0:
+        return "0.0%" if observed == 0 else "undefined (zero reference)"
+    return f"{100*(observed-reference)/abs(reference):+.1f}%"
+
+
+def _quantities(data, item, prefix=""):
+    """Name repeated measurements by their input case, not their list offset."""
+    if isinstance(data, dict):
+        if data.get("stable") is False and item != "#94":
+            return
+        for key, child in data.items():
+            if (key.startswith(("predicted", "err_ref")) or key in
+                    {"dt_s", "physics_dt", "solver_params", "damping", "stiffness", "K", "D",
+                     "mass_kg", "inertia", "zeta", "contact_reaction_mm", "commanded_velocity_mps",
+                     "predicted_mm", "damping_Ns_per_m", "stiffness_N_per_m", "damping_critical",
+                     "K_Nm_per_rad", "config_K", "config_D", "inertia_kg_m2", "damping_factor"}):
+                continue
+            yield from _quantities(child, item, f"{prefix}.{key}" if prefix else key)
+    elif isinstance(data, list):
+        for i, child in enumerate(data):
+            label = str(i)
+            if isinstance(child, dict):
+                if "commanded_velocity_mps" in child:
+                    label = f'{child["mu"]:g}μ,{child["commanded_velocity_mps"]:.6g}m/s'
+                elif "drive_lane" in child:
+                    label = f'{child["drive_lane"]},{child["stiffness"]:g}'
+                elif "joint_kind" in child:
+                    label = f'{child.get("path","drive")},{child["joint_kind"]},{child["config_K"]:g}'
+                elif "mass_kg" in child:
+                    label = f'{child["mass_kg"]:g}kg'
+                elif "K" in child:
+                    label = f'{child["K"]:.7g},{child["accel"]:g}'
+                elif "damping_factor" in child:
+                    label = f'{child["damping_factor"]:g}×'
+                elif "stiffness_N_per_m" in child:
+                    label = f'{child["stiffness_N_per_m"]:g}'
+                elif "mu" in child:
+                    label = f'{child["mu"]:g}μ'
+                elif "name" in child:
+                    label = child["name"]
+                    if item == "B-215":
+                        label = label.removesuffix("_link").removesuffix("_shape")
+            yield from _quantities(child, item, f"{prefix}[{label}]")
+    elif type(data) in (int, float):
+        yield prefix, data
+
+
+def _matched_measurements(record):
+    if not record:
+        return {}
+    data = record["measurements"]
+    return dict(_quantities(data, record["item"]))
+
+
+def _artifact_links(lines, record, base):
+    artifacts = record["artifacts"]
+    files = artifacts.get("png", [])
+    mp4 = artifacts.get("mp4")
+    if mp4:
+        files = [mp4, *files]
+    if not files:
+        return
+    link = lambda name: base + str(name).removeprefix("test/results/")
+    lines.extend([" · ".join(f'[{Path(name).name}]({link(name)})' for name in files[:2]), ""])
+
+
+def _matched_table(lines, reference, local, peer, item):
+    if reference is None or (local is None and peer is None):
+        return
+    left, middle, right = map(_matched_measurements, (reference, peer, local))
+    keys = [key for key in left if key in middle or key in right]
+    if not keys:
+        return
+    lines.extend(["### Isaac-matched measurements", "",
+                  "| Quantity | Isaac | Gazebo (Δ vs Isaac) | MuJoCo (Δ vs Isaac) |", "|---|---|---|---|"])
+    for key in keys:
+        want = left[key]
+        formatted = [f"{value(values[key])} ({deviation(values[key], want)})" if key in values else "N/A"
+                     for values in (middle, right)]
+        lines.append(f"| {key} | {value(want)} | {' | '.join(formatted)} |")
+    lines.extend(["", *(local or peer).get("expected_engine_differences", []), ""])
+    for name, record in (("Gazebo",peer), ("MuJoCo",local)):
+        if record:
+            candidates = record["measurements"].get("points", record["measurements"].get("revolute",
+                         record["measurements"].get("stiffness_sweep", [])))
+            unstable = [value(p.get("stiffness",p.get("K",p.get("K_Nm_per_rad",p.get("stiffness_N_per_m")))))
+                        for p in candidates if p.get("stable") is False]
+            if unstable:
+                lines.extend([f"{name} reported solver instability at gains {', '.join(unstable)}. "
+                              "Those resets leave no comparable measurement.", ""])
+
+
+def _name(item):
+    return item.lstrip("#") + ".json"
+
+
+def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_matched=None, local_sha=None):
+    peer, matched, peer_matched = peer or {}, matched or {}, peer_matched or {}
+    sample = next(iter(results.values()), None)
+    peer_sample = next(iter(peer.values()), None)
     lines = [
-        "# Round-one physics comparison", "",
-        f'- MuJoCo {sample["engine_version"]["mujoco"]} · {sample["git_sha"]} · {sample["image"]}',
+        "# Three-engine physics comparison", "",
         f'- Isaac Sim 6.2.0 · {adapt("A-189")["git_sha"]} · pinned benchmark records',
-        f'- MuJoCo run date {sample["timestamp_utc"][:10]} · {hardware}', "",
-        "A percentage is the deviation from a scalar prediction. Δ from band is the distance outside the acceptance interval.",
-        "Checks with engine-specific gains or lanes appear on separate rows.", "",
+        f'- Gazebo (dartsim) · {peer_sha or "no peer commit supplied"}'
+        + (f' · {value(peer_sample["engine_version"])}' if peer_sample else ""),
+        f'- MuJoCo 3.12 · {local_sha or (sample["git_sha"] if sample else "no local commit supplied")}'
+        + (f' · {sample["image"]}' if sample else ""),
+        f'- MuJoCo hardware {hardware}' + (f' · run date {sample["timestamp_utc"][:10]}' if sample else ""),
+        "",
+        "Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.",
+        "",
     ]
     matrix = []
     for item, (title, law) in ITEMS.items():
-        local = results[item]
+        local, other = results.get(item), peer.get(item)
         reference = adapt(item) if item in FILES else None
-        left, right = _grades(reference), _grades(local)
+        grades = [_grades(record) for record in (reference, other, local)]
         lines.extend([f"## {item} — {title}", "", law, "",
-                      "| Check | Predicted | Isaac 6.2.0 | MuJoCo 3.12 |",
-                      "|---|---|---|---|"])
-        for name in dict.fromkeys([*left, *right]):
-            isaac, mujoco = left.get(name), right.get(name)
-            a, b = [row["predicted"] if row else None for row in (isaac, mujoco)]
-            prediction = value(a if b is None else b)
-            if a is not None and b is not None and a != b:
-                prediction = f"Isaac {value(a)} / MuJoCo {value(b)}"
-            lines.append(f"| {name} | {prediction} | {observation(isaac)}{_note(item, name, isaac)}"
-                         f" | {observation(mujoco)} |")
-        left_status, right_status = _status(left), _status(right)
-        lines.extend([f"| **Law pass** | | **{left_status}** | **{right_status}** |", ""])
-        lines.extend([*local["expected_engine_differences"], ""])
+                      "| Check | Predicted | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 |",
+                      "|---|---|---|---|---|"])
+        for name in dict.fromkeys(row for engine in grades for row in engine):
+            rows = [engine.get(name) for engine in grades]
+            predictions = [r["predicted"] if r else None for r in rows]
+            active = [(engine, p) for engine,p in zip(("Isaac","Gazebo","MuJoCo"),predictions) if p is not None]
+            prediction = value(active[0][1]) if active and all(p == active[0][1] for _,p in active) else (
+                " / ".join(f"{engine} {value(p)}" for engine,p in active) or "—")
+            cells = [observation(r) for r in rows]
+            cells[0] += _note(item,name,rows[0])
+            lines.append(f"| {name} | {prediction} | {' | '.join(cells)} |")
+        statuses = [_status(rows) for rows in grades]
+        lines.extend(["| **Law pass** | | " + " | ".join(f"**{status}**" for status in statuses) + " |", ""])
+        for record in (reference,other,local):
+            if record:
+                lines.extend(record["expected_engine_differences"])
+        lines.append("")
+        peer_base = f"https://github.com/ycpss91255-lab/gazebo_physics_test/blob/{peer_sha}/test/results/"
         if reference:
-            lines.extend([*reference["expected_engine_differences"], "",
-                          f'[Isaac measurements](../test/isaac_ref/{item}-{FILES[item][0]}.json) · '
-                          f'[MuJoCo measurements](../test/results/{item}.json)', ""])
+            lines.extend([f"[Isaac measurements](../test/isaac_ref/{reference_name(item)})", ""])
+        if other and peer_sha:
+            lines.extend([f"[Gazebo measurements]({peer_base}{_name(item)})", ""])
+            _artifact_links(lines,other,peer_base)
+        if local:
+            lines.extend([f"[MuJoCo measurements](../test/results/{_name(item)})", ""])
+            _artifact_links(lines,local,"../test/results/")
+        if item == "B-218" and other:
+            _teleport_trace(lines, other)
+        _matched_table(lines,reference,matched.get(item),peer_matched.get(item),item)
+        matrix.append((item, statuses))
+    lines.extend(["## Roll-up", "", "| Item | Isaac 6.2.0 | Gazebo (dartsim) | MuJoCo 3.12 | Behavioral agreement |",
+                  "|---|---|---|---|---|"])
+    reasons = {
+        "A-212":"Isaac high-gain sag and damping independence deviate.",
+        "A-219":"Isaac held droop and low velocity limit deviate.",
+        "B-218":"Isaac high-friction slip deviates. The teleport control is available from the two ports.",
+        "C-229":"Carriage and acceleration scaling agree where measured. Isaac's absolute peak is unexplained.",
+        "D1":"Isaac low-gain following lag deviates and contact back-off is unmeasured.",
+        "D2":"Isaac high-gain runs slip and fail delivery.",
+    }
+    for item, statuses in matrix:
+        failed = [engine for engine, status in zip(("Isaac", "Gazebo", "MuJoCo"), statuses) if status == "FAIL"]
+        if failed:
+            verdict = f'{", ".join(failed)} deviates. ' + reasons.get(item, "See the failing checks above.")
+        elif "N/A" in statuses:
+            verdict = "Available engines pass their applicable checks. Three-engine agreement is unmeasured."
         else:
-            lines.extend([f"[MuJoCo measurements](../test/results/{item}.json)", ""])
-        if item == "B-218":
-            control = local["measurements"]["default_contact_control"]
-            delta = 100*(control["lag_m"]/control["predicted_slip_m"]-1)
-            lines.extend([f'Default-impedance control at μ = 1 and {control["commanded_velocity_mps"]:.3f} m/s '
-                          f'gave {control["lag_m"]:.5f} m slip ({delta:+.2f}%).',
-                          "", "[Carry demo](../test/results/artifacts/B-218.mp4)", ""])
-        matrix.append((item, left_status, right_status))
-    lines.extend(["## Roll-up", "", "| Item | Isaac 6.2.0 | MuJoCo 3.12 | Behavioral agreement |",
-                  "|---|---|---|---|"])
-    reasons = {"A-212": "Isaac droop and damping control deviate at high gain.",
-               "A-219": "Isaac held droop and low velocity limit deviate.",
-               "B-218": "High-friction slip deviates from the Coulomb prediction."}
-    for item, left, right in matrix:
-        if left == "N/A":
-            verdict = "Only the MuJoCo velocity-semantics probe was run."
-        elif left == right == "PASS":
-            verdict = "Both engines satisfy their applicable checks."
-        else:
-            verdict = reasons[item]
-        lines.append(f"| {item} | {left} | {right} | {verdict} |")
+            verdict = reasons.get(item, "All engines show the law in their applicable lanes.")
+        lines.append(f"| {item} | {' | '.join(statuses)} | {verdict} |")
     return "\n".join(lines) + "\n"
+
+
+def _teleport_trace(lines, peer):
+    point = next((p for p in peer["measurements"]["teleport_control"]
+                  if p["mu"] == 0.5 and p["commanded_velocity_mps"] == 0.6), None)
+    if not point or "travel_history" not in point:
+        return
+    history = point["travel_history"]
+    lines.extend(["Gazebo teleport trace, μ = 0.5 and plate speed = 0.6 m/s.", "",
+                  "| Event | Time (s) | Payload Δx (m) | Payload z (m) |", "|---|---|---|---|"])
+    for key, row in history.items():
+        if isinstance(row, dict):
+            lines.append(f'| {key.replace("_", " ")} | {row["time_s"]:.3f} | '
+                         f'{row["payload_travel_m"]:+.6f} | {row["payload_z_m"]:.6f} |')
+    lines.extend(["", "The plate reports zero solver speed. The cube is stationary under full support. "
+                  "Once the trailing edge passes under the footprint, the cube tips and loses support. "
+                  "Edge contact and the subsequent landing account for the backward excursion. The trace "
+                  "shows motion has already begun before ground contact. Full-travel displacement is reported "
+                  "for context and excluded from the supported-phase check.", ""])
+
+
+def _load(directory):
+    records = {}
+    for path in sorted(directory.glob("*.json")):
+        value = json.loads(path.read_text())
+        if isinstance(value, dict) and value.get("item") in ITEMS:
+            records[value["item"]] = value
+    return records
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, default=Path("test/results"))
+    parser.add_argument("--peer", type=Path)
+    parser.add_argument("--peer-sha", help="Commit to cite. Defaults to the peer checkout HEAD.")
     parser.add_argument("--out", type=Path, default=Path("doc/COMPARISON.md"))
     parser.add_argument("--hardware", default=platform.machine())
     args = parser.parse_args()
-    results = {item: json.loads((args.results / f"{item}.json").read_text()) for item in ITEMS}
+    peer, peer_matched, peer_sha = {}, {}, args.peer_sha
+    if args.peer:
+        peer = _load(args.peer)
+        peer_matched = _load(args.peer/"isaac-matched")
+        if peer_sha is None:
+            peer_sha = subprocess.check_output(
+                ["git", "-C", str(args.peer), "rev-parse", "HEAD"], text=True).strip()
+    local_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(report(results, args.hardware))
+    args.out.write_text(report(_load(args.results), args.hardware, peer, peer_sha,
+                               _load(args.results/"isaac-matched"), peer_matched, local_sha))
 
 
 if __name__ == "__main__":

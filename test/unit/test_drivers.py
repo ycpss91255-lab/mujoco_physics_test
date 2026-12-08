@@ -27,6 +27,7 @@ def test_matched_cli_writes_informational_result(tmp_path, monkeypatch):
     import json
     import sys
 
+    monkeypatch.setenv("PHYSICS_GIT_SHA", "unit-test")
     output = tmp_path / "A-189.json"
     monkeypatch.setattr(sys, "argv", ["exp_revolute_gain_scaling.py", "--isaac-matched", "--out", str(output)])
     assert experiments.main("A-189") == 0

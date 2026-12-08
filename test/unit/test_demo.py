@@ -16,5 +16,5 @@ def test_d1_demo_invokes_the_visual_driver(tmp_path):
     env = dict(os.environ, PATH=f"{tmp_path}:{os.environ['PATH']}")
     completed = subprocess.run(["bash",str(script),"D1"],env=env,check=True,
                                capture_output=True,text=True)
-    assert "--mode viz" in completed.stdout
+    assert "--mode\nviz" in completed.stdout
     assert ".demo-artifacts/demo.mp4" in completed.stdout
