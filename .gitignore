@@ -2,3 +2,4 @@ __pycache__/
 .pytest_cache/
 .demo-artifacts/
 .venv/
+/isaac_test_models/
