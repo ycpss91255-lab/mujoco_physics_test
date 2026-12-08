@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
+from hashlib import sha256
 import json
 import math
 import os
@@ -69,6 +70,7 @@ CASES = {
     "D1-viz": (Case(0, 0, 5, "Command marker versus plate face | k = 10^4 and 10^6 N/m"),),
     "#209": (Case(0, 0, 6, "Static acceptance camera | primitive forklift"),),
     "#94": (Case(0, 0.001, 42, "Primitive Model A | fork engagement, turn and settling", (3.0, 0, 0.7), 13),),
+    "94-local": (Case(0, 0.001, 42, "Staged Model A | approach, turn and settle", (3.0, 0, 0.7), 13),),
 }
 
 
@@ -148,6 +150,9 @@ METRICS = {
         "Pallet displacement {v:.3f} m": "pallet_displacement_m",
     },
 }
+
+
+METRICS["94-local"] = METRICS["#94"]
 
 
 def frame_times(start, duration):
@@ -234,7 +239,7 @@ def sample_detail(item, case, data, view):
         return f"Simulation {t:.3f} s   |   vertical give {1000*(base[2]-cube[2]-.6):+.4f} mm"
     if item == "C-229":
         return f"Simulation {t:.3f} s   |   base x {data.qpos[0]:.3f} m   |   hinge {1000*data.qpos[1]:+.3f} mrad"
-    if item == "#94":
+    if item in {"#94", "94-local"}:
         return f"Simulation {t:.2f} s   |   pallet x {view.body('pallet').xpos[0]:.3f} m"
     return f"Simulation {t:.3f} s   |   four independently driven L2 bodies and dynamic pushers"
 
@@ -272,7 +277,7 @@ def decorate(mujoco, np, renderer, item, model, view, data):
                 c, s = math.cos(angle), math.sin(angle)
                 rotation = np.array((c, -s, 0, s, c, 0, 0, 0, 1))
                 box((.27*c, .27*s, z), (.27, .026, .024), color, rotation)
-    if item in {"B-215", "C-221", "C-229", "#94"}:
+    if item in {"B-215", "C-221", "C-229", "#94", "94-local"}:
         for geom in scene.geoms[:scene.ngeom]:
             if geom.objid < 0 or model.geom_type[geom.objid] == mujoco.mjtGeom.mjGEOM_PLANE:
                 continue
@@ -292,6 +297,7 @@ class StepCapture:
         self.renderer = None
         self.step = mujoco.mj_step
         self.frames = 0
+        self.source_hashes = []
 
     def __call__(self, model, data):
         if data is not self.data:
@@ -350,6 +356,8 @@ class StepCapture:
         self.renderer.update_scene(self.view, camera=camera)
         decorate(self.mujoco, self.np, self.renderer, self.item, model, self.view, self.view)
         image = self.image.fromarray(self.renderer.render())
+        if self.item == "94-local":
+            self.source_hashes.append(sha256(image.tobytes()).hexdigest())
         detail = sample_detail(self.item, case, self.view, self.view)
         self.emit(hud(image, self.item, case.label, detail, self.summary).tobytes())
         self.frames += 1
@@ -438,13 +446,20 @@ def record(item, path, results, cases=None):
                 capture = StepCapture(mujoco, np, Image, emit, item, cases, summary)
                 try:
                     with patch.object(mujoco, "mj_step", capture):
-                        _, measurements = experiments.RUNNERS[item]()
+                        if item == "94-local":
+                            from src.script.common import model_a
+
+                            _, measurements = model_a.run_local(reference["params"]["dt_s"])
+                        else:
+                            _, measurements = experiments.RUNNERS[item]()
                 finally:
                     capture.close()
                 if capture.frames != sum(len(case_times(case)) for case in cases):
                     raise ValueError(f"{item}: incomplete capture ({capture.frames} frames)")
             verify_metrics(values(item, measurements), expected)
         temporary.replace(path)
+    if item == "94-local":
+        path.with_suffix(".source-sha256.txt").write_text("\n".join(capture.source_hashes) + "\n")
     print(f"{item} matches {reference['item']} JSON | {summary.replace(chr(10), ' | ')}", flush=True)
 
 
@@ -455,7 +470,7 @@ def main():
     parser.add_argument("--results", default=Path("test/results"), type=Path)
     args = parser.parse_args()
     os.environ.setdefault("MUJOCO_GL", "egl")
-    for item in args.items or CASES:
+    for item in args.items or (item for item in CASES if item != "94-local"):
         if item not in CASES:
             parser.error(f"unknown item: {item}")
         record(item, args.out_dir / f"{item.lstrip('#')}.mp4", args.results)

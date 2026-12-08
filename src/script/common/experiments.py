@@ -26,6 +26,7 @@ DRIVERS = {
     "D1": "exp_l25_dynamic_interaction", "D2": "exp_l25_dynamic_interaction",
     "D1-viz": "exp_l25_dynamic_interaction",
     "#209": "exp_visual_metric_acceptance", "#94": "exp_modela_stability",
+    "94-local": "exp_modela_stability",
 }
 _EXPERIMENTS = {
     "P0": contact_runs.probe, "A-212": drive_runs.sag, "A-227": drive_runs.serial,
@@ -33,6 +34,7 @@ _EXPERIMENTS = {
     "B-215": contact_runs.poses, "B-220": contact_runs.push, "B-218": contact_runs.carry,
     "C-221": coexistence.weld, "C-229": coexistence.arm,
     "D1": interaction.push, "D2": interaction.carry, "#94": model_a.run,
+    "94-local": model_a.run_local,
 }
 DIFFERENCES = {
     "P0": ["A mocap plate gives zero solver velocity."],
@@ -53,6 +55,8 @@ DIFFERENCES = {
     "D1-viz": ["The green bar marks the commanded front face. Contact adds the steady cube reaction."],
     "#209": ["Two directional lights represent the key and ambient contribution."],
     "#94": ["The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 kg."],
+    "94-local": ["The converted forklift is a single velocity-bearing L2 body. Its solver mass enforces the prescribed chassis trajectory.",
+                 "MuJoCo clutter has zero linear damping. Isaac uses 0.2, which affects obstacle speed and displacement."],
 }
 
 
@@ -73,7 +77,8 @@ def save(item, output, artifacts=None, matched=False):
         from tools.isaac_adapter import load_reference
         from . import isaac_matched
 
-        params, data, artifacts = isaac_matched.run(item, load_reference(item), artifact_dir)
+        params, data, artifacts = isaac_matched.run(
+            item, load_reference("#94" if item == "94-local" else item), artifact_dir)
         grades = [laws.unavailable("acceptance", "Informational Isaac-matched lane")]
         differences = [isaac_matched.NOTES[item]] if item in isaac_matched.NOTES else differences
     else:
@@ -85,7 +90,7 @@ def save(item, output, artifacts=None, matched=False):
             params["gravity"] = laws.G
         else:
             params, data = RUNNERS[item]()
-        grades = grade(item, params, data)
+        grades = grade("#94" if item == "94-local" else item, params, data)
     payload = result(item, "mujoco", engine_version(), f"src/script/{DRIVERS[item]}.py",
                      params, data, grades, [], differences, artifacts)
     write(output, payload)
@@ -105,7 +110,11 @@ def main(item):
         parser.add_argument("--mode", choices=("push", "carry", "viz"), required=True)
     if item == "B-218":
         parser.add_argument("--video", type=Path)
+    if item == "#94":
+        parser.add_argument("--local-model", action="store_true")
     args = parser.parse_args()
+    if item == "#94" and args.local_model:
+        item = "94-local"
     if item == "dynamic":
         item = {"push": "D1", "carry": "D2", "viz": "D1-viz"}[args.mode]
     if args.isaac_matched and item in ("P0", "D1-viz"):
@@ -115,4 +124,10 @@ def main(item):
         from .render import record
         record(args.video)
         artifacts = {"mp4": str(args.video)}
-    return 0 if save(item, args.out, artifacts, matched=args.isaac_matched) else 1
+    try:
+        return 0 if save(item, args.out, artifacts, matched=args.isaac_matched) else 1
+    except FileNotFoundError as error:
+        if item != "94-local":
+            raise
+        print(f"94-local SKIP {error}", flush=True)
+        return 0

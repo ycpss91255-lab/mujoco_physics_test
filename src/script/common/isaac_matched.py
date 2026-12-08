@@ -128,7 +128,11 @@ NOTES = {
 
 
 def run(item, raw, artifact_dir):
-    if item == "#209":
+    params = {}
+    if item == "94-local":
+        params, data = model_a.run_local(raw["physics_dt"])
+        artifacts = None
+    elif item == "#209":
         _, data, artifacts = visual_runs.visual(artifact_dir)
     elif item == "D1-viz":
         _, data, artifacts = visual_runs.viz(artifact_dir, raw)
@@ -136,7 +140,7 @@ def run(item, raw, artifact_dir):
         data, artifacts = _RUNS[item](raw), None
     _record_health(data)
     timing = {key:value for key,value in raw.items() if key.endswith("_steps") or key in ("steps","physics_dt")}
-    return dict(timing, lane="isaac-matched"), data, artifacts
+    return dict(params | timing, lane="isaac-matched"), data, artifacts
 
 
 
