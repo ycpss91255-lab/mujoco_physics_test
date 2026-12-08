@@ -15,8 +15,8 @@ Date: 2026-12-08. Verifier: Claude. Scope: REVERIFY_R3.md with AREA = physics.
 | `isaac_physics_test` | 30e8324 | Isaac reference |
 
 **Images.** Both were built from the fresh simulator clones with `--target headless` and labelled `owner=claude-reverify`:
-- `claude-reverify/gazebo:main-e82deb3`: gz-sim 8.11.0, gz-physics 7.6.0, dartsim.
-- `claude-reverify/mujoco:main-2b781b2`: mujoco 3.12.0.
+- `local/gazebo:main-e82deb3`: gz-sim 8.11.0, gz-physics 7.6.0, dartsim.
+- `local/mujoco:main-2b781b2`: mujoco 3.12.0.
 
 The committed results were recorded on older simulator SHAs (941f33f and 065da2a). These re-runs therefore also test whether the new simulator main regressed anything.
 

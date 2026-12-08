@@ -2,7 +2,7 @@
   "issue": "isaac#94",
   "adr": "ADR-0004 Model A-hybrid kinematic forklift block model",
   "isaac_variant": "6.2.0",
-  "usd_asset": "/home/yunchien/work/src/model/usd/robot/forklift_blocky/forklift_blocky.usda",
+  "usd_asset": "src/model/usd/robot/forklift_blocky/forklift_blocky.usda",
   "steps": 2400,
   "warmup_steps": 120,
   "physics_dt": 0.016666666666666666,
