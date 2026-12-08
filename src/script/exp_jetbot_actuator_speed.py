@@ -128,7 +128,8 @@ def chassis_sample(data, plane, wheel_geoms):
 def wheel_contact_windows(trace):
     windows = []
     for start, end in GROUND_WINDOWS:
-        counts = [row[10] for row in trace if start < row[0] <= end]
+        first_tick, last_tick = round(start / DT) + 1, round(end / DT)
+        counts = [row[10] for row in trace[first_tick:last_tick + 1]]
         windows.append({
             "start_s": start, "end_s": end, "observed_steps": len(counts),
             "expected_steps": round((end - start) / DT),
@@ -184,7 +185,8 @@ def trial(path, drive, kind, solver, load, armature, duration=DURATION, emit=Non
             if renderer and tick <= round(VIDEO_S / DT) and tick % 10 == 0:
                 mujoco.mj_kinematics(model, data)
                 capture_frame(mujoco, model, data, renderer, camera, emit, frames, tick, positions, speeds)
-    early = [row for row in trace if 7 < row[0] <= 12]
+    early_start, early_end = GROUND_WINDOWS[0]
+    early = trace[round(early_start / DT) + 1:round(early_end / DT) + 1]
     tail = [row for row in trace if row[0] > duration - min(5, duration)]
     row = {
         "trace": trace, "frames": frames, "failure": failure,

@@ -1,6 +1,6 @@
 import pytest
 
-from src.script.exp_jetbot_actuator_speed import DT, Drive, contact_controls, metrics, model_path, trial
+from src.script.exp_jetbot_actuator_speed import DT, Drive, contact_controls, metrics, model_path, trial, wheel_contact_windows
 
 
 def test_rise_uses_late_plateau_and_reports_unreached_command():
@@ -49,3 +49,8 @@ def test_ground_attainment_requires_wheel_contact_in_both_windows_and_upright_ch
         ],
     }
     assert contact_controls(row) is expected
+
+
+def test_wheel_contact_window_excludes_step_at_lower_boundary():
+    trace = [[tick * DT, *([0] * 9), 2] for tick in range(24001)]
+    assert [window["observed_steps"] for window in wheel_contact_windows(trace)] == [3000, 3000]
