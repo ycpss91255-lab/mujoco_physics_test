@@ -54,6 +54,8 @@ export ROS_DOMAIN_ID=81
 /opt/mujoco-venv/bin/python -m src.script.exp_planar_drive --ros --out planar-ros.json
 ```
 
+For the C-221 floating multibody, run `mj_run src/script/exp_l2_loop_joint_boundary.py --artic --out test/results/C-221-artic.json`. The dynamic side has a free root and a fixed child at +0.3 m with half the root mass. MuJoCo completes all four mass lanes. The pinned Isaac 6.2.0 record stops at the kinematic-target API error. See the [MuJoCo results](../../test/results/C-221-artic.json), [give versus time](../../test/results/artifacts/C-221-artic.png), and [Isaac run](../../test/isaac_ref/C-221-artic.json).
+
 Run the law suite with `mj_run src/script/run_all.py --out-dir test/results`. PNG output requires Pillow and video output also requires imageio-ffmpeg. For a disposable container with both dependencies, use the script in §3.
 
 ### Isaac-matched lane
