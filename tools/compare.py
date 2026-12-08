@@ -10,7 +10,7 @@ import subprocess
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.script.common.laws import grade
+from src.script.common.laws import engine_gain, grade
 from tools.isaac_adapter import ARTIFACT, FILES, adapt, reference_name
 
 ITEMS = {
@@ -159,8 +159,15 @@ def _quantities(data, item, prefix=""):
 def _matched_measurements(record):
     if not record:
         return {}
-    data = record["measurements"]
-    return dict(_quantities(data, record["item"]))
+    item, data = record["item"], record["measurements"]
+    if item == "A-189" and record["engine"] == "isaac":
+        cases = [
+            case | {key: engine_gain(case[key], case["joint_kind"])
+                    for key in ("stored_K", "stored_D") if key in case}
+            for case in data["cases"]
+        ]
+        data = data | {"cases": cases}
+    return dict(_quantities(data, item))
 
 
 def _artifact_links(lines, record, base):
