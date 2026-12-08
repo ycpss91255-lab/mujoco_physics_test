@@ -43,7 +43,10 @@ CASES = {
         Case(4, 0.001, 0.24, 4, "Default upper stop | slow motion", (0, 0, 0.75), 3.2),
     ),
     "A-189": (Case(0, 0.001, 0.7, 6, "Hinge under 1 Nm | angle shown at 200x", (0, 0, 0), 1.7),),
-    "B-215": (Case(0, 0.001, 6, 7, "Four velocity-bearing shapes under contact", (4.5, 0, 0.8), 12),),
+    "B-215": (
+        Case(0, 0.001, 3, 4, "Four velocity-bearing shapes under contact", (4.5, 0, 0.8), 12),
+        Case(0, 3.001, 6, 5, "Close-up | base link and dynamic pusher", (6, 0, 1.1), 2.65),
+    ),
     "B-218": (
         Case(32, 1, 3.4, 4, "Slide | mu 0.5, 3.039 m/s | carried", (3.8, 0, 0.6), 9.5),
         Case(33, 1, 3.4, 4, "Slide | mu 0.5, 3.121 m/s | falls", (3.8, 0, 0.6), 9.5),
