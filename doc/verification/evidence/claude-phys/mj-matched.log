@@ -1,0 +1,41 @@
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.9000.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.1167.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.1833.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.9000.
+
+A-212 MEASURED out/isaac-matched/A-212.json
+A-227 MEASURED out/isaac-matched/A-227.json
+A-189 MEASURED out/isaac-matched/A-189.json
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.0833.
+
+A-216 MEASURED out/isaac-matched/A-216.json
+A-219 MEASURED out/isaac-matched/A-219.json
+B-215 MEASURED out/isaac-matched/B-215.json
+B-220 MEASURED out/isaac-matched/B-220.json
+B-218 MEASURED out/isaac-matched/B-218.json
+C-221 MEASURED out/isaac-matched/C-221.json
+C-229 MEASURED out/isaac-matched/C-229.json
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 2.2500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 2.2500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.1500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.1500.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.0833.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.0833.
+
+D1 MEASURED out/isaac-matched/D1.json
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 1.1833.
+
+WARNING: Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 0.3333.
+
+D2 MEASURED out/isaac-matched/D2.json
+#209 MEASURED out/isaac-matched/209.json
+#94 MEASURED out/isaac-matched/94.json
+exit 0

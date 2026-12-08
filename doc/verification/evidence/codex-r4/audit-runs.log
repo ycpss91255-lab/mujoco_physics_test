@@ -1,0 +1,28 @@
+gz-matched/D1-viz.json {10000.0: ([60, 74, 87], 479, 32), 1000000.0: ([60, 74, 87], 479, 32)}
+gazebo_physics_test/test/results/isaac-matched/D1-viz.json {10000.0: ([60, 74, 87], 479, 32), 1000000.0: ([60, 74, 87], 479, 32)}
+gz-law/B-218.json {'slide': 21}
+4.18108 1e-05 [None, None, None, 6.0]
+4.29722 1e-05 [1.349, 1.425, None, 6.0]
+4.41336 1e-05 [1.314, 1.349, 1.502, 6.0]
+4.5 1e-05 [1.296, 1.33, 1.423, 6.0]
+gz-matched/B-218.json {'slide': 10}
+4.5 0.0004 [1.3166666666666667, 1.4333333333333333, 1.4833333333333334, 6.0]
+mj-law/B-218.json {'slide': 13, 'tip': 8}
+4.18108 45.54538 [0.494, 0.664, 0.8200000000000001, 5.0]
+4.29722 35.84346 [0.392, 0.401, 0.649, 5.0]
+4.41336 20.02752 [0.334, 0.362, 0.603, 5.0]
+4.5 11.26997 [0.307, 0.307, 0.429, 5.0]
+mj-matched/B-218.json {'slide': 5, 'tip': 5}
+4.5 15.28423 [0.4, 0.4, 0.45, 5.0]
+gazebo_physics_test/test/results/isaac-matched/native-spring/A-219.json {'ok': 2}
+gazebo_physics_test/test/results/isaac-matched/native-spring/A-227.json {'ok': 6}
+gazebo_physics_test/test/results/isaac-matched/native-spring/D2.json {'ok': 8}
+gazebo_physics_test/test/results/isaac-matched/explicit-pd/A-219.json {'unstable': 1, 'ok': 2}
+gazebo_physics_test/test/results/isaac-matched/explicit-pd/A-227.json {'unstable': 4, 'ok': 2}
+gazebo_physics_test/test/results/isaac-matched/explicit-pd/D2.json {'unstable': 8}
+gz-matched/native-spring/A-219.json {'ok': 2}
+gz-matched/native-spring/A-227.json {'ok': 6}
+gz-matched/native-spring/D2.json {'ok': 8}
+gz-matched/explicit-pd/A-219.json {'unstable': 1, 'ok': 2}
+gz-matched/explicit-pd/A-227.json {'unstable': 4, 'ok': 2}
+gz-matched/explicit-pd/D2.json {'unstable': 8}

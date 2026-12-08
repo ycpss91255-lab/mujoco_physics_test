@@ -1,0 +1,4 @@
+versions {'gz_sim': '8.11.0', 'gz_physics': '7.6.0'} trial count 10 Isaac 1.193331241607666
+bullet-featherstone-1ms 1.1804027557373047 -0.010833945697209746 True
+dart-1ms 2.969903559302267e-06 -0.9999975112496382 False
+Trials identical to committed evidence: True

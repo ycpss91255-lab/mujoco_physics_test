@@ -1,0 +1,16 @@
+P0 PASS /check/mj-law/P0.json
+A-212 PASS /check/mj-law/A-212.json
+A-227 PASS /check/mj-law/A-227.json
+A-189 PASS /check/mj-law/A-189.json
+A-216 PASS /check/mj-law/A-216.json
+A-219 PASS /check/mj-law/A-219.json
+B-215 PASS /check/mj-law/B-215.json
+B-220 PASS /check/mj-law/B-220.json
+B-218 PASS /check/mj-law/B-218.json
+C-221 PASS /check/mj-law/C-221.json
+C-229 PASS /check/mj-law/C-229.json
+D1 PASS /check/mj-law/D1.json
+D2 PASS /check/mj-law/D2.json
+D1-viz PASS /check/mj-law/D1-viz.json
+#209 PASS /check/mj-law/209.json
+#94 PASS /check/mj-law/94.json

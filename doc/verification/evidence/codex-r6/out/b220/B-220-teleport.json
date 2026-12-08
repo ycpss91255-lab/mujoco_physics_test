@@ -1,0 +1,402 @@
+{
+  "engine_version": {
+    "gz_sim": "8.11.0",
+    "gz_physics": "7.6.0"
+  },
+  "image": "codex-r6verify-02ab4ba9-468c-4f9a-9d47-1890943e01c4:headless",
+  "isaac_displacement_m": 1.193331241607666,
+  "trials": [
+    {
+      "configuration": "bullet-featherstone-1ms",
+      "engine": "bullet-featherstone",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 2.1804027557373047,
+          "cube_displacement_m": 1.1804027557373047,
+          "relative_displacement_error": -0.010833945697209746,
+          "within_5_percent": true,
+          "cube_final_z_m": 0.15000000596046448,
+          "cube_peak_speed_mps": 0.4000067412853241,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 3001,
+          "plate_max_position_error_m": 6.069153694440047e-08
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 2.679248571395874,
+          "cube_displacement_m": 1.679248571395874,
+          "relative_displacement_error": 0.40719400686566787,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.15311458706855774,
+          "cube_peak_speed_mps": 19.761258241059686,
+          "plate_peak_speed_mps": 58.807914757378626,
+          "contact_frames": 2462,
+          "plate_max_position_error_m": 0.05880790181000323
+        }
+      ]
+    },
+    {
+      "configuration": "bullet-featherstone-60hz",
+      "engine": "bullet-featherstone",
+      "dt_s": 0.016666666666666666,
+      "steps": 360,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0903165340423584,
+          "cube_displacement_m": 0.0903165340423584,
+          "relative_displacement_error": -0.9243156209329748,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14976617693901062,
+          "cube_peak_speed_mps": 0.27846994781549833,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 74,
+          "plate_max_position_error_m": 6.000595636368444e-08
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0219347476959229,
+          "cube_displacement_m": 0.02193474769592285,
+          "relative_displacement_error": -0.9816188942926088,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.1466895192861557,
+          "cube_peak_speed_mps": 0.4814901898640674,
+          "plate_peak_speed_mps": 58.86001968385458,
+          "contact_frames": 66,
+          "plate_max_position_error_m": 0.981000232696794
+        }
+      ]
+    },
+    {
+      "configuration": "dart-60hz",
+      "engine": "dartsim",
+      "dt_s": 0.016666666666666666,
+      "steps": 360,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.000016518740721,
+          "cube_displacement_m": 1.6518740721060965e-05,
+          "relative_displacement_error": -0.9999861574555788,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14991094348268003,
+          "cube_peak_speed_mps": 0.16349999346000002,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 61,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000149565875964,
+          "cube_displacement_m": 1.4956587596426374e-05,
+          "relative_displacement_error": -0.9999874665247377,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.1499109434823026,
+          "cube_peak_speed_mps": 0.16349999346000002,
+          "plate_peak_speed_mps": 2.4535650180885014e-06,
+          "contact_frames": 61,
+          "plate_max_position_error_m": 4.0892748611990635e-08
+        }
+      ]
+    },
+    {
+      "configuration": "dart-240hz",
+      "engine": "dartsim",
+      "dt_s": 0.004166666666666667,
+      "steps": 1440,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000041658560535,
+          "cube_displacement_m": 4.165856053450767e-06,
+          "relative_displacement_error": -0.999996509053054,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999981846794844,
+          "cube_peak_speed_mps": 0.04087499346,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 241,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000000900605732,
+          "cube_displacement_m": 9.006057322125116e-08,
+          "relative_displacement_error": -0.9999999245301137,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999973874493835,
+          "cube_peak_speed_mps": 0.04087499346,
+          "plate_peak_speed_mps": 2.453595564123448e-06,
+          "contact_frames": 241,
+          "plate_max_position_error_m": 1.0223313261170743e-08
+        }
+      ]
+    },
+    {
+      "configuration": "dart-1ms",
+      "engine": "dartsim",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000029699035593,
+          "cube_displacement_m": 2.969903559302267e-06,
+          "relative_displacement_error": -0.9999975112496382,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999999018979335,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000025865277433,
+          "cube_displacement_m": 2.586527743320133e-06,
+          "relative_displacement_error": -0.9999978325148516,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.1499999881693067,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 2.457807125683873e-06,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 2.4578071524848346e-09
+        }
+      ]
+    },
+    {
+      "configuration": "dart-025ms",
+      "engine": "dartsim",
+      "dt_s": 0.00025,
+      "steps": 24000,
+      "collision_detector": null,
+      "solver": null,
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000027224665213,
+          "cube_displacement_m": 2.722466521332123e-06,
+          "relative_displacement_error": -0.9999977185994748,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999999938707298,
+          "cube_peak_speed_mps": 0.0024525000000000003,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 4001,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000021041796503,
+          "cube_displacement_m": 2.104179650297411e-06,
+          "relative_displacement_error": -0.9999982367178727,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999999938686398,
+          "cube_peak_speed_mps": 0.0024525000000000003,
+          "plate_peak_speed_mps": 2.3555442877354346e-06,
+          "contact_frames": 4001,
+          "plate_max_position_error_m": 5.888861507026222e-10
+        }
+      ]
+    },
+    {
+      "configuration": "dart-fcl-dantzig",
+      "engine": "dartsim",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": "fcl",
+      "solver": "dantzig",
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 0.9996758619492421,
+          "cube_displacement_m": -0.00032413805075792723,
+          "relative_displacement_error": -1.000271624540996,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.1500000053451964,
+          "cube_peak_speed_mps": 0.02270151512008625,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 1000,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0001056238468953,
+          "cube_displacement_m": 0.00010562384689527526,
+          "relative_displacement_error": -0.9999114882413093,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999998902049463,
+          "cube_peak_speed_mps": 0.009383653881394326,
+          "plate_peak_speed_mps": 0.0011025077618442409,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 1.1025077619172112e-06
+        }
+      ]
+    },
+    {
+      "configuration": "dart-bullet-pgs",
+      "engine": "dartsim",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": "bullet",
+      "solver": "pgs",
+      "contact_surface": null,
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 0.9999999989948944,
+          "cube_final_x_m": 1.0009235166747386,
+          "cube_displacement_m": 0.0009235176798441103,
+          "relative_displacement_error": -0.999226101146401,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999858315966566,
+          "cube_peak_speed_mps": 0.05997232467770933,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 1526,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 0.9999999989948867,
+          "cube_final_x_m": 1.000413972845408,
+          "cube_displacement_m": 0.00041397385052133195,
+          "relative_displacement_error": -0.9996530939305975,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999981012522978,
+          "cube_peak_speed_mps": 0.005206056799183965,
+          "plate_peak_speed_mps": 2.8796489575097567e-06,
+          "contact_frames": 1526,
+          "plate_max_position_error_m": 2.8796491854562568e-09
+        }
+      ]
+    },
+    {
+      "configuration": "dart-ode-dantzig-surface",
+      "engine": "dartsim",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": "ode",
+      "solver": "dantzig",
+      "contact_surface": {
+        "ode": {
+          "soft_cfm": "0",
+          "soft_erp": "0.8",
+          "max_vel": "10",
+          "min_depth": "0"
+        },
+        "bullet": {
+          "soft_cfm": "0",
+          "soft_erp": "0.8"
+        }
+      },
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000029699035593,
+          "cube_displacement_m": 2.969903559302267e-06,
+          "relative_displacement_error": -0.9999975112496382,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999999018979335,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1,
+          "cube_final_x_m": 1.0000025865277433,
+          "cube_displacement_m": 2.586527743320133e-06,
+          "relative_displacement_error": -0.9999978325148516,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.1499999881693067,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 2.457807125683873e-06,
+          "contact_frames": 1001,
+          "plate_max_position_error_m": 2.4578071524848346e-09
+        }
+      ]
+    },
+    {
+      "configuration": "dart-dart-pgs-surface",
+      "engine": "dartsim",
+      "dt_s": 0.001,
+      "steps": 6000,
+      "collision_detector": "dart",
+      "solver": "pgs",
+      "contact_surface": {
+        "ode": {
+          "soft_cfm": "0",
+          "soft_erp": "0.8",
+          "max_vel": "10",
+          "min_depth": "0"
+        },
+        "bullet": {
+          "soft_cfm": "0",
+          "soft_erp": "0.8"
+        }
+      },
+      "lanes": [
+        {
+          "carrier": "static",
+          "cube_baseline_x_m": 1.0000001573935593,
+          "cube_final_x_m": 1.0000055889093864,
+          "cube_displacement_m": 5.431515827103439e-06,
+          "relative_displacement_error": -0.999995448442446,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999998956080166,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 0,
+          "contact_frames": 1000,
+          "plate_max_position_error_m": 0.0
+        },
+        {
+          "carrier": "dynamic",
+          "cube_baseline_x_m": 1.0000001573935593,
+          "cube_final_x_m": 1.0000038822119275,
+          "cube_displacement_m": 3.7248183681892755e-06,
+          "relative_displacement_error": -0.9999968786383543,
+          "within_5_percent": false,
+          "cube_final_z_m": 0.14999998958158064,
+          "cube_peak_speed_mps": 0.009810000000000001,
+          "plate_peak_speed_mps": 2.7750456804443003e-06,
+          "contact_frames": 1000,
+          "plate_max_position_error_m": 2.7750456894495455e-09
+        }
+      ]
+    }
+  ]
+}
