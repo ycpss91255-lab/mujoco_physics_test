@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
+  "git_sha": "3ff24633f9c16a3a7ca7499314bd8b78ab6f4074",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:03:35.020574+00:00",
+  "timestamp_utc": "2026-12-08T02:11:14.346868+00:00",
   "params": {
     "gravity": 9.81,
     "warmup_s": 1,
@@ -189,6 +189,13 @@
   },
   "laws": [
     {
+      "id": "stable_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_0",
       "predicted": 1,
       "observed": 2.0312640458541864e-09,
@@ -214,6 +221,13 @@
       "predicted": 37.42343331759662,
       "observed": 37.435122481408456,
       "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "stable_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -245,6 +259,13 @@
       "pass": true
     },
     {
+      "id": "stable_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_2",
       "predicted": 1,
       "observed": 4.4933834431049036e-08,
@@ -270,6 +291,13 @@
       "predicted": 3.7492343331759614,
       "observed": 3.7493502105760967,
       "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "stable_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -301,6 +329,13 @@
       "pass": true
     },
     {
+      "id": "stable_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_4",
       "predicted": 1,
       "observed": 1.7061907442439406e-09,
@@ -326,6 +361,13 @@
       "predicted": 0.16296326425143776,
       "observed": 0.15685014802802044,
       "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "stable_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {
@@ -357,6 +399,13 @@
       "pass": true
     },
     {
+      "id": "stable_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
       "id": "payload_lag_6",
       "predicted": 1,
       "observed": 4.511413465024816e-08,
@@ -382,6 +431,13 @@
       "predicted": 0.001629632642514379,
       "observed": 0.001659228495487497,
       "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "stable_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
       "pass": true
     },
     {

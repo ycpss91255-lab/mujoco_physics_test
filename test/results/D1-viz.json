@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
-  "git_sha": "a9e643ec4ad30839c1c3a44380d7683203c78575",
+  "git_sha": "3ff24633f9c16a3a7ca7499314bd8b78ab6f4074",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:03:45.374774+00:00",
+  "timestamp_utc": "2026-12-08T02:11:24.527037+00:00",
   "params": {
     "width": 960,
     "height": 540,
@@ -35,7 +35,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 165.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 1,
@@ -52,7 +53,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 2,
@@ -69,7 +71,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 3,
@@ -86,7 +89,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 4,
@@ -103,7 +107,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 5,
@@ -120,7 +125,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 6,
@@ -137,7 +143,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 7,
@@ -154,7 +161,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 8,
@@ -171,7 +179,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 9,
@@ -188,7 +197,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 10,
@@ -205,7 +215,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 11,
@@ -222,7 +233,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 12,
@@ -239,7 +251,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 152.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 13,
@@ -256,7 +269,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 14,
@@ -273,7 +287,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 15,
@@ -290,7 +305,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 16,
@@ -307,7 +323,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 17,
@@ -324,7 +341,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 18,
@@ -341,7 +359,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 19,
@@ -358,7 +377,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 20,
@@ -375,7 +395,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 21,
@@ -392,7 +413,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 22,
@@ -409,7 +431,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 23,
@@ -426,7 +449,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 24,
@@ -443,7 +467,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 25,
@@ -460,7 +485,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 26,
@@ -477,7 +503,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 27,
@@ -494,7 +521,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 28,
@@ -511,7 +539,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 29,
@@ -528,7 +557,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 30,
@@ -545,7 +575,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 31,
@@ -562,7 +593,8 @@
         "sample_dt_s": 0.001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 151.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 0,
@@ -579,7 +611,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 165.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 1,
@@ -596,7 +629,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 2,
@@ -613,7 +647,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 3,
@@ -630,7 +665,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 4,
@@ -647,7 +683,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 5,
@@ -664,7 +701,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 6,
@@ -681,7 +719,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 7,
@@ -698,7 +737,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 8,
@@ -715,7 +755,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 9,
@@ -732,7 +773,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 10,
@@ -749,7 +791,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 11,
@@ -766,7 +809,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 12,
@@ -783,7 +827,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 13,
@@ -800,7 +845,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 14,
@@ -817,7 +863,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 15,
@@ -834,7 +881,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 16,
@@ -851,7 +899,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 17,
@@ -868,7 +917,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 18,
@@ -885,7 +935,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 19,
@@ -902,7 +953,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 20,
@@ -919,7 +971,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 21,
@@ -936,7 +989,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 22,
@@ -953,7 +1007,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 23,
@@ -970,7 +1025,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 24,
@@ -987,7 +1043,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 25,
@@ -1004,7 +1061,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 26,
@@ -1021,7 +1079,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 27,
@@ -1038,7 +1097,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 28,
@@ -1055,7 +1115,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 29,
@@ -1072,7 +1133,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 30,
@@ -1089,7 +1151,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       },
       {
         "i": 31,
@@ -1106,7 +1169,8 @@
         "sample_dt_s": 0.0001,
         "marker_edge_px": 165.0,
         "plate_edge_px": 164.0,
-        "pixels_per_m": 1722.4697110286247
+        "pixels_per_m": 1722.4697110286247,
+        "stable": true
       }
     ],
     "frame_checks": [

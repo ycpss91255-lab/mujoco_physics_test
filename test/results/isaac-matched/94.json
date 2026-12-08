@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_modela_stability.py",
-  "git_sha": "64e1ff81e0efc59ed8fb12d1033b2ae966b3fe63",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:05:10.521907+00:00",
+  "timestamp_utc": "2026-12-08T02:09:51.227017+00:00",
   "params": {
     "steps": 2400,
     "warmup_steps": 120,

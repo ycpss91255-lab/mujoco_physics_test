@@ -6,9 +6,9 @@
     "mujoco": "3.12.0"
   },
   "driver": "src/script/exp_l2_kinematic_substitution.py",
-  "git_sha": "64e1ff81e0efc59ed8fb12d1033b2ae966b3fe63",
+  "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
   "image": "mujoco-physics-r3:065da2adb311",
-  "timestamp_utc": "2026-12-08T02:05:02.242075+00:00",
+  "timestamp_utc": "2026-12-08T02:09:42.681430+00:00",
   "params": {
     "steps": 360,
     "physics_dt": 0.016666666666666666,
