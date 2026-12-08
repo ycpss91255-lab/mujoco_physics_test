@@ -57,3 +57,39 @@ def test_p0_uses_full_travel():
 def test_payload_regime_uses_pitch_while_supported():
     assert laws.payload_regime(3) == "slide"
     assert laws.payload_regime(11) == "tip"
+
+
+def test_committed_carry_trace_contains_tipping_and_all_boundary_events():
+    data = result("B-218")["measurements"]
+    assert data["payload_width_m"] == data["payload_height_m"] == 0.2
+    cases = [p for p in data["pairs"] if p["mu"] == 1]
+    assert any(p["max_abs_supported_pitch_deg"] > 10 for p in cases)
+    for row in data["pairs"]:
+        events = row["travel_history"]
+        assert set(events) >= {"full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion"}
+        assert events["final_excursion"]["time_s"] == 5
+
+
+def test_pose_overwrite_lands_on_next_command():
+    data = result("B-215")["measurements"]
+    assert all(p["max_position_error_m"] < 1e-9
+               for lane in data["lanes"] for p in lane["shapes"])
+
+
+def test_visual_gap_is_calibrated_from_two_edges_in_one_sample():
+    data = result("D1-viz")["measurements"]
+    frames = [p for p in data["frames"] if 2.5 <= p["t_s"] <= 4.98]
+    for row in frames:
+        assert row["t_s"] == pytest.approx(row["sample_id"] * row["sample_dt_s"])
+        gap = row["marker_edge_px"] - row["plate_edge_px"]
+        assert gap >= 10 if row["k"] == 1e4 else abs(gap) <= 2
+
+
+def test_effort_uses_backend_telemetry():
+    rows = result("A-219")["measurements"]["effort_clamp"]["points"]
+    assert {row["effort_source"] for row in rows} == {"qfrc_actuator"}
+
+
+def test_p0_records_zero_teleport_prediction():
+    rows = result("P0")["measurements"]["pairs"]
+    assert all(row["predicted_payload_travel_m"] == 0 for row in rows if row["recipe"] == "teleport")
