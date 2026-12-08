@@ -34,8 +34,8 @@ def record(path, seconds):
     canvas = Image.new("RGB", SIZE, "#111823")
     draw = ImageDraw.Draw(canvas)
     draw.text((18, 10), "MuJoCo D455-style depth + RGB", font=font)
-    draw.text((16, 48), "Axial depth · 0.6–6 m · dark = no hit", font=font)
-    draw.text((496, 48), "RGB · 1280 × 800 source", font=font)
+    draw.text((16, 48), "Axial depth · 0.6 to 6 m · dark = no hit", font=font)
+    draw.text((496, 48), "RGB · 1280 x 800 source", font=font)
     images = []
     proof = []
 
