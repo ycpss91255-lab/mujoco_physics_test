@@ -276,6 +276,40 @@ def carry_speeds(mu):
     return sorted((*CARRY_NOMINAL, *(critical * n / 40 for n in range(34, 45))))
 
 
+class CarryTrace:
+    """Derive carry events from successive post-step payload poses and contact."""
+
+    def __init__(self, plate_half_length, payload_half_width, payload_rest_center_z, plate_top_z):
+        self.footprint_limit = plate_half_length - payload_half_width
+        self.fall_height = payload_rest_center_z - 0.01
+        self.plate_top_z = plate_top_z
+        self.events = dict(full_footprint_loss=None, top_contact_loss=None,
+                           first_fall=None, final_excursion=None)
+        self.supported_displacement_m = 0.0
+        self.regime_pitch_deg = 0.0
+        self.had_top_contact = False
+
+    def observe(self, sample, touching):
+        z = sample["payload_z_m"]
+        pitch = abs(sample["pitch_deg"])
+        if self.events["full_footprint_loss"] is None:
+            if abs(sample["center_lag_m"]) > self.footprint_limit:
+                self.events["full_footprint_loss"] = sample
+                self.regime_pitch_deg = pitch
+            else:
+                self.regime_pitch_deg = max(self.regime_pitch_deg, pitch)
+                self.supported_displacement_m = max(self.supported_displacement_m,
+                                                    abs(sample["payload_travel_m"]))
+        on_top = touching and z >= self.plate_top_z
+        if (self.had_top_contact and not on_top and self.events["full_footprint_loss"] is not None
+                and self.events["top_contact_loss"] is None):
+            self.events["top_contact_loss"] = sample
+        self.had_top_contact |= on_top
+        if z < self.fall_height and self.events["first_fall"] is None:
+            self.events["first_fall"] = sample
+        self.events["final_excursion"] = sample
+
+
 def payload_regime(pitch_deg):
     if not math.isfinite(pitch_deg) or pitch_deg < 0:
         raise ValueError("invalid peak payload pitch")
@@ -297,7 +331,7 @@ def _carry(params, data, engine):
                 if engine == "isaac":
                     rows.append(unavailable(identifier, "pinned Isaac trace has no orientation"))
                 else:
-                    regime = payload_regime(p["max_abs_supported_pitch_deg"])
+                    regime = payload_regime(p["regime_pitch_deg"])
                     rows.append(verdict(identifier, "slide or tip", regime, "pitch threshold 10°", True))
             continue
         carried = [p["commanded_velocity_mps"] for p in cases if p["payload_final_z_m"] > 0.45]
@@ -447,7 +481,9 @@ def _dynamic_push(params, data, engine):
         checks.extend((band(f"cube_travel_{i}", cube["displacement_m"], 1.18, 1.22),
                        band(f"cube_height_{i}", cube["final_z_m"], 0.145, 0.155)))
         if engine != "isaac" or "contact_backoff_mm" in cube:
-            pred = cube["predicted_backoff_mm"]
+            damping = params.get("cube_damping_N_s_per_m", 0 if engine == "gazebo" else 0.2)
+            pred = push_backoff_mm(params.get("mu", 0.5), params.get("cube_mass_kg", 1),
+                                   damping, params.get("speed_mps", 0.4), p["stiffness"])
             tolerance = max(0.15 * abs(pred), 0.0002 if p["stiffness"] >= 1e7 else 0)
             checks.append(band(f"backoff_{i}", cube["contact_backoff_mm"],
                                pred - tolerance, pred + tolerance))
@@ -495,7 +531,43 @@ def _visual(params, data, engine):
     return rows + frame_checks(data["frame"])
 
 
+def isaac_viz_record(raw):
+    """Normalize the historical Isaac frame trace while preserving its physics clock."""
+    dt = raw["physics_dt"]
+    frames = [
+        sample | {"k": point["stiffness"], "sample_id": sample["step"],
+                  "sample_dt_s": dt, "backoff_mm": sample["back_off_mm"]}
+        for point in sorted(raw["per_k"].values(), key=lambda point: point["stiffness"])
+        for sample in point["frames"]
+    ]
+    params = {"warmup_s": raw["warmup_steps"] * dt}
+    return dict(item="D1-viz", engine="isaac", params=params, measurements={"frames": frames},
+                expected_engine_differences=[
+                    f'Isaac {raw["isaac_variant"]} supplies a historical command/pose trace. '
+                    "The pre-contact lag can be graded. Calibrated pixel edges, full frame "
+                    "statistics, and synchronized contact measurements are unavailable."])
+
+
+def _viz_lag(index, frame, prediction):
+    lag_mm = 1000 * (frame["cmd_x_m"] - frame["actual_x_m"])
+    return near(f"lag_{index}", lag_mm, prediction, 0.03)
+
+
 def _viz(params, data, engine):
+    if engine == "isaac":
+        checks = [unavailable("gap", "Historical Isaac trace has no calibrated pixel edges"),
+                  unavailable("frame_checks", "Historical Isaac trace has no full image statistics"),
+                  unavailable("contact_lag", "Historical Isaac trace has no synchronized contact measurement")]
+        gains = set()
+        for i, frame in enumerate(data["frames"]):
+            t = frame["t_s"]
+            checks.append(near(f"sample_time_{i}", t, frame["sample_id"] * frame["sample_dt_s"], 1e-8))
+            if 0.5 <= t - params["warmup_s"] < 1.9:
+                gains.add(frame["k"])
+                checks.append(_viz_lag(i, frame, ramp_lag_mm(0.4, 1, frame["k"])))
+        if gains != {1e4, 1e6}:
+            raise ValueError("steady pre-contact samples required at both gains")
+        return checks
     checks = []
     for i, (p, stats) in enumerate(zip(data["frames"], data["frame_checks"], strict=True)):
         checks.extend(dict(row, id=f"{row['id']}_{i}") for row in frame_checks(stats))
@@ -514,7 +586,7 @@ def _viz(params, data, engine):
             if t >= 2.5:
                 checks.append(_truth(f"contact_{i}", in_contact))
                 prediction += push_backoff_mm(0.5, 1, params.get("cube_damping_Ns_per_m", 0.2), 0.4, p["k"])
-            checks.append(near(f"lag_{i}", 1000 * lag, prediction, 0.03))
+            checks.append(_viz_lag(i, p, prediction))
             gap_px = lag * scale
             checks.append(band(f"gap_{i}", gap, max(10, gap_px - 2), gap_px + 2)
                           if p["k"] == 1e4 else band(f"gap_{i}", gap, -1, 2))
@@ -630,6 +702,8 @@ def _coverage(item, data, engine):
             raise ValueError("both back-off slopes required")
     elif item == "D1-viz":
         require_cases(data["frames"], ("k", "i"), product((1e4, 1e6), range(32)))
+        if isaac:
+            return  # Historical data can grade trace lag without the port image artifacts.
         if not data["mp4"]:
             raise ValueError("video required")
         for gain in (1e4, 1e6):

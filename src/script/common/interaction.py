@@ -145,8 +145,8 @@ def push():
     for lane in DRIVE_LANES:
         backoff = [p["cube"]["contact_backoff_mm"] for p in rows if p["drive_lane"] == lane]
         slopes[lane] = laws.slope(STIFFNESSES, backoff) if min(backoff) > 0 else None
-    return dict(warmup_s=WARMUP, sweep_s=SWEEP, settle_s=SETTLE), dict(
-        points=rows, backoff_loglog_slope=slopes)
+    return dict(warmup_s=WARMUP, sweep_s=SWEEP, settle_s=SETTLE,
+                cube_damping_N_s_per_m=0.2), dict(points=rows, backoff_loglog_slope=slopes)
 
 
 def carry():

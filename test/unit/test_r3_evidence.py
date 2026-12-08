@@ -67,7 +67,7 @@ def test_committed_carry_trace_contains_tipping_and_all_boundary_events():
     data = result("B-218")["measurements"]
     assert data["payload_width_m"] == data["payload_height_m"] == 0.2
     cases = [p for p in data["pairs"] if p["mu"] == 1]
-    assert any(p["max_abs_supported_pitch_deg"] > 10 for p in cases)
+    assert any(p["regime_pitch_deg"] > 10 for p in cases)
     for row in data["pairs"]:
         events = row["travel_history"]
         assert set(events) >= {"full_footprint_loss", "top_contact_loss", "first_fall", "final_excursion"}
