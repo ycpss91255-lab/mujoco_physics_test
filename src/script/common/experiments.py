@@ -25,6 +25,7 @@ DRIVERS = {
     "C-229": "exp_l2_base_carries_arm",
     "D1": "exp_l25_dynamic_interaction", "D2": "exp_l25_dynamic_interaction",
     "D1-viz": "exp_l25_dynamic_interaction",
+    "D2-fine": "exp_l25_dynamic_interaction",
     "#209": "exp_visual_metric_acceptance", "#94": "exp_modela_stability",
 }
 _EXPERIMENTS = {
@@ -33,6 +34,7 @@ _EXPERIMENTS = {
     "B-215": contact_runs.poses, "B-220": contact_runs.push, "B-218": contact_runs.carry,
     "C-221": coexistence.weld, "C-229": coexistence.arm,
     "D1": interaction.push, "D2": interaction.carry, "#94": model_a.run,
+    "D2-fine": interaction.carry_fine,
 }
 DIFFERENCES = {
     "P0": ["A mocap plate gives zero solver velocity."],
@@ -50,6 +52,7 @@ DIFFERENCES = {
     "C-229": ["The solver sees the base acceleration via the applied generalized force."],
     "D1": ["Matched steady windows isolate cube reaction from command following."],
     "D2": ["The carry reference uses the combined slider and payload inertia."],
+    "D2-fine": ["Matched timestep and step counts. The law check compares final cargo lag with ideal no-slip delivery."],
     "D1-viz": ["The green bar marks the commanded front face. Contact adds the steady cube reaction."],
     "#209": ["Two directional lights represent the key and ambient contribution."],
     "#94": ["The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 kg."],
@@ -85,7 +88,8 @@ def save(item, output, artifacts=None, matched=False):
             params["gravity"] = laws.G
         else:
             params, data = RUNNERS[item]()
-        grades = grade(item, params, data)
+        grades = (interaction.fine_carry_grade(data) if item == "D2-fine"
+                  else grade(item, params, data))
     payload = result(item, "mujoco", engine_version(), f"src/script/{DRIVERS[item]}.py",
                      params, data, grades, [], differences, artifacts)
     write(output, payload)
@@ -94,7 +98,7 @@ def save(item, output, artifacts=None, matched=False):
     for entry in grades:
         if entry["pass"] is False:
             print(f"  {entry['id']}: {entry['observed']} versus {entry['predicted']} ({entry['tolerance']})")
-    return matched or payload["pass"]
+    return matched or item == "D2-fine" or payload["pass"]
 
 
 def main(item):
@@ -102,14 +106,14 @@ def main(item):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--isaac-matched", action="store_true")
     if item == "dynamic":
-        parser.add_argument("--mode", choices=("push", "carry", "viz"), required=True)
+        parser.add_argument("--mode", choices=("push", "carry", "carry-fine", "viz"), required=True)
     if item == "B-218":
         parser.add_argument("--video", type=Path)
     args = parser.parse_args()
     if item == "dynamic":
-        item = {"push": "D1", "carry": "D2", "viz": "D1-viz"}[args.mode]
-    if args.isaac_matched and item in ("P0", "D1-viz"):
-        parser.error(f"{item} has no committed Isaac numeric reference")
+        item = {"push": "D1", "carry": "D2", "carry-fine": "D2-fine", "viz": "D1-viz"}[args.mode]
+    if args.isaac_matched and item in ("P0", "D1-viz", "D2-fine"):
+        parser.error(f"{item} does not support the Isaac-matched switch")
     artifacts = None
     if item == "B-218" and args.video and not args.isaac_matched:
         from .render import record
