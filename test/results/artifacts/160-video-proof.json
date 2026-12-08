@@ -1,0 +1,51 @@
+{
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "duration": "13.000000",
+        "nb_frames": "780",
+        "nb_read_frames": "780"
+      }
+    ]
+  },
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "mpdecimate_retained_frames": 780,
+  "lanes": {
+    "L2 mocap": {
+      "source_frames": 60,
+      "unique_source_frames": 60
+    },
+    "Drive 5000 N/m": {
+      "source_frames": 60,
+      "unique_source_frames": 60
+    },
+    "Drive 1e+06 N/m": {
+      "source_frames": 60,
+      "unique_source_frames": 60
+    },
+    "Mocap base and dynamic chain": {
+      "source_frames": 180,
+      "unique_source_frames": 180
+    },
+    "Prismatic limit": {
+      "source_frames": 60,
+      "unique_source_frames": 49
+    },
+    "Contact": {
+      "source_frames": 180,
+      "unique_source_frames": 180
+    },
+    "Weld": {
+      "source_frames": 180,
+      "unique_source_frames": 180
+    }
+  },
+  "video_sha256": "ca2c92b4908f0006bdbc643aecbfe06b58f51ac0ce9fc22aaccd471fa467dcae"
+}
