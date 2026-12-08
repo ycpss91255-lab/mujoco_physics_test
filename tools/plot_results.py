@@ -72,7 +72,24 @@ def trace_value(row, key):
     return row.get(key)
 
 
+def model_a_charts(result):
+    frames = result["measurements"]["frames"]
+    times = tuple(frame["t_s"] for frame in frames)
+    error = Series("Chassis", times, tuple(frame["track_pos_error_m"] for frame in frames))
+    displacement = [
+        Series(name, times, tuple(frame["body_displacement_m"][name] for frame in frames))
+        for name in frames[0]["body_displacement_m"]
+    ]
+    return [
+        Chart("chassis-error", "Time (s)", "Position tracking error (m)", [error]),
+        Chart("body-displacement", "Time (s)", "Displacement from first warmup sample (m)", displacement),
+    ]
+
+
 def charts(result, isaac=None):
+    if result.get("item") == "94-local":
+        return model_a_charts(result)
+
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
 
@@ -127,8 +144,14 @@ def main(argv=None):
     except ValueError as error:
         parser.error(str(error))
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    title = item
+    if item == "94-local":
+        dt = result["params"]["dt_s"]
+        title = f"Staged Model A | {dt*1000:.4g} ms step"
+        if result["params"].get("lane") == "isaac-matched":
+            item += "-matched"
     for plot in figures:
-        render(plot, item, args.out_dir / f"{item}-{plot.name}.png")
+        render(plot, title, args.out_dir / f"{item}-{plot.name}.png")
 
 
 if __name__ == "__main__":
