@@ -16,4 +16,4 @@ def test_experiment(item):
     assert params["gravity"] == 9.81
     assert data
     grades = experiments.grade(item, params, data)
-    assert all(row["pass"] for row in grades if row["pass"] is not None), grades
+    assert not [row for row in grades if row["pass"] is False]
