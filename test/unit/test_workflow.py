@@ -17,12 +17,16 @@ def test_required_jobs_and_triggers(workflow):
     assert triggers["merge_group"] == {"types": ["checks_requested"]}
     rollup = workflow["jobs"]["ci-rollup"]
     assert rollup["if"] == "always()"
-    assert set(rollup["needs"]) == {"unit", "py-compile", "commit-attribution"}
+    assert set(rollup["needs"]) == {"unit", "py-compile", "commit-attribution", "sim-differences-sync"}
 
 
 @pytest.mark.parametrize(("results", "status"), [
-    ("success success success", 0), ("success failure success", 1),
-    ("success success skipped", 1), ("success cancelled success", 1), ("", 1),
+    ("success success success success", 0),
+    ("success success success", 1),
+    ("success success success failure", 1),
+    ("success success success skipped", 1),
+    ("success success success cancelled", 1),
+    ("", 1),
 ])
 def test_rollup_executes(workflow, results, status):
     check = workflow["jobs"]["ci-rollup"]["steps"][-1]["run"]

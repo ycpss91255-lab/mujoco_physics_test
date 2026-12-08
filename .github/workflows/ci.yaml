@@ -71,19 +71,14 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tools/test_check_sim_differences.py
-      - name: Compare with peer main branches during rollout
-        continue-on-error: true
+      - name: Compare with peer main branches
         env:
           REPOSITORY: ${{ github.event.repository.name }}
-        run: |
-          python3 tools/check_sim_differences.py "$REPOSITORY" || {
-            echo "::warning::Simulator differences sync failed. See the first difference or fetch error above."
-            exit 1
-          }
+        run: python3 tools/check_sim_differences.py "$REPOSITORY"
 
   ci-rollup:
     if: always()
-    needs: [py-compile, unit, commit-attribution]
+    needs: [py-compile, unit, commit-attribution, sim-differences-sync]
     runs-on: ubuntu-latest
     steps:
       - name: Require success from every job
@@ -91,4 +86,4 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "Needed job results: $RESULTS"
-          test "$RESULTS" = "success success success"
+          test "$RESULTS" = "success success success success"
