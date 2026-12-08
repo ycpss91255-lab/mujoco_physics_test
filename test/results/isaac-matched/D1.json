@@ -1,0 +1,152 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D1",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.595510+00:00",
+  "params": {
+    "warmup_steps": 60,
+    "sweep_steps": 300,
+    "settle_steps": 120,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": true,
+        "control": {
+          "max_lag_mm": 2.393162393162394,
+          "stable": true,
+          "steady_lag_mm": 1.333333333333375,
+          "predicted_lag_mm": 8.0
+        },
+        "cube": {
+          "max_lag_mm": 4.3604088527100515,
+          "stable": true,
+          "contact_frames": 302,
+          "displacement_m": 1.208277490478725,
+          "peak_speed_mps": 0.8897860885997458,
+          "final_z_m": 0.1499526892798659,
+          "max_contact_lag_mm": 4.3604088527100515,
+          "settle_lag_mm": 0.031003976756453316,
+          "max_minus_max_mm": 1.9672464595476575,
+          "steady_lag_mm": 1.8654382486300278,
+          "predicted_backoff_mm": 0.4985,
+          "contact_backoff_mm": 0.5321049152966528
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "max_lag_mm": 70690302.22560662,
+          "stable": false,
+          "steady_lag_mm": 6635346.745309625,
+          "predicted_lag_mm": 2.5298221281347035
+        },
+        "cube": {
+          "max_lag_mm": 70690302.22560662,
+          "stable": false,
+          "contact_frames": 195,
+          "displacement_m": -6.815659148173836e-13,
+          "peak_speed_mps": 0.16011816741455576,
+          "final_z_m": 0.1485651460760447,
+          "max_contact_lag_mm": 64196048.91203349,
+          "settle_lag_mm": 8159668.187139553,
+          "max_minus_max_mm": 0,
+          "steady_lag_mm": 6635346.745309625,
+          "predicted_backoff_mm": 0.04985,
+          "contact_backoff_mm": 0.0
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "max_lag_mm": 61137597.20694951,
+          "stable": false,
+          "steady_lag_mm": 4763656.849941351,
+          "predicted_lag_mm": 0.8
+        },
+        "cube": {
+          "max_lag_mm": 61137597.20694951,
+          "stable": false,
+          "contact_frames": 203,
+          "displacement_m": -6.816769371198461e-13,
+          "peak_speed_mps": 0.16011816590941141,
+          "final_z_m": 0.1489140818419835,
+          "max_contact_lag_mm": 57679878.458560206,
+          "settle_lag_mm": 6827581.568765114,
+          "max_minus_max_mm": 0,
+          "steady_lag_mm": 4763656.849941351,
+          "predicted_backoff_mm": 0.004985,
+          "contact_backoff_mm": 0.0
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "control": {
+          "max_lag_mm": 23921390.732801013,
+          "stable": false,
+          "steady_lag_mm": 2749973.976514018,
+          "predicted_lag_mm": 0.25298221281347033
+        },
+        "cube": {
+          "max_lag_mm": 23921390.732801013,
+          "stable": false,
+          "contact_frames": 177,
+          "displacement_m": -6.812328479099961e-13,
+          "peak_speed_mps": 237383.05272080883,
+          "final_z_m": 0.14728405315614618,
+          "max_contact_lag_mm": 23921390.732801013,
+          "settle_lag_mm": 437402.3047553474,
+          "max_minus_max_mm": 0,
+          "steady_lag_mm": 2749973.976514018,
+          "predicted_backoff_mm": 0.0004985,
+          "contact_backoff_mm": 0.0
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Uses the post-step absolute maximum and settle-mean measurements. The PhysX velocity target was inert in the reference."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

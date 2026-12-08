@@ -1,0 +1,147 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-221",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_loop_joint_boundary.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:58:20.041193+00:00",
+  "params": {
+    "warmup_steps": 90,
+    "motion_steps": 240,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "mechanism": "loop",
+        "lane": "default",
+        "solver_params": {
+          "solref": [
+            0.02,
+            1
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001
+          ]
+        },
+        "dt_s": 0.016666666666666666,
+        "mass_kg": 1.0,
+        "static_give_mean_m": 0.0006747495813422821,
+        "static_give_max_m": 0.0006773056924328502,
+        "motion_give_max_m": 0.0006812280050064191,
+        "follow_ratio": 1.0000000000000002,
+        "lag_m": 9.279634634830856e-05,
+        "anchor_travel_m": 2.0,
+        "body_travel_m": 2.0000000000000004,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "default",
+        "solver_params": {
+          "solref": [
+            0.02,
+            1
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001
+          ]
+        },
+        "dt_s": 0.016666666666666666,
+        "mass_kg": 10.0,
+        "static_give_mean_m": 0.0006751063498594556,
+        "static_give_max_m": 0.000675238307186965,
+        "motion_give_max_m": 0.0006813949797039255,
+        "follow_ratio": 1.0000000000000002,
+        "lag_m": 9.259288061554127e-05,
+        "anchor_travel_m": 2.0,
+        "body_travel_m": 2.0000000000000004,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "default",
+        "solver_params": {
+          "solref": [
+            0.02,
+            1
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001
+          ]
+        },
+        "dt_s": 0.016666666666666666,
+        "mass_kg": 100.0,
+        "static_give_mean_m": 0.0006750699023502227,
+        "static_give_max_m": 0.0006750920462758048,
+        "motion_give_max_m": 0.0006813930313172443,
+        "follow_ratio": 0.9999999999999992,
+        "lag_m": 9.261365645506572e-05,
+        "anchor_travel_m": 2.0,
+        "body_travel_m": 1.9999999999999984,
+        "compliant": true,
+        "stable": true
+      },
+      {
+        "mechanism": "loop",
+        "lane": "default",
+        "solver_params": {
+          "solref": [
+            0.02,
+            1
+          ],
+          "solimp": [
+            0.9,
+            0.95,
+            0.001
+          ]
+        },
+        "dt_s": 0.016666666666666666,
+        "mass_kg": 1000.0,
+        "static_give_mean_m": 0.0006754036403978647,
+        "static_give_max_m": 0.0006754059511581145,
+        "motion_give_max_m": 0.0006816980479915912,
+        "follow_ratio": 0.9999999999999988,
+        "lag_m": 9.24235058482898e-05,
+        "anchor_travel_m": 2.0,
+        "body_travel_m": 1.9999999999999976,
+        "compliant": true,
+        "stable": true
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "MuJoCo weld impedance allows deflection at finite compliance. Isaac's static value is near its readback floor."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

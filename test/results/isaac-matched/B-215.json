@@ -1,0 +1,104 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "B-215",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_kinematic_substitution.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.350933+00:00",
+  "params": {
+    "steps": 360,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "lanes": [
+      {
+        "recipe": "teleport",
+        "shapes": [
+          {
+            "name": "leaf_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.05 0.05 0.05"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 17,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.059724165379411824,
+            "zero_error": true
+          },
+          {
+            "name": "internal_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.2 0.05 0.05"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 19,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.05972416537941179,
+            "zero_error": true
+          },
+          {
+            "name": "base_link",
+            "geometry": {
+              "type": "box",
+              "half_sizes_m": "0.3 0.3 0.1"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 40,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.05972416537941173,
+            "zero_error": true
+          },
+          {
+            "name": "odd_shape",
+            "geometry": {
+              "type": "cylinder",
+              "half_sizes_m": "0.15 0.15"
+            },
+            "max_position_error_m": 0.0,
+            "max_angle_error_deg": 0.0,
+            "contact_frames": 27,
+            "finite": true,
+            "pusher_carried": false,
+            "pusher_final_z_m": 0.05972416537941165,
+            "zero_error": true
+          }
+        ]
+      }
+    ],
+    "all_zero_error": true
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Uses the recorded zero-velocity pose setter and the same height proxy for contact frames."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

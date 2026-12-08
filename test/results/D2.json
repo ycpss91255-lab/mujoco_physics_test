@@ -1,0 +1,441 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D2",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "c0a9e19eeda00b50135f34c1be30b5e9c706a412",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:23.685649+00:00",
+  "params": {
+    "gravity": 9.81,
+    "warmup_s": 1,
+    "sweep_s": 5,
+    "settle_s": 2
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "noFF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500000000169,
+          "err_max_mm": 37.435122481408456,
+          "err_plateau_mean_mm": 20.474999999998914,
+          "err_settle_mm": -1.687538997430238e-10,
+          "err_ref_max_mm": 37.42343331759662
+        },
+        "payload": {
+          "travel_m": 4.6874999999981375,
+          "lag_mm": 2.0312640458541864e-09,
+          "final_z_m": 0.799999874910241,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 100000,
+        "damping": 632.4555320336759,
+        "dt_s": 0.00031622776601683794,
+        "drive_lane": "noFF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500000000002,
+          "err_max_mm": 11.852041554201165,
+          "err_plateau_mean_mm": 6.506249999999999,
+          "err_settle_mm": -1.7763568394002505e-12,
+          "err_ref_max_mm": 11.8511537920278
+        },
+        "payload": {
+          "travel_m": 4.687500000050962,
+          "lag_mm": -5.0960125008714385e-08,
+          "final_z_m": 0.7999998749102406,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 1000000,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "noFF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687499999999993,
+          "err_max_mm": 3.7493502105760967,
+          "err_plateau_mean_mm": 2.0609999999999946,
+          "err_settle_mm": 7.105427357601002e-12,
+          "err_ref_max_mm": 3.7492343331759614
+        },
+        "payload": {
+          "travel_m": 4.687500000044927,
+          "lag_mm": -4.4933834431049036e-08,
+          "final_z_m": 0.7999998749102423,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 10000000,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1622776601683795e-05,
+        "drive_lane": "noFF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 1.1857891068216553,
+          "err_plateau_mean_mm": 0.6520650000000023,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 1.1857780708101016
+        },
+        "payload": {
+          "travel_m": 4.68750000005159,
+          "lag_mm": -5.1597837114059075e-08,
+          "final_z_m": 0.7999998749102548,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 10000,
+        "damping": 200.0,
+        "dt_s": 0.001,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500000000207,
+          "err_max_mm": 0.15685014802802044,
+          "err_plateau_mean_mm": 0.14250000000050458,
+          "err_settle_mm": -2.0694557179012918e-10,
+          "err_ref_max_mm": 0.16296326425143776
+        },
+        "payload": {
+          "travel_m": 4.687499999998501,
+          "lag_mm": 1.7061907442439406e-09,
+          "final_z_m": 0.7999998749102412,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 100000,
+        "damping": 632.4555320336759,
+        "dt_s": 0.00031622776601683794,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500000000001,
+          "err_max_mm": 0.015802009252219307,
+          "err_plateau_mean_mm": 0.014250000000008553,
+          "err_settle_mm": -8.881784197001252e-13,
+          "err_ref_max_mm": 0.016296326425143795
+        },
+        "payload": {
+          "travel_m": 4.6875000001816,
+          "lag_mm": -1.81598736048727e-07,
+          "final_z_m": 0.7999998749102409,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 1000000,
+        "damping": 2000.0,
+        "dt_s": 0.0001,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687499999999993,
+          "err_max_mm": 0.001659228495487497,
+          "err_plateau_mean_mm": 0.0014249999999980134,
+          "err_settle_mm": 7.105427357601002e-12,
+          "err_ref_max_mm": 0.001629632642514379
+        },
+        "payload": {
+          "travel_m": 4.687500000045107,
+          "lag_mm": -4.511413465024816e-08,
+          "final_z_m": 0.7999998749102423,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 10000000,
+        "damping": 6324.555320336759,
+        "dt_s": 3.1622776601683795e-05,
+        "drive_lane": "FF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687499999999992,
+          "err_max_mm": 0.0001783376673003545,
+          "err_plateau_mean_mm": 0.0001425000000015033,
+          "err_settle_mm": 7.993605777301127e-12,
+          "err_ref_max_mm": 0.00016296326425143778
+        },
+        "payload": {
+          "travel_m": 4.687500000051724,
+          "lag_mm": -5.1731952055433794e-08,
+          "final_z_m": 0.7999998749102548,
+          "riding": true,
+          "delivery_ok": true
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "payload_lag_0",
+      "predicted": 1,
+      "observed": 2.0312640458541864e-09,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_0",
+      "predicted": 0.001,
+      "observed": 1.687538997430238e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_0",
+      "predicted": 37.42343331759662,
+      "observed": 37.435122481408456,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_1",
+      "predicted": 1,
+      "observed": 5.0960125008714385e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_1",
+      "predicted": 0.001,
+      "observed": 1.7763568394002505e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_1",
+      "predicted": 11.8511537920278,
+      "observed": 11.852041554201165,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_2",
+      "predicted": 1,
+      "observed": 4.4933834431049036e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_2",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_2",
+      "predicted": 0.001,
+      "observed": 7.105427357601002e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_2",
+      "predicted": 3.7492343331759614,
+      "observed": 3.7493502105760967,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_3",
+      "predicted": 1,
+      "observed": 5.1597837114059075e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_3",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_3",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_3",
+      "predicted": 1.1857780708101016,
+      "observed": 1.1857891068216553,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_4",
+      "predicted": 1,
+      "observed": 1.7061907442439406e-09,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_4",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_4",
+      "predicted": 0.001,
+      "observed": 2.0694557179012918e-10,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_4",
+      "predicted": 0.16296326425143776,
+      "observed": 0.15685014802802044,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_5",
+      "predicted": 1,
+      "observed": 1.81598736048727e-07,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_5",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_5",
+      "predicted": 0.001,
+      "observed": 8.881784197001252e-13,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_5",
+      "predicted": 0.016296326425143795,
+      "observed": 0.015802009252219307,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_6",
+      "predicted": 1,
+      "observed": 4.511413465024816e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_6",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_6",
+      "predicted": 0.001,
+      "observed": 7.105427357601002e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_6",
+      "predicted": 0.001629632642514379,
+      "observed": 0.001659228495487497,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_lag_7",
+      "predicted": 1,
+      "observed": 5.1731952055433794e-08,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "riding_7",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "settle_7",
+      "predicted": 0.001,
+      "observed": 7.993605777301127e-12,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "carrier_7",
+      "predicted": 0.00016296326425143778,
+      "observed": 0.0001783376673003545,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "monotonic_noFF",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    },
+    {
+      "id": "monotonic_FF",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "required",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "The carry reference uses the combined slider and payload inertia."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

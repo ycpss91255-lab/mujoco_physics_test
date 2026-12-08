@@ -1,0 +1,114 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "C-229",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_base_carries_arm.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.529650+00:00",
+  "params": {
+    "warmup_steps": 60,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "revolute": [
+      {
+        "K": 57295.77951308232,
+        "D": 2049.87612504147,
+        "inertia": 0.33333333333333337,
+        "accel": 2.0,
+        "base_travel_m": 1.0,
+        "arm_travel_m": 1.0,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 2.79214433728145e-05,
+        "peak_dev_decel_rad": 2.7921443372814495e-05,
+        "peak_ref_rad": null,
+        "residual_rad": 8.163565365714288e-22,
+        "stable": true
+      },
+      {
+        "K": 57295.77951308232,
+        "D": 2049.87612504147,
+        "inertia": 0.33333333333333337,
+        "accel": 5.0,
+        "base_travel_m": 2.5,
+        "arm_travel_m": 2.5,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 6.980360828919193e-05,
+        "peak_dev_decel_rad": 6.980360828919196e-05,
+        "peak_ref_rad": null,
+        "residual_rad": 2.0405563609269066e-21,
+        "stable": true
+      },
+      {
+        "K": 572957.7951308233,
+        "D": 6482.2774763311645,
+        "inertia": 0.33333333333333337,
+        "accel": 2.0,
+        "base_travel_m": 1.0,
+        "arm_travel_m": 1.0,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 4.101127169859874e-06,
+        "peak_dev_decel_rad": 4.10112716995257e-06,
+        "peak_ref_rad": null,
+        "residual_rad": 1.428547176234163e-26,
+        "stable": true
+      },
+      {
+        "K": 572957.7951308233,
+        "D": 6482.2774763311645,
+        "inertia": 0.33333333333333337,
+        "accel": 5.0,
+        "base_travel_m": 2.5,
+        "arm_travel_m": 2.5,
+        "follow_ratio": 1.0,
+        "ride_error_max_m": 0.0,
+        "peak_dev_accel_rad": 1.0252817924649688e-05,
+        "peak_dev_decel_rad": 1.025281792488142e-05,
+        "peak_ref_rad": null,
+        "residual_rad": 3.571287976419574e-26,
+        "stable": true
+      }
+    ],
+    "hierarchy": {
+      "engine_mechanism": "top-level independent freejoint",
+      "compile_error": "Error: free joint can only be used on top level\nElement name 'arm', id 2, line 11",
+      "lanes": [
+        {
+          "base_driver": "physics",
+          "base_travel_m": 2.5,
+          "arm_travel_m": 0.0,
+          "follow_ratio": 0.0
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Maximal-coordinate pendulum uses Isaac drive gains and the authored box inertia. USD hierarchy uses the 6.0.1 reference."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

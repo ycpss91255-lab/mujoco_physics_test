@@ -1,0 +1,128 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "D2",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l25_dynamic_interaction.py",
+  "git_sha": "ec9b4606b63311a3682362987173f606c2e521e4",
+  "image": "cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test",
+  "timestamp_utc": "2026-12-08T00:57:47.644144+00:00",
+  "params": {
+    "warmup_steps": 60,
+    "move_steps": 300,
+    "settle_steps": 120,
+    "physics_dt": 0.016666666666666666,
+    "lane": "isaac-matched"
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness": 10000.0,
+        "damping": 200.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687500000494713,
+          "err_max_mm": 6.370833300511247,
+          "err_plateau_mean_mm": 3.5374820067710244,
+          "err_settle_mm": 0.010160482340378548,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 4.687504845598099,
+          "lag_mm": -0.00484510338605304,
+          "final_z_m": 0.7999913145346557,
+          "riding": true,
+          "delivery_ok": true
+        }
+      },
+      {
+        "stiffness": 100000.0,
+        "damping": 632.4555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": true,
+        "carrier": {
+          "travel_m": 4.687440822327498,
+          "err_max_mm": 19.419387569313606,
+          "err_plateau_mean_mm": 10.600495697947252,
+          "err_settle_mm": 0.044935250318715404,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 4.678455349498288,
+          "lag_mm": 8.985472829210472,
+          "final_z_m": 0.7986144660824476,
+          "riding": true,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 1000000.0,
+        "damping": 2000.0,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "carrier": {
+          "travel_m": -9455.257233102715,
+          "err_max_mm": 61394152.01400556,
+          "err_plateau_mean_mm": 4212766.932337523,
+          "err_settle_mm": 2204383.953303461,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 868.0412480833345,
+          "lag_mm": -10323298.481186049,
+          "final_z_m": 1736.8416165773508,
+          "riding": true,
+          "delivery_ok": false
+        }
+      },
+      {
+        "stiffness": 10000000.0,
+        "damping": 6324.555320336759,
+        "dt_s": 0.016666666666666666,
+        "drive_lane": "noFF",
+        "stable": false,
+        "carrier": {
+          "travel_m": -2436.645045420956,
+          "err_max_mm": 23705098.28335288,
+          "err_plateau_mean_mm": 2468691.8998082504,
+          "err_settle_mm": 847768.1317729147,
+          "err_ref_max_mm": null
+        },
+        "payload": {
+          "travel_m": 4340.195400765999,
+          "lag_mm": -6776840.446186955,
+          "final_z_m": 8681.122530699904,
+          "riding": true,
+          "delivery_ok": false
+        }
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "acceptance",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "Informational Isaac-matched lane",
+      "status": "N/A",
+      "pass": null
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Uses the post-step absolute tracking error and Isaac's coarse step. Coarse steps can destabilize MuJoCo's explicit stiffness."
+  ],
+  "pass": false,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}
