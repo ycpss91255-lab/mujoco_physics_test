@@ -54,3 +54,13 @@ def test_writes_png(tmp_path):
     pytest.importorskip("matplotlib")
     main([str(ROOT / "test/results/A-212.json"), "--out-dir", str(tmp_path)])
     assert (tmp_path / "A-212-droop.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_pallet_entry_map_plots_archived_open_counts_by_height():
+    result = read("test/results/pallet-entry-map.json")
+    isaac = read("test/isaac_ref/pallet-entry-map.json")
+    plots = charts(result, isaac)
+    assert [plot.name for plot in plots] == ["boundingCube", "convexHull", "convexDecomposition"]
+    for plot, counts in zip(plots, [(0, 13), (13, 3), (68, 50)]):
+        assert [sum(series.y) for series in plot.series] == list(counts)
+        assert all(series.x == tuple(reversed(result["zs"])) for series in plot.series)
