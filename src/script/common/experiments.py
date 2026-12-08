@@ -52,7 +52,15 @@ DIFFERENCES = {
     "C-229": ["The solver sees the base acceleration via the applied generalized force."],
     "D1": ["Matched steady windows isolate cube reaction from command following."],
     "D2": ["The carry reference uses the combined slider and payload inertia."],
-    "D2-fine": ["Matched timestep and step counts. The law check compares final cargo lag with ideal no-slip delivery."],
+    "D2-fine": [
+        "Both engines compare the post-step pose at t+dt against the command at t for err_max_mm. "
+        "The MuJoCo carrier follows the next tick closely, so this error is near one tick of peak travel. "
+        "err_same_instant_max_mm compares that pose against the command at t+dt.",
+        "MuJoCo feeds the step-end velocity for implicitfast damping. Isaac feeds the step-start velocity. "
+        "The sensitivity run changes only this sample at 1,000,000 N/m and increases the cargo lead.",
+        "Delivery grades use retained cargo and absolute final lag below 1 mm. "
+        "Peak relative displacement during motion measures transient slip separately.",
+    ],
     "D1-viz": ["The green bar marks the commanded front face. Contact adds the steady cube reaction."],
     "#209": ["Two directional lights represent the key and ambient contribution."],
     "#94": ["The chassis is rebuilt from primitives and the pallet mass is assumed to be 15 kg."],
@@ -93,12 +101,19 @@ def save(item, output, artifacts=None, matched=False):
     payload = result(item, "mujoco", engine_version(), f"src/script/{DRIVERS[item]}.py",
                      params, data, grades, [], differences, artifacts)
     write(output, payload)
-    status = "MEASURED" if matched else "PASS" if payload["pass"] else "FAIL"
+    success = payload["pass"]
+    if item == "D2-fine":
+        expected = dict(zip((f"payload_lag_{k}" for k in interaction.STIFFNESSES),
+                            (True, True, False, None)))
+        success = {entry["id"]: entry["pass"] for entry in grades} == expected
+        status = "EXPECTED VERDICTS" if success else "UNEXPECTED VERDICTS"
+    else:
+        status = "MEASURED" if matched else "PASS" if success else "FAIL"
     print(f"{item} {status} {output}", flush=True)
     for entry in grades:
         if entry["pass"] is False:
             print(f"  {entry['id']}: {entry['observed']} versus {entry['predicted']} ({entry['tolerance']})")
-    return matched or item == "D2-fine" or payload["pass"]
+    return matched or success
 
 
 def main(item):

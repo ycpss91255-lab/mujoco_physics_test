@@ -40,3 +40,34 @@ class FineCarryTest(unittest.TestCase):
             "payload_lag_1000000": False,
             "payload_lag_10000000": None,
         })
+
+    def test_tracking_and_transient_slip_use_synchronized_poses(self):
+        from src.script.common import interaction
+
+        _, measurements = interaction.carry_fine()
+        for point, aligned, excursion in zip(measurements["points"][:3],
+                                             (0.138, 0.018, 0.012),
+                                             (6.46, 20.5, 32.1)):
+            with self.subTest(stiffness=point["stiffness"]):
+                self.assertAlmostEqual(point["carrier"]["err_max_mm"], 7.8, delta=0.02)
+                self.assertLess(abs(point["carrier"].get("err_same_instant_max_mm", 7.8)
+                                    - aligned), 0.003)
+                self.assertAlmostEqual(point["payload"]["peak_relative_displacement_mm"],
+                                       excursion, delta=0.15)
+        sensitivity, = measurements["feed_forward_sensitivity"]
+        self.assertAlmostEqual(sensitivity["payload"]["lag_mm"], -29.86, delta=0.05)
+
+    def test_driver_accepts_only_expected_delivery_verdicts(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from src.script.common import experiments, interaction
+
+        params, data = interaction.carry_fine()
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / "result.json"
+            with patch.dict(experiments.RUNNERS, {"D2-fine": lambda: (params, data)}):
+                self.assertTrue(experiments.save("D2-fine", output))
+                data["points"][1]["payload"]["lag_mm"] = 2
+                self.assertFalse(experiments.save("D2-fine", output))
