@@ -1,0 +1,15 @@
+<mujoco model="A-212 drive sag">
+  <option timestep=".001" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <visual><global azimuth="135" elevation="-18"/></visual>
+  <worldbody>
+    <light pos="0 -.5 2"/>
+    <geom type="plane" size="1 1 .02" rgba=".3 .36 .43 1" contype="0" conaffinity="0"/>
+    <geom type="box" pos="0 .16 .48" size=".18 .025 .004" rgba=".2 .85 .35 1" contype="0" conaffinity="0"/>
+    <body name="platform" pos="0 0 .20">
+      <joint name="lift" type="slide" axis="0 0 1" range="-1 1"/>
+      <inertial pos="0 0 0" mass="10" diaginertia=".1 .1 .1"/>
+      <geom type="box" size=".15 .12 .02" rgba=".15 .45 .85 1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <actuator><position joint="lift" kp="5000" kv="447.2135955"/></actuator>
+</mujoco>
