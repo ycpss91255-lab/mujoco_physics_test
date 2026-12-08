@@ -1,7 +1,6 @@
 """Run the C-221 experiment on MuJoCo."""
 
 import argparse
-import json
 from pathlib import Path
 import sys
 
@@ -9,7 +8,7 @@ from common.experiments import main
 
 
 def artic():
-    from common.coexistence import weld_trial
+    from common.coexistence import artic as run_artic
     from common.engine_version import engine_version
     from common.schema import result, write
 
@@ -18,13 +17,8 @@ def artic():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
-    pinned = Path(__file__).resolve().parents[2] / "test/isaac_ref/C-221-artic.json"
-    reference = json.loads(pinned.read_text())
-    params = {name: reference[name] for name in (
-        "warmup_steps", "motion_steps", "anchor_speed_mps", "physics_dt", "masses_kg",
-    )}
-    rows = [weld_trial("artic", mass, False, params["physics_dt"], reference=params)
-            for mass in params["masses_kg"]]
+    params, measurements = run_artic()
+    rows = measurements["lanes"]
     checks = [
         {"id": "stable_and_follows", "pass": all(
             row["stable"] and abs(row["follow_ratio"] - 1) < .03 for row in rows
@@ -33,7 +27,7 @@ def artic():
     ]
     payload = result("C-221-artic", "mujoco", engine_version(),
                      "src/script/exp_l2_loop_joint_boundary.py", params,
-                     {"lanes": rows, "isaac_error": reference["error"]}, [], checks)
+                     measurements, [], checks)
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 
