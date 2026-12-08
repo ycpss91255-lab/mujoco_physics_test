@@ -82,6 +82,6 @@ The pinned Isaac A-212 6.2.0 log-log fit is −1.156. Its high-stiffness undersh
 
 ## 3. Result video
 
-Run `script/ci/record_demo.sh D1` with the same image and user mapping. A temporary runtime venv adds Pillow and imageio-ffmpeg to the pinned MuJoCo Python environment. EGL renders k = 10⁴ and 10⁶ N/m side by side with a green command-reference marker and a HUD showing time, command x, actual x, back-off, cube x and cube speed. Steady frames before contact use the ramp law. Steady contact frames include the cube reaction. The close-up camera tracks the command marker. Both colors lie on the same calibrated image plane and are segmented from one render at the recorded physics step. The 24 steady frames per gain cover the unloaded and loaded windows.
+Run `script/ci/record_demo.sh D1` with the same image and user mapping. A temporary runtime venv adds Pillow and imageio-ffmpeg to the pinned MuJoCo Python environment. The recorder renders the D1 visual comparison at 60 frames per simulated second. Its five-second clip shows the two gains side by side with time and the green command marker.
 
-The PR attaches `.demo-artifacts/demo.mp4` for D1. Run `script/ci/record_demo.sh B-218` to record the two μ = 0.5 sliding controls, teleport, and the μ = 1 tipping case with a pitch readout.
+The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
