@@ -1,0 +1,212 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-219",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_drive_limits.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:19:04.226729+00:00",
+  "params": {
+    "gravity": 9.81,
+    "mass_kg": 10,
+    "stiffness_N_per_m": 100000,
+    "iteration_stiffness_N_per_m": 5000,
+    "target_velocity_mps": 0,
+    "sim_time_s": 10,
+    "dt_s": 0.001
+  },
+  "measurements": {
+    "effort_clamp": {
+      "predicted_droop_when_held_mm": 0.981,
+      "points": [
+        {
+          "max_force_N": 1000000.0,
+          "max_force_vs_load": 10193.67991845056,
+          "settled_position_m": 0.49901900000000016,
+          "droop_mm": 0.9809999999998431,
+          "applied_drive_force_N": 98.10000000000001,
+          "held_target": true,
+          "stalled_at_lower_limit": false
+        },
+        {
+          "max_force_N": 117.72,
+          "max_force_vs_load": 1.2,
+          "settled_position_m": 0.4990190000000003,
+          "droop_mm": 0.9809999999996766,
+          "applied_drive_force_N": 98.10000000000001,
+          "held_target": true,
+          "stalled_at_lower_limit": false
+        },
+        {
+          "max_force_N": 49.050000000000004,
+          "max_force_vs_load": 0.5,
+          "settled_position_m": -2.000207234782176,
+          "droop_mm": 2500.207234782176,
+          "applied_drive_force_N": 49.04999999999999,
+          "held_target": false,
+          "stalled_at_lower_limit": true
+        }
+      ]
+    },
+    "velocity_clamp": {
+      "supported": false,
+      "high_limit_peak_velocity_mps": null,
+      "low_limit_peak_velocity_mps": null,
+      "low_limit_setting_mps": null,
+      "clamp_confirmed": null,
+      "reason": "MuJoCo has no joint velocity limit"
+    },
+    "position_limit": {
+      "upper_limit_m": 0.5,
+      "commanded_target_m": 2,
+      "settled_position_m": 0.5000061161099931,
+      "peak_position_m": 0.5002838488020017,
+      "overshoot_past_limit_mm": 0.28384880200171825,
+      "settled_error_from_limit_mm": 0.006116109993126173,
+      "dt_s": 0.0001,
+      "limit_params": "limited=\"true\" solreflimit=\"0.0002 1\" solimplimit=\"0.99 0.9999 0.001\""
+    },
+    "default_position_limit": {
+      "upper_limit_m": 0.5,
+      "commanded_target_m": 2,
+      "settled_position_m": 0.7498364999987019,
+      "peak_position_m": 1.1244916960601339,
+      "overshoot_past_limit_mm": 624.4916960601339,
+      "settled_error_from_limit_mm": 249.83649999870195,
+      "dt_s": 0.001,
+      "limit_params": "MuJoCo defaults"
+    },
+    "solver_iterations": {
+      "supported": true,
+      "points": [
+        {
+          "iterations": 1,
+          "droop_mm": 19.619999999999195
+        },
+        {
+          "iterations": 4,
+          "droop_mm": 19.619999999999195
+        },
+        {
+          "iterations": 32,
+          "droop_mm": 19.619999999999195
+        }
+      ],
+      "droop_spread_mm": 0.0
+    }
+  },
+  "laws": [
+    {
+      "id": "held_0",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "must hold",
+      "pass": true
+    },
+    {
+      "id": "hold_droop_0",
+      "predicted": 0.981,
+      "observed": 0.9809999999998431,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drive_force_0",
+      "predicted": 98.10000000000001,
+      "observed": 98.10000000000001,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "held_1",
+      "predicted": true,
+      "observed": true,
+      "tolerance": "must hold",
+      "pass": true
+    },
+    {
+      "id": "hold_droop_1",
+      "predicted": 0.981,
+      "observed": 0.9809999999996766,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drive_force_1",
+      "predicted": 98.10000000000001,
+      "observed": 98.10000000000001,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "lower_limit",
+      "predicted": [
+        -2.005,
+        -1.995
+      ],
+      "observed": -2.000207234782176,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "drive_force_2",
+      "predicted": 49.050000000000004,
+      "observed": 49.04999999999999,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "settled_limit",
+      "predicted": [
+        0.498,
+        0.502
+      ],
+      "observed": 0.5000061161099931,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "peak_limit",
+      "predicted": [
+        0,
+        2
+      ],
+      "observed": 0.28384880200171825,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "velocity_limit",
+      "predicted": null,
+      "observed": null,
+      "tolerance": "MuJoCo has no joint velocity limit",
+      "status": "N/A",
+      "pass": null
+    },
+    {
+      "id": "iteration_independence",
+      "predicted": [
+        0,
+        0.019620000000000002
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "MuJoCo position constraints are soft. A tuned lane and a default lane are reported.",
+    "MuJoCo has no native joint velocity limit."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

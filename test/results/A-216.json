@@ -1,0 +1,211 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-216",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_traj_tracking.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:19:03.332716+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.0001,
+    "inertia_kg_m2": 0.1,
+    "step_s": 3,
+    "reseat_s": 0.5,
+    "sine_s": 4,
+    "target_velocity_rad_per_s": 0
+  },
+  "measurements": {
+    "lane": "primary",
+    "stiffness_sweep": [
+      {
+        "K_Nm_per_rad": 500,
+        "D": 14.142135623730951,
+        "zeta": 1,
+        "dt_s": 0.0001,
+        "step": {
+          "steady_state_error_rad": 1.9984014443252818e-15,
+          "overshoot_frac": -4.107825191113079e-15,
+          "settle_time_s": 0.08220000000000001,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 31.010101391200113,
+          "max_tracking_error_mrad": 44.19627886132911,
+          "amplitude_ratio": 0.9980438161220889,
+          "phase_lag_deg": 5.069893630639027
+        },
+        "ref": {
+          "rms_mrad": 31.06374619305518,
+          "max_mrad": 44.27387662085114,
+          "ss_rad": 3.058664432842306e-14
+        }
+      },
+      {
+        "K_Nm_per_rad": 5000,
+        "D": 44.721359549995796,
+        "zeta": 1,
+        "dt_s": 0.0001,
+        "step": {
+          "steady_state_error_rad": -1.6653345369377348e-15,
+          "overshoot_frac": 7.095841692006388e-10,
+          "settle_time_s": 0.0258,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 9.79800649679568,
+          "max_tracking_error_mrad": 13.890235241310343,
+          "amplitude_ratio": 0.9998070572364953,
+          "phase_lag_deg": 1.591870101505578
+        },
+        "ref": {
+          "rms_mrad": 9.853084439118236,
+          "max_mrad": 13.968680889681997,
+          "ss_rad": 9.658940314238862e-15
+        }
+      },
+      {
+        "K_Nm_per_rad": 50000,
+        "D": 141.4213562373095,
+        "zeta": 1,
+        "dt_s": 0.0001,
+        "step": {
+          "steady_state_error_rad": 0.0,
+          "overshoot_frac": 6.7186074650393834e-06,
+          "settle_time_s": 0.008,
+          "has_nan": false
+        },
+        "sine": {
+          "rms_tracking_error_mrad": 3.028183360734625,
+          "max_tracking_error_mrad": 4.285737543347907,
+          "amplitude_ratio": 0.9999816568465351,
+          "phase_lag_deg": 0.49111423484943106
+        },
+        "ref": {
+          "rms_mrad": 3.083589536035486,
+          "max_mrad": 4.3642682686221,
+          "ss_rad": 3.1086244689504383e-15
+        }
+      }
+    ],
+    "repeatability": {
+      "runs": 3,
+      "rms_per_run": [
+        9.79800649679568,
+        9.79800649679568,
+        9.79800649679568
+      ],
+      "ss_per_run": [
+        -1.6653345369377348e-15,
+        -1.6653345369377348e-15,
+        -1.6653345369377348e-15
+      ],
+      "rms_spread_mrad": 0.0,
+      "ss_spread_mrad": 0.0,
+      "deterministic": true
+    }
+  },
+  "laws": [
+    {
+      "id": "steady_state_500",
+      "predicted": 1e-06,
+      "observed": 1.9984014443252818e-15,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "steady_state_5000",
+      "predicted": 1e-06,
+      "observed": 1.6653345369377348e-15,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "steady_state_50000",
+      "predicted": 1e-06,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "rms_decreases",
+      "predicted": true,
+      "observed": [
+        31.010101391200113,
+        9.79800649679568,
+        3.028183360734625
+      ],
+      "tolerance": "strictly decreasing",
+      "pass": true
+    },
+    {
+      "id": "repeat_rms_spread_mrad",
+      "predicted": 1e-12,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "repeat_ss_spread_mrad",
+      "predicted": 1e-12,
+      "observed": 0.0,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "ode_rms_500",
+      "predicted": 31.06374619305518,
+      "observed": 31.010101391200113,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "ode_rms_5000",
+      "predicted": 9.853084439118236,
+      "observed": 9.79800649679568,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "ode_rms_50000",
+      "predicted": 3.083589536035486,
+      "observed": 3.028183360734625,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "slope_0",
+      "predicted": [
+        -0.6,
+        -0.4
+      ],
+      "observed": -0.5003654631274588,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope_1",
+      "predicted": [
+        -0.6,
+        -0.4
+      ],
+      "observed": -0.5099555543273737,
+      "tolerance": "inclusive interval",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Isaac's overdamped, coarse-step tracking slope is a discretization regime."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

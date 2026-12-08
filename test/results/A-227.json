@@ -1,0 +1,187 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-227",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_multijoint_sag.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:19:00.240782+00:00",
+  "params": {
+    "gravity": 9.81,
+    "masses_kg": [
+      5,
+      5,
+      5
+    ],
+    "stiffness_N_per_m": 5000,
+    "target_m": 0.0,
+    "step_delta_m": 0.5,
+    "dt_s": 0.001,
+    "settle_time_s": 13.333,
+    "coupling_time_s": 18.333000000000002,
+    "target_velocity_mps": 0
+  },
+  "measurements": {
+    "chain": {
+      "per_joint": [
+        {
+          "joint": "joint_0",
+          "supported_mass_kg": 15,
+          "settled_position_m": -0.02943000000000001,
+          "sag_mm": 29.43000000000001,
+          "predicted_mm": 29.43,
+          "drift_mm": 0.0
+        },
+        {
+          "joint": "joint_1",
+          "supported_mass_kg": 10,
+          "settled_position_m": -0.019620000000000016,
+          "sag_mm": 19.620000000000015,
+          "predicted_mm": 19.62,
+          "drift_mm": 0.0
+        },
+        {
+          "joint": "joint_2",
+          "supported_mass_kg": 5,
+          "settled_position_m": -0.009809999999999966,
+          "sag_mm": 9.809999999999967,
+          "predicted_mm": 9.81,
+          "drift_mm": 0.0
+        }
+      ],
+      "cumulative_tip_error_mm": 58.85999999999999,
+      "sum_of_predicted_mm": 58.86,
+      "accumulation_ratio": 0.9999999999999999
+    },
+    "coupling": {
+      "moved_target_m": 0.5,
+      "moved_settled_m": 0.470570000000002,
+      "moved_reached_mm_short": 29.429999999998014,
+      "held_joints": [
+        {
+          "joint": "joint_1",
+          "resting_position_m": -0.019620000000000016,
+          "peak_transient_deviation_mm": 44.21754772964227,
+          "peak_at_time_s": 0.059000000000000004,
+          "residual_deviation_mm": 8.326672684688674e-14
+        },
+        {
+          "joint": "joint_2",
+          "resting_position_m": -0.009809999999999966,
+          "peak_transient_deviation_mm": 29.13179613311904,
+          "peak_at_time_s": 0.061,
+          "residual_deviation_mm": 8.847089727481716e-14
+        }
+      ]
+    }
+  },
+  "laws": [
+    {
+      "id": "accumulation_ratio",
+      "predicted": 1,
+      "observed": 0.9999999999999999,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "moved_joint_shortfall",
+      "predicted": 29.43,
+      "observed": 29.429999999998014,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "sag_joint_0",
+      "predicted": 29.43,
+      "observed": 29.43000000000001,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "drift_joint_0",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sag_joint_1",
+      "predicted": 19.62,
+      "observed": 19.620000000000015,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "drift_joint_1",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "sag_joint_2",
+      "predicted": 9.81,
+      "observed": 9.809999999999967,
+      "tolerance": "rel 0.05",
+      "pass": true
+    },
+    {
+      "id": "drift_joint_2",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "transient_joint_1",
+      "predicted": 1,
+      "observed": 44.21754772964227,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "residual_joint_1",
+      "predicted": 0.05,
+      "observed": 8.326672684688674e-14,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "transient_joint_2",
+      "predicted": 1,
+      "observed": 29.13179613311904,
+      "tolerance": "strict lower bound",
+      "pass": true
+    },
+    {
+      "id": "residual_joint_2",
+      "predicted": 0.05,
+      "observed": 8.847089727481716e-14,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Transient peaks are resolved at 1 ms and can differ from Isaac's 1/60 s values."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

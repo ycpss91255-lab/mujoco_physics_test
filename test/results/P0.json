@@ -1,0 +1,196 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "P0",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/probe_velocity_semantics.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:18:58.992880+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "warmup_s": 1,
+    "sim_time_s": 2,
+    "half_length_m": 1.1
+  },
+  "measurements": {
+    "pairs": [
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 0.5,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999775030150948,
+        "plate_travel_m": 1.0000000000001155,
+        "payload_travel_m": 0.935587092355112,
+        "lag_m": 0.06441290764500351,
+        "predicted_slip_m": 0.063710499490316,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 0.9362895005097994
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999972573116078,
+        "plate_travel_m": 3.6000000000000005,
+        "payload_travel_m": 2.773328762611996,
+        "lag_m": 0.8266712373880045,
+        "predicted_slip_m": 0.8256880733944953,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 2.774311926605505
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 0.5,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999829274246623,
+        "plate_travel_m": 0.9999999999999998,
+        "payload_travel_m": 0.9743191280995664,
+        "lag_m": 0.025680871900433333,
+        "predicted_slip_m": 0.0254841997961264,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 0.9745158002038734
+      },
+      {
+        "recipe": "velocity",
+        "mu": 0.5,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999829273898086,
+        "plate_travel_m": 3.6000000000000005,
+        "payload_travel_m": 3.270293033644163,
+        "lag_m": 0.3297069663558374,
+        "predicted_slip_m": 0.3302752293577982,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 3.2697247706422026
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.2,
+        "commanded_velocity_mps": 0.5,
+        "payload_carried": true,
+        "payload_final_z_m": 0.799996580019593,
+        "plate_travel_m": 1.0,
+        "payload_travel_m": -2.6944005050778004e-06,
+        "lag_m": 1.0000026944005052,
+        "predicted_slip_m": 0.063710499490316,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 0.936289500509684
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.2,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09998292752500376,
+        "plate_travel_m": 3.6,
+        "payload_travel_m": 0.09135193572996042,
+        "lag_m": 3.5086480642700395,
+        "predicted_slip_m": 0.8256880733944953,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 2.7743119266055047
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.5,
+        "commanded_velocity_mps": 0.5,
+        "payload_carried": true,
+        "payload_final_z_m": 0.7999743315014954,
+        "plate_travel_m": 1.0,
+        "payload_travel_m": -2.019700632372176e-05,
+        "lag_m": 1.0000201970063238,
+        "predicted_slip_m": 0.0254841997961264,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 0.9745158002038736
+      },
+      {
+        "recipe": "teleport",
+        "mu": 0.5,
+        "commanded_velocity_mps": 1.8,
+        "payload_carried": false,
+        "payload_final_z_m": 0.09998292752494892,
+        "plate_travel_m": 3.6,
+        "payload_travel_m": 0.07732319916780292,
+        "lag_m": 3.522676800832197,
+        "predicted_slip_m": 0.3302752293577982,
+        "carried_by_teleport": false,
+        "predicted_payload_travel_m": 3.2697247706422017
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "payload_travel_mu_0.2_v_0.5",
+      "predicted": 0.9362895005097994,
+      "observed": 0.935587092355112,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_travel_mu_0.2_v_1.8",
+      "predicted": 2.774311926605505,
+      "observed": 2.773328762611996,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_travel_mu_0.5_v_0.5",
+      "predicted": 0.9745158002038734,
+      "observed": 0.9743191280995664,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "payload_travel_mu_0.5_v_1.8",
+      "predicted": 3.2697247706422026,
+      "observed": 3.270293033644163,
+      "tolerance": "rel 0.1",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.2_v_0.5",
+      "predicted": 0.05,
+      "observed": 2.6944005050778004e-06,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.2_v_1.8",
+      "predicted": 0.05,
+      "observed": 0.025375537702766782,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.5_v_0.5",
+      "predicted": 0.05,
+      "observed": 2.019700632372176e-05,
+      "tolerance": "strict upper bound",
+      "pass": true
+    },
+    {
+      "id": "teleport_mu_0.5_v_1.8",
+      "predicted": 0.05,
+      "observed": 0.02147866643550081,
+      "tolerance": "strict upper bound",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "A mocap plate gives zero solver velocity."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

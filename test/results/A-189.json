@@ -1,0 +1,256 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-189",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_revolute_gain_scaling.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:19:00.633994+00:00",
+  "params": {
+    "gravity": 9.81,
+    "dt_s": 0.001,
+    "sim_time_s": 15,
+    "target_velocity": 0
+  },
+  "measurements": {
+    "cases": [
+      {
+        "joint_kind": "hinge",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800.0,
+        "stored_D": 40.0,
+        "stored_bias_K": 800.0,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "Nm/rad"
+      },
+      {
+        "joint_kind": "hinge",
+        "config_K": 180,
+        "config_D": 90,
+        "stored_K": 180.0,
+        "stored_D": 90.0,
+        "stored_bias_K": 180.0,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "Nm/rad"
+      },
+      {
+        "joint_kind": "slide",
+        "config_K": 800,
+        "config_D": 40,
+        "stored_K": 800.0,
+        "stored_D": 40.0,
+        "stored_bias_K": 800.0,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "N/m"
+      },
+      {
+        "joint_kind": "slide",
+        "config_K": 180,
+        "config_D": 90,
+        "stored_K": 180.0,
+        "stored_D": 90.0,
+        "stored_bias_K": 180.0,
+        "ratio_K": 1.0,
+        "ratio_D": 1.0,
+        "unit": "N/m"
+      }
+    ],
+    "range_check": {
+      "authored_deg": [
+        -180,
+        180
+      ],
+      "stored_rad": [
+        -3.141592653589793,
+        3.141592653589793
+      ]
+    },
+    "dynamic": [
+      {
+        "joint_kind": "hinge",
+        "config_K": 800,
+        "applied_load": 1,
+        "deflection": 0.0012499999999999953,
+        "K_eff": 800.0000000000031,
+        "ratio_K_eff": 1.0000000000000038
+      },
+      {
+        "joint_kind": "hinge",
+        "config_K": 180,
+        "applied_load": 1,
+        "deflection": 0.005555555555555052,
+        "K_eff": 180.0000000000163,
+        "ratio_K_eff": 1.0000000000000906
+      },
+      {
+        "joint_kind": "slide",
+        "config_K": 800,
+        "applied_load": 10,
+        "deflection": 0.01250000000000002,
+        "K_eff": 799.9999999999987,
+        "ratio_K_eff": 0.9999999999999984
+      },
+      {
+        "joint_kind": "slide",
+        "config_K": 180,
+        "applied_load": 10,
+        "deflection": 0.05555555555555288,
+        "K_eff": 180.00000000000867,
+        "ratio_K_eff": 1.0000000000000482
+      }
+    ],
+    "all_pass": true
+  },
+  "laws": [
+    {
+      "id": "stored_K_0",
+      "predicted": 800,
+      "observed": 800.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_0",
+      "predicted": 40,
+      "observed": 40.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "bias_K_0",
+      "predicted": 800,
+      "observed": 800.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_K_1",
+      "predicted": 180,
+      "observed": 180.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_1",
+      "predicted": 90,
+      "observed": 90.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "bias_K_1",
+      "predicted": 180,
+      "observed": 180.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_K_2",
+      "predicted": 800,
+      "observed": 800.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_2",
+      "predicted": 40,
+      "observed": 40.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "bias_K_2",
+      "predicted": 800,
+      "observed": 800.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_K_3",
+      "predicted": 180,
+      "observed": 180.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "stored_D_3",
+      "predicted": 90,
+      "observed": 90.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "bias_K_3",
+      "predicted": 180,
+      "observed": 180.0,
+      "tolerance": "rel 1e-06",
+      "pass": true
+    },
+    {
+      "id": "range_0",
+      "predicted": [
+        -3.141592654589793,
+        -3.141592652589793
+      ],
+      "observed": -3.141592653589793,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "range_1",
+      "predicted": [
+        3.141592652589793,
+        3.141592654589793
+      ],
+      "observed": 3.141592653589793,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_0",
+      "predicted": 800,
+      "observed": 800.0000000000031,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_1",
+      "predicted": 180,
+      "observed": 180.0000000000163,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_2",
+      "predicted": 800,
+      "observed": 799.9999999999987,
+      "tolerance": "rel 0.01",
+      "pass": true
+    },
+    {
+      "id": "effective_gain_3",
+      "predicted": 180,
+      "observed": 180.00000000000867,
+      "tolerance": "rel 0.01",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "Angular gains stay per radian when MJCF joint limits are authored in degrees."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "A-212",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l25_sag_sweep.py",
+  "git_sha": "a2f691277f0d8585555bf97f51f393f35595cb7e",
+  "image": "mujoco:parity-r1-679669 (sha256:c537ec4bc1c32bcf4fee6e0dbd4aa637552398194a1bca09e89c06a28852756d)",
+  "timestamp_utc": "2026-12-08T00:18:59.818721+00:00",
+  "params": {
+    "gravity": 9.81,
+    "mass_kg": 10,
+    "target_m": 0.3,
+    "sim_time_s": 10,
+    "target_velocity_mps": 0,
+    "largest_stable_stiffness_N_per_m": 1000000
+  },
+  "measurements": {
+    "points": [
+      {
+        "stiffness_N_per_m": 5000,
+        "damping_Ns_per_m": 447.21359549995793,
+        "dt_s": 0.001,
+        "settled_position_m": 0.28038000000000085,
+        "droop_mm": 19.619999999999138,
+        "predicted_mm": 19.62,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 10000,
+        "damping_Ns_per_m": 632.4555320336759,
+        "dt_s": 0.001,
+        "settled_position_m": 0.29019000000000017,
+        "droop_mm": 9.80999999999982,
+        "predicted_mm": 9.81,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 100000,
+        "damping_Ns_per_m": 2000.0,
+        "dt_s": 0.001,
+        "settled_position_m": 0.2990190000000002,
+        "droop_mm": 0.9809999999997876,
+        "predicted_mm": 0.981,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 500000,
+        "damping_Ns_per_m": 4472.13595499958,
+        "dt_s": 0.00044720719109163273,
+        "settled_position_m": 0.2998038000000002,
+        "droop_mm": 0.1961999999998132,
+        "predicted_mm": 0.1962,
+        "drift_mm": 0.0
+      },
+      {
+        "stiffness_N_per_m": 1000000,
+        "damping_Ns_per_m": 6324.555320336759,
+        "dt_s": 0.00031622553204945766,
+        "settled_position_m": 0.2999019000000002,
+        "droop_mm": 0.09809999999976782,
+        "predicted_mm": 0.0981,
+        "drift_mm": 0.0
+      }
+    ],
+    "damping_control": {
+      "fixed_stiffness": 1000000,
+      "predicted_mm": 0.0981,
+      "points": [
+        {
+          "stiffness_N_per_m": 1000000,
+          "damping_Ns_per_m": 1581.1388300841897,
+          "dt_s": 0.00031622553204945766,
+          "settled_position_m": 0.2999019,
+          "droop_mm": 0.09809999999998986,
+          "predicted_mm": 0.0981,
+          "drift_mm": 0.0,
+          "damping_factor": 0.25
+        },
+        {
+          "stiffness_N_per_m": 1000000,
+          "damping_Ns_per_m": 3162.2776601683795,
+          "dt_s": 0.00031622553204945766,
+          "settled_position_m": 0.2999018999999999,
+          "droop_mm": 0.09810000000010088,
+          "predicted_mm": 0.0981,
+          "drift_mm": 0.0,
+          "damping_factor": 0.5
+        },
+        {
+          "stiffness_N_per_m": 1000000,
+          "damping_Ns_per_m": 6324.555320336759,
+          "dt_s": 0.00031622553204945766,
+          "settled_position_m": 0.2999019000000002,
+          "droop_mm": 0.09809999999976782,
+          "predicted_mm": 0.0981,
+          "drift_mm": 0.0,
+          "damping_factor": 1
+        },
+        {
+          "stiffness_N_per_m": 1000000,
+          "damping_Ns_per_m": 12649.110640673518,
+          "dt_s": 0.00031622553204945766,
+          "settled_position_m": 0.29990189999999906,
+          "droop_mm": 0.09810000000093355,
+          "predicted_mm": 0.0981,
+          "drift_mm": 0.0,
+          "damping_factor": 2
+        }
+      ],
+      "droop_spread_mm": 1.1657341758564144e-12,
+      "verdict": "droop_is_stiffness_property"
+    },
+    "loglog_slope": -1.0000000000003586
+  },
+  "laws": [
+    {
+      "id": "droop_5000",
+      "predicted": 19.62,
+      "observed": 19.619999999999138,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_5000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_10000",
+      "predicted": 9.81,
+      "observed": 9.80999999999982,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_10000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_100000",
+      "predicted": 0.981,
+      "observed": 0.9809999999997876,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_100000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_500000",
+      "predicted": 0.1962,
+      "observed": 0.1961999999998132,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_500000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "droop_1000000",
+      "predicted": 0.0981,
+      "observed": 0.09809999999976782,
+      "tolerance": "rel 0.02",
+      "pass": true
+    },
+    {
+      "id": "drift_1000000",
+      "predicted": [
+        0,
+        0.001
+      ],
+      "observed": 0.0,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "slope",
+      "predicted": [
+        -1.02,
+        -0.98
+      ],
+      "observed": -1.0000000000003586,
+      "tolerance": "inclusive interval",
+      "pass": true
+    },
+    {
+      "id": "damping_independence",
+      "predicted": 0.000981,
+      "observed": 1.1657341758564144e-12,
+      "tolerance": "upper bound and verdict",
+      "pass": true
+    }
+  ],
+  "checks": [],
+  "expected_engine_differences": [
+    "The explicit proportional drive reproduces mg/k under each damping factor."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}
