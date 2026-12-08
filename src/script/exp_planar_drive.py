@@ -5,9 +5,14 @@ from pathlib import Path
 
 import mujoco
 
-from .common import laws
-from .common.engine_version import engine_version
-from .common.schema import result, write
+if __package__:
+    from .common import laws
+    from .common.engine_version import engine_version
+    from .common.schema import result, write
+else:
+    from common import laws
+    from common.engine_version import engine_version
+    from common.schema import result, write
 
 DT = 1 / 60
 MASS = 0.0786
