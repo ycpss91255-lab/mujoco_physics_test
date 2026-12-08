@@ -32,3 +32,29 @@ def test_matched_angular_storage_is_reported_in_si():
     gains = _matched_measurements(adapt("A-189"))
     assert gains["cases[import_path,hinge,800].stored_K"] == pytest.approx(800)
     assert gains["cases[drive_limits,slide,800].stored_K"] == pytest.approx(800)
+
+
+def test_matched_push_pairs_gains_across_drive_implementations():
+    from tools.compare import _matched_measurements
+
+    def measured(lane):
+        return _matched_measurements(dict(item="D1", engine="gazebo", measurements=dict(
+            points=[dict(stiffness=10000, drive_lane=lane, control=dict(max_lag_mm=4))])))
+
+    assert measured("FF") == measured("noFF")
+    assert measured("FF")["points[10000].control.max_lag_mm"] == 4
+
+
+def test_peer_isaac_visual_trace_counts_recorded_frames():
+    from tools.compare import _isaac_viz, _grades, _status
+
+    raw = dict(isaac_variant="6.0.1", per_k={
+        str(k): dict(stiffness=k, frames=[
+            dict(i=i, back_off_mm=0, nonblack=True) for i in range(32)])
+        for k in (10000, 1000000)
+    })
+    visual = _isaac_viz(raw)
+    assert _status(_grades(visual)) == "PASS"
+    assert _grades(visual)["gap"]["pass"] is None
+    raw["per_k"]["10000"]["frames"][0]["nonblack"] = False
+    assert _status(_grades(_isaac_viz(raw))) == "FAIL"
