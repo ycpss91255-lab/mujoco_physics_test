@@ -39,9 +39,10 @@ def record(path, seconds):
     images = []
     proof = []
 
-    def capture(frame, outputs, hashes):
+    def capture(frame, outputs):
         if bench.capture_due(frame):
             depth, rgb = (output[::-3, ::3].copy() for output in outputs)
+            hashes = tuple(sha256(output).hexdigest() for output in outputs)
             images.append((depth, rgb, hashes))
 
     result = bench.run(profile, 1, "depth-rgb", 120, seconds * FPS, capture=capture)

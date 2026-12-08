@@ -16,7 +16,7 @@ def test_capture_delivery_and_change_are_separate_rates():
     }
 
 
-def test_staged_depth_and_rgb_images():
+def test_staged_depth_and_rgb_images(monkeypatch):
     path = bench.profile_path()
     if not path.is_file():
         pytest.skip("needs local models: staged D455 camera_bench.py")
@@ -25,10 +25,18 @@ def test_staged_depth_and_rgb_images():
     assert [(s.width, s.height, s.hfov, s.vfov, s.near, s.far) for s in profile] == [
         (1280, 720, 87, 58, .6, 6), (1280, 800, 90, 65, .1, 20),
     ]
+    hashed_sizes = []
+    hash_payload = bench.sha256
+
+    def track_hash_size(payload):
+        hashed_sizes.append(memoryview(payload).nbytes)
+        return hash_payload(payload)
+
+    monkeypatch.setattr(bench, "sha256", track_hash_size)
     centers = []
     shapes = []
 
-    def capture(frame, outputs, hashes):
+    def capture(frame, outputs):
         depth, rgb = outputs
         centers.append(float(depth[360, 640]))
         shapes.append((depth.shape, rgb.shape))
@@ -42,3 +50,5 @@ def test_staged_depth_and_rgb_images():
     assert centers == pytest.approx([3, 3, 3.004, 3.004], abs=1e-5)
     assert [stream["distinct_captures"] for stream in moving["streams"]] == [2, 2]
     assert [stream["distinct_captures"] for stream in static["streams"]] == [1, 1]
+    assert len(hashed_sizes) == 8
+    assert max(hashed_sizes) <= 512

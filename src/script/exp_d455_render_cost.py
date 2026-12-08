@@ -138,6 +138,13 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
         else np.empty((spec.height, spec.width, 3), dtype=np.uint8)
         for _, spec in streams
     ]
+    beacon_y, beacon_z = model.body("beacon").pos[1:]
+    probes = [
+        output[spec.height // 2, spec.width // 2:spec.width // 2 + 1]
+        if spec.kind == "depth" else
+        output[int(spec.height * (.5 + beacon_y / (-2 * beacon_z * math.tan(math.radians(spec.vfov / 2))))), ::8]
+        for (_, spec), output in zip(streams, outputs)
+    ]
     backend = None
     rects = []
     with ExitStack() as stack:
@@ -159,6 +166,7 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
             rects = [mujoco.MjrRect(0, 0, spec.width, spec.height) for _, spec in streams]
 
         clock = time.perf_counter_ns
+        load_before = os.getloadavg()
         start = clock()
         cpu_start = time.process_time_ns()
         for frame in range(-warmup, frames):
@@ -196,18 +204,19 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
                     timings.append(clock() - render_start)
 
                 if frame >= 0:
-                    for stream_hashes, output in zip(hashes, outputs):
-                        stream_hashes.append(sha256(output).hexdigest())
+                    for stream_hashes, probe in zip(hashes, probes):
+                        stream_hashes.append(sha256(probe.tobytes()).hexdigest())
             if frame >= 0:
                 samples.append((frame_start - start, clock() - frame_start, timings))
                 if capture is not None:
-                    capture(frame, outputs, tuple(stream[-1] for stream in hashes))
+                    capture(frame, outputs)
             elapsed = frame + 1 if frame >= 0 else tick + 1
             remaining = start + elapsed * 1e9 / APP_HZ - clock()
             if remaining > 0:
                 time.sleep(remaining / 1e9)
         wall_s = (clock() - start) / 1e9
         cpu_s = (time.process_time_ns() - cpu_start) / 1e9
+        load_after = os.getloadavg()
         gpu_sample = gpu_memory()
     return {
         "pairs": pairs, "mode": mode, "moving": moving, "warmup_frames": warmup,
@@ -216,6 +225,7 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
         "mean_render_ms_per_app_frame": sum(sum(timing) for _, _, timing in samples) / frames / 1e6,
         "peak_rss_mib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
         "process_cpu_cores": cpu_s / wall_s, "gpu_memory_end": gpu_sample,
+        "host_load_average_before": load_before, "host_load_average_after": load_after,
         "gl_renderer": backend, "gl_backend": os.environ.get("MUJOCO_GL"),
         "host": socket.gethostname().removeprefix("core."), "kernel": platform.release(), "mujoco_version": mujoco.__version__,
         "profile": [asdict(spec) for spec in profile],
