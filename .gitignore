@@ -3,3 +3,5 @@ __pycache__/
 .demo-artifacts/
 .venv/
 /isaac_test_models/
+
+isaac_test_models/
