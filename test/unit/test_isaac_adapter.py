@@ -10,7 +10,7 @@ from tools.isaac_adapter import adapt
 def test_isaac_pass_column(item, expected):
     result = adapt(item)
     assert result["pass"] is expected
-    assert result["engine_version"] == {"isaac_sim": "6.2.0"}
+    assert result["run_env"]["isaac_sim"] == "6.2.0"
     assert result["git_sha"] == "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f"
 
 

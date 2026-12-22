@@ -5,9 +5,13 @@
   "engine_version": {
     "mujoco": "3.12.0"
   },
+  "run_env": {
+    "mujoco": "3.12.0",
+    "image": "mujoco-r8b:stream",
+    "renderer": "unknown"
+  },
   "driver": "src/script/exp_planar_drive.py",
   "git_sha": "86cfe10d071cdd6b12339da290961ae69a124e3a",
-  "image": "mujoco-r8b:stream",
   "timestamp_utc": "2026-12-08T11:33:52.807215+00:00",
   "params": {
     "dt_s": 0.016666666666666666,

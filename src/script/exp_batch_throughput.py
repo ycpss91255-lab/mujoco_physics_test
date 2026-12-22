@@ -343,7 +343,7 @@ def mjx_sag():
         single = jax.jit(simulate)
         singles = np.stack([np.asarray(single(d)) for d in inputs])
 
-    return dict(status="measured", backend="cpu", jax=version("jax"), mjx=version("mujoco-mjx"),
+    return dict(status="measured",
                 case="A-212", damping_factors=factors, steps=steps, native_solo_wall_s=solo_wall,
                 cold_wall_s=cold_wall, warm_wall_s=warm_wall, warm_cases_per_s=len(factors)/warm_wall,
                 repeat_identical=cold.tobytes() == warm.tobytes(),
@@ -410,17 +410,22 @@ def main():
         {"id": "bit_identical_to_first_solo", "pass": not mismatches},
         {"id": "existing_law_checks", "pass": not any(row["law_failures"] for row in trials)},
     ]
+    shared = [] if args.laws_only else shared_trials()
+    mjx = mjx_sag()
+    environment = dict(host=args.host, python=platform.python_version(), cpu_count=os.cpu_count(),
+                       thread_limits={key: os.environ.get(key) for key in
+                                      ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")})
+    if mjx["status"] == "measured":
+        environment.update(mjx_backend="cpu", jax=version("jax"), mjx=version("mujoco-mjx"))
     payload = result(
         "#162", "mujoco", {"mujoco": version("mujoco"), "numpy": version("numpy")},
         "src/script/exp_batch_throughput.py",
-        dict(host=args.host, python=platform.python_version(), cpu_count=os.cpu_count(),
-             workers=args.workers, repeats=args.repeats, cases=cases, robot_duration_s=10,
-             thread_limits={key: os.environ.get(key) for key in
-                            ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")},
+        dict(workers=args.workers, repeats=args.repeats, cases=cases, robot_duration_s=10,
              jetbot_cases=JETBOT_CASES, franka_cases=FRANKA_CASES),
         dict(trials=trials, summaries=summaries, mismatches=mismatches,
-             shared=[] if args.laws_only else shared_trials(), mjx=mjx_sag()),
-        [], checks, artifacts={"png": [CHART.replace("wall-time", "jetbot-six") if args.jetbot_six else CHART]},
+             shared=shared, mjx=mjx),
+        [], checks, environment=environment,
+        artifacts={"png": [CHART.replace("wall-time", "jetbot-six") if args.jetbot_six else CHART]},
     )
     write(args.out, payload)
     return 0 if payload["pass"] else 1

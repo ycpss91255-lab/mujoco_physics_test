@@ -251,7 +251,7 @@ def main():
         [{"id": "no-slip-endpoint", "target_xy_m": {"straight": [1, 0], "square": [0, 0]},
           "status": "N/A", "pass": None}],
         checks,
-    )
+        rendered=bool(args.video))
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

@@ -89,7 +89,8 @@ def main():
     payload = result("#184", "mujoco", engine_version(), "src/script/exp_drive_precision_load.py",
                      {"lane": "A-212 external load", "platform_mass_kg": 0.1, "payload_mass_kg": 10},
                      {"points": rows, "samples": [sample for _, trace in runs for sample in trace]},
-                     laws.load_precision(rows), [])
+                     laws.load_precision(rows), [],
+                     rendered=bool(args.video))
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

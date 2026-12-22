@@ -5,9 +5,13 @@
   "engine_version": {
     "mujoco": "3.12.0"
   },
+  "run_env": {
+    "mujoco": "3.12.0",
+    "image": "mujoco-physics-r3:065da2adb311",
+    "renderer": "none"
+  },
   "driver": "src/script/exp_l25_dynamic_interaction.py",
   "git_sha": "3be4ead84ebab08b3bcd1e4989f3843f743c298e",
-  "image": "mujoco-physics-r3:065da2adb311",
   "timestamp_utc": "2026-12-08T02:09:42.962734+00:00",
   "params": {
     "warmup_steps": 60,

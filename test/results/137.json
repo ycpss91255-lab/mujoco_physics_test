@@ -5,12 +5,16 @@
   "engine_version": {
     "mujoco": "4.1.0"
   },
+  "run_env": {
+    "mujoco": "4.1.0",
+    "host": "local-wsl2",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
   "driver": "in-process wheel torque PI",
   "git_sha": "e206f1d2213cd507a0cf9160f843e973de1a56f1",
-  "image": null,
   "timestamp_utc": "2026-12-22T04:31:02.697077+00:00",
   "params": {
-    "host": "local-wsl2",
     "model": "NVIDIA Isaac 4.2 Jetbot",
     "mjcf_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
     "control_hz": 240,

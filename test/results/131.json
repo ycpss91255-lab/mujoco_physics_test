@@ -5,9 +5,13 @@
   "engine_version": {
     "mujoco": "3.12.0"
   },
+  "run_env": {
+    "mujoco": "3.12.0",
+    "renderer": "unknown",
+    "host": "core.cyc-nuc-004"
+  },
   "driver": "src/script/exp_tb3_open_loop.py",
   "git_sha": "ad932b554392dec78e0eaa3b9695429359768987",
-  "image": null,
   "timestamp_utc": "2026-12-08T17:36:05.725633+00:00",
   "params": {
     "robot": "TB3 Burger",

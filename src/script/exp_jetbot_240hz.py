@@ -239,7 +239,7 @@ def main():
         chart(runs, args.chart)
     payload = result(
         "#137", "mujoco", engine_version(), "in-process wheel torque PI",
-        dict(host=args.host, model="NVIDIA Isaac 4.2 Jetbot", mjcf_sha256=sha256(path.read_bytes()).hexdigest(),
+        dict(model="NVIDIA Isaac 4.2 Jetbot", mjcf_sha256=sha256(path.read_bytes()).hexdigest(),
              control_hz=HZ, duration_s=DURATION, settle_s=SETTLE_S,
              target_rad_s=TARGET, torque_limit_nm=TORQUE_LIMIT, torque_lag_s=TORQUE_LAG_S,
              caster_sliding_friction=CASTER_FRICTION, late_window_s=20,
@@ -250,7 +250,7 @@ def main():
         differences=["Native MuJoCo contact and integration with one or ten substeps per control tick.",
                      "Converted Jetbot uses approximate inertias and native MuJoCo contact geometry."],
         artifacts={"png": [CHART] if args.chart else []},
-    )
+        rendered=bool(args.video), environment={"host": args.host})
     write(args.out, payload)
 
 

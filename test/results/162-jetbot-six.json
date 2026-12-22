@@ -6,14 +6,26 @@
     "mujoco": "4.1.0",
     "numpy": "2.5.5"
   },
+  "run_env": {
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "host": "local-wsl2",
+    "cpu_count": 32,
+    "python": "3.14.4",
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "jax": "0.12.2",
+    "mjx": "4.1.0",
+    "mjx_backend": "cpu",
+    "renderer": "none",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
   "driver": "src/script/exp_batch_throughput.py",
   "git_sha": "abcc38248aa37201b27ba6b127b652d1565823bd",
-  "image": null,
   "timestamp_utc": "2026-12-22T05:08:55.303840+00:00",
   "params": {
-    "host": "local-wsl2",
-    "python": "3.14.4",
-    "cpu_count": 32,
     "workers": 4,
     "repeats": 3,
     "cases": [
@@ -25,10 +37,6 @@
       "jetbot-effort-cg"
     ],
     "robot_duration_s": 10,
-    "thread_limits": {
-      "OPENBLAS_NUM_THREADS": "1",
-      "OMP_NUM_THREADS": "1"
-    },
     "jetbot_cases": {
       "jetbot-position": [
         "position",
@@ -1609,9 +1617,6 @@
     ],
     "mjx": {
       "status": "measured",
-      "backend": "cpu",
-      "jax": "0.12.2",
-      "mjx": "4.1.0",
       "case": "A-212",
       "damping_factors": [
         0.25,

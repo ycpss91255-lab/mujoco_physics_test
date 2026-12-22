@@ -5,9 +5,12 @@
   "engine_version": {
     "mujoco": "3.12.0"
   },
+  "run_env": {
+    "mujoco": "3.12.0",
+    "renderer": "none"
+  },
   "driver": "src/script/exp_l2_loop_joint_boundary.py",
   "git_sha": "9a6066008f9f37d2f555df7182041c33d3bf5ce9",
-  "image": null,
   "timestamp_utc": "2026-12-08T13:32:21.760714+00:00",
   "params": {
     "warmup_steps": 90,

@@ -2,6 +2,11 @@ import argparse
 import json
 from pathlib import Path
 
+if __package__:
+    from .common.schema import run_env
+else:
+    from common.schema import run_env
+
 MASS = 7.5
 INERTIA = (0.021, 0.034, 0.047)
 ORIGIN = (0.3, -0.2, 0.15)
@@ -67,7 +72,8 @@ def measure():
                     collision_center_local_m=geom.pos.tolist(),
                     collision_center_world_m=data.geom_xpos[geom.id].tolist(),
                     collision_size_m=(2 * geom.size).tolist())
-    return dict(item="urdf-import-fidelity", engine="mujoco", version=mujoco.__version__,
+    return dict(item="urdf-import-fidelity", engine="mujoco",
+                run_env=run_env({"mujoco": mujoco.__version__}),
                 authored=authored, observed=observed)
 
 

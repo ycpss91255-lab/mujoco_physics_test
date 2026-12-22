@@ -7,6 +7,7 @@ import mujoco
 import numpy as np
 from scipy.optimize import brentq, linprog
 
+from src.script.common.schema import run_env
 from src.script.exp_decomp_pocket import DT, LANES, STEPS, build_model
 
 
@@ -140,7 +141,8 @@ def measure():
     rows.append(lane(box, simulate(box), "analytic_box", 0, 0, 450, None))
     for row, (_, cap) in zip(rows[1:3], LANES[1:], strict=True):
         row["centered_geometry"] = sensitivities(cap)
-    return dict(item="decomp-rest-gap", mujoco=mujoco.__version__, vhacdx=version("vhacdx"),
+    return dict(item="decomp-rest-gap",
+                run_env=run_env({"mujoco": mujoco.__version__}, vhacdx=version("vhacdx")),
                 timestep_s=DT, steps=STEPS, probe_mass_kg=1, isaac_revision="bb43a85", lanes=rows)
 
 

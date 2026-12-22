@@ -1,7 +1,12 @@
 {
+  "run_env": {
+    "mujoco": "3.12.0",
+    "vhacdx": "0.1.1",
+    "renderer": "none",
+    "host": "local-wsl2",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
   "item": "decomp-rest-gap",
-  "mujoco": "3.12.0",
-  "vhacdx": "0.1.1",
   "timestep_s": 0.016666666666666666,
   "steps": 210,
   "probe_mass_kg": 1,

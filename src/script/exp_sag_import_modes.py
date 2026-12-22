@@ -12,6 +12,11 @@ from xml.etree import ElementTree
 
 import mujoco
 
+if __package__:
+    from .common.schema import run_env
+else:
+    from common.schema import run_env
+
 
 DT = 1 / 60
 STEPS = 400
@@ -190,7 +195,8 @@ def main():
                                samples=[dict(t_s=t, command_m=TARGET, actual_m=x) for t, x in frames],
                                **summary))
     expected = MASS * GRAVITY / KP * 1000
-    payload = dict(item="sag-livestream-import", engine="mujoco", mujoco_version=mujoco.__version__,
+    payload = dict(item="sag-livestream-import", engine="mujoco",
+                   run_env=run_env({"mujoco": mujoco.__version__}, rendered=bool(args.video)),
                    parameters=dict(timestep_s=DT, steps=STEPS, mass_kg=MASS, stiffness_N_per_m=KP,
                                    damping_N_s_per_m=DAMPING, target_m=TARGET, predicted_droop_mm=expected),
                    points=points)

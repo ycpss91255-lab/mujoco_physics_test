@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 
+from src.script.common.schema import run_env
 from tools.record_law_videos import FPS, SIZE, encoder, frame_times
 
 
@@ -210,7 +211,7 @@ def main():
             del result["trace"]
         runs.append(dict(case=asdict(case), solver=solver, integrator=integrator, attempt=attempt, **result))
     payload = {
-        "mujoco_version": mujoco.__version__,
+        "run_env": run_env({"mujoco": mujoco.__version__}, rendered=bool(args.video)),
         "fixture": "NVIDIA Isaac 4.2 Franka USD converted to MJCF",
         "duration_s": DURATION_S,
         "kp_nm_per_rad": KP,
