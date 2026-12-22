@@ -11,6 +11,7 @@ def test_all_law_items_have_video_cases():
     assert set(CASES) == {
         "P0", "A-212", "A-227", "A-216", "A-219", "A-189", "B-215", "B-218",
         "B-220", "C-221", "C-229", "D1", "D2", "D1-viz", "#209", "#94",
+        "C-221-artic",
     }
     for cases in CASES.values():
         assert all(case_times(case) for case in cases)

@@ -1,6 +1,8 @@
 """Fixed attachment and driven-base experiments."""
 
+import json
 import math
+from pathlib import Path
 
 import mujoco
 import numpy as np
@@ -89,6 +91,17 @@ def weld():
         ratios.setdefault(f'{row["mechanism"]}_{row["lane"]}', []).append(row["static_give_mean_m"])
     return dict(spring_stiffness_N_per_m=10000, warmup_s=1.5, motion_s=4), dict(
         lanes=rows, mass_independence_ratio={k: max(v)/min(v) if min(v) else None for k,v in ratios.items()})
+
+
+def artic():
+    pinned = Path(__file__).resolve().parents[3] / "test/isaac_ref/C-221-artic.json"
+    reference = json.loads(pinned.read_text())
+    params = {name: reference[name] for name in (
+        "warmup_steps", "motion_steps", "anchor_speed_mps", "physics_dt", "masses_kg",
+    )}
+    rows = [weld_trial("artic", mass, False, params["physics_dt"], reference=params)
+            for mass in params["masses_kg"]]
+    return params, {"lanes": rows, "isaac_error": reference["error"]}
 
 
 def base_profile(t, acceleration):

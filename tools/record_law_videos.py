@@ -69,6 +69,10 @@ CASES = {
     "D1-viz": (Case(0, 0, 5, "Command marker versus plate face | k = 10^4 and 10^6 N/m"),),
     "#209": (Case(0, 0, 6, "Static acceptance camera | primitive forklift"),),
     "#94": (Case(0, 0.001, 42, "Primitive Model A | fork engagement, turn and settling", (3.0, 0, 0.7), 13),),
+    "C-221-artic": tuple(
+        Case(trial, 0, 5.5, f"Floating weld | {mass:g} kg root", (1.15, 0, 1.7), 3.6)
+        for trial, mass in enumerate((1, 10, 100, 1000))
+    ),
 }
 
 
@@ -146,6 +150,12 @@ METRICS = {
     "#94": {
         "Peak chassis error {v:.3g} m": "chassis.track_pos_max_m",
         "Pallet displacement {v:.3f} m": "pallet_displacement_m",
+    },
+    "C-221-artic": {
+        "1 kg peak give {v:.3g} m": "lanes.0.motion_give_max_m",
+        "10 kg {v:.3g} m": "lanes.1.motion_give_max_m",
+        "100 kg {v:.3g} m": "lanes.2.motion_give_max_m",
+        "1000 kg {v:.3g} m": "lanes.3.motion_give_max_m",
     },
 }
 
@@ -232,6 +242,11 @@ def sample_detail(item, case, data, view):
     if item == "C-221":
         base, cube = (view.body(name).xpos for name in ("base", "cube"))
         return f"Simulation {t:.3f} s   |   vertical give {1000*(base[2]-cube[2]-.6):+.4f} mm"
+    if item == "C-221-artic":
+        base, cube, link = (view.body(name).xpos for name in ("base", "cube", "link"))
+        give = math.hypot(cube[0] - base[0], cube[1] - base[1], cube[2] - base[2] + 0.6)
+        span = math.dist(cube, link)
+        return f"Simulation {t:.3f} s   |   weld give {1000*give:.3f} mm   |   root to child {span:.3f} m"
     if item == "C-229":
         return f"Simulation {t:.3f} s   |   base x {data.qpos[0]:.3f} m   |   hinge {1000*data.qpos[1]:+.3f} mrad"
     if item == "#94":
@@ -272,12 +287,15 @@ def decorate(mujoco, np, renderer, item, model, view, data):
                 c, s = math.cos(angle), math.sin(angle)
                 rotation = np.array((c, -s, 0, s, c, 0, 0, 0, 1))
                 box((.27*c, .27*s, z), (.27, .026, .024), color, rotation)
-    if item in {"B-215", "C-221", "C-229", "#94"}:
+    if item in {"B-215", "C-221", "C-229", "#94", "C-221-artic"}:
         for geom in scene.geoms[:scene.ngeom]:
             if geom.objid < 0 or model.geom_type[geom.objid] == mujoco.mjtGeom.mjGEOM_PLANE:
                 continue
             name = model.body(int(model.geom_bodyid[geom.objid])).name
-            geom.rgba[:] = gold if name.startswith("pusher_") or name in {"cube", "arm", "pallet"} else blue
+            if name == "link" and item == "C-221-artic":
+                geom.rgba[:] = green
+            else:
+                geom.rgba[:] = gold if name.startswith("pusher_") or name in {"cube", "arm", "pallet"} else blue
 
 
 class StepCapture:
@@ -438,7 +456,8 @@ def record(item, path, results, cases=None):
                 capture = StepCapture(mujoco, np, Image, emit, item, cases, summary)
                 try:
                     with patch.object(mujoco, "mj_step", capture):
-                        _, measurements = experiments.RUNNERS[item]()
+                        runner = experiments.coexistence.artic if item == "C-221-artic" else experiments.RUNNERS[item]
+                        _, measurements = runner()
                 finally:
                     capture.close()
                 if capture.frames != sum(len(case_times(case)) for case in cases):
@@ -450,7 +469,7 @@ def record(item, path, results, cases=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("items", nargs="*", metavar="ITEM", help="defaults to all 16 items")
+    parser.add_argument("items", nargs="*", metavar="ITEM", help=f"defaults to all {len(CASES)} items")
     parser.add_argument("--out-dir", required=True, type=Path)
     parser.add_argument("--results", default=Path("test/results"), type=Path)
     args = parser.parse_args()
