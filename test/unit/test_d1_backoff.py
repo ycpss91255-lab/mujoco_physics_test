@@ -51,3 +51,24 @@ def test_sweep_rebuilds_d1(monkeypatch):
     assert record["measurements"]["points"] == source["measurements"]["points"]
     assert record["pass"] is False
     assert [law["id"] for law in record["laws"] if not law["pass"]] == ["backoff_3", "backoff_7"]
+
+
+def test_d1_replay_uses_high_gain_metrics():
+    from tools import record_law_videos as video
+    from tools import d1_evidence as sweep
+
+    assert hasattr(sweep, "replay_case")
+    case, metrics = sweep.replay_case()
+    assert case.trial == 6
+    assert len(video.case_times(case)) == 420
+    assert all(path.startswith("points.3.") for path in metrics.values())
+
+
+def test_d1_chart_selects_only_default_contact():
+    from tools import d1_evidence as sweep
+
+    assert hasattr(sweep, "select")
+    contact = dict(condim=3, dt_scale=1, solref=[.004, 1], solimp=[.99, .9999, .001])
+    row = dict(stiffness=10**7, drive_lane="noFF", plate_contact=contact)
+    other = row | {"plate_contact": contact | {"solref": [.004, 2]}}
+    assert sweep.select([other, row], 10**7) is row
