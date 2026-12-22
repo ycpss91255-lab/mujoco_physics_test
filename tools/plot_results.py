@@ -10,6 +10,7 @@ class Series:
     x: tuple
     y: tuple
     linestyle: str = "-"
+    marker: str | None = None
 
 
 @dataclass
@@ -136,8 +137,9 @@ def render(plot, title, path):
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     for line in plot.series:
+        style = dict(markerfacecolor="none", markersize=9, markeredgewidth=1.6) if line.marker else {}
         axis.plot(line.x, line.y, label=line.label, linestyle=line.linestyle,
-                  marker="." if plot.logarithmic else None)
+                  marker="." if plot.logarithmic else line.marker, **style)
     if plot.logarithmic:
         axis.set(xscale="log", yscale="log")
     for time in plot.case_boundaries:
