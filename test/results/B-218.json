@@ -5,9 +5,13 @@
   "engine_version": {
     "mujoco": "3.12.0"
   },
+  "run_env": {
+    "mujoco": "3.12.0",
+    "image": "mujoco-physics-r3:065da2adb311",
+    "renderer": "none"
+  },
   "driver": "src/script/exp_l2_carry_speed_limit.py",
   "git_sha": "e53ed69fb720b31709f4446338eb3b816ff422e3",
-  "image": "mujoco-physics-r3:065da2adb311",
   "timestamp_utc": "2026-12-08T03:37:19.285603+00:00",
   "params": {
     "gravity": 9.81,

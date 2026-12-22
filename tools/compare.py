@@ -140,15 +140,18 @@ def report(results, hardware, peer=None, peer_sha=None, matched=None, peer_match
            local_sha=None, isaac_viz=None, *, peer_push_teleport=None):
     peer, matched, peer_matched = peer or {}, matched or {}, peer_matched or {}
     sample = next(iter(results.values()), None)
-    peer_sample = next(iter(peer.values()), None)
+    peer_sample = next(iter(peer.values()), {})
+    peer_env = peer_sample.get("run_env", peer_sample.get("engine_version", {}))
+    versions = {key: peer_env[key] for key in ("gz_sim", "gz_physics") if key in peer_env}
+    image = sample.get("run_env", sample).get("image") if sample else None
     lines = [
         "# Three-engine physics comparison", "",
              "Simulator differences · [Isaac Sim](https://github.com/ycpss91255-lab/isaac_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/main/doc/SIM_DIFFERENCES.md) · [MuJoCo](SIM_DIFFERENCES.md)", "",
         f'- Isaac Sim 6.2.0 · {adapt("A-189")["git_sha"]} · pinned benchmark records',
         f'- Gazebo (dartsim) · {peer_sha or "no peer commit supplied"}'
-        + (f' · {value(peer_sample["engine_version"])}' if peer_sample else ""),
+        + (f' · {value(versions)}' if versions else ""),
         f'- MuJoCo 3.12 · {local_sha or (sample["git_sha"] if sample else "no local commit supplied")}'
-        + (f' · {sample["image"]}' if sample else ""),
+        + (f' · {image}' if image else ""),
         f'- MuJoCo hardware {hardware}' + (f' · run date {sample["timestamp_utc"][:10]}' if sample else ""),
         "",
         "Percentages in the law tables compare observations with the prediction. Δ from band is distance outside the acceptance interval. The Isaac-matched tables use the signed difference divided by the absolute Isaac value. They are informational.",

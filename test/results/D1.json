@@ -5,9 +5,14 @@
   "engine_version": {
     "mujoco": "3.12.0"
   },
+  "run_env": {
+    "mujoco": "3.12.0",
+    "renderer": "none",
+    "host": "local-wsl2",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
   "driver": "tools/sweep_d1_backoff.py",
   "git_sha": "6e87253f1bc69f0a1164ae56ba98411195e95d0b",
-  "image": null,
   "timestamp_utc": "2026-12-22T01:26:55.687879+00:00",
   "params": {
     "warmup_s": 1,

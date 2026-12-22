@@ -252,7 +252,7 @@ def main():
     if args.openbase:
         item = "openbase-ros-planar"
         params.update(model=str(OPENBASE_MJCF), model_sha256=model_sha256, source_stage=str(OPENBASE_USD),
-                      gravity_enabled=False, ros_domain_id=int(os.environ["ROS_DOMAIN_ID"]))
+                      gravity_enabled=False)
         measurements = {"cases": rows, "frames": trace}
         checks = openbase_checks(rows)
     else:
@@ -261,7 +261,8 @@ def main():
         measurements = {"cases": rows, "samples": trace}
         checks = laws.planar_drive(rows)
     payload = result(item, "mujoco", engine_version(), "src/script/exp_planar_drive.py",
-                     params, measurements, checks, [])
+                     params, measurements, checks, [],
+                     rendered=bool(args.video))
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

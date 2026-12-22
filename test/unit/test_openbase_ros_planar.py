@@ -26,7 +26,8 @@ def test_openbase_lane_uses_staged_model_and_ros(tmp_path, monkeypatch):
     monkeypatch.setenv("PHYSICS_IMAGE", "openbase-test-image")
     assert planar.main() == 0
     result = json.loads(out.read_text())
-    assert result["image"] == "openbase-test-image"
+    assert result["run_env"]["image"] == "openbase-test-image"
+    assert isinstance(result["run_env"]["ros_domain_id"], int)
     assert result["params"].get("model_sha256") == hashlib.sha256(path.read_bytes()).hexdigest()
     rows = result["measurements"]["cases"]
     assert all(row["base_mass_kg"] == pytest.approx(0.07862944645) for row in rows)

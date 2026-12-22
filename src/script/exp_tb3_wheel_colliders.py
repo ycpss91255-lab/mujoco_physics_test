@@ -187,7 +187,7 @@ def main():
          "traces": {f"{solver}/{shape}": [[round(value, 8) for value in row] for row in trace[::6]]
                     for (solver, shape), trace in traces.items()}},
         laws, checks,
-    )
+        rendered=bool(args.video))
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

@@ -1,7 +1,12 @@
 {
+  "run_env": {
+    "mujoco": "3.12.0",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "host": "local-wsl2",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
   "item": "pallet-insertion",
   "engine": "mujoco",
-  "version": "3.12.0",
   "conversion": {
     "source": "nvidia/6.0/Isaac/Props/Pallet/pallet.usd",
     "sha256": "65be56cde3268b61e3a997efa2835e6b051f5b7ae199ca6e49a1ead9a1b4a281",

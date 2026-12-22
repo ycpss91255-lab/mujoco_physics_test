@@ -78,7 +78,7 @@ def sweep():
 
 def build_result(rows):
     baseline = [{key: value for key, value in row.items()
-                 if key not in {"engine_version", "plate_contact", "force_balance"}}
+                 if key not in {"run_env", "engine_version", "plate_contact", "force_balance"}}
                 for row in rows[:len(interaction.DRIVE_LANES) * len(interaction.STIFFNESSES)]]
     params, data = interaction.push_summary(baseline)
     params["gravity"] = laws.G
@@ -103,8 +103,9 @@ def main():
     args = parser.parse_args()
     if args.out.suffix == ".jsonl":
         with args.out.open("w") as output:
+            env = schema.run_env({"mujoco": mujoco.__version__})
             for point in sweep():
-                print(json.dumps(point | {"engine_version": mujoco.__version__}, allow_nan=False),
+                print(json.dumps(point | {"run_env": env}, allow_nan=False),
                       file=output, flush=True)
     else:
         schema.write(args.out, build_result(list(sweep())))

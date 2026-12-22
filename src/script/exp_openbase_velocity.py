@@ -268,7 +268,7 @@ def main():
         {"cases": rows, "video_source_frames": frame_hashes}, twist_laws(rows), checks(rows),
         ["Grounded trials leave uncommanded rims passive. The kinematic reference assumes no slip "
          "along the drive tangent and uses each mesh's outer rolling radius."],
-    )
+        rendered=bool(args.video))
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

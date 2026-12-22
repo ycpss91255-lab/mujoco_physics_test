@@ -88,7 +88,7 @@ def test_tb3_open_loop_retains_short_motion_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(sweep, "SOLVERS", ("Newton",))
     monkeypatch.setattr(sweep, "SUBSTEPS", (10,))
     monkeypatch.setattr(sweep, "model_path", lambda: model)
-    monkeypatch.setattr(sweep, "engine_version", dict)
+    monkeypatch.setattr(sweep, "engine_version", lambda: {"mujoco": "test"})
 
     def fake_trial(path, solver, damping, substeps, route, capture):
         return {
@@ -101,4 +101,5 @@ def test_tb3_open_loop_retains_short_motion_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(sweep, "trial", fake_trial)
     assert sweep.main() == 0
     payload = json.loads(output.read_text())
+    assert payload["run_env"]["mujoco"] == "test"
     assert any(case["runs"][0]["path_m"] == 0.37 for case in payload["measurements"]["cases"])

@@ -5,6 +5,11 @@ import json
 import os
 from pathlib import Path
 
+if __package__:
+    from .common.schema import run_env
+else:
+    from common.schema import run_env
+
 LANES = ("free_control", "boundingCube", "convexHull", "convexDecomposition")
 OFFSETS = (-0.15, 0.0, 0.15)
 FRONT_X = -0.605
@@ -142,7 +147,8 @@ def main():
         for lane in LANES:
             summary, samples = measure_lane(lane, directory, frame, hashes)
             lanes.append(summary | {"samples": samples})
-    result = dict(item="pallet-insertion", engine="mujoco", version=mujoco.__version__,
+    result = dict(item="pallet-insertion", engine="mujoco",
+                  run_env=run_env({"mujoco": mujoco.__version__}, rendered=bool(args.video)),
                   conversion=conversion,
                   parameters=dict(front_face_x_m=FRONT_X, pallet_depth_m=1.21, fork_dimensions_m=[1.4, .08, .06],
                                   initial_speed_mps=VELOCITY, fork_height_m=HEIGHT, steps=STEPS,

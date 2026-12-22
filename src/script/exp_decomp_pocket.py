@@ -6,6 +6,11 @@ import itertools
 import json
 from pathlib import Path
 
+if __package__:
+    from .common.schema import run_env
+else:
+    from common.schema import run_env
+
 DT = 1 / 60
 STEPS = 210
 THRESHOLD_M = 0.58
@@ -125,8 +130,9 @@ def measure(video=None):
                     degenerate_hulls_discarded=degenerate, probe_final_z_m=z,
                     entered_pocket=z < THRESHOLD_M)
                for (name, limit), count, degenerate, z in zip(LANES, counts, discarded, heights, strict=True)]
-    return dict(item="decomp-pocket", engine="mujoco", mujoco_version=mujoco.__version__,
-                vhacdx_version=version("vhacdx"), timestep_s=DT, steps=STEPS,
+    return dict(item="decomp-pocket", engine="mujoco",
+                run_env=run_env({"mujoco": mujoco.__version__}, vhacdx=version("vhacdx"), rendered=bool(video)),
+                timestep_s=DT, steps=STEPS,
                 slot_width_m=0.4, probe_width_m=0.3, probe_mass_kg=1,
                 wall_top_z_m=0.6, base_top_z_m=0.3, enter_z_threshold_m=THRESHOLD_M,
                 lanes=results, samples=samples)

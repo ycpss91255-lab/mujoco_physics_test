@@ -5,9 +5,14 @@
   "engine_version": {
     "mujoco": "4.1.0"
   },
+  "run_env": {
+    "mujoco": "4.1.0",
+    "renderer": "llvmpipe (LLVM 21.1.8, 256 bits)",
+    "host": "local-wsl2",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti"
+  },
   "driver": "src/script/exp_openbase_velocity.py",
   "git_sha": "3260a6c6d7f41f01259f1cf67a22daab06a5d58b",
-  "image": null,
   "timestamp_utc": "2026-12-22T02:03:31.937596+00:00",
   "params": {
     "dt_s": 0.0016666666666666668,

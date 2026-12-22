@@ -167,7 +167,8 @@ def main():
                       "source_stage": str(USD), "cases": CASES},
                      {"cases": rows, "frames": [frame for _, trace in runs for frame in trace]},
                      checks(rows),
-                     [{"id": "openbase.contact_free", "pass": all(row["contact_steps"] == 0 for row in rows)}])
+                     [{"id": "openbase.contact_free", "pass": all(row["contact_steps"] == 0 for row in rows)}],
+                     rendered=bool(args.video))
     write(args.out, payload)
     return 0 if payload["pass"] else 1
 

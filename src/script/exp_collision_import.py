@@ -4,6 +4,11 @@ import os
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
+if __package__:
+    from .common.schema import run_env
+else:
+    from common.schema import run_env
+
 
 def fixture_path():
     root = Path(os.environ.get("ISAAC_TEST_MODELS", "~/isaac_test_models")).expanduser()
@@ -50,7 +55,8 @@ def measure(path):
                               authored_center_m=center, authored_size_m=size,
                               world_center_m=data.geom_xpos[index].tolist(),
                               size_m=(2 * geom.size).tolist()))
-    return dict(item="urdf-collision-import", engine="mujoco", version=mujoco.__version__,
+    return dict(item="urdf-collision-import", engine="mujoco",
+                run_env=run_env({"mujoco": mujoco.__version__}),
                 import_settings=import_settings,
                 default_import=dict(n_bodies=default_model.nbody,
                                     n_colliders=len(default_owners),

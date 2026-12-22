@@ -87,7 +87,8 @@ def save(item, output, artifacts=None, matched=False):
             params, data = RUNNERS[item]()
         grades = grade(item, params, data)
     payload = result(item, "mujoco", engine_version(), f"src/script/{DRIVERS[item]}.py",
-                     params, data, grades, [], differences, artifacts)
+                     params, data, grades, [], differences, artifacts,
+                     rendered=item in {"#209", "D1-viz"} or bool(artifacts and artifacts.get("mp4")))
     write(output, payload)
     status = "MEASURED" if matched else "PASS" if payload["pass"] else "FAIL"
     print(f"{item} {status} {output}", flush=True)
