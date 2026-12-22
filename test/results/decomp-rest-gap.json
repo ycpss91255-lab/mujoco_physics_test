@@ -1,0 +1,434 @@
+{
+  "item": "decomp-rest-gap",
+  "mujoco": "3.12.0",
+  "vhacdx": "0.1.1",
+  "timestep_s": 0.016666666666666666,
+  "steps": 210,
+  "probe_mass_kg": 1,
+  "isaac_revision": "bb43a85",
+  "lanes": [
+    {
+      "lane": "single_hull",
+      "hulls": 1,
+      "discarded": 0,
+      "center_mm": 749.7241812010295,
+      "isaac_mm": 750,
+      "terms_mm": {
+        "geometry": 1.5821617125766352e-05,
+        "pose": 1.1463271221145988e-08,
+        "contact": -0.275834632050802,
+        "residual": -7.155387393709134e-14,
+        "archive_to_design": 0
+      },
+      "level_top_mm": 600.0000158216171,
+      "supports": {
+        "single_hull_0": {
+          "level_mm": 750.0000158216171,
+          "posed_mm": 750.0000158330804
+        }
+      },
+      "contacts": [
+        {
+          "hull": "single_hull_0",
+          "depth_mm": 0.2758346091243141,
+          "normal_z": 1.0,
+          "vertical_N": 2.4524999883700356
+        },
+        {
+          "hull": "single_hull_0",
+          "depth_mm": 0.27583460912417035,
+          "normal_z": 1.0,
+          "vertical_N": 2.4524999883698717
+        },
+        {
+          "hull": "single_hull_0",
+          "depth_mm": 0.2758346320506583,
+          "normal_z": 1.0,
+          "vertical_N": 2.4525000116275115
+        },
+        {
+          "hull": "single_hull_0",
+          "depth_mm": 0.275834632050802,
+          "normal_z": 1.0,
+          "vertical_N": 2.4525000116276754
+        }
+      ],
+      "vz_m_s": -1.4811744113550857e-14,
+      "predicted_depth_mm": 0.27583462058999186,
+      "margin_mm": 0.0,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "K": 997.2299168975069
+    },
+    {
+      "lane": "decomposition_8",
+      "hulls": 8,
+      "discarded": 0,
+      "center_mm": 454.5088009608933,
+      "isaac_mm": 462.5,
+      "terms_mm": {
+        "geometry": 6.739388324646654,
+        "pose": -1.895564380202643,
+        "contact": -0.3350327658881928,
+        "residual": 9.782337506203387e-06,
+        "archive_to_design": -12.5
+      },
+      "level_top_mm": 306.73938832464665,
+      "supports": {
+        "decomposition_8_1": {
+          "level_mm": 452.87593034886453,
+          "posed_mm": 454.83129766817854
+        },
+        "decomposition_8_4": {
+          "level_mm": 374.28239482346464,
+          "posed_mm": 377.6915488933393
+        },
+        "decomposition_8_6": {
+          "level_mm": 456.73938832464665,
+          "posed_mm": 454.843823944444
+        }
+      },
+      "contacts": [
+        {
+          "hull": "decomposition_8_1",
+          "depth_mm": 0.3226049261508485,
+          "normal_z": 0.999831363976963,
+          "vertical_N": 2.975942961220557
+        },
+        {
+          "hull": "decomposition_8_1",
+          "depth_mm": 0.23113358412546037,
+          "normal_z": 0.999831363976963,
+          "vertical_N": 1.9952314983839763
+        },
+        {
+          "hull": "decomposition_8_6",
+          "depth_mm": 0.2018990611489779,
+          "normal_z": 0.999781035979722,
+          "vertical_N": 1.7153500273260116
+        },
+        {
+          "hull": "decomposition_8_6",
+          "depth_mm": 0.33495940576684885,
+          "normal_z": 0.9997810359797213,
+          "vertical_N": 3.1234755202920033
+        }
+      ],
+      "vz_m_s": -2.1218008586993643e-07,
+      "predicted_depth_mm": 0.27583462058999186,
+      "margin_mm": 0.0,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "K": 997.2299168975069,
+      "centered_geometry": [
+        {
+          "resolution": 500000,
+          "maxNumVerticesPerCH": 64,
+          "shrinkWrap": true,
+          "hulls": 8,
+          "discarded": 0,
+          "max_vertices": 23,
+          "top_mm": 306.7836378737543
+        },
+        {
+          "resolution": 500000,
+          "maxNumVerticesPerCH": 64,
+          "shrinkWrap": false,
+          "hulls": 8,
+          "discarded": 0,
+          "max_vertices": 23,
+          "top_mm": 308.0357142857144
+        },
+        {
+          "resolution": 500000,
+          "maxNumVerticesPerCH": 128,
+          "shrinkWrap": true,
+          "hulls": 8,
+          "discarded": 0,
+          "max_vertices": 23,
+          "top_mm": 306.7836378737543
+        },
+        {
+          "resolution": 250000,
+          "maxNumVerticesPerCH": 64,
+          "shrinkWrap": true,
+          "hulls": 8,
+          "discarded": 0,
+          "max_vertices": 22,
+          "top_mm": 308.9887640449438
+        }
+      ]
+    },
+    {
+      "lane": "decomposition_64",
+      "hulls": 64,
+      "discarded": 0,
+      "center_mm": 453.2210008667757,
+      "isaac_mm": 462.5,
+      "terms_mm": {
+        "geometry": 6.701549982977383,
+        "pose": -2.8136935738004354,
+        "contact": -0.46431920930466225,
+        "residual": -0.20253633309660296,
+        "archive_to_design": -12.5
+      },
+      "level_top_mm": 306.7015499829774,
+      "supports": {
+        "decomposition_64_5": {
+          "level_mm": 450.000013230966,
+          "posed_mm": 451.15695533077485
+        },
+        "decomposition_64_7": {
+          "level_mm": 456.7015499829774,
+          "posed_mm": 453.88785640917695
+        },
+        "decomposition_64_8": {
+          "level_mm": 306.2499997374967,
+          "posed_mm": 303.2486899960228
+        },
+        "decomposition_64_9": {
+          "level_mm": 386.60714924335485,
+          "posed_mm": 388.90830903792215
+        },
+        "decomposition_64_13": {
+          "level_mm": 350.8928515705574,
+          "posed_mm": 353.4330204486482
+        },
+        "decomposition_64_20": {
+          "level_mm": 234.8214262285917,
+          "posed_mm": 235.93420157369553
+        },
+        "decomposition_64_23": {
+          "level_mm": 386.6071507982897,
+          "posed_mm": 390.0052476828236
+        },
+        "decomposition_64_24": {
+          "level_mm": 306.2500009462652,
+          "posed_mm": 309.6480990497059
+        },
+        "decomposition_64_25": {
+          "level_mm": 450.0000077597437,
+          "posed_mm": 453.19986279838287
+        },
+        "decomposition_64_26": {
+          "level_mm": 199.10714179277429,
+          "posed_mm": 202.39687713053698
+        },
+        "decomposition_64_29": {
+          "level_mm": 199.1071417927743,
+          "posed_mm": 202.50524070323695
+        },
+        "decomposition_64_32": {
+          "level_mm": 386.60714945342085,
+          "posed_mm": 389.94824735319884
+        },
+        "decomposition_64_34": {
+          "level_mm": 234.82142734890803,
+          "posed_mm": 233.24758801233253
+        },
+        "decomposition_64_36": {
+          "level_mm": 350.8928507566453,
+          "posed_mm": 347.89154114039303
+        },
+        "decomposition_64_40": {
+          "level_mm": 306.2500001808957,
+          "posed_mm": 307.4188329511002
+        },
+        "decomposition_64_44": {
+          "level_mm": 230.7843066924879,
+          "posed_mm": 233.25825163669427
+        },
+        "decomposition_64_45": {
+          "level_mm": 306.25,
+          "posed_mm": 306.24340195589076
+        },
+        "decomposition_64_48": {
+          "level_mm": 350.89285413959516,
+          "posed_mm": 349.1240957852779
+        },
+        "decomposition_64_49": {
+          "level_mm": 386.60714924335485,
+          "posed_mm": 389.14731804788437
+        },
+        "decomposition_64_50": {
+          "level_mm": 234.8214253783227,
+          "posed_mm": 238.04062007605793
+        },
+        "decomposition_64_54": {
+          "level_mm": 386.60714938744843,
+          "posed_mm": 389.85836214933624
+        },
+        "decomposition_64_55": {
+          "level_mm": 350.8928506629351,
+          "posed_mm": 347.93570754443493
+        },
+        "decomposition_64_58": {
+          "level_mm": 350.89285075664515,
+          "posed_mm": 349.3070694160984
+        },
+        "decomposition_64_62": {
+          "level_mm": 234.82142537832266,
+          "posed_mm": 237.361594165594
+        }
+      },
+      "contacts": [
+        {
+          "hull": "decomposition_64_7",
+          "depth_mm": 0.08065132107543167,
+          "normal_z": 0.9997810359797175,
+          "vertical_N": 0.6573664167020292
+        },
+        {
+          "hull": "decomposition_64_7",
+          "depth_mm": 0.3634858684264928,
+          "normal_z": 0.9997810359797213,
+          "vertical_N": 3.4838034105738274
+        },
+        {
+          "hull": "decomposition_64_7",
+          "depth_mm": 0.46421754010390026,
+          "normal_z": 0.9997810359797212,
+          "vertical_N": 5.011463715661146
+        },
+        {
+          "hull": "decomposition_64_7",
+          "depth_mm": 0.08065132107543167,
+          "normal_z": 0.9997810359797175,
+          "vertical_N": 0.6573664167020292
+        }
+      ],
+      "vz_m_s": -3.590326269646986e-06,
+      "predicted_depth_mm": 0.27583462058999186,
+      "margin_mm": 0.0,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "K": 997.2299168975069,
+      "centered_geometry": [
+        {
+          "resolution": 500000,
+          "maxNumVerticesPerCH": 64,
+          "shrinkWrap": true,
+          "hulls": 64,
+          "discarded": 0,
+          "max_vertices": 20,
+          "top_mm": 306.7836378737543
+        },
+        {
+          "resolution": 500000,
+          "maxNumVerticesPerCH": 64,
+          "shrinkWrap": false,
+          "hulls": 64,
+          "discarded": 0,
+          "max_vertices": 21,
+          "top_mm": 308.0357142857144
+        },
+        {
+          "resolution": 500000,
+          "maxNumVerticesPerCH": 128,
+          "shrinkWrap": true,
+          "hulls": 64,
+          "discarded": 0,
+          "max_vertices": 20,
+          "top_mm": 306.7836378737543
+        },
+        {
+          "resolution": 250000,
+          "maxNumVerticesPerCH": 64,
+          "shrinkWrap": true,
+          "hulls": 64,
+          "discarded": 0,
+          "max_vertices": 22,
+          "top_mm": 308.9887640449438
+        }
+      ]
+    },
+    {
+      "lane": "analytic_box",
+      "hulls": 0,
+      "discarded": 0,
+      "center_mm": 449.7241653794111,
+      "isaac_mm": null,
+      "terms_mm": {
+        "geometry": 0,
+        "pose": 0,
+        "contact": -0.2758346223696803,
+        "residual": 1.780770586545799e-09
+      },
+      "level_top_mm": 300,
+      "supports": {
+        "box": {
+          "level_mm": 450,
+          "posed_mm": 450
+        }
+      },
+      "contacts": [
+        {
+          "hull": "box",
+          "depth_mm": 0.27583462236958195,
+          "normal_z": 1.0,
+          "vertical_N": 2.4525000030052615
+        },
+        {
+          "hull": "box",
+          "depth_mm": 0.2758346223696803,
+          "normal_z": 1.0,
+          "vertical_N": 2.4525000030054067
+        },
+        {
+          "hull": "box",
+          "depth_mm": 0.2758346188083059,
+          "normal_z": 1.0,
+          "vertical_N": 2.4524999969951526
+        },
+        {
+          "hull": "box",
+          "depth_mm": 0.27583461880820753,
+          "normal_z": 1.0,
+          "vertical_N": 2.4524999969950074
+        }
+      ],
+      "vz_m_s": -4.741062313774655e-16,
+      "predicted_depth_mm": 0.27583462058999186,
+      "margin_mm": 0.0,
+      "solref": [
+        0.02,
+        1.0
+      ],
+      "solimp": [
+        0.9,
+        0.95,
+        0.001,
+        0.5,
+        2.0
+      ],
+      "K": 997.2299168975069
+    }
+  ]
+}
