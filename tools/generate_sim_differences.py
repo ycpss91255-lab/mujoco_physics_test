@@ -10,7 +10,7 @@ from pathlib import Path
 
 PINS = {
     "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
-    "gazebo": "d59dbad15f43ff590ca9001c26f795abf0a46cf9",
+    "gazebo": "766cc7afa38504febcd9c371c15ca61f9abb7ffb",
     "mujoco": "c973e30df5f4d86d95128ba224101f2715abbef2",
 }
 MUJOCO_ROS_PIN = "e2b94c33fda12235b714c6afb580c46ba312e43f"
@@ -38,6 +38,64 @@ EXTRA_NOTES = {
     "planar-drive": "no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).",
     "planar-cmd-vel": "no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.",
 }
+
+
+ASSET_CHECKS = {
+    "verify_collision_import": "test/.verify-collision-import.json",
+    "verify_decomp_pocket": "test/.verify-decomp-pocket.json",
+    "verify_import_fidelity": "test/.verify-import-fidelity.json",
+    "verify_pallet_entry_map": "test/.pallet-entry-map.json",
+    "verify_real_asset_collision": "test/.verify-real-asset-collision.json",
+    "verify_real_pallet_insertion": "test/.verify-real-pallet-insertion.json",
+    "verify_urdf_mesh_collision_path": "test/.verify-urdf-mesh-collision.json",
+}
+OPENBASE_COMMANDS = ("cmd_vel_planar_move", "cmd_vel_planar_standalone", "cmd_vel_planar_standalone_l2")
+
+
+COUNTERPARTS = {
+    "gazebo": {
+        "verify_collision_import": [("analytic-collision-import", "Recorded")],
+        "verify_decomp_pocket": [("convex-pocket", "Recorded")],
+        "verify_import_fidelity": [("urdf-inertial-fidelity", "Recorded")],
+        "verify_pallet_entry_map": [("pallet-entry-map", "Recorded")],
+        "verify_real_asset_collision": [("vendor-collision-inventory", "Partial · collider inventory")],
+        "verify_urdf_mesh_collision_path": [("urdf-mesh-collision", "Recorded")],
+        **{item: [("openbase-fixed-twist", "Partial · OpenBase fixed twist"),
+                  ("planar-cmd-vel", "Partial · primitive chassis ROS tracking")]
+           for item in OPENBASE_COMMANDS},
+    },
+    "mujoco": {item: [("planar-cmd-vel", "Partial · primitive chassis ROS tracking")]
+               for item in OPENBASE_COMMANDS},
+}
+
+
+def coverage_rows(tracked):
+    inventory = {
+        **{item: (f"test/{item}.py", result) for item, result in ASSET_CHECKS.items()},
+        "velocity_test": ("src/script/velocity_test.py", None),
+        **{item: (f"src/script/{item}.py", None) for item in OPENBASE_COMMANDS},
+        "warehouse_pushback": ("src/scene/warehouse_pushback.yaml", None),
+    }
+    rows = []
+    for item, (source, result) in inventory.items():
+        if result in tracked["isaac"]:
+            status = link("isaac", result, "Recorded")
+            if source in tracked["isaac"]:
+                status += " · " + link("isaac", source, "script")
+        elif source in tracked["isaac"]:
+            status = link("isaac", source, "Scene only" if source.endswith(".yaml") else "Script only")
+        else:
+            status = "missing"
+        statuses = [status]
+        for engine, counterparts in COUNTERPARTS.items():
+            links = []
+            for name, label in counterparts.get(item, []):
+                path = f"test/results/{name}.json"
+                if path in tracked[engine]:
+                    links.append(link(engine, path, label))
+            statuses.append(" · ".join(links) or "missing")
+        rows.append("| " + " | ".join([item, *statuses]) + " |")
+    return rows
 
 
 def git(root, *args):
@@ -79,7 +137,7 @@ def summarize(result):
 
 def cell(row):
     if row is None:
-        return "—"
+        return "missing"
     passed = row["pass"]
     marker = {True: "✓", False: "✗", None: "N/A"}[passed]
     observation = row.get("observed")
@@ -89,6 +147,7 @@ def cell(row):
 def measurement_table(results, index=None):
     if index is None:
         index = lambda result: {row["id"]: row for row in result["laws"] + result["checks"]} if result else {}
+
     tables = [{re.sub(r"(?<=\d)\.0+(?=_|$)", "", key): row
                for key, row in index(result).items()} for result in results]
     lines = [
@@ -105,7 +164,8 @@ def measurement_table(results, index=None):
             prediction = predictions[0][1]
         elif unique:
             prediction = "<br>".join(f"{engine} {value}" for engine, value in predictions)
-        values = [format_value(key), prediction, *map(cell, entries), gap(entries)]
+        spread = "—" if key.startswith("sample_time ·") else gap(entries)
+        values = [format_value(key), prediction, *map(cell, entries), spread]
         lines.append("| " + " | ".join(values) + " |")
     verdicts = [f"**{summarize(result)}**" for result in results]
     lines.append("| Law verdict | | " + " | ".join(verdicts) + " | |")
@@ -182,7 +242,8 @@ def articulation(result, laws):
 def push_lanes(roots, isaac, gazebo, mujoco):
     path = "test/results/B-220-teleport.json"
     evidence = json.loads(raw(roots["gazebo"], "gazebo", path))
-    reference = isaac["measurements"]["lanes"][0]["cube"]["displacement_m"]
+    ix = next(lane for lane in isaac["measurements"]["lanes"] if lane["recipe"] == "teleport")
+    reference = ix["cube"]["displacement_m"]
     mj = next(lane for lane in mujoco["measurements"]["lanes"] if lane["recipe"] == "teleport")
     lines = [
         "### B-220 pose-only engine lanes", "",
@@ -229,24 +290,26 @@ def evidence_links(engine, path, result, tracked, item):
 
 
 def render(roots):
-    gazebo = roots["gazebo"]
-    if git(gazebo, "rev-parse", "HEAD").decode().strip() != PINS["gazebo"]:
+    project = roots["gazebo"].resolve()
+    if git(project, "rev-parse", "HEAD").decode().strip() != PINS["gazebo"]:
         raise ValueError("Check out the pinned Gazebo revision to load its comparison helpers.")
-    subprocess.run(["git", "-C", str(gazebo), "diff", "--quiet", "HEAD", "--", "tools", "src/script/common"],
-                   check=True)
-    sys.path.insert(0, str(gazebo.resolve()))
+    git(project, "diff", "--quiet", "HEAD", "--", "tools", "src/script/common")
+    sys.path[:0] = [str(project), str(project / "src/script")]
     comparison = importlib.import_module("tools.compare")
     laws = comparison.laws
     isaac = isaac_normalized(roots, comparison)
     isaac.update(extra_isaac(roots, laws))
     tracked = {engine: set(git(roots[engine], "ls-tree", "-r", "--name-only", PINS[engine]).decode().splitlines())
                for engine in PINS}
+    tracked["mujoco"].update(p for p in (MUJOCO_ROS_RESULT, MUJOCO_ROS_CHART)
+                             if git(roots["mujoco"], "ls-tree", MUJOCO_ROS_PIN, "--", p))
     lines = ["# Simulator differences", "", "## Evidence revisions", ""]
     lines.extend(f"- {engine} `{PINS[engine.lower()]}`" for engine in ENGINES)
     lines.append(f"- MuJoCo R14 ROS trace and tracking chart `{MUJOCO_ROS_PIN}`")
     lines += ["", "Law verdicts apply to each engine's recorded test. Agreement describes behavior across engines. "
               "Max − min is the absolute cross-engine spread for reported numeric observations in the row's units. "
-              "A dash marks unavailable or nonnumeric evidence.", ""]
+              "`missing` marks an absent matching case. N/A marks an ungraded check. "
+              "A dash marks an unavailable observation, prediction, or numeric spread.", ""]
     details = []
     summary = []
     for item, (name, law) in {**comparison.ITEMS, **EXTRAS}.items():
@@ -263,20 +326,27 @@ def render(roots):
             law = "Sliding: critical speed = √(2μgL), lag = v²/(2μg), with L = 1.1 m. At μ ≥ w/h classify sliding versus tipping."
             agreement = "partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation."
         if item == "D1":
-            agreement = "partial — all push the cube and Isaac low-gain following lag differs. D1 steady contact window: no Isaac record because the pinned trace provides maxima without the matched free-control and steady contact samples needed to isolate back-off."
+            agreement = "partial — all push the cube and Isaac’s maximum lag exceeds the feed-forward bound at every gain. D1 steady contact window: no Isaac record because the pinned trace provides maxima without the matched free-control and steady contact samples needed to isolate back-off."
         notes = comparison.NOTES.get(item, "")
         notes = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", notes)
         details += [f"## {item} · {name}", "", law, "", f"**Agreement** {agreement}", ""]
         if notes:
             details += [notes, ""]
-        details += measurement_table(results, None if item in EXTRAS else comparison.items_by_id)
+        aligned = comparison.align_viz_frames(results)
+        details += measurement_table(aligned, None if item in EXTRAS else comparison.items_by_id)
         details += ["", " · ".join(url for (engine, (path, result)) in zip(PINS, sources)
                                   for url in evidence_links(engine, path, result, tracked[engine], item)), ""]
         if item == "B-220":
             details.extend(push_lanes(roots, *results))
         summary.append("| " + " | ".join([item, *map(summarize, results), agreement]) + " |")
     lines += ["## Roll-up", "", "| Item | Isaac | Gazebo | MuJoCo | Behavioral agreement |",
-              "|---|---|---|---|---|", *summary, "", *details]
+              "|---|---|---|---|---|", *summary, "",
+              "## Additional Isaac experiment coverage", "",
+              "Statuses describe the pinned physics repositories. Recorded means archived output exists. "
+              "Script only and Scene only identify source without archived output. "
+              "Partial identifies related evidence. Fixed twist bypasses ROS and wheel drives. The ROS traces use primitive chassis. Neither measures velocity_test wheel speeds.",
+              "", "| Item | Isaac | Gazebo | MuJoCo |", "|---|---|---|---|",
+              *coverage_rows(tracked), "", *details]
     return "\n".join(lines)
 
 
