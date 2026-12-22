@@ -23,6 +23,23 @@ def test_experiment(item):
         assert baseline["lag_m"] > 1.10 * baseline["predicted_slip_m"]
 
 
+def test_sag_time_series_preserves_endpoints():
+    params, measurements = experiments.RUNNERS["A-212"]()
+    lanes = measurements["points"] + measurements["damping_control"]["points"]
+    for lane in lanes:
+        assert "time_series" in lane
+        series = lane["time_series"]
+        times = series["sim_time_s"]
+        displacement = series["joint_displacement_m"]
+        assert len(times) == len(displacement) <= 500
+        assert times[0] == displacement[0] == 0
+        assert times[-1] == pytest.approx(params["sim_time_s"])
+        assert all(a < b for a, b in zip(times, times[1:]))
+        assert times[1] == lane["dt_s"]
+        assert displacement[-1] == lane["settled_position_m"]
+        assert series["mg_over_k_m"] == pytest.approx(lane["predicted_mm"] / 1000)
+
+
 def test_matched_cli_writes_informational_result(tmp_path, monkeypatch):
     import json
     import sys
