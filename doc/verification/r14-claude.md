@@ -4,7 +4,7 @@ Independent Claude verification of the rc2 candidate against the Isaac repos the
 
 ## mujoco_physics_test (8ccfb92, core.cyc-nuc-002)
 
-Re-run in the stream-stage image built from mujoco main 334778f. Every result file is identical to the committed one apart from the timestamp.
+Re-run in the stream-stage image built from mujoco main 334778f. Of the seven results with baselines at `8ccfb92`, six have identical measurement blocks. C-221-artic differs in 16 values by at most 1.09 × 10⁻¹⁹, within [cmp.py](evidence/r14-claude/cmp.py) tolerance. All seven match on checks and verdicts. The files differ in `timestamp_utc`, `image` and `git_sha`. The direct planar re-run also adds `params.command_source="direct"`. The separate ROS trace had no baseline at that revision.
 
 | Item | R14 verdict |
 |---|---|
@@ -16,22 +16,25 @@ Re-run in the stream-stage image built from mujoco main 334778f. Every result fi
 | planar ROS lane (#65) | PASS, `command_source=/cmd_vel` |
 | entry points (#61) | FIXED: file-path and `-m` invocations work |
 
-| Clip | ffprobe | mpdecimate kept | exact distinct |
+| Clip | ffprobe | `mpdecimate=hi=0:lo=0:frac=0` kept | exact distinct |
 |---|---|---:|---:|
 | load.mp4 | 768×432, 60/1, 6.000 s, 360 | 360 | 360 |
-| planar.mp4 | 60/1, 8.000 s, 480 | 479 | 480 |
+| planar.mp4 | 60/1, 8.000 s, 480 | 480 | 480 |
 | demo-D1.mp4 (`record_demo.sh D1`) | 60/1, 5.000 s, 300 | 300 | 300 |
 | demo-B218.mp4 (`record_demo.sh B-218`) | 60/1, 6.150 s, 369 | 369 | 369 |
 
 Clips are rendered at one frame per 1/60 s of simulated time; the HUD text changes every frame, so every frame is distinct by construction.
 
-Findings
+[Decoded frame hashes](evidence/r14-claude/frame-md5.csv) cover all four archived clips. Default `mpdecimate` retained 479 planar frames. The zero thresholds retain all 480.
+
+### Findings at 8ccfb92 and subsequent fixes
+
 1. REPRODUCE §3 video commands fail as written: `mj_run -m … --video` stops with `ModuleNotFoundError: imageio_ffmpeg` (`load-m.log`). They work in a venv with Pillow and imageio-ffmpeg.
 2. Planar `/cmd_vel` is PARTIAL against Isaac: `src/script/common/planar_ros.py` publishes and subscribes in the same process (one message per segment), then overwrites velocity on a three-joint chain whose floor has collisions off (`contype=0`), so straight-line error is 0 by construction. Isaac's `cmd_vel_planar_standalone_l2.py` subscribes to an external 10 Hz publisher.
-3. The ROS lane has no committed result file, so SIM_DIFFERENCES shows MuJoCo `planar-cmd-vel` as N/A.
-4. `doc/experiments/REPRODUCE.md` (line 11) contains a local, user-prefixed image tag in an `export MUJOCO_IMAGE=…` line. Replace it with a neutral name.
-5. mujoco_physics_test #64 has a chart but no result video and no ffprobe proof.
-6. Still open: A-212/D1 time series, payload-gap metric, integration tests, experiments in CI.
+3. **STILL OPEN** in SIM_DIFFERENCES. Match D1 by stiffness and feed-forward lane and list uncovered Isaac cases with a reason for each missing counterpart.
+4. **FIXED** by [#110](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/110) (`4a2050c`). The user-prefixed image tag at `8ccfb92` was replaced by a neutral `local/` tag in [REPRODUCE.md](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/f4d99b9/doc/experiments/REPRODUCE.md#L13).
+5. **FIXED** for #64 by [#117](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/117) (`2ccfa85`, closes #108). The C-221-artic video has ffprobe proof at 60 fps and `mpdecimate=hi=0:lo=0:frac=0` retained 1,320/1,320 frames.
+6. Open at `8ccfb92`: A-212/D1 time series, payload-gap metric, integration tests, experiments in CI.
 
 ![A-212 sag vs stiffness with law and Isaac; planar ROS lane trajectories](evidence/r14-claude/physics-rerun.png)
 
@@ -51,11 +54,11 @@ Hosts: core.cyc-nuc-001 (Gazebo), core.cyc-nuc-002 (MuJoCo). Browser: Playwright
 | Viewer pull failure | FIXED: rc 1, both images named, no container left | FIXED: rc 1, stream stopped (Exited 143); the stopped container stays until `just docker stop` | |
 | Pendulum framing | FIXED: swing clearly visible | FIXED | |
 | warehouse_pushback driven by `/cmd_vel` | FIXED: robot y −1.150 → −0.080 m, pallet_0 +0.140 m | FIXED: robot 2.847 m, floor pallet x 1.45 → 3.425 m; requires `MJ_IO_PLUGIN=mjviz.ros:setup_ros`, documented only in `example/README.md` | |
-| Physics re-run (A-212, B-218, D1, load, planar `/cmd_vel`, C-221 artic) | PASS, measurement blocks bit-identical to committed | PASS, identical apart from timestamps | B-218 carried/failed brackets sit below √(2μgL) = 2.078 / 3.285 m/s: Gazebo [1.974, 2.026] and [3.039, 3.121] (2.5–7.5 % low), MuJoCo [1.922, 1.974] and [3.039, 3.121] (5–7.5 % low); both pass only on the 10 % tolerance |
+| Physics re-run (A-212, B-218, D1, load, planar `/cmd_vel`, C-221 artic) | PASS, measurement blocks bit-identical to committed | PASS, six exact measurement matches and C-221-artic within tolerance | B-218 carried/failed brackets sit below √(2μgL) = 2.078 / 3.285 m/s: Gazebo [1.974, 2.026] and [3.039, 3.121] (2.5–7.5 % low), MuJoCo [1.922, 1.974] and [3.039, 3.121] (5–7.5 % low); both pass only on the 10 % tolerance |
 | `record_demo` 60 fps | FIXED: 60/1, every frame distinct | FIXED; REPRODUCE §3 `--video` commands fail without `imageio_ffmpeg` in the image | |
 | Low distinct-fps clips | static/slow scene + mpdecimate threshold, **not dropped frames** | same, with hardware WebGL; **SwiftShader does drop frames** (31–42 rAF/s vs 58 states/s) | see "Low distinct-frame clips" below |
-| SIM_DIFFERENCES.md | byte-identical in all three repos (sha256 `e61300ee…`), 101 pinned links resolve | | **incomplete/inaccurate**: D1 rows mis-aligned, MuJoCo planar `/cmd_vel` missing, uncovered Isaac items absent, sync check not enforced |
-| Process (36 PRs since R11) | all linked to an issue, noreply author/committer, 0 added code comments | same | mujoco_physics_test #64 (C-221 artic) has no result video |
+| SIM_DIFFERENCES.md | byte-identical in all three repos (sha256 `e61300ee…`), 101 pinned links resolve | | Re-read below confirms planar PASS and required sync. D1 alignment and missing counterpart rows remain open. |
+| Process (36 PRs since R11) | all linked to an issue, noreply author/committer, 0 added code comments | same | FIXED for #64 by #117 (C-221-artic, 60 fps, 1,320/1,320 retained) |
 
 ### Low distinct-frame clips: verdict with source-level evidence
 
@@ -88,19 +91,21 @@ MuJoCo warehouse_pushback, hardware WebGL:
 
 ### SIM_DIFFERENCES.md (shared record) state
 
+**Original R14 snapshot at `8ccfb92`**
+
 - Merged in all three repos (gazebo_physics_test #69–#71, mujoco_physics_test #69–#71, isaac_physics_test #43–#45); byte-identical (sha256 `e61300eeef218fc3bd5a86b9794550424b4a6231b6dbe66706d8b3a82c3d31e2`); README and COMPARISON link the three copies; all 101 pinned evidence links resolve; `tools/check_sim_differences.py` passes in all three.
-- **Not enforced:** the peer comparison step runs with `continue-on-error: true`, and the `sim-differences-sync` job is not in `ci-rollup` `needs` in any of the three repos. A diverging copy merges green.
 - **D1 rows compare different cases.** Rows are matched by index, but Gazebo's `D1.json` interleaves noFF/FF per stiffness while MuJoCo lists the four noFF cases first. `control_lag_1` therefore puts Gazebo 10 kN/m FF (1.4e−12, law "< 0.08") next to MuJoCo 100 kN/m noFF (2.53) and Isaac 100 kN/m (2.40). Rows `control_lag_1..6`, `backoff_1..6` and `cube_travel_1..6` are not cross-engine comparisons. Fix: key rows by (stiffness, lane).
-- **MuJoCo planar `/cmd_vel` is missing.** The record pins MuJoCo c973e30, before mujoco_physics_test #65 merged the ROS lane inside `exp_planar_drive.py`. The `planar-cmd-vel` row shows MuJoCo N/A, and no MuJoCo result file exists for it to cite.
 - **Isaac items with no counterpart are not recorded at all**: `verify_decomp_pocket`, `verify_real_pallet_insertion`, `verify_pallet_entry_map`, `verify_real_asset_collision`, `verify_collision_import`, `verify_import_fidelity`, `verify_urdf_mesh_collision_path`, `velocity_test.py` (Model B wheel), `exp_modela_usd_stability.py`, the OpenBase `cmd_vel_planar_*` scripts as a dynamic-contact lane, and warehouse_pushback. Each needs a row saying "no counterpart" with the reason.
 
-**Re-read after the check (current main, gazebo_physics_test cea6e90, mujoco_physics_test a5496fa, isaac_physics_test 64f540e):** the record was updated while this verification ran (R15B/R16 PRs). The three copies are again byte-identical (sha256 `78710a2711e26beede43737d8f944bf86d17eb7c03fbf01c9c0cadc9350789a3`); `sim-differences-sync` is now in `ci-rollup` `needs` in all three repos (enforced); the `planar-cmd-vel` row now carries MuJoCo PASS from a MuJoCo ROS trace (e2b94c3). Still open on current main: the D1 rows remain index-matched (`control_lag_1` still compares Gazebo FF 1.4e−12 with MuJoCo/Isaac noFF), and the uncovered Isaac items above still have no rows.
+**Cross-repo re-read (gazebo_physics_test cea6e90, mujoco_physics_test a5496fa, isaac_physics_test 64f540e):** the record was updated while this verification ran (R15B/R16 PRs). The three copies are again byte-identical (sha256 `78710a2711e26beede43737d8f944bf86d17eb7c03fbf01c9c0cadc9350789a3`); `sim-differences-sync` is now in `ci-rollup` `needs` in all three repos (enforced); the `planar-cmd-vel` row now carries MuJoCo PASS from a MuJoCo ROS trace (e2b94c3). The MuJoCo copy at `f4d99b9` still has this hash and its CI workflow still requires sync. Two issues remain open. The D1 rows remain index-matched (`control_lag_1` still compares Gazebo FF 1.4e−12 with MuJoCo/Isaac noFF), and the uncovered Isaac items above still have no rows.
 
 ### Safety finding: default ROS/Gazebo isolation
 
 On both NUCs, `/cmd_vel` traffic crossed between unrelated stacks on the shared subnet. On core.cyc-nuc-001 the warehouse robot had already been driven (y = −0.086 m, pallet_0 at 0.634 m) before I published anything; on core.cyc-nuc-002 a foreign `ros_gz_bridge` subscriber appeared on `/cmd_vel`, so my first 6 s publish on domain 0 probably reached another machine's Gazebo robot. Source: both sims run the container on the host network (`setup.toml` `[network] mode = "host"`, gazebo line 133, mujoco line 35), and no file in either repo sets a default `ROS_DOMAIN_ID`, `ROS_AUTOMATIC_DISCOVERY_RANGE` or `GZ_PARTITION` (in the running stream containers they were unset/0, SUBNET and unset). gazebo `README.md:51` asks for a distinct partition and domain only for multiple instances; the mujoco ROS example uses a fixed `ROS_DOMAIN_ID=37`. `checkout_identity.sh isolate` only isolates image and project names. Any warehouse evidence recorded on this shared network around the same time (including other verifiers' runs) may have been driven by a foreign publisher and should be cross-checked. After setting a private domain and partition no foreign motion appeared. Fix: have `isolate` write a unique `ROS_DOMAIN_ID`/`GZ_PARTITION` (or `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`) into `.env.local`, and say so in the quick start and in the example drive commands.
 
 ### R11 gaps, re-checked
+
+Statuses describe the pinned R14 revisions unless a later fix is cited.
 
 | # | R11 gap | Status | Evidence |
 |---|---|---|---|
@@ -124,7 +129,7 @@ On both NUCs, `/cmd_vel` traffic crossed between unrelated stacks on the shared 
 | 18 | Collision approximation / fork insertion experiments | STILL OPEN (asset layer, out of scope) | — |
 | 19 | A-212/D1 time series in result JSON; load `payload_gap` metric; experiments in CI; mujoco integration tests; Model B wheel | STILL OPEN | result JSON, ci.yaml |
 | 20 | Codex: Isaac B-218 pitch, aligned D1 traces, timed planar trajectory | STILL OPEN (no new Isaac runs) | isaac_physics_test |
-| 21 | Process: PRs without issue, non-60 fps screen PRs | FIXED for all PRs since R11, except mujoco_physics_test #64 without video | PR audit |
+| 21 | Process: PRs without issue, non-60 fps screen PRs | FIXED for the audited PRs, including #64 after #117 | PR audit and #117 ffprobe proof |
 | 22 | Codex: host override, two isolated instances and stop in the published-image integration job | STILL OPEN: `stream_visual_e2e.sh` runs one instance with the pinned image | source read |
 | 23 | Codex: per-example canvas/state checks in CI (camera_bot, warehouse actuation) | STILL OPEN: CI visual e2e uses the pendulum only; warehouse actuation checked only in PR evidence and here | source read |
 | 24 | Codex: D1-viz media paired with simulation timestamps | PARTIAL: law clips now render one frame per 1/60 s of simulated time with an on-screen sim-time HUD; no separate timestamp track | physics clips |
@@ -134,9 +139,9 @@ On both NUCs, `/cmd_vel` traffic crossed between unrelated stacks on the shared 
 
 No gap was found REGRESSED.
 
-Ranked open items (fix first at the top)
+Ranked R14 follow-ups, with the shared record updated after re-reading main
 1. Default ROS/Gazebo isolation (cross-host `/cmd_vel` leakage) in both sims.
-2. SIM_DIFFERENCES: re-key D1 rows, add the MuJoCo planar `/cmd_vel` result, add "no counterpart" rows, make the sync job required.
+2. SIM_DIFFERENCES: re-key D1 rows by stiffness and lane and add "no counterpart" rows with reasons.
 3. Planar `/cmd_vel` lanes in contact with the ground and driven by an external publisher, like Isaac.
 4. Gazebo `Frame.physics_step` filled from the simulation iteration.
 5. MuJoCo: document `MJ_IO_PLUGIN=mjviz.ros:setup_ros` in the top-level README; ship `imageio_ffmpeg` (or document the venv) for REPRODUCE §3.
