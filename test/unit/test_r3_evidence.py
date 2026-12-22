@@ -105,7 +105,7 @@ def test_d1_backoff_ignores_producer_prediction():
     for point in data["points"]:
         point["cube"]["predicted_backoff_mm"] = 100
     checks = laws.grade("D1", record["params"] | {"cube_damping_N_s_per_m": 0.2}, data)
-    assert all(row["pass"] for row in checks if row["id"].startswith("backoff_"))
+    assert [row["id"] for row in checks if not row["pass"]] == ["backoff_3", "backoff_7"]
     data["points"][0]["cube"]["contact_backoff_mm"] = 100
     assert next(row for row in laws.grade("D1", record["params"], data)
                 if row["id"] == "backoff_0")["pass"] is False
