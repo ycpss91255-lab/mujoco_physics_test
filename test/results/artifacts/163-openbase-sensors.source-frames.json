@@ -1,0 +1,4566 @@
+{
+  "fps": 60,
+  "capture_wall_s": 5.360314477002248,
+  "frames": [
+    {
+      "frame": 0,
+      "sim_s": 0.0,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 0,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 0,
+          "sha256": "ef7d5c0210e9ade550ff67c1c0ba817eebdd3cd2c82318790871cb6da1767d34"
+        },
+        "rgb": {
+          "tick": 0,
+          "sha256": "c4c2a5f5c6d699caa7d59fcc43828f7fe943b82455de0e8f7912f613b96c49e9"
+        }
+      },
+      "source_rgb_sha256": "b6bad90d0c24eeb7a5289a77e81f89940b3f39a27f4b122e509740bf1446443e"
+    },
+    {
+      "frame": 1,
+      "sim_s": 0.016666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 0,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 0,
+          "sha256": "ef7d5c0210e9ade550ff67c1c0ba817eebdd3cd2c82318790871cb6da1767d34"
+        },
+        "rgb": {
+          "tick": 0,
+          "sha256": "c4c2a5f5c6d699caa7d59fcc43828f7fe943b82455de0e8f7912f613b96c49e9"
+        }
+      },
+      "source_rgb_sha256": "356dc54a72875d23fdc3e05988af8c3e1dde9f17cb2ba9ac9ebd5e0c67d7f480"
+    },
+    {
+      "frame": 2,
+      "sim_s": 0.03333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 0,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 2,
+          "sha256": "72801d351b056aa50c9e14fce6d13bcfa10cf2a870cc2b170909a2c62bcf61da"
+        },
+        "rgb": {
+          "tick": 2,
+          "sha256": "8f2fe67825fa19bb81e10e689579c9ec73e924a10a413fba04066a9d398d5ad8"
+        }
+      },
+      "source_rgb_sha256": "4940db1bb44adb049e54303b0db6d4150a8af9294c08b5442d40e031ffa93a01"
+    },
+    {
+      "frame": 3,
+      "sim_s": 0.05,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 0,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 2,
+          "sha256": "72801d351b056aa50c9e14fce6d13bcfa10cf2a870cc2b170909a2c62bcf61da"
+        },
+        "rgb": {
+          "tick": 2,
+          "sha256": "8f2fe67825fa19bb81e10e689579c9ec73e924a10a413fba04066a9d398d5ad8"
+        }
+      },
+      "source_rgb_sha256": "600abf3fc38d052c4cab82258c6c5fdd27d6da174c6b0a5463f580d5b1ef499a"
+    },
+    {
+      "frame": 4,
+      "sim_s": 0.06666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 0,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 4,
+          "sha256": "68d995fe3ec59f8c322e0ee0a96460c9e62ecfe4f0bd34d39fcbc24f254f486c"
+        },
+        "rgb": {
+          "tick": 4,
+          "sha256": "a9629f1fede1082ea790eed762c87a25f7ef27de49674e184e061a9d1459866e"
+        }
+      },
+      "source_rgb_sha256": "a8df346759ba272f56d76547e610668c2ba6a07db53d7f327eca6ad1e0a6f9e1"
+    },
+    {
+      "frame": 5,
+      "sim_s": 0.08333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 0,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 4,
+          "sha256": "68d995fe3ec59f8c322e0ee0a96460c9e62ecfe4f0bd34d39fcbc24f254f486c"
+        },
+        "rgb": {
+          "tick": 4,
+          "sha256": "a9629f1fede1082ea790eed762c87a25f7ef27de49674e184e061a9d1459866e"
+        }
+      },
+      "source_rgb_sha256": "76f98551d07fbd137014cebcc2e83491b2519247d1752a73e8b5bb55ccf84e58"
+    },
+    {
+      "frame": 6,
+      "sim_s": 0.1,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 6,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 6,
+          "sha256": "43d73146f3c099c0ee446b2c542d6fe9afe75ed0e0639d846d2e95508608c29d"
+        },
+        "rgb": {
+          "tick": 6,
+          "sha256": "91ee2d68d73ad1aca6101268bec4728b3e984d3a8cb682c7b6351e04cc3260e1"
+        }
+      },
+      "source_rgb_sha256": "7f2b38a7263e68bd7d858218e0ace00b68ff9f67a16bfdde93224e262e679552"
+    },
+    {
+      "frame": 7,
+      "sim_s": 0.11666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 6,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 6,
+          "sha256": "43d73146f3c099c0ee446b2c542d6fe9afe75ed0e0639d846d2e95508608c29d"
+        },
+        "rgb": {
+          "tick": 6,
+          "sha256": "91ee2d68d73ad1aca6101268bec4728b3e984d3a8cb682c7b6351e04cc3260e1"
+        }
+      },
+      "source_rgb_sha256": "3dad657c3c7be59f81f74cf3b68e51bf4a52d9036586edba946552b407c66caa"
+    },
+    {
+      "frame": 8,
+      "sim_s": 0.13333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 6,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 8,
+          "sha256": "ac7e85236a3ee739b8c4de62155fe2b63f0a6e3b64d60385754d4285663e2588"
+        },
+        "rgb": {
+          "tick": 8,
+          "sha256": "baa56c367fbbb879cb8e5aeeeddf7e5b37b81aeab143bef3873ed037fe5429c6"
+        }
+      },
+      "source_rgb_sha256": "031b39bf0306f104e87f9cbb35734fd2aecc8d295a3c388636e17c450882caee"
+    },
+    {
+      "frame": 9,
+      "sim_s": 0.15,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 6,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 8,
+          "sha256": "ac7e85236a3ee739b8c4de62155fe2b63f0a6e3b64d60385754d4285663e2588"
+        },
+        "rgb": {
+          "tick": 8,
+          "sha256": "baa56c367fbbb879cb8e5aeeeddf7e5b37b81aeab143bef3873ed037fe5429c6"
+        }
+      },
+      "source_rgb_sha256": "a430ce65770c589ef5582dcf799319fa00861e96c187a4985115e05aa77a9679"
+    },
+    {
+      "frame": 10,
+      "sim_s": 0.16666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 6,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 10,
+          "sha256": "1c764cdf14b1e3255de352627cfa07eae78b95ebc4137feb205223f34c7ce8eb"
+        },
+        "rgb": {
+          "tick": 10,
+          "sha256": "935ab73e9d4733392d3e8b75f009e36f35589e7343d07c503ef2e63d9980036a"
+        }
+      },
+      "source_rgb_sha256": "4904a9a5896a249734320ba48ae8babb93243b873fbce600fb75b3f43212d251"
+    },
+    {
+      "frame": 11,
+      "sim_s": 0.18333333333333332,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 6,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 10,
+          "sha256": "1c764cdf14b1e3255de352627cfa07eae78b95ebc4137feb205223f34c7ce8eb"
+        },
+        "rgb": {
+          "tick": 10,
+          "sha256": "935ab73e9d4733392d3e8b75f009e36f35589e7343d07c503ef2e63d9980036a"
+        }
+      },
+      "source_rgb_sha256": "ae5f92e5c2608f2a387483ccf974efac5edca1c92d3c635837c560b08e228269"
+    },
+    {
+      "frame": 12,
+      "sim_s": 0.2,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 12,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 12,
+          "sha256": "361198e959f8e3824b2ed79879e3b5f9c8ff75eef8d4dea46700913c8abe61ac"
+        },
+        "rgb": {
+          "tick": 12,
+          "sha256": "ef30ee24c70e4ba430ba438cf7b767ddbd99f16ef977e3d1b1dbcd7514f52dba"
+        }
+      },
+      "source_rgb_sha256": "0d90a41128b115c49b024b99480c0a3f75599bd8d9fb0e84b7de3a5e869ad731"
+    },
+    {
+      "frame": 13,
+      "sim_s": 0.21666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 12,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 12,
+          "sha256": "361198e959f8e3824b2ed79879e3b5f9c8ff75eef8d4dea46700913c8abe61ac"
+        },
+        "rgb": {
+          "tick": 12,
+          "sha256": "ef30ee24c70e4ba430ba438cf7b767ddbd99f16ef977e3d1b1dbcd7514f52dba"
+        }
+      },
+      "source_rgb_sha256": "57acd0072a667d20824972e9436a5b1d7c8008a3ba23aa9858e10af41006ca6c"
+    },
+    {
+      "frame": 14,
+      "sim_s": 0.23333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 12,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 14,
+          "sha256": "f033eba4eef05f75f3954a9439b7e0051970d2af4ca918f69ab738eddd4af091"
+        },
+        "rgb": {
+          "tick": 14,
+          "sha256": "9c245a3eb1c92bf4316f885883d1fc47e8ab375603eac33d24592f3ad6a620e1"
+        }
+      },
+      "source_rgb_sha256": "db37272ab1eb0232183dcd099bb1de46fb25974108da09ca29c656e4df1c1e0a"
+    },
+    {
+      "frame": 15,
+      "sim_s": 0.25,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 12,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 14,
+          "sha256": "f033eba4eef05f75f3954a9439b7e0051970d2af4ca918f69ab738eddd4af091"
+        },
+        "rgb": {
+          "tick": 14,
+          "sha256": "9c245a3eb1c92bf4316f885883d1fc47e8ab375603eac33d24592f3ad6a620e1"
+        }
+      },
+      "source_rgb_sha256": "7b12eb534abe4810cc755a8e604d77fc91273378aca2ab4cbf431d2b6ddc31c9"
+    },
+    {
+      "frame": 16,
+      "sim_s": 0.26666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 12,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 16,
+          "sha256": "19cf72e482989b1729a363f786c8fb5fe2826355191aa505f17de5d90ffb45d5"
+        },
+        "rgb": {
+          "tick": 16,
+          "sha256": "f86b1e5f103d675edefa35fb852282330e1c492d7430444655d29cdfea60f0de"
+        }
+      },
+      "source_rgb_sha256": "86ca61c3e8c7af36ee4538579c28eb151f9f2300a84003680be392be7190df8b"
+    },
+    {
+      "frame": 17,
+      "sim_s": 0.2833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 12,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 16,
+          "sha256": "19cf72e482989b1729a363f786c8fb5fe2826355191aa505f17de5d90ffb45d5"
+        },
+        "rgb": {
+          "tick": 16,
+          "sha256": "f86b1e5f103d675edefa35fb852282330e1c492d7430444655d29cdfea60f0de"
+        }
+      },
+      "source_rgb_sha256": "cefea256a8bff4c2dec00d2eca436209090198034c4a2f1ad537e293ea5eb3dc"
+    },
+    {
+      "frame": 18,
+      "sim_s": 0.3,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 18,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 18,
+          "sha256": "f69b40a4a7dbe56be5af315f88aeaac966e5f4cc6c3b4a01909732b4b2477e06"
+        },
+        "rgb": {
+          "tick": 18,
+          "sha256": "367942a13ef877041339f5db153c318bdf4bf7d9ce9c88632a185a36f02f51bc"
+        }
+      },
+      "source_rgb_sha256": "bad506a1243c5e7f6c729d037c12d8a62895a284f63b400f86f3570175b09a92"
+    },
+    {
+      "frame": 19,
+      "sim_s": 0.31666666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 18,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 18,
+          "sha256": "f69b40a4a7dbe56be5af315f88aeaac966e5f4cc6c3b4a01909732b4b2477e06"
+        },
+        "rgb": {
+          "tick": 18,
+          "sha256": "367942a13ef877041339f5db153c318bdf4bf7d9ce9c88632a185a36f02f51bc"
+        }
+      },
+      "source_rgb_sha256": "5623e94aedeea2277d449335be9e6ba97cd5e975fa22126f31c68755fdc9e0d6"
+    },
+    {
+      "frame": 20,
+      "sim_s": 0.3333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 18,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 20,
+          "sha256": "741ad29e1340e520fb63a8440ef6462447e90167ac22a3855a3ab5d3ba6b0dec"
+        },
+        "rgb": {
+          "tick": 20,
+          "sha256": "8058c9bc406254968dec01ac457ffba4b142de180ac9c7ccfe8ef1d98f748f6e"
+        }
+      },
+      "source_rgb_sha256": "0597bb0e01a8d8b893c685f14b83fe7239fb5404cdee5258dd7abdf3f69a7353"
+    },
+    {
+      "frame": 21,
+      "sim_s": 0.35,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 18,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 20,
+          "sha256": "741ad29e1340e520fb63a8440ef6462447e90167ac22a3855a3ab5d3ba6b0dec"
+        },
+        "rgb": {
+          "tick": 20,
+          "sha256": "8058c9bc406254968dec01ac457ffba4b142de180ac9c7ccfe8ef1d98f748f6e"
+        }
+      },
+      "source_rgb_sha256": "3272a039baf396c2cce4c87542f64d91b076d22c14ef8379508491266183e572"
+    },
+    {
+      "frame": 22,
+      "sim_s": 0.36666666666666664,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 18,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 22,
+          "sha256": "0e98d4090e0c0e55ebf491ced703d87f1febdbf80ca8a33245c0efa7986cc37f"
+        },
+        "rgb": {
+          "tick": 22,
+          "sha256": "674d39b097fc93638457d7f50be3d471d468f75fca9c47e960b7beb1064813ac"
+        }
+      },
+      "source_rgb_sha256": "97809567c9bddfa413c2217a23fdaa4085d8a5de8738cd169e940270f7c53b35"
+    },
+    {
+      "frame": 23,
+      "sim_s": 0.38333333333333336,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 18,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 22,
+          "sha256": "0e98d4090e0c0e55ebf491ced703d87f1febdbf80ca8a33245c0efa7986cc37f"
+        },
+        "rgb": {
+          "tick": 22,
+          "sha256": "674d39b097fc93638457d7f50be3d471d468f75fca9c47e960b7beb1064813ac"
+        }
+      },
+      "source_rgb_sha256": "361f7aa68ac1680aa0cdd7cdeb7c6158fc2ed06b08d790a5833a875db8b12d6b"
+    },
+    {
+      "frame": 24,
+      "sim_s": 0.4,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 24,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 24,
+          "sha256": "e45280b67ba13487f94f9d2cc6c9560699d1e89f9a83fe421c5b93d53bbe76f0"
+        },
+        "rgb": {
+          "tick": 24,
+          "sha256": "c3d1c565591ac85c9e8da4ad235f977666eb786dd41c601d318b40574cae7d07"
+        }
+      },
+      "source_rgb_sha256": "3824a21dbde2551690bd1b7f95a79c85baa396b47b55b9abd423cffd903fa189"
+    },
+    {
+      "frame": 25,
+      "sim_s": 0.4166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 24,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 24,
+          "sha256": "e45280b67ba13487f94f9d2cc6c9560699d1e89f9a83fe421c5b93d53bbe76f0"
+        },
+        "rgb": {
+          "tick": 24,
+          "sha256": "c3d1c565591ac85c9e8da4ad235f977666eb786dd41c601d318b40574cae7d07"
+        }
+      },
+      "source_rgb_sha256": "2e65438eddab5743547437e27b8b263fbb6f39ece1817931089573bbb71753a1"
+    },
+    {
+      "frame": 26,
+      "sim_s": 0.43333333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 24,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 26,
+          "sha256": "280242343f13d7c7d08ec6b32eb6dab1f525dcde017dba323363e751bd91d089"
+        },
+        "rgb": {
+          "tick": 26,
+          "sha256": "c05661839d9e24cf7fd337e86306cceddbe8d5bb294fff73263dcac9eb9075c6"
+        }
+      },
+      "source_rgb_sha256": "e0d220f41ec4069ec1135a2f56896dc03db6c788c297be1f3a63b3a397305b13"
+    },
+    {
+      "frame": 27,
+      "sim_s": 0.45,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 24,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 26,
+          "sha256": "280242343f13d7c7d08ec6b32eb6dab1f525dcde017dba323363e751bd91d089"
+        },
+        "rgb": {
+          "tick": 26,
+          "sha256": "c05661839d9e24cf7fd337e86306cceddbe8d5bb294fff73263dcac9eb9075c6"
+        }
+      },
+      "source_rgb_sha256": "eb45ed9fcf5dc321d9d937531a7d502f19178d2dc1e6081a89562789c4327c17"
+    },
+    {
+      "frame": 28,
+      "sim_s": 0.4666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 24,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 28,
+          "sha256": "4940d9683f09a6b0e3814f2f60d74d986865a7679be5ff09b7c06c498b92161c"
+        },
+        "rgb": {
+          "tick": 28,
+          "sha256": "2bde1990baa118501e91ed3e79bbe7b686b07bf5b2f0325e544697e80b35d6d8"
+        }
+      },
+      "source_rgb_sha256": "ef6546796f2fc0b9addb54614dd3b827b86f36352084d8fcbf0312893606fb1f"
+    },
+    {
+      "frame": 29,
+      "sim_s": 0.48333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 24,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 28,
+          "sha256": "4940d9683f09a6b0e3814f2f60d74d986865a7679be5ff09b7c06c498b92161c"
+        },
+        "rgb": {
+          "tick": 28,
+          "sha256": "2bde1990baa118501e91ed3e79bbe7b686b07bf5b2f0325e544697e80b35d6d8"
+        }
+      },
+      "source_rgb_sha256": "bb570fab1d8b0aef205cd2f1825788f43cbc0e82fe6717f7c46ce7cf36ff287c"
+    },
+    {
+      "frame": 30,
+      "sim_s": 0.5,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 30,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 30,
+          "sha256": "05e94b6ad8ec2ea08f8c10fee1a9ccbd34d9b1a0864e403b7d65bfb094cda3f1"
+        },
+        "rgb": {
+          "tick": 30,
+          "sha256": "fa50957d905ac88d0338064330e32553905421ed2342d8d1dabfa1f9451b3927"
+        }
+      },
+      "source_rgb_sha256": "dd8e459595924c79cc2936760a9be242b95bc7cbaee927323c8dd2da0e122390"
+    },
+    {
+      "frame": 31,
+      "sim_s": 0.5166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 30,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 30,
+          "sha256": "05e94b6ad8ec2ea08f8c10fee1a9ccbd34d9b1a0864e403b7d65bfb094cda3f1"
+        },
+        "rgb": {
+          "tick": 30,
+          "sha256": "fa50957d905ac88d0338064330e32553905421ed2342d8d1dabfa1f9451b3927"
+        }
+      },
+      "source_rgb_sha256": "d3fa21c2bfe4a54ba331ceb4e3453d729b48ed632154c8aa916fb86b1a543cc6"
+    },
+    {
+      "frame": 32,
+      "sim_s": 0.5333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 30,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 32,
+          "sha256": "90421fcbb9f7e788e4d80248237f57aab2fc4cb43cb62c4697f8ea799eb12acf"
+        },
+        "rgb": {
+          "tick": 32,
+          "sha256": "4d3cf5a0389e848d3c5adff3151ae788110233ef2ecfbdef3b2168556aa531b5"
+        }
+      },
+      "source_rgb_sha256": "f7c9505d7ed5d1576cc2b054f92de8ddcedf86a499a68f89ced7d7c7116e0ece"
+    },
+    {
+      "frame": 33,
+      "sim_s": 0.55,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 30,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 32,
+          "sha256": "90421fcbb9f7e788e4d80248237f57aab2fc4cb43cb62c4697f8ea799eb12acf"
+        },
+        "rgb": {
+          "tick": 32,
+          "sha256": "4d3cf5a0389e848d3c5adff3151ae788110233ef2ecfbdef3b2168556aa531b5"
+        }
+      },
+      "source_rgb_sha256": "b43772097f07d5a6c51b7723787cc9675b1d0f54024a72c06c0175810ac02014"
+    },
+    {
+      "frame": 34,
+      "sim_s": 0.5666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 30,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 34,
+          "sha256": "57cef1fd1592239623140ee842a4e8dfc3a4d844ea1f812c90488391cbb5413a"
+        },
+        "rgb": {
+          "tick": 34,
+          "sha256": "4d1625fe5d76bcc7621ea434acde5367eee4340980a7afa45565a608db2373de"
+        }
+      },
+      "source_rgb_sha256": "842cfeaf9c430f64bc3bc6b731fa72fef806a96acdc82a2295cdea5654631405"
+    },
+    {
+      "frame": 35,
+      "sim_s": 0.5833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 30,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 34,
+          "sha256": "57cef1fd1592239623140ee842a4e8dfc3a4d844ea1f812c90488391cbb5413a"
+        },
+        "rgb": {
+          "tick": 34,
+          "sha256": "4d1625fe5d76bcc7621ea434acde5367eee4340980a7afa45565a608db2373de"
+        }
+      },
+      "source_rgb_sha256": "0de1f08c1d47cfd797c0bdce7bf23140bb16aa43d82e4676a05d1eea0fa8ddeb"
+    },
+    {
+      "frame": 36,
+      "sim_s": 0.6,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 36,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 36,
+          "sha256": "3cf9600d422e65a02fff58beca550d70a80725d650f7f55e6755e1fc47f03adc"
+        },
+        "rgb": {
+          "tick": 36,
+          "sha256": "08683d22b36aa36d98952d4b6c5ec27294a2a212959c63f60ab3e3db5a554d61"
+        }
+      },
+      "source_rgb_sha256": "0e6a06c6e9403611950d2957124a7160ac445380e3d8dedf5d96dce13b7611a7"
+    },
+    {
+      "frame": 37,
+      "sim_s": 0.6166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 36,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 36,
+          "sha256": "3cf9600d422e65a02fff58beca550d70a80725d650f7f55e6755e1fc47f03adc"
+        },
+        "rgb": {
+          "tick": 36,
+          "sha256": "08683d22b36aa36d98952d4b6c5ec27294a2a212959c63f60ab3e3db5a554d61"
+        }
+      },
+      "source_rgb_sha256": "5ab9e9d1d7af8f40f9a54e0361ab6b2e4d7dc58006d7b1c97e1a1d95f57b0bda"
+    },
+    {
+      "frame": 38,
+      "sim_s": 0.6333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 36,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 38,
+          "sha256": "679f0a63d07cebdb09fc0d6aa006c9827472edb99f95bf6dea5e8d0530d70a89"
+        },
+        "rgb": {
+          "tick": 38,
+          "sha256": "4549850abf09c65e18da66127ccbd3f3b9853067d24eb1938574092ccc2c3220"
+        }
+      },
+      "source_rgb_sha256": "e130fbdc61f9f3e35e1150c4db61e7fd50f768f352da07870c4cbb2a709ce516"
+    },
+    {
+      "frame": 39,
+      "sim_s": 0.65,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 36,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 38,
+          "sha256": "679f0a63d07cebdb09fc0d6aa006c9827472edb99f95bf6dea5e8d0530d70a89"
+        },
+        "rgb": {
+          "tick": 38,
+          "sha256": "4549850abf09c65e18da66127ccbd3f3b9853067d24eb1938574092ccc2c3220"
+        }
+      },
+      "source_rgb_sha256": "9da7ca1878280cc4d7d58bb6c927b4dfd07778399c3b988359c400c04d42bda8"
+    },
+    {
+      "frame": 40,
+      "sim_s": 0.6666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 36,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 40,
+          "sha256": "61c89c46a9dcaed6b39ae7c7f641d54764621fec0a3b26d42eb8935d28e1483e"
+        },
+        "rgb": {
+          "tick": 40,
+          "sha256": "b7d5fefa3b7a2a779341245d8ea299a0e3b424528ad697402ae2bd6489e0cba5"
+        }
+      },
+      "source_rgb_sha256": "3881017c9cf5ea5fa5d4a438a1e65bea14593f1197829a0c062ff8e030e8576f"
+    },
+    {
+      "frame": 41,
+      "sim_s": 0.6833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 36,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 40,
+          "sha256": "61c89c46a9dcaed6b39ae7c7f641d54764621fec0a3b26d42eb8935d28e1483e"
+        },
+        "rgb": {
+          "tick": 40,
+          "sha256": "b7d5fefa3b7a2a779341245d8ea299a0e3b424528ad697402ae2bd6489e0cba5"
+        }
+      },
+      "source_rgb_sha256": "16cb982dc21251281e0ce5d3bd4e878f5b3e81956b71b3827fcba9ff16248672"
+    },
+    {
+      "frame": 42,
+      "sim_s": 0.7,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 42,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 42,
+          "sha256": "76d49183921569e33390e503e2858899a0b386c5d117561f4580bcd4f7920a3f"
+        },
+        "rgb": {
+          "tick": 42,
+          "sha256": "809c39c6a35768d68cb99ca0d2e46e036f2ac9792e4921c798bf52de783c63d3"
+        }
+      },
+      "source_rgb_sha256": "219234351a5d68e7c20ccadd0f3c6cb94f3b9ca7a152740e407684a2f46df106"
+    },
+    {
+      "frame": 43,
+      "sim_s": 0.7166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 42,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 42,
+          "sha256": "76d49183921569e33390e503e2858899a0b386c5d117561f4580bcd4f7920a3f"
+        },
+        "rgb": {
+          "tick": 42,
+          "sha256": "809c39c6a35768d68cb99ca0d2e46e036f2ac9792e4921c798bf52de783c63d3"
+        }
+      },
+      "source_rgb_sha256": "a4bc81ce6d15d7b018013569a1b1e6dbba02c17bc505259cc2847c1b2ff1adf6"
+    },
+    {
+      "frame": 44,
+      "sim_s": 0.7333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 42,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 44,
+          "sha256": "93befab2885612eecfe94ca79af6d9585634a77e423237d765bf2e974511e322"
+        },
+        "rgb": {
+          "tick": 44,
+          "sha256": "dc031e10626a13ceeedfb90f748e438caba4eb702ac5c1d5349b8fb38557b8ce"
+        }
+      },
+      "source_rgb_sha256": "5b7abc9a3aa2caabdb7ce4f5b17d0b5d1d6d78581149e92578cdfe3302c0bc3d"
+    },
+    {
+      "frame": 45,
+      "sim_s": 0.75,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 42,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 44,
+          "sha256": "93befab2885612eecfe94ca79af6d9585634a77e423237d765bf2e974511e322"
+        },
+        "rgb": {
+          "tick": 44,
+          "sha256": "dc031e10626a13ceeedfb90f748e438caba4eb702ac5c1d5349b8fb38557b8ce"
+        }
+      },
+      "source_rgb_sha256": "ec48bcd2a791a261162c3e415590750c4511104c72b7c5ea9065af7fb353cdaf"
+    },
+    {
+      "frame": 46,
+      "sim_s": 0.7666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 42,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 46,
+          "sha256": "d93114d94f3cc4978592534cbc0944aa09ca9a099ea5dc963546a4b66c0a0ebc"
+        },
+        "rgb": {
+          "tick": 46,
+          "sha256": "10c9d7889692bd1e10d72e400c17aa78eda1990ae08721b41f96247f26b701e8"
+        }
+      },
+      "source_rgb_sha256": "540526dd49de5617c531af9a079ce4e8a8b75e22aff1e7bb6c744065f2288d50"
+    },
+    {
+      "frame": 47,
+      "sim_s": 0.7833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 42,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 46,
+          "sha256": "d93114d94f3cc4978592534cbc0944aa09ca9a099ea5dc963546a4b66c0a0ebc"
+        },
+        "rgb": {
+          "tick": 46,
+          "sha256": "10c9d7889692bd1e10d72e400c17aa78eda1990ae08721b41f96247f26b701e8"
+        }
+      },
+      "source_rgb_sha256": "7fd4c6ed17f729473a45f81297ec08bde3ed058b9402324854f434a20e88a7e0"
+    },
+    {
+      "frame": 48,
+      "sim_s": 0.8,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 48,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 48,
+          "sha256": "96258db8f4bf8e2ab6a52ccbfaac80921660bbbbaefa169e3203687881e0ee02"
+        },
+        "rgb": {
+          "tick": 48,
+          "sha256": "73ac5ab9d0313609e54783b26568056985c13bc3b4faa78e441a38a719474b90"
+        }
+      },
+      "source_rgb_sha256": "03b64996e1531c575689e35a018ff0323272997d026790c12f3acd2dfddb8b3e"
+    },
+    {
+      "frame": 49,
+      "sim_s": 0.8166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 48,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 48,
+          "sha256": "96258db8f4bf8e2ab6a52ccbfaac80921660bbbbaefa169e3203687881e0ee02"
+        },
+        "rgb": {
+          "tick": 48,
+          "sha256": "73ac5ab9d0313609e54783b26568056985c13bc3b4faa78e441a38a719474b90"
+        }
+      },
+      "source_rgb_sha256": "c4823f60d49f3e8729143382d8d225914e25cea19277332136c82c9d91ffa57f"
+    },
+    {
+      "frame": 50,
+      "sim_s": 0.8333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 48,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 50,
+          "sha256": "22bb89f0a90930e1da3ec8123fa510d33c5d3c8cf7c28ebbb5ec25d14d151fb2"
+        },
+        "rgb": {
+          "tick": 50,
+          "sha256": "00c286ab4d4eaf4773b4842c62ff36720e613935422e8b73ca4d0ece2752e03d"
+        }
+      },
+      "source_rgb_sha256": "76756dd20a556960d304dff1985d1c0caa5a1665f92a50367093dcec0d95037d"
+    },
+    {
+      "frame": 51,
+      "sim_s": 0.85,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 48,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 50,
+          "sha256": "22bb89f0a90930e1da3ec8123fa510d33c5d3c8cf7c28ebbb5ec25d14d151fb2"
+        },
+        "rgb": {
+          "tick": 50,
+          "sha256": "00c286ab4d4eaf4773b4842c62ff36720e613935422e8b73ca4d0ece2752e03d"
+        }
+      },
+      "source_rgb_sha256": "8ef4f0fb6ba2dd47f0f9e2d0ae8876283f4a5f09c5000fe2bef60574f1decab8"
+    },
+    {
+      "frame": 52,
+      "sim_s": 0.8666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 48,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 52,
+          "sha256": "5b4ab0833c5a002bc16356b84f222c53fb5836c0a5ba232a0990acb14a32c1ad"
+        },
+        "rgb": {
+          "tick": 52,
+          "sha256": "a1ddd0aaf51e041d7cf05f872faf4572c11c2638805cec7ebdb1acd77afd49c5"
+        }
+      },
+      "source_rgb_sha256": "acf272310555086169a9e5e474e136d3a60e337ff7daf6365739059966c3982e"
+    },
+    {
+      "frame": 53,
+      "sim_s": 0.8833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 48,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 52,
+          "sha256": "5b4ab0833c5a002bc16356b84f222c53fb5836c0a5ba232a0990acb14a32c1ad"
+        },
+        "rgb": {
+          "tick": 52,
+          "sha256": "a1ddd0aaf51e041d7cf05f872faf4572c11c2638805cec7ebdb1acd77afd49c5"
+        }
+      },
+      "source_rgb_sha256": "015e20517206d5e2304bf269190d105d3146c2ecc7c561e4992181a5c5359884"
+    },
+    {
+      "frame": 54,
+      "sim_s": 0.9,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 54,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 54,
+          "sha256": "ee6c8f943e58abdaae22e717591212107a23127e7e3938db2a92c7de3ec76b89"
+        },
+        "rgb": {
+          "tick": 54,
+          "sha256": "2391e3d0561f67046f312c46d6c7dd061ce7f4314fbfe407a742278fd4d1f559"
+        }
+      },
+      "source_rgb_sha256": "ed53d77827d084e2463acceb0ebfd98adccc2778194b873cc7742abce031a205"
+    },
+    {
+      "frame": 55,
+      "sim_s": 0.9166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 54,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 54,
+          "sha256": "ee6c8f943e58abdaae22e717591212107a23127e7e3938db2a92c7de3ec76b89"
+        },
+        "rgb": {
+          "tick": 54,
+          "sha256": "2391e3d0561f67046f312c46d6c7dd061ce7f4314fbfe407a742278fd4d1f559"
+        }
+      },
+      "source_rgb_sha256": "83c1e450face51f7245ed599579170525c473102608475167fd4a6fbf8a6315a"
+    },
+    {
+      "frame": 56,
+      "sim_s": 0.9333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 54,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 56,
+          "sha256": "fd02cfbe549d8888da176a3907c01befad5b88e15b75f5809ec0fe915dd5ea40"
+        },
+        "rgb": {
+          "tick": 56,
+          "sha256": "f32aa67668bda6d7efd28612374933b951a76f9230c497b8605ad3f9d1d2c008"
+        }
+      },
+      "source_rgb_sha256": "a5f554447241543a544b0412e74b7124a9b20f119b9460762372c5f9d480eeec"
+    },
+    {
+      "frame": 57,
+      "sim_s": 0.95,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 54,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 56,
+          "sha256": "fd02cfbe549d8888da176a3907c01befad5b88e15b75f5809ec0fe915dd5ea40"
+        },
+        "rgb": {
+          "tick": 56,
+          "sha256": "f32aa67668bda6d7efd28612374933b951a76f9230c497b8605ad3f9d1d2c008"
+        }
+      },
+      "source_rgb_sha256": "6f481b3c9734a7cd49e4cad7c2bac6159a201add5bda58d0a9eac33ae321aa31"
+    },
+    {
+      "frame": 58,
+      "sim_s": 0.9666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 54,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 58,
+          "sha256": "170a3524eb4cca511f1978d3cb43eb57391225ddfe3fae18aca0e4e4ce25a017"
+        },
+        "rgb": {
+          "tick": 58,
+          "sha256": "247471f581939c654f6f37c053ded4104f967db15df69b861c247e5c4552fb03"
+        }
+      },
+      "source_rgb_sha256": "89a43f7c73ecf9ccd446e0126f831c85a5eb4d3764368af89ac661fb40030952"
+    },
+    {
+      "frame": 59,
+      "sim_s": 0.9833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 54,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 58,
+          "sha256": "170a3524eb4cca511f1978d3cb43eb57391225ddfe3fae18aca0e4e4ce25a017"
+        },
+        "rgb": {
+          "tick": 58,
+          "sha256": "247471f581939c654f6f37c053ded4104f967db15df69b861c247e5c4552fb03"
+        }
+      },
+      "source_rgb_sha256": "6806ae39f6f244e3d44bde0062633ffa601db1e0b49373fe56341b339731fc85"
+    },
+    {
+      "frame": 60,
+      "sim_s": 1.0,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 60,
+          "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945"
+        },
+        "depth": {
+          "tick": 60,
+          "sha256": "d2c8b2cdf6e8a4e5514850151999483dcc3808de79b08b88eae71525bf2a21bf"
+        },
+        "rgb": {
+          "tick": 60,
+          "sha256": "08217975f67cc8279d47763f3f731f0f95f1aae0d39e80a794aedae9fa2330a2"
+        }
+      },
+      "source_rgb_sha256": "90f057716a3f0a4fa39304e957a15c0a86aae13689afd3702331e699eef1b390"
+    },
+    {
+      "frame": 61,
+      "sim_s": 1.0166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 60,
+          "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945"
+        },
+        "depth": {
+          "tick": 60,
+          "sha256": "d2c8b2cdf6e8a4e5514850151999483dcc3808de79b08b88eae71525bf2a21bf"
+        },
+        "rgb": {
+          "tick": 60,
+          "sha256": "08217975f67cc8279d47763f3f731f0f95f1aae0d39e80a794aedae9fa2330a2"
+        }
+      },
+      "source_rgb_sha256": "49375fb6dc88c052d4d1e251762666880bfe6a237bc30625d42b50cad799d914"
+    },
+    {
+      "frame": 62,
+      "sim_s": 1.0333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 60,
+          "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945"
+        },
+        "depth": {
+          "tick": 62,
+          "sha256": "170a3524eb4cca511f1978d3cb43eb57391225ddfe3fae18aca0e4e4ce25a017"
+        },
+        "rgb": {
+          "tick": 62,
+          "sha256": "247471f581939c654f6f37c053ded4104f967db15df69b861c247e5c4552fb03"
+        }
+      },
+      "source_rgb_sha256": "18ced4a5ad4d19efe6a8308ac6e4dc94e656d75954b48b863bde021392da7628"
+    },
+    {
+      "frame": 63,
+      "sim_s": 1.05,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 60,
+          "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945"
+        },
+        "depth": {
+          "tick": 62,
+          "sha256": "170a3524eb4cca511f1978d3cb43eb57391225ddfe3fae18aca0e4e4ce25a017"
+        },
+        "rgb": {
+          "tick": 62,
+          "sha256": "247471f581939c654f6f37c053ded4104f967db15df69b861c247e5c4552fb03"
+        }
+      },
+      "source_rgb_sha256": "2a3627c0aed47c63bc15dc0ebfdfee3fccf27ce8b79b2d4468cf58e713b12a6c"
+    },
+    {
+      "frame": 64,
+      "sim_s": 1.0666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 60,
+          "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945"
+        },
+        "depth": {
+          "tick": 64,
+          "sha256": "fd02cfbe549d8888da176a3907c01befad5b88e15b75f5809ec0fe915dd5ea40"
+        },
+        "rgb": {
+          "tick": 64,
+          "sha256": "f32aa67668bda6d7efd28612374933b951a76f9230c497b8605ad3f9d1d2c008"
+        }
+      },
+      "source_rgb_sha256": "20466c778648ea8bde3b670e34e84e73ef1d7e58690b15a623f6ebb069bdc20a"
+    },
+    {
+      "frame": 65,
+      "sim_s": 1.0833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 60,
+          "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945"
+        },
+        "depth": {
+          "tick": 64,
+          "sha256": "fd02cfbe549d8888da176a3907c01befad5b88e15b75f5809ec0fe915dd5ea40"
+        },
+        "rgb": {
+          "tick": 64,
+          "sha256": "f32aa67668bda6d7efd28612374933b951a76f9230c497b8605ad3f9d1d2c008"
+        }
+      },
+      "source_rgb_sha256": "d37ee769257451df01395c0dac2419b815d8c82ba7ba46201d3df5f8ca6e4bf7"
+    },
+    {
+      "frame": 66,
+      "sim_s": 1.1,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 66,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 66,
+          "sha256": "ee6c8f943e58abdaae22e717591212107a23127e7e3938db2a92c7de3ec76b89"
+        },
+        "rgb": {
+          "tick": 66,
+          "sha256": "2391e3d0561f67046f312c46d6c7dd061ce7f4314fbfe407a742278fd4d1f559"
+        }
+      },
+      "source_rgb_sha256": "14f18e2432b5d7695d4e03ee3563eb872ed2eee13c199776c64b9b18117a69e2"
+    },
+    {
+      "frame": 67,
+      "sim_s": 1.1166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 66,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 66,
+          "sha256": "ee6c8f943e58abdaae22e717591212107a23127e7e3938db2a92c7de3ec76b89"
+        },
+        "rgb": {
+          "tick": 66,
+          "sha256": "2391e3d0561f67046f312c46d6c7dd061ce7f4314fbfe407a742278fd4d1f559"
+        }
+      },
+      "source_rgb_sha256": "0e559cdc35fbe1d46083305213aae56e635fc63d975a4223c156892d3123c4ad"
+    },
+    {
+      "frame": 68,
+      "sim_s": 1.1333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 66,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 68,
+          "sha256": "5b4ab0833c5a002bc16356b84f222c53fb5836c0a5ba232a0990acb14a32c1ad"
+        },
+        "rgb": {
+          "tick": 68,
+          "sha256": "a1ddd0aaf51e041d7cf05f872faf4572c11c2638805cec7ebdb1acd77afd49c5"
+        }
+      },
+      "source_rgb_sha256": "691c140c568f71e53240c25c6d3a97e682c6583fe4911143e2283bc81396d64a"
+    },
+    {
+      "frame": 69,
+      "sim_s": 1.15,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 66,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 68,
+          "sha256": "5b4ab0833c5a002bc16356b84f222c53fb5836c0a5ba232a0990acb14a32c1ad"
+        },
+        "rgb": {
+          "tick": 68,
+          "sha256": "a1ddd0aaf51e041d7cf05f872faf4572c11c2638805cec7ebdb1acd77afd49c5"
+        }
+      },
+      "source_rgb_sha256": "8f6f0c986151e3d7b840fa0ab44b5ce8e6f24a971f355868a4f4f7d4fcbb15c3"
+    },
+    {
+      "frame": 70,
+      "sim_s": 1.1666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 66,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 70,
+          "sha256": "22bb89f0a90930e1da3ec8123fa510d33c5d3c8cf7c28ebbb5ec25d14d151fb2"
+        },
+        "rgb": {
+          "tick": 70,
+          "sha256": "00c286ab4d4eaf4773b4842c62ff36720e613935422e8b73ca4d0ece2752e03d"
+        }
+      },
+      "source_rgb_sha256": "ae463215fcc3caf884f23a3439e21e73f09cbce48219e1f3b83b70e209f80416"
+    },
+    {
+      "frame": 71,
+      "sim_s": 1.1833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 66,
+          "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4"
+        },
+        "depth": {
+          "tick": 70,
+          "sha256": "22bb89f0a90930e1da3ec8123fa510d33c5d3c8cf7c28ebbb5ec25d14d151fb2"
+        },
+        "rgb": {
+          "tick": 70,
+          "sha256": "00c286ab4d4eaf4773b4842c62ff36720e613935422e8b73ca4d0ece2752e03d"
+        }
+      },
+      "source_rgb_sha256": "63f66673d85f410d18c23447e67ae38522bc6f2eb5ab8f7a605685382834e705"
+    },
+    {
+      "frame": 72,
+      "sim_s": 1.2,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 72,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 72,
+          "sha256": "96258db8f4bf8e2ab6a52ccbfaac80921660bbbbaefa169e3203687881e0ee02"
+        },
+        "rgb": {
+          "tick": 72,
+          "sha256": "73ac5ab9d0313609e54783b26568056985c13bc3b4faa78e441a38a719474b90"
+        }
+      },
+      "source_rgb_sha256": "9873cfe18c340f9973c848882a540dbd5605276bcf0e816de312c4248c23423e"
+    },
+    {
+      "frame": 73,
+      "sim_s": 1.2166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 72,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 72,
+          "sha256": "96258db8f4bf8e2ab6a52ccbfaac80921660bbbbaefa169e3203687881e0ee02"
+        },
+        "rgb": {
+          "tick": 72,
+          "sha256": "73ac5ab9d0313609e54783b26568056985c13bc3b4faa78e441a38a719474b90"
+        }
+      },
+      "source_rgb_sha256": "d80170ed10f7cc95cc85fa4cb572646e97e85c4874541b94da341639b0e45492"
+    },
+    {
+      "frame": 74,
+      "sim_s": 1.2333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 72,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 74,
+          "sha256": "d93114d94f3cc4978592534cbc0944aa09ca9a099ea5dc963546a4b66c0a0ebc"
+        },
+        "rgb": {
+          "tick": 74,
+          "sha256": "10c9d7889692bd1e10d72e400c17aa78eda1990ae08721b41f96247f26b701e8"
+        }
+      },
+      "source_rgb_sha256": "072b53bb104ba1cfe693a5565d21cc155ef8de72f9e1209ecab5b4756b257f11"
+    },
+    {
+      "frame": 75,
+      "sim_s": 1.25,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 72,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 74,
+          "sha256": "d93114d94f3cc4978592534cbc0944aa09ca9a099ea5dc963546a4b66c0a0ebc"
+        },
+        "rgb": {
+          "tick": 74,
+          "sha256": "10c9d7889692bd1e10d72e400c17aa78eda1990ae08721b41f96247f26b701e8"
+        }
+      },
+      "source_rgb_sha256": "48d5585a93c5d51c44e453308c72b6de7a0724d80ebf33a4f038ccacc4154507"
+    },
+    {
+      "frame": 76,
+      "sim_s": 1.2666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 72,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 76,
+          "sha256": "93befab2885612eecfe94ca79af6d9585634a77e423237d765bf2e974511e322"
+        },
+        "rgb": {
+          "tick": 76,
+          "sha256": "dc031e10626a13ceeedfb90f748e438caba4eb702ac5c1d5349b8fb38557b8ce"
+        }
+      },
+      "source_rgb_sha256": "75e4446a30b4319e1bdc05b74eb39c4004d5e3d021b7f2d89f969a3392f3a666"
+    },
+    {
+      "frame": 77,
+      "sim_s": 1.2833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 72,
+          "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578"
+        },
+        "depth": {
+          "tick": 76,
+          "sha256": "93befab2885612eecfe94ca79af6d9585634a77e423237d765bf2e974511e322"
+        },
+        "rgb": {
+          "tick": 76,
+          "sha256": "dc031e10626a13ceeedfb90f748e438caba4eb702ac5c1d5349b8fb38557b8ce"
+        }
+      },
+      "source_rgb_sha256": "758aa801b940861b8dfdafd6ce74efd7aaa11bef3b620cadd0c6c3c8815186ea"
+    },
+    {
+      "frame": 78,
+      "sim_s": 1.3,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 78,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 78,
+          "sha256": "76d49183921569e33390e503e2858899a0b386c5d117561f4580bcd4f7920a3f"
+        },
+        "rgb": {
+          "tick": 78,
+          "sha256": "809c39c6a35768d68cb99ca0d2e46e036f2ac9792e4921c798bf52de783c63d3"
+        }
+      },
+      "source_rgb_sha256": "681fb95ddd0a9c77b46a2dc13db1c514c59115b4be45bb3b3ba196e7b19bb9b5"
+    },
+    {
+      "frame": 79,
+      "sim_s": 1.3166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 78,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 78,
+          "sha256": "76d49183921569e33390e503e2858899a0b386c5d117561f4580bcd4f7920a3f"
+        },
+        "rgb": {
+          "tick": 78,
+          "sha256": "809c39c6a35768d68cb99ca0d2e46e036f2ac9792e4921c798bf52de783c63d3"
+        }
+      },
+      "source_rgb_sha256": "01cad979dd9e015ddaeebdae58059ddacaf41772b4cc74c3c8844d32dd25981d"
+    },
+    {
+      "frame": 80,
+      "sim_s": 1.3333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 78,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 80,
+          "sha256": "61c89c46a9dcaed6b39ae7c7f641d54764621fec0a3b26d42eb8935d28e1483e"
+        },
+        "rgb": {
+          "tick": 80,
+          "sha256": "b7d5fefa3b7a2a779341245d8ea299a0e3b424528ad697402ae2bd6489e0cba5"
+        }
+      },
+      "source_rgb_sha256": "c9d24a339e87416a1f9f0815f3e45364fd69a7aa485c2acf7f241c6735a5f4e1"
+    },
+    {
+      "frame": 81,
+      "sim_s": 1.35,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 78,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 80,
+          "sha256": "61c89c46a9dcaed6b39ae7c7f641d54764621fec0a3b26d42eb8935d28e1483e"
+        },
+        "rgb": {
+          "tick": 80,
+          "sha256": "b7d5fefa3b7a2a779341245d8ea299a0e3b424528ad697402ae2bd6489e0cba5"
+        }
+      },
+      "source_rgb_sha256": "df6564a3b2d20dfceafcac54a751f14ca38080f6014eef9be735519168f6ad8e"
+    },
+    {
+      "frame": 82,
+      "sim_s": 1.3666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 78,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 82,
+          "sha256": "679f0a63d07cebdb09fc0d6aa006c9827472edb99f95bf6dea5e8d0530d70a89"
+        },
+        "rgb": {
+          "tick": 82,
+          "sha256": "4549850abf09c65e18da66127ccbd3f3b9853067d24eb1938574092ccc2c3220"
+        }
+      },
+      "source_rgb_sha256": "e8e96bc9314a9426210112613c73b56d082ffb971ace59f2bbb126cf9d9dc03a"
+    },
+    {
+      "frame": 83,
+      "sim_s": 1.3833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 78,
+          "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52"
+        },
+        "depth": {
+          "tick": 82,
+          "sha256": "679f0a63d07cebdb09fc0d6aa006c9827472edb99f95bf6dea5e8d0530d70a89"
+        },
+        "rgb": {
+          "tick": 82,
+          "sha256": "4549850abf09c65e18da66127ccbd3f3b9853067d24eb1938574092ccc2c3220"
+        }
+      },
+      "source_rgb_sha256": "7a159ca85c86da7b5c342002c35aa7291eddf6eb0ae8246ec458c0d045b1e796"
+    },
+    {
+      "frame": 84,
+      "sim_s": 1.4,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 84,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 84,
+          "sha256": "3cf9600d422e65a02fff58beca550d70a80725d650f7f55e6755e1fc47f03adc"
+        },
+        "rgb": {
+          "tick": 84,
+          "sha256": "08683d22b36aa36d98952d4b6c5ec27294a2a212959c63f60ab3e3db5a554d61"
+        }
+      },
+      "source_rgb_sha256": "86a6a655826c48536bfb3a961b6a8d058a8f09c01642aac8948dfaf1a70b18b0"
+    },
+    {
+      "frame": 85,
+      "sim_s": 1.4166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 84,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 84,
+          "sha256": "3cf9600d422e65a02fff58beca550d70a80725d650f7f55e6755e1fc47f03adc"
+        },
+        "rgb": {
+          "tick": 84,
+          "sha256": "08683d22b36aa36d98952d4b6c5ec27294a2a212959c63f60ab3e3db5a554d61"
+        }
+      },
+      "source_rgb_sha256": "f4b29c6e5ffa9d836fe3db50af478dde19448884e256e2b1b434c13a1e7151a1"
+    },
+    {
+      "frame": 86,
+      "sim_s": 1.4333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 84,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 86,
+          "sha256": "57cef1fd1592239623140ee842a4e8dfc3a4d844ea1f812c90488391cbb5413a"
+        },
+        "rgb": {
+          "tick": 86,
+          "sha256": "4d1625fe5d76bcc7621ea434acde5367eee4340980a7afa45565a608db2373de"
+        }
+      },
+      "source_rgb_sha256": "6c76706347d9ad353ceab4124fa9f4d00a8d9391e537a475100921f485a61383"
+    },
+    {
+      "frame": 87,
+      "sim_s": 1.45,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 84,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 86,
+          "sha256": "57cef1fd1592239623140ee842a4e8dfc3a4d844ea1f812c90488391cbb5413a"
+        },
+        "rgb": {
+          "tick": 86,
+          "sha256": "4d1625fe5d76bcc7621ea434acde5367eee4340980a7afa45565a608db2373de"
+        }
+      },
+      "source_rgb_sha256": "5532062882ce81bd71994ad27795b7292583b2dc3a3cbece6bb3adb0509483d5"
+    },
+    {
+      "frame": 88,
+      "sim_s": 1.4666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 84,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 88,
+          "sha256": "90421fcbb9f7e788e4d80248237f57aab2fc4cb43cb62c4697f8ea799eb12acf"
+        },
+        "rgb": {
+          "tick": 88,
+          "sha256": "4d3cf5a0389e848d3c5adff3151ae788110233ef2ecfbdef3b2168556aa531b5"
+        }
+      },
+      "source_rgb_sha256": "53b18bc1409e3e3ca399e1fa937de824fbce9cdb3e7874f50af7f8e05f4ff449"
+    },
+    {
+      "frame": 89,
+      "sim_s": 1.4833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 84,
+          "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74"
+        },
+        "depth": {
+          "tick": 88,
+          "sha256": "90421fcbb9f7e788e4d80248237f57aab2fc4cb43cb62c4697f8ea799eb12acf"
+        },
+        "rgb": {
+          "tick": 88,
+          "sha256": "4d3cf5a0389e848d3c5adff3151ae788110233ef2ecfbdef3b2168556aa531b5"
+        }
+      },
+      "source_rgb_sha256": "608440485f436b5c088ff27da318efb13547b23759b95b74d6019cdb40ffd491"
+    },
+    {
+      "frame": 90,
+      "sim_s": 1.5,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 90,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 90,
+          "sha256": "05e94b6ad8ec2ea08f8c10fee1a9ccbd34d9b1a0864e403b7d65bfb094cda3f1"
+        },
+        "rgb": {
+          "tick": 90,
+          "sha256": "fa50957d905ac88d0338064330e32553905421ed2342d8d1dabfa1f9451b3927"
+        }
+      },
+      "source_rgb_sha256": "ea05c0fb6c00689751fb85a45d78a5d451f9892c476d1c800893a5cd42489b60"
+    },
+    {
+      "frame": 91,
+      "sim_s": 1.5166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 90,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 90,
+          "sha256": "05e94b6ad8ec2ea08f8c10fee1a9ccbd34d9b1a0864e403b7d65bfb094cda3f1"
+        },
+        "rgb": {
+          "tick": 90,
+          "sha256": "fa50957d905ac88d0338064330e32553905421ed2342d8d1dabfa1f9451b3927"
+        }
+      },
+      "source_rgb_sha256": "fbfdf3fa5b26e85320435f259ecd34ea7f4179a91f1a5c3bd895218219c8d67b"
+    },
+    {
+      "frame": 92,
+      "sim_s": 1.5333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 90,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 92,
+          "sha256": "4940d9683f09a6b0e3814f2f60d74d986865a7679be5ff09b7c06c498b92161c"
+        },
+        "rgb": {
+          "tick": 92,
+          "sha256": "2bde1990baa118501e91ed3e79bbe7b686b07bf5b2f0325e544697e80b35d6d8"
+        }
+      },
+      "source_rgb_sha256": "0cc6f3d09b5a764ca99f8c8aac74f9449af687d99901ea72557a53e8716ba980"
+    },
+    {
+      "frame": 93,
+      "sim_s": 1.55,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 90,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 92,
+          "sha256": "4940d9683f09a6b0e3814f2f60d74d986865a7679be5ff09b7c06c498b92161c"
+        },
+        "rgb": {
+          "tick": 92,
+          "sha256": "2bde1990baa118501e91ed3e79bbe7b686b07bf5b2f0325e544697e80b35d6d8"
+        }
+      },
+      "source_rgb_sha256": "72ef42883dbeae787964f2ef510e34cc030adeca5cf7697cd64e340b1593adb0"
+    },
+    {
+      "frame": 94,
+      "sim_s": 1.5666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 90,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 94,
+          "sha256": "280242343f13d7c7d08ec6b32eb6dab1f525dcde017dba323363e751bd91d089"
+        },
+        "rgb": {
+          "tick": 94,
+          "sha256": "c05661839d9e24cf7fd337e86306cceddbe8d5bb294fff73263dcac9eb9075c6"
+        }
+      },
+      "source_rgb_sha256": "cbdeaa87c8b804bb73e149a66fcb6427d4f003a8fd1e219965904e0a1885a4de"
+    },
+    {
+      "frame": 95,
+      "sim_s": 1.5833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 90,
+          "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119"
+        },
+        "depth": {
+          "tick": 94,
+          "sha256": "280242343f13d7c7d08ec6b32eb6dab1f525dcde017dba323363e751bd91d089"
+        },
+        "rgb": {
+          "tick": 94,
+          "sha256": "c05661839d9e24cf7fd337e86306cceddbe8d5bb294fff73263dcac9eb9075c6"
+        }
+      },
+      "source_rgb_sha256": "6a1ebb99402dab6b1a4b7f7dfc0e2fe6e0099fd893dbb43a71239da6c26643bf"
+    },
+    {
+      "frame": 96,
+      "sim_s": 1.6,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 96,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 96,
+          "sha256": "e45280b67ba13487f94f9d2cc6c9560699d1e89f9a83fe421c5b93d53bbe76f0"
+        },
+        "rgb": {
+          "tick": 96,
+          "sha256": "bd7bafd01f2dcffb41027358b97ba810e0a53d5dae539b882bfd264855daaf54"
+        }
+      },
+      "source_rgb_sha256": "344b4eb9056b3dba128d028fb7c18a15db3e05d52c99069293b8e83c946ce1f7"
+    },
+    {
+      "frame": 97,
+      "sim_s": 1.6166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 96,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 96,
+          "sha256": "e45280b67ba13487f94f9d2cc6c9560699d1e89f9a83fe421c5b93d53bbe76f0"
+        },
+        "rgb": {
+          "tick": 96,
+          "sha256": "bd7bafd01f2dcffb41027358b97ba810e0a53d5dae539b882bfd264855daaf54"
+        }
+      },
+      "source_rgb_sha256": "56412b5165147cbe6266fd2818af54aed4e29ce582eee711392ccdd2438ce92e"
+    },
+    {
+      "frame": 98,
+      "sim_s": 1.6333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 96,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 98,
+          "sha256": "0e98d4090e0c0e55ebf491ced703d87f1febdbf80ca8a33245c0efa7986cc37f"
+        },
+        "rgb": {
+          "tick": 98,
+          "sha256": "674d39b097fc93638457d7f50be3d471d468f75fca9c47e960b7beb1064813ac"
+        }
+      },
+      "source_rgb_sha256": "5a5d01b5ecfa189372814f45fd7b459db427afb3e858d6e38b036de80302002a"
+    },
+    {
+      "frame": 99,
+      "sim_s": 1.65,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 96,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 98,
+          "sha256": "0e98d4090e0c0e55ebf491ced703d87f1febdbf80ca8a33245c0efa7986cc37f"
+        },
+        "rgb": {
+          "tick": 98,
+          "sha256": "674d39b097fc93638457d7f50be3d471d468f75fca9c47e960b7beb1064813ac"
+        }
+      },
+      "source_rgb_sha256": "a6239272a03044bba260b425267b2d6a6d5c9fd8dcdd40048690092620c2f623"
+    },
+    {
+      "frame": 100,
+      "sim_s": 1.6666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 96,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 100,
+          "sha256": "741ad29e1340e520fb63a8440ef6462447e90167ac22a3855a3ab5d3ba6b0dec"
+        },
+        "rgb": {
+          "tick": 100,
+          "sha256": "8058c9bc406254968dec01ac457ffba4b142de180ac9c7ccfe8ef1d98f748f6e"
+        }
+      },
+      "source_rgb_sha256": "20423edd54b2b1ec9c28581c8eec5b5ae9d014d50078e0c7c0147ecd69e31314"
+    },
+    {
+      "frame": 101,
+      "sim_s": 1.6833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 96,
+          "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488"
+        },
+        "depth": {
+          "tick": 100,
+          "sha256": "741ad29e1340e520fb63a8440ef6462447e90167ac22a3855a3ab5d3ba6b0dec"
+        },
+        "rgb": {
+          "tick": 100,
+          "sha256": "8058c9bc406254968dec01ac457ffba4b142de180ac9c7ccfe8ef1d98f748f6e"
+        }
+      },
+      "source_rgb_sha256": "f1ce3b4fd6a2a03db98c8efebae33b64cb03c9f2a95ce10aba72a70d438b7047"
+    },
+    {
+      "frame": 102,
+      "sim_s": 1.7,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 102,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 102,
+          "sha256": "f69b40a4a7dbe56be5af315f88aeaac966e5f4cc6c3b4a01909732b4b2477e06"
+        },
+        "rgb": {
+          "tick": 102,
+          "sha256": "367942a13ef877041339f5db153c318bdf4bf7d9ce9c88632a185a36f02f51bc"
+        }
+      },
+      "source_rgb_sha256": "99d8d8aae8e94a43ec447f272296818f06a264d4cea812042c54a895ceec4f1c"
+    },
+    {
+      "frame": 103,
+      "sim_s": 1.7166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 102,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 102,
+          "sha256": "f69b40a4a7dbe56be5af315f88aeaac966e5f4cc6c3b4a01909732b4b2477e06"
+        },
+        "rgb": {
+          "tick": 102,
+          "sha256": "367942a13ef877041339f5db153c318bdf4bf7d9ce9c88632a185a36f02f51bc"
+        }
+      },
+      "source_rgb_sha256": "edb3dae546b8f0b2e20c3ff07903886e16b33abad4fb86835cfb31aec5388270"
+    },
+    {
+      "frame": 104,
+      "sim_s": 1.7333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 102,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 104,
+          "sha256": "19cf72e482989b1729a363f786c8fb5fe2826355191aa505f17de5d90ffb45d5"
+        },
+        "rgb": {
+          "tick": 104,
+          "sha256": "f86b1e5f103d675edefa35fb852282330e1c492d7430444655d29cdfea60f0de"
+        }
+      },
+      "source_rgb_sha256": "088926bcc430655c715cc02b3733891ec0d015dce75470e2d1114e06321ef1ef"
+    },
+    {
+      "frame": 105,
+      "sim_s": 1.75,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 102,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 104,
+          "sha256": "19cf72e482989b1729a363f786c8fb5fe2826355191aa505f17de5d90ffb45d5"
+        },
+        "rgb": {
+          "tick": 104,
+          "sha256": "f86b1e5f103d675edefa35fb852282330e1c492d7430444655d29cdfea60f0de"
+        }
+      },
+      "source_rgb_sha256": "203fbf6f122f00a6c112c72bf2644f0e53ad0564b56e93888f61e8bd58133b61"
+    },
+    {
+      "frame": 106,
+      "sim_s": 1.7666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 102,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 106,
+          "sha256": "f033eba4eef05f75f3954a9439b7e0051970d2af4ca918f69ab738eddd4af091"
+        },
+        "rgb": {
+          "tick": 106,
+          "sha256": "7d1369dba626fb83e6b441221bc15b9a1ab45f6793f55d1c60e6e46c96cbf708"
+        }
+      },
+      "source_rgb_sha256": "b0ec3a29b6dabc9c10b30667cb94ca8824ab247f25b09dab5cad1e59c152837e"
+    },
+    {
+      "frame": 107,
+      "sim_s": 1.7833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 102,
+          "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05"
+        },
+        "depth": {
+          "tick": 106,
+          "sha256": "f033eba4eef05f75f3954a9439b7e0051970d2af4ca918f69ab738eddd4af091"
+        },
+        "rgb": {
+          "tick": 106,
+          "sha256": "7d1369dba626fb83e6b441221bc15b9a1ab45f6793f55d1c60e6e46c96cbf708"
+        }
+      },
+      "source_rgb_sha256": "b58bd875fa70a5d113b45526445387f63d989c6cb91334e2df3ce222dbd68e0a"
+    },
+    {
+      "frame": 108,
+      "sim_s": 1.8,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 108,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 108,
+          "sha256": "361198e959f8e3824b2ed79879e3b5f9c8ff75eef8d4dea46700913c8abe61ac"
+        },
+        "rgb": {
+          "tick": 108,
+          "sha256": "ef30ee24c70e4ba430ba438cf7b767ddbd99f16ef977e3d1b1dbcd7514f52dba"
+        }
+      },
+      "source_rgb_sha256": "d2975f2917c3f760e1d4233e95f64e79545d99627c2aee185d878ae0b50027b8"
+    },
+    {
+      "frame": 109,
+      "sim_s": 1.8166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 108,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 108,
+          "sha256": "361198e959f8e3824b2ed79879e3b5f9c8ff75eef8d4dea46700913c8abe61ac"
+        },
+        "rgb": {
+          "tick": 108,
+          "sha256": "ef30ee24c70e4ba430ba438cf7b767ddbd99f16ef977e3d1b1dbcd7514f52dba"
+        }
+      },
+      "source_rgb_sha256": "7ea3fb815c00bf94f4a8eb0fcea296a3d47d2e8a25982484d5323aa1749fa590"
+    },
+    {
+      "frame": 110,
+      "sim_s": 1.8333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 108,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 110,
+          "sha256": "1c764cdf14b1e3255de352627cfa07eae78b95ebc4137feb205223f34c7ce8eb"
+        },
+        "rgb": {
+          "tick": 110,
+          "sha256": "935ab73e9d4733392d3e8b75f009e36f35589e7343d07c503ef2e63d9980036a"
+        }
+      },
+      "source_rgb_sha256": "c8b6b0b80c30decc7fdfe3b97a5ca735ec90136c00ac4e1f3ffdf29600ff9105"
+    },
+    {
+      "frame": 111,
+      "sim_s": 1.85,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 108,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 110,
+          "sha256": "1c764cdf14b1e3255de352627cfa07eae78b95ebc4137feb205223f34c7ce8eb"
+        },
+        "rgb": {
+          "tick": 110,
+          "sha256": "935ab73e9d4733392d3e8b75f009e36f35589e7343d07c503ef2e63d9980036a"
+        }
+      },
+      "source_rgb_sha256": "b24f8c0f2b90a645b214be2cb6f260da5a91116f075324d461f23697d852dbb9"
+    },
+    {
+      "frame": 112,
+      "sim_s": 1.8666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 108,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 112,
+          "sha256": "ac7e85236a3ee739b8c4de62155fe2b63f0a6e3b64d60385754d4285663e2588"
+        },
+        "rgb": {
+          "tick": 112,
+          "sha256": "baa56c367fbbb879cb8e5aeeeddf7e5b37b81aeab143bef3873ed037fe5429c6"
+        }
+      },
+      "source_rgb_sha256": "6269384c8b55259aa54af38d56fe8e818121dadf8e53daa425dfc77d00f2b43f"
+    },
+    {
+      "frame": 113,
+      "sim_s": 1.8833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 108,
+          "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3"
+        },
+        "depth": {
+          "tick": 112,
+          "sha256": "ac7e85236a3ee739b8c4de62155fe2b63f0a6e3b64d60385754d4285663e2588"
+        },
+        "rgb": {
+          "tick": 112,
+          "sha256": "baa56c367fbbb879cb8e5aeeeddf7e5b37b81aeab143bef3873ed037fe5429c6"
+        }
+      },
+      "source_rgb_sha256": "29b1a1da60a6ebced7c6ca54539d505bd63e302e8faaffa472bb8dc6bf338cb0"
+    },
+    {
+      "frame": 114,
+      "sim_s": 1.9,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 114,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 114,
+          "sha256": "43d73146f3c099c0ee446b2c542d6fe9afe75ed0e0639d846d2e95508608c29d"
+        },
+        "rgb": {
+          "tick": 114,
+          "sha256": "91ee2d68d73ad1aca6101268bec4728b3e984d3a8cb682c7b6351e04cc3260e1"
+        }
+      },
+      "source_rgb_sha256": "738d0cddc167f09b1659e7a70d441f3b495da70d79ad5eef3856a55fb796c11f"
+    },
+    {
+      "frame": 115,
+      "sim_s": 1.9166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 114,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 114,
+          "sha256": "43d73146f3c099c0ee446b2c542d6fe9afe75ed0e0639d846d2e95508608c29d"
+        },
+        "rgb": {
+          "tick": 114,
+          "sha256": "91ee2d68d73ad1aca6101268bec4728b3e984d3a8cb682c7b6351e04cc3260e1"
+        }
+      },
+      "source_rgb_sha256": "d80ab2016d320045cfd79001a0c77b6db1e9900b0aee577c9d3958ad108d7e9c"
+    },
+    {
+      "frame": 116,
+      "sim_s": 1.9333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 114,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 116,
+          "sha256": "68d995fe3ec59f8c322e0ee0a96460c9e62ecfe4f0bd34d39fcbc24f254f486c"
+        },
+        "rgb": {
+          "tick": 116,
+          "sha256": "a9629f1fede1082ea790eed762c87a25f7ef27de49674e184e061a9d1459866e"
+        }
+      },
+      "source_rgb_sha256": "8fb062b6fdf27d2bdaec4972772a2b406ad341e27cfdbc863384c98231b6300b"
+    },
+    {
+      "frame": 117,
+      "sim_s": 1.95,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 114,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 116,
+          "sha256": "68d995fe3ec59f8c322e0ee0a96460c9e62ecfe4f0bd34d39fcbc24f254f486c"
+        },
+        "rgb": {
+          "tick": 116,
+          "sha256": "a9629f1fede1082ea790eed762c87a25f7ef27de49674e184e061a9d1459866e"
+        }
+      },
+      "source_rgb_sha256": "4eb83c15e4f55f9d6a4ede692a3dbfaaaecc96cdf5c035c75f0fb9bc1c6dcbbc"
+    },
+    {
+      "frame": 118,
+      "sim_s": 1.9666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 114,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 118,
+          "sha256": "72801d351b056aa50c9e14fce6d13bcfa10cf2a870cc2b170909a2c62bcf61da"
+        },
+        "rgb": {
+          "tick": 118,
+          "sha256": "8f2fe67825fa19bb81e10e689579c9ec73e924a10a413fba04066a9d398d5ad8"
+        }
+      },
+      "source_rgb_sha256": "e568ae4f740fbe9bf0b3954727729d9dfcce771d93abb2f0c79555764af85471"
+    },
+    {
+      "frame": 119,
+      "sim_s": 1.9833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 114,
+          "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0"
+        },
+        "depth": {
+          "tick": 118,
+          "sha256": "72801d351b056aa50c9e14fce6d13bcfa10cf2a870cc2b170909a2c62bcf61da"
+        },
+        "rgb": {
+          "tick": 118,
+          "sha256": "8f2fe67825fa19bb81e10e689579c9ec73e924a10a413fba04066a9d398d5ad8"
+        }
+      },
+      "source_rgb_sha256": "eab9b8b19518330fbe79d17ec2d688b7a377ac03f1be8605331df7a546fb4247"
+    },
+    {
+      "frame": 120,
+      "sim_s": 2.0,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 120,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 120,
+          "sha256": "ef7d5c0210e9ade550ff67c1c0ba817eebdd3cd2c82318790871cb6da1767d34"
+        },
+        "rgb": {
+          "tick": 120,
+          "sha256": "f9b7f4c898626371a8a8b21a3e7527b43248b13fbe3c97536a64dd3ddcf6115b"
+        }
+      },
+      "source_rgb_sha256": "2fd4578715fc5058b4f8e2dd464d8d49781b060a32d7c757286b5f5bcf1e2f1b"
+    },
+    {
+      "frame": 121,
+      "sim_s": 2.0166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 120,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 120,
+          "sha256": "ef7d5c0210e9ade550ff67c1c0ba817eebdd3cd2c82318790871cb6da1767d34"
+        },
+        "rgb": {
+          "tick": 120,
+          "sha256": "f9b7f4c898626371a8a8b21a3e7527b43248b13fbe3c97536a64dd3ddcf6115b"
+        }
+      },
+      "source_rgb_sha256": "6419273d8db3707c224c6be789fac6e9a816e7c9623d68171f174f3b5b4c91fe"
+    },
+    {
+      "frame": 122,
+      "sim_s": 2.033333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 120,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 122,
+          "sha256": "9eb3715f31d6d9f49013b271c5535b4ca5b7e1926bc02b59e9e195d087d445a9"
+        },
+        "rgb": {
+          "tick": 122,
+          "sha256": "185ef18ec206d53abca2a350b006ec2bd150e1810a3a8864a38ae1da52bf78a5"
+        }
+      },
+      "source_rgb_sha256": "a724d36443999966843d391fa071f360388a0fe681799582f3931c254844fd30"
+    },
+    {
+      "frame": 123,
+      "sim_s": 2.05,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 120,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 122,
+          "sha256": "9eb3715f31d6d9f49013b271c5535b4ca5b7e1926bc02b59e9e195d087d445a9"
+        },
+        "rgb": {
+          "tick": 122,
+          "sha256": "185ef18ec206d53abca2a350b006ec2bd150e1810a3a8864a38ae1da52bf78a5"
+        }
+      },
+      "source_rgb_sha256": "4b52a6a7c3909c44aa6c4c1d3db80270fe64f9625cdfa15a0d460554ba3edb29"
+    },
+    {
+      "frame": 124,
+      "sim_s": 2.066666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 120,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 124,
+          "sha256": "df22abcb0d50ebb424d88b8f4d252200a606fd4ef997805f240797140e172dc3"
+        },
+        "rgb": {
+          "tick": 124,
+          "sha256": "b8f39df65322649d7faef2865664b543548df22cc2509d0920341fa86353971d"
+        }
+      },
+      "source_rgb_sha256": "6dfc01e91559f8445f7d569072b78dd30e1f171ef94e13b20eb45b29ff382e93"
+    },
+    {
+      "frame": 125,
+      "sim_s": 2.0833333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 120,
+          "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd"
+        },
+        "depth": {
+          "tick": 124,
+          "sha256": "df22abcb0d50ebb424d88b8f4d252200a606fd4ef997805f240797140e172dc3"
+        },
+        "rgb": {
+          "tick": 124,
+          "sha256": "b8f39df65322649d7faef2865664b543548df22cc2509d0920341fa86353971d"
+        }
+      },
+      "source_rgb_sha256": "db5758514f8f2b193488f6df3c67082e82d207a4fb4702f1de2da75d08465fcb"
+    },
+    {
+      "frame": 126,
+      "sim_s": 2.1,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 126,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 126,
+          "sha256": "23614d2a36a07da9d873b41c7f7b6b39e501417207667004862d10885b0dcc24"
+        },
+        "rgb": {
+          "tick": 126,
+          "sha256": "d29da8ec965aba9b486e1550e3985ca306d15a4a3ed96dc20133515687050a42"
+        }
+      },
+      "source_rgb_sha256": "b6c8871adddcb1a2cc626d4f4c34d22d98fef6b31cccb410221506e3bb67d3e9"
+    },
+    {
+      "frame": 127,
+      "sim_s": 2.1166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 126,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 126,
+          "sha256": "23614d2a36a07da9d873b41c7f7b6b39e501417207667004862d10885b0dcc24"
+        },
+        "rgb": {
+          "tick": 126,
+          "sha256": "d29da8ec965aba9b486e1550e3985ca306d15a4a3ed96dc20133515687050a42"
+        }
+      },
+      "source_rgb_sha256": "a9b4cd7c267c97706bdde46211b45466c9ce0ae6cb32602847c930f2f5449b54"
+    },
+    {
+      "frame": 128,
+      "sim_s": 2.1333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 126,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 128,
+          "sha256": "a30b06ee3af9828aae2ca5953835b9bda3df66a828feea89272506149bcdb3e4"
+        },
+        "rgb": {
+          "tick": 128,
+          "sha256": "8e0838cef7b513f417c9ca7c4b40fb4c3703875d538195b41860bc220b1ab182"
+        }
+      },
+      "source_rgb_sha256": "b52ed8b9205f9851874fd9dd2bece8d079fba98078cdb39365d75ff9de6d0de1"
+    },
+    {
+      "frame": 129,
+      "sim_s": 2.15,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 126,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 128,
+          "sha256": "a30b06ee3af9828aae2ca5953835b9bda3df66a828feea89272506149bcdb3e4"
+        },
+        "rgb": {
+          "tick": 128,
+          "sha256": "8e0838cef7b513f417c9ca7c4b40fb4c3703875d538195b41860bc220b1ab182"
+        }
+      },
+      "source_rgb_sha256": "8772a896ec59973fe252ce3db9b648130f59807c1b23f7994c94db881cc008cc"
+    },
+    {
+      "frame": 130,
+      "sim_s": 2.1666666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 126,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 130,
+          "sha256": "59f2cdf21a89e68a0b95c78216b36cd6ec2c208d4c47c333edd35c34e6af3368"
+        },
+        "rgb": {
+          "tick": 130,
+          "sha256": "67b7e4284c1f396303e26893f85ef8ac84951b394fc1d7a68d3e9e4bb081a93a"
+        }
+      },
+      "source_rgb_sha256": "8c1d4993fdb84afcc9a381d577f23832dc0ec35270b4130abdbca09431b3080f"
+    },
+    {
+      "frame": 131,
+      "sim_s": 2.183333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 126,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 130,
+          "sha256": "59f2cdf21a89e68a0b95c78216b36cd6ec2c208d4c47c333edd35c34e6af3368"
+        },
+        "rgb": {
+          "tick": 130,
+          "sha256": "67b7e4284c1f396303e26893f85ef8ac84951b394fc1d7a68d3e9e4bb081a93a"
+        }
+      },
+      "source_rgb_sha256": "27fb3496b4f1bb8f5334eca243cfdf628b4b974e4875228356d461c22f805a38"
+    },
+    {
+      "frame": 132,
+      "sim_s": 2.2,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 132,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 132,
+          "sha256": "dec8303284db6d6b9d1dafc28c52e64fc3973304a65e735ddff19bf8095b0682"
+        },
+        "rgb": {
+          "tick": 132,
+          "sha256": "4e901a32fbca0c465d06a7e5399cdf9de751e89e2e406f2bb75dbeac1f4881b5"
+        }
+      },
+      "source_rgb_sha256": "f1332ca0b1cdf474422f821b900935e96e0abfca75a599ed96b7cfe3e1827593"
+    },
+    {
+      "frame": 133,
+      "sim_s": 2.216666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 132,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 132,
+          "sha256": "dec8303284db6d6b9d1dafc28c52e64fc3973304a65e735ddff19bf8095b0682"
+        },
+        "rgb": {
+          "tick": 132,
+          "sha256": "4e901a32fbca0c465d06a7e5399cdf9de751e89e2e406f2bb75dbeac1f4881b5"
+        }
+      },
+      "source_rgb_sha256": "e86cba564fa2d1126903a98f5e60f019deab735cbb3feceb3ea505a09ccb607c"
+    },
+    {
+      "frame": 134,
+      "sim_s": 2.2333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 132,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 134,
+          "sha256": "b6e41a8c84d32be7086940f0971c05d4c7ba306633950c6f6ffb6bbd802c0987"
+        },
+        "rgb": {
+          "tick": 134,
+          "sha256": "44f5de2b14f38e0274372bc0909388e96bad7bfee2a5be4f72003d752c5f6365"
+        }
+      },
+      "source_rgb_sha256": "298c5fca797d2b51a987f739db7521d562793dff9b132562bf4ef684fc655d1e"
+    },
+    {
+      "frame": 135,
+      "sim_s": 2.25,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 132,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 134,
+          "sha256": "b6e41a8c84d32be7086940f0971c05d4c7ba306633950c6f6ffb6bbd802c0987"
+        },
+        "rgb": {
+          "tick": 134,
+          "sha256": "44f5de2b14f38e0274372bc0909388e96bad7bfee2a5be4f72003d752c5f6365"
+        }
+      },
+      "source_rgb_sha256": "2fd09cc6d1ab64428be8c8c06fada6fef9758d16efc9c60a9747fc579f46d441"
+    },
+    {
+      "frame": 136,
+      "sim_s": 2.2666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 132,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 136,
+          "sha256": "cb589f4b287564f9802b50078e5dd8ac0e26b30a4a6f4ffa7d41e273ec0efb1e"
+        },
+        "rgb": {
+          "tick": 136,
+          "sha256": "814a5c581a73d97eb66349a6d8be26216bbfd275764e58080f146789a19dc1db"
+        }
+      },
+      "source_rgb_sha256": "f8919a6ef008b837e2a80017767f9b645f20afb73d6a56f285032e420fb73cdb"
+    },
+    {
+      "frame": 137,
+      "sim_s": 2.283333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 132,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 136,
+          "sha256": "cb589f4b287564f9802b50078e5dd8ac0e26b30a4a6f4ffa7d41e273ec0efb1e"
+        },
+        "rgb": {
+          "tick": 136,
+          "sha256": "814a5c581a73d97eb66349a6d8be26216bbfd275764e58080f146789a19dc1db"
+        }
+      },
+      "source_rgb_sha256": "88b715d6b3cac1cd133b66f75bb421e6006aab919d29a31cc49d6684dd7dcc66"
+    },
+    {
+      "frame": 138,
+      "sim_s": 2.3,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 138,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 138,
+          "sha256": "24acf801a7f8e16e4576c956f21fb38f022a8fd0e5e02469a3e5bceaf59d49f4"
+        },
+        "rgb": {
+          "tick": 138,
+          "sha256": "291eaa8b06d396042b694ba033b453698c72269695e57eaae87770b5d159dc6c"
+        }
+      },
+      "source_rgb_sha256": "5f0acd2e8286a77c25c81e8540b5eb30c1404ae4cc63093f07c7640ec953e9cf"
+    },
+    {
+      "frame": 139,
+      "sim_s": 2.316666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 138,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 138,
+          "sha256": "24acf801a7f8e16e4576c956f21fb38f022a8fd0e5e02469a3e5bceaf59d49f4"
+        },
+        "rgb": {
+          "tick": 138,
+          "sha256": "291eaa8b06d396042b694ba033b453698c72269695e57eaae87770b5d159dc6c"
+        }
+      },
+      "source_rgb_sha256": "66ec04fd057310d54dd459280b923a62ff49bbac42e183dde813203a9f346fd8"
+    },
+    {
+      "frame": 140,
+      "sim_s": 2.3333333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 138,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 140,
+          "sha256": "8ba46def22ef5404c79ed65557281d52a47f7c4e560731a4b9cbc39d17911081"
+        },
+        "rgb": {
+          "tick": 140,
+          "sha256": "a37ffc40d24903eac8c7945f5e83d74d0195954c22b0ec68c5df975e43af33ff"
+        }
+      },
+      "source_rgb_sha256": "63ab51eca163a47f0576fd0e94b0a4356cc80939f5003162d28a799b9bfcce33"
+    },
+    {
+      "frame": 141,
+      "sim_s": 2.35,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 138,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 140,
+          "sha256": "8ba46def22ef5404c79ed65557281d52a47f7c4e560731a4b9cbc39d17911081"
+        },
+        "rgb": {
+          "tick": 140,
+          "sha256": "a37ffc40d24903eac8c7945f5e83d74d0195954c22b0ec68c5df975e43af33ff"
+        }
+      },
+      "source_rgb_sha256": "1869e4128adcab804934700b6ac921769e4eea5c14ca6d29ae546d9249fff0cb"
+    },
+    {
+      "frame": 142,
+      "sim_s": 2.3666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 138,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 142,
+          "sha256": "34ba519d4a96d34af52de7484d306776a500c968cafbb3ef539b09bd41373485"
+        },
+        "rgb": {
+          "tick": 142,
+          "sha256": "bfd11eb145efd4e7d56b11859e57bd98fa9b636c658f302547e80af19b54dc35"
+        }
+      },
+      "source_rgb_sha256": "e1268d41a309cc54a8d080f0b69a1dc6565de8af7e7641064ea364fcb4f9a36f"
+    },
+    {
+      "frame": 143,
+      "sim_s": 2.3833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 138,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 142,
+          "sha256": "34ba519d4a96d34af52de7484d306776a500c968cafbb3ef539b09bd41373485"
+        },
+        "rgb": {
+          "tick": 142,
+          "sha256": "bfd11eb145efd4e7d56b11859e57bd98fa9b636c658f302547e80af19b54dc35"
+        }
+      },
+      "source_rgb_sha256": "6a2a4370109fc563857ee894683dc7b2d91f1c65c07c464a4a04aeb0835b5a35"
+    },
+    {
+      "frame": 144,
+      "sim_s": 2.4,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 144,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 144,
+          "sha256": "b5a4d7f264bfdb2c0d60242a2736d08708f95dadced4a78afa79bae4fa2b1c2a"
+        },
+        "rgb": {
+          "tick": 144,
+          "sha256": "1d2406118e95183dae8fe668e7f924e8a04bc54603f3ce63f34b61495e10c160"
+        }
+      },
+      "source_rgb_sha256": "6168a1f61ce778ae8b66619d88f72b11ab8fb91d55043562019b95f38605bd16"
+    },
+    {
+      "frame": 145,
+      "sim_s": 2.4166666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 144,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 144,
+          "sha256": "b5a4d7f264bfdb2c0d60242a2736d08708f95dadced4a78afa79bae4fa2b1c2a"
+        },
+        "rgb": {
+          "tick": 144,
+          "sha256": "1d2406118e95183dae8fe668e7f924e8a04bc54603f3ce63f34b61495e10c160"
+        }
+      },
+      "source_rgb_sha256": "34425ed97ac7a106987af1432c503ee2f15496c6d601e500aadcfed1b546f790"
+    },
+    {
+      "frame": 146,
+      "sim_s": 2.433333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 144,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 146,
+          "sha256": "cc69350e4133e183abc23ab48260f9f6cceeec21e23904163f7f3d0d5f5520ac"
+        },
+        "rgb": {
+          "tick": 146,
+          "sha256": "bc73e18cceed57e5416c069aaaa4c7dfe2a0fcadf97c142164cf4947c730a243"
+        }
+      },
+      "source_rgb_sha256": "e9b36318f7a4e13dc97b512d16c926fdc48722c0246444fa98ca4d7ce1208180"
+    },
+    {
+      "frame": 147,
+      "sim_s": 2.45,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 144,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 146,
+          "sha256": "cc69350e4133e183abc23ab48260f9f6cceeec21e23904163f7f3d0d5f5520ac"
+        },
+        "rgb": {
+          "tick": 146,
+          "sha256": "bc73e18cceed57e5416c069aaaa4c7dfe2a0fcadf97c142164cf4947c730a243"
+        }
+      },
+      "source_rgb_sha256": "86c08d2034f89748bab7d2b5f0c822447322ab20df9bef8c86ce2b28b2e3455f"
+    },
+    {
+      "frame": 148,
+      "sim_s": 2.466666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 144,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 148,
+          "sha256": "c255a81f871a8f6c75b353f196899e3e86485d0e4351804432a0bb5b49104a8f"
+        },
+        "rgb": {
+          "tick": 148,
+          "sha256": "71d35292f322e7320b97c8b3d9a56e18db16aa8f25ee828f2b8a202864436c9c"
+        }
+      },
+      "source_rgb_sha256": "082a74dfee503b81a7089a70adce69cb4c97ee1611b1d80e707cd09c1568b54a"
+    },
+    {
+      "frame": 149,
+      "sim_s": 2.4833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 144,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 148,
+          "sha256": "c255a81f871a8f6c75b353f196899e3e86485d0e4351804432a0bb5b49104a8f"
+        },
+        "rgb": {
+          "tick": 148,
+          "sha256": "71d35292f322e7320b97c8b3d9a56e18db16aa8f25ee828f2b8a202864436c9c"
+        }
+      },
+      "source_rgb_sha256": "3181b9c987db0cba205db8ea65dead9efb0516a2c58ef652307bf0855b48fdfa"
+    },
+    {
+      "frame": 150,
+      "sim_s": 2.5,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 150,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 150,
+          "sha256": "58a16f550ec3f0758a5d5c6f6e60f3a18b209798705fcc29561a4529d2c6db6c"
+        },
+        "rgb": {
+          "tick": 150,
+          "sha256": "25e8e089657ddc2cc937753da2c9dc46b43b524711b47077dc4ce5c81bb95f17"
+        }
+      },
+      "source_rgb_sha256": "23bc1b483f00932df7950f8800f25de4fa001d6956ff433d0e73f32d8a7d1947"
+    },
+    {
+      "frame": 151,
+      "sim_s": 2.5166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 150,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 150,
+          "sha256": "58a16f550ec3f0758a5d5c6f6e60f3a18b209798705fcc29561a4529d2c6db6c"
+        },
+        "rgb": {
+          "tick": 150,
+          "sha256": "25e8e089657ddc2cc937753da2c9dc46b43b524711b47077dc4ce5c81bb95f17"
+        }
+      },
+      "source_rgb_sha256": "0a3e974ba846d6eb57635ae9a35ec04c48c98df7e2a0dd791f07bbb55cdb71b0"
+    },
+    {
+      "frame": 152,
+      "sim_s": 2.533333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 150,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 152,
+          "sha256": "ca475403377c770788c8938955f4823c23bcec5ac3dff3973417a26baa1e14ed"
+        },
+        "rgb": {
+          "tick": 152,
+          "sha256": "48066d3200c9466208b95aadfb1b4b1dbf7df6cb11e26aa39ce33e4571a7f510"
+        }
+      },
+      "source_rgb_sha256": "8a673244784239af06cc8fba512a9e56d3205e4e3669822334762e3a6c54f84e"
+    },
+    {
+      "frame": 153,
+      "sim_s": 2.55,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 150,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 152,
+          "sha256": "ca475403377c770788c8938955f4823c23bcec5ac3dff3973417a26baa1e14ed"
+        },
+        "rgb": {
+          "tick": 152,
+          "sha256": "48066d3200c9466208b95aadfb1b4b1dbf7df6cb11e26aa39ce33e4571a7f510"
+        }
+      },
+      "source_rgb_sha256": "7a474a572f8b2e1a71e97a99ea175e3d372edac1599647a36f791599bf034a35"
+    },
+    {
+      "frame": 154,
+      "sim_s": 2.566666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 150,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 154,
+          "sha256": "acafa7506dd93afe174486ec820fd7035a14ca76e2511e11f80007c7c9e73076"
+        },
+        "rgb": {
+          "tick": 154,
+          "sha256": "ca241bb8d2b166c306220942cca2bdfebed968c8a9ce0ec8553b7d1984b90df0"
+        }
+      },
+      "source_rgb_sha256": "e1985c2e27462714d82018f230b2f6b2a43c9abcce75b8e118c67d91b9fe64b9"
+    },
+    {
+      "frame": 155,
+      "sim_s": 2.5833333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 150,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 154,
+          "sha256": "acafa7506dd93afe174486ec820fd7035a14ca76e2511e11f80007c7c9e73076"
+        },
+        "rgb": {
+          "tick": 154,
+          "sha256": "ca241bb8d2b166c306220942cca2bdfebed968c8a9ce0ec8553b7d1984b90df0"
+        }
+      },
+      "source_rgb_sha256": "cc64b5d3f8ea9591df20b19922b60db763b0f0845efd34a611faa0c42a6b1b94"
+    },
+    {
+      "frame": 156,
+      "sim_s": 2.6,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 156,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 156,
+          "sha256": "2e44681aac0d2f15a43194f4a50becde0e4bda616ae2838ee364b020079302a7"
+        },
+        "rgb": {
+          "tick": 156,
+          "sha256": "7bc21b7eb1d87139677bf393b1b6ebf7d7e58068b2fb291f13153f2ad82e8b9c"
+        }
+      },
+      "source_rgb_sha256": "a3ce722d2dc7bf1b831d95b0866175fe0c6dc4c66e5d983c3c049c4b5fb4822c"
+    },
+    {
+      "frame": 157,
+      "sim_s": 2.6166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 156,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 156,
+          "sha256": "2e44681aac0d2f15a43194f4a50becde0e4bda616ae2838ee364b020079302a7"
+        },
+        "rgb": {
+          "tick": 156,
+          "sha256": "7bc21b7eb1d87139677bf393b1b6ebf7d7e58068b2fb291f13153f2ad82e8b9c"
+        }
+      },
+      "source_rgb_sha256": "6731e14101ebfa9719a5763702a43c7f20664ae32781d890dac3fd9622cd2737"
+    },
+    {
+      "frame": 158,
+      "sim_s": 2.6333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 156,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 158,
+          "sha256": "b7a842722a88580a6486e4aff97cb25030582b47bbb1d0342ae0848b3233d965"
+        },
+        "rgb": {
+          "tick": 158,
+          "sha256": "30874049e3c2091f563b7f5bd326be924c6cd9516b4514c90aee791cfea5623d"
+        }
+      },
+      "source_rgb_sha256": "e079f42804b5aa3717622b8e28c4f1fed81b4ca9fd589be7aecc46112175c2b7"
+    },
+    {
+      "frame": 159,
+      "sim_s": 2.65,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 156,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 158,
+          "sha256": "b7a842722a88580a6486e4aff97cb25030582b47bbb1d0342ae0848b3233d965"
+        },
+        "rgb": {
+          "tick": 158,
+          "sha256": "30874049e3c2091f563b7f5bd326be924c6cd9516b4514c90aee791cfea5623d"
+        }
+      },
+      "source_rgb_sha256": "2c9ccbedf29fd21bde64b48da81b0c2f6135217acba882320d48037ecc9015cf"
+    },
+    {
+      "frame": 160,
+      "sim_s": 2.6666666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 156,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 160,
+          "sha256": "974b16aefef5199317b2a65ca6cde4003f9f8a3dd2ee28a6f4b5057702f4b109"
+        },
+        "rgb": {
+          "tick": 160,
+          "sha256": "da48ddfb1f2f0130fcb0eec18b7a839ce283965881048c00b9fdae18137ec956"
+        }
+      },
+      "source_rgb_sha256": "88151c9bc0c39c7350a628c79d9bc1be3c42dd05d8cc7c941413504a35ee2344"
+    },
+    {
+      "frame": 161,
+      "sim_s": 2.683333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 156,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 160,
+          "sha256": "974b16aefef5199317b2a65ca6cde4003f9f8a3dd2ee28a6f4b5057702f4b109"
+        },
+        "rgb": {
+          "tick": 160,
+          "sha256": "da48ddfb1f2f0130fcb0eec18b7a839ce283965881048c00b9fdae18137ec956"
+        }
+      },
+      "source_rgb_sha256": "7cafeea5b8683a240e7a90a085206d89dc9783b940a77dc41ac0961da07f904d"
+    },
+    {
+      "frame": 162,
+      "sim_s": 2.7,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 162,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 162,
+          "sha256": "4b72e4f38d25765cc71a217e4139ad1bf8b145ad0cb3bfa27330e2270f7b038c"
+        },
+        "rgb": {
+          "tick": 162,
+          "sha256": "77c2911a2c924308febed6b27c80d4cb74822fe070b08bb97ec6908c94ee48c2"
+        }
+      },
+      "source_rgb_sha256": "145d00a86cf0375885dd19b6bbffa56cd85117ba146e4bd2246af3d0ff7b7813"
+    },
+    {
+      "frame": 163,
+      "sim_s": 2.716666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 162,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 162,
+          "sha256": "4b72e4f38d25765cc71a217e4139ad1bf8b145ad0cb3bfa27330e2270f7b038c"
+        },
+        "rgb": {
+          "tick": 162,
+          "sha256": "77c2911a2c924308febed6b27c80d4cb74822fe070b08bb97ec6908c94ee48c2"
+        }
+      },
+      "source_rgb_sha256": "cb1316e91413b570b3d3701ce994129a1875d45e3526c8625d1a40a2ed21671d"
+    },
+    {
+      "frame": 164,
+      "sim_s": 2.7333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 162,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 164,
+          "sha256": "a256c9a37a56dc7820b9bc699a1980bd782cf0940c752a69d282b1ebf1db01af"
+        },
+        "rgb": {
+          "tick": 164,
+          "sha256": "f83f6e3aac105a3547d976e90ff73281feb7c50bcbde604591809765be98efc3"
+        }
+      },
+      "source_rgb_sha256": "f5adf631260786e0403cb7e3bdcdd4efe958335ddb0817f0cdc006b44cd00a4d"
+    },
+    {
+      "frame": 165,
+      "sim_s": 2.75,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 162,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 164,
+          "sha256": "a256c9a37a56dc7820b9bc699a1980bd782cf0940c752a69d282b1ebf1db01af"
+        },
+        "rgb": {
+          "tick": 164,
+          "sha256": "f83f6e3aac105a3547d976e90ff73281feb7c50bcbde604591809765be98efc3"
+        }
+      },
+      "source_rgb_sha256": "c607ece3666cf8bea2a0d12ce814e0450da3e80cd1973dfbd0782851a8650e59"
+    },
+    {
+      "frame": 166,
+      "sim_s": 2.7666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 162,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 166,
+          "sha256": "1a905d57460def039807d130f7612d67b5dc9ca34a60ee57898c0866df049c7f"
+        },
+        "rgb": {
+          "tick": 166,
+          "sha256": "e2c2d5b685901aba5cdcc3a12db274971bb720526969efef6e96c20f875045f0"
+        }
+      },
+      "source_rgb_sha256": "94145487ffc91e8a59e872628d08ad4aab45d520246eee40c5f4c5b388cabd30"
+    },
+    {
+      "frame": 167,
+      "sim_s": 2.783333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 162,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 166,
+          "sha256": "1a905d57460def039807d130f7612d67b5dc9ca34a60ee57898c0866df049c7f"
+        },
+        "rgb": {
+          "tick": 166,
+          "sha256": "e2c2d5b685901aba5cdcc3a12db274971bb720526969efef6e96c20f875045f0"
+        }
+      },
+      "source_rgb_sha256": "c33d49ef32238a671be4befc35bb74f7fa2e52f94f80bcf58e5bf8f43dd45a92"
+    },
+    {
+      "frame": 168,
+      "sim_s": 2.8,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 168,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 168,
+          "sha256": "592f44ef0354435ceb9fafce263fd2f5b544dcda8c85c35871e1e0f1e0b527ba"
+        },
+        "rgb": {
+          "tick": 168,
+          "sha256": "3b904e5c757e3e9fd9e627b1f85507fd126a4f4998055f496d15dbdc8a90617d"
+        }
+      },
+      "source_rgb_sha256": "d5000814166f19f7ea223528f5071648e4ecd1998fd5e5b62a4c09ce46d715a6"
+    },
+    {
+      "frame": 169,
+      "sim_s": 2.816666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 168,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 168,
+          "sha256": "592f44ef0354435ceb9fafce263fd2f5b544dcda8c85c35871e1e0f1e0b527ba"
+        },
+        "rgb": {
+          "tick": 168,
+          "sha256": "3b904e5c757e3e9fd9e627b1f85507fd126a4f4998055f496d15dbdc8a90617d"
+        }
+      },
+      "source_rgb_sha256": "16b7fa2ee1c2fc3dfa78dcf180df3f5b7501d4ff3b8580891adfe167bdacf83b"
+    },
+    {
+      "frame": 170,
+      "sim_s": 2.8333333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 168,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 170,
+          "sha256": "8a84130cd151a407db66325af311d3a7509578cac941d062b8f0e80114be1640"
+        },
+        "rgb": {
+          "tick": 170,
+          "sha256": "8f6af16e94a60bfd9c6a6aedcf8c0d5bce6e2d6085df402448ccb590e3464fdb"
+        }
+      },
+      "source_rgb_sha256": "c7ec418b0c841287310c0fa887673396dd6b7999a5e5736e06aa36151cc93f3f"
+    },
+    {
+      "frame": 171,
+      "sim_s": 2.85,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 168,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 170,
+          "sha256": "8a84130cd151a407db66325af311d3a7509578cac941d062b8f0e80114be1640"
+        },
+        "rgb": {
+          "tick": 170,
+          "sha256": "8f6af16e94a60bfd9c6a6aedcf8c0d5bce6e2d6085df402448ccb590e3464fdb"
+        }
+      },
+      "source_rgb_sha256": "f1095b6d465ef91751e3f9a2c23419d655da589ca3c00238ecd6ceb1985d2155"
+    },
+    {
+      "frame": 172,
+      "sim_s": 2.8666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 168,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 172,
+          "sha256": "c7931a4bcaca0153e9471961e1e728c133bfa762f6e16a762713cf12b5b4b777"
+        },
+        "rgb": {
+          "tick": 172,
+          "sha256": "4aa0c5afd5099f592f739f81e716cc8f388a8d837e61cc2c57a6ead63d2aeeb4"
+        }
+      },
+      "source_rgb_sha256": "2fe696c04c510c74c0157bc0ed8f72e195312d9ab0787693612d23794b3121ce"
+    },
+    {
+      "frame": 173,
+      "sim_s": 2.8833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 168,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 172,
+          "sha256": "c7931a4bcaca0153e9471961e1e728c133bfa762f6e16a762713cf12b5b4b777"
+        },
+        "rgb": {
+          "tick": 172,
+          "sha256": "4aa0c5afd5099f592f739f81e716cc8f388a8d837e61cc2c57a6ead63d2aeeb4"
+        }
+      },
+      "source_rgb_sha256": "3bd9c1128075950a3a270afeb2fa147aef759c24e9348d768a53ef39a0ede549"
+    },
+    {
+      "frame": 174,
+      "sim_s": 2.9,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 174,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 174,
+          "sha256": "e8ce5c2f77f9a5debd00cc52468ed021362243616f666aab395864f48446a583"
+        },
+        "rgb": {
+          "tick": 174,
+          "sha256": "862fc39a8c827244f1748a80e788f5ab05147ae2c39254e84bdb807542f0d708"
+        }
+      },
+      "source_rgb_sha256": "ce8abc52747b154680d05e9c7d0a40e699c56d49e0d562d351684aaca2d96575"
+    },
+    {
+      "frame": 175,
+      "sim_s": 2.9166666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 174,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 174,
+          "sha256": "e8ce5c2f77f9a5debd00cc52468ed021362243616f666aab395864f48446a583"
+        },
+        "rgb": {
+          "tick": 174,
+          "sha256": "862fc39a8c827244f1748a80e788f5ab05147ae2c39254e84bdb807542f0d708"
+        }
+      },
+      "source_rgb_sha256": "d2ea83d334e2c572cc0f1f72893bab4879a32c9571200bf5668e71b6adc022d7"
+    },
+    {
+      "frame": 176,
+      "sim_s": 2.933333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 174,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 176,
+          "sha256": "93373850f599986bc13340c0dc041f2a391e1b85360b18724433bf5b58dbaa65"
+        },
+        "rgb": {
+          "tick": 176,
+          "sha256": "19046dd258b3a2847395776e847618bb22292bfa59303da7f5a7185800995797"
+        }
+      },
+      "source_rgb_sha256": "79b153b13eefe45578f5f89261f1930e47678ee7abd4b098d92068e564fd8357"
+    },
+    {
+      "frame": 177,
+      "sim_s": 2.95,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 174,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 176,
+          "sha256": "93373850f599986bc13340c0dc041f2a391e1b85360b18724433bf5b58dbaa65"
+        },
+        "rgb": {
+          "tick": 176,
+          "sha256": "19046dd258b3a2847395776e847618bb22292bfa59303da7f5a7185800995797"
+        }
+      },
+      "source_rgb_sha256": "f871d9a13f3ba6241f135e98fa8c2ca63ace8db51cd1bd70960773a8013a03d2"
+    },
+    {
+      "frame": 178,
+      "sim_s": 2.966666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 174,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 178,
+          "sha256": "99f83e7f052703bd07395d0965c289f092b9a14e884bbac9d555533b95961b35"
+        },
+        "rgb": {
+          "tick": 178,
+          "sha256": "93d5b19af1f23b2e1e82bdfb999533c0618ff6a3562744c1092fe51ef3474a04"
+        }
+      },
+      "source_rgb_sha256": "1a530ba4f66beda1861211ac042d6a3802214c6a557ef11a7703783ca879cfc3"
+    },
+    {
+      "frame": 179,
+      "sim_s": 2.9833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 174,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 178,
+          "sha256": "99f83e7f052703bd07395d0965c289f092b9a14e884bbac9d555533b95961b35"
+        },
+        "rgb": {
+          "tick": 178,
+          "sha256": "93d5b19af1f23b2e1e82bdfb999533c0618ff6a3562744c1092fe51ef3474a04"
+        }
+      },
+      "source_rgb_sha256": "39e4ffa17b7d11f263432babc7aa2ca7af6fb27a7632f88e9791fc2608758f85"
+    },
+    {
+      "frame": 180,
+      "sim_s": 3.0,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 180,
+          "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be"
+        },
+        "depth": {
+          "tick": 180,
+          "sha256": "7b7a00d12d866e6ea0dbab8c6e7039bde72cc87484f57bbb233931df304da24e"
+        },
+        "rgb": {
+          "tick": 180,
+          "sha256": "b2f5593f0b885daf7a74458165f71f9e6b46c202ce6e1cabeb23d301a7807e27"
+        }
+      },
+      "source_rgb_sha256": "b5bf32722e397c061965643ad56347e2b002205c3abf98f718b212565bec78ae"
+    },
+    {
+      "frame": 181,
+      "sim_s": 3.0166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 180,
+          "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be"
+        },
+        "depth": {
+          "tick": 180,
+          "sha256": "7b7a00d12d866e6ea0dbab8c6e7039bde72cc87484f57bbb233931df304da24e"
+        },
+        "rgb": {
+          "tick": 180,
+          "sha256": "b2f5593f0b885daf7a74458165f71f9e6b46c202ce6e1cabeb23d301a7807e27"
+        }
+      },
+      "source_rgb_sha256": "d9e76eeb8553816db6c97dd3025d9ddf070dd4f8dc8a4e21ec44440cea66ec1a"
+    },
+    {
+      "frame": 182,
+      "sim_s": 3.033333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 180,
+          "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be"
+        },
+        "depth": {
+          "tick": 182,
+          "sha256": "99f83e7f052703bd07395d0965c289f092b9a14e884bbac9d555533b95961b35"
+        },
+        "rgb": {
+          "tick": 182,
+          "sha256": "93d5b19af1f23b2e1e82bdfb999533c0618ff6a3562744c1092fe51ef3474a04"
+        }
+      },
+      "source_rgb_sha256": "c8402021cc56cf625d179ebd6da8b1181e4b86d3140375899ad4a6e339317e3a"
+    },
+    {
+      "frame": 183,
+      "sim_s": 3.05,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 180,
+          "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be"
+        },
+        "depth": {
+          "tick": 182,
+          "sha256": "99f83e7f052703bd07395d0965c289f092b9a14e884bbac9d555533b95961b35"
+        },
+        "rgb": {
+          "tick": 182,
+          "sha256": "93d5b19af1f23b2e1e82bdfb999533c0618ff6a3562744c1092fe51ef3474a04"
+        }
+      },
+      "source_rgb_sha256": "517471942e32fa0eb775b39b0bc5f28617023b294ddc57e7d6b56659eca9484d"
+    },
+    {
+      "frame": 184,
+      "sim_s": 3.066666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 180,
+          "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be"
+        },
+        "depth": {
+          "tick": 184,
+          "sha256": "93373850f599986bc13340c0dc041f2a391e1b85360b18724433bf5b58dbaa65"
+        },
+        "rgb": {
+          "tick": 184,
+          "sha256": "19046dd258b3a2847395776e847618bb22292bfa59303da7f5a7185800995797"
+        }
+      },
+      "source_rgb_sha256": "b2418bce78993de2d2701e6793416d7ebed171b204204f4722eff76edf41e6a1"
+    },
+    {
+      "frame": 185,
+      "sim_s": 3.0833333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 180,
+          "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be"
+        },
+        "depth": {
+          "tick": 184,
+          "sha256": "93373850f599986bc13340c0dc041f2a391e1b85360b18724433bf5b58dbaa65"
+        },
+        "rgb": {
+          "tick": 184,
+          "sha256": "19046dd258b3a2847395776e847618bb22292bfa59303da7f5a7185800995797"
+        }
+      },
+      "source_rgb_sha256": "ed8d54aba71b5d6202b1199633eabd8f244fb4553520d90239f2e1b1e1c71624"
+    },
+    {
+      "frame": 186,
+      "sim_s": 3.1,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 186,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 186,
+          "sha256": "e8ce5c2f77f9a5debd00cc52468ed021362243616f666aab395864f48446a583"
+        },
+        "rgb": {
+          "tick": 186,
+          "sha256": "862fc39a8c827244f1748a80e788f5ab05147ae2c39254e84bdb807542f0d708"
+        }
+      },
+      "source_rgb_sha256": "4020a5eb4ae96b1ace258107e80bf538299506ef618746ed7562fe451789b6ec"
+    },
+    {
+      "frame": 187,
+      "sim_s": 3.1166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 186,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 186,
+          "sha256": "e8ce5c2f77f9a5debd00cc52468ed021362243616f666aab395864f48446a583"
+        },
+        "rgb": {
+          "tick": 186,
+          "sha256": "862fc39a8c827244f1748a80e788f5ab05147ae2c39254e84bdb807542f0d708"
+        }
+      },
+      "source_rgb_sha256": "8637e6ab2da0d84cf8314bd592f1c894fc61a553c4e5cd55c8d9ad26e36ce8fe"
+    },
+    {
+      "frame": 188,
+      "sim_s": 3.1333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 186,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 188,
+          "sha256": "c7931a4bcaca0153e9471961e1e728c133bfa762f6e16a762713cf12b5b4b777"
+        },
+        "rgb": {
+          "tick": 188,
+          "sha256": "4aa0c5afd5099f592f739f81e716cc8f388a8d837e61cc2c57a6ead63d2aeeb4"
+        }
+      },
+      "source_rgb_sha256": "3233e0521c4eb0d32c9ccd579f21c49f5312bfd8f3883b912e6daac96cdb69b4"
+    },
+    {
+      "frame": 189,
+      "sim_s": 3.15,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 186,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 188,
+          "sha256": "c7931a4bcaca0153e9471961e1e728c133bfa762f6e16a762713cf12b5b4b777"
+        },
+        "rgb": {
+          "tick": 188,
+          "sha256": "4aa0c5afd5099f592f739f81e716cc8f388a8d837e61cc2c57a6ead63d2aeeb4"
+        }
+      },
+      "source_rgb_sha256": "edc855b1e11d43a9c50585fc2619f86197163e162b94d6a62f2a25f612d6cca2"
+    },
+    {
+      "frame": 190,
+      "sim_s": 3.1666666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 186,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 190,
+          "sha256": "8a84130cd151a407db66325af311d3a7509578cac941d062b8f0e80114be1640"
+        },
+        "rgb": {
+          "tick": 190,
+          "sha256": "8f6af16e94a60bfd9c6a6aedcf8c0d5bce6e2d6085df402448ccb590e3464fdb"
+        }
+      },
+      "source_rgb_sha256": "e29984c27a6ad36b8a66fa19d35697a440d80d49199e4c1cbd7e4440033340a4"
+    },
+    {
+      "frame": 191,
+      "sim_s": 3.183333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 186,
+          "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a"
+        },
+        "depth": {
+          "tick": 190,
+          "sha256": "8a84130cd151a407db66325af311d3a7509578cac941d062b8f0e80114be1640"
+        },
+        "rgb": {
+          "tick": 190,
+          "sha256": "8f6af16e94a60bfd9c6a6aedcf8c0d5bce6e2d6085df402448ccb590e3464fdb"
+        }
+      },
+      "source_rgb_sha256": "77d617b472a92129ff390b2c86072ea3c9f53f95fa80b909298a0bee6b903d19"
+    },
+    {
+      "frame": 192,
+      "sim_s": 3.2,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 192,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 192,
+          "sha256": "592f44ef0354435ceb9fafce263fd2f5b544dcda8c85c35871e1e0f1e0b527ba"
+        },
+        "rgb": {
+          "tick": 192,
+          "sha256": "3b904e5c757e3e9fd9e627b1f85507fd126a4f4998055f496d15dbdc8a90617d"
+        }
+      },
+      "source_rgb_sha256": "cc423904ac82c0465742bf4f55704dc200b56548239365a26350789bcb293bb3"
+    },
+    {
+      "frame": 193,
+      "sim_s": 3.216666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 192,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 192,
+          "sha256": "592f44ef0354435ceb9fafce263fd2f5b544dcda8c85c35871e1e0f1e0b527ba"
+        },
+        "rgb": {
+          "tick": 192,
+          "sha256": "3b904e5c757e3e9fd9e627b1f85507fd126a4f4998055f496d15dbdc8a90617d"
+        }
+      },
+      "source_rgb_sha256": "8f54b162694af9cb85e79a8d950d7781aec8e9306ada8bb262908cb83538c163"
+    },
+    {
+      "frame": 194,
+      "sim_s": 3.2333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 192,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 194,
+          "sha256": "1a905d57460def039807d130f7612d67b5dc9ca34a60ee57898c0866df049c7f"
+        },
+        "rgb": {
+          "tick": 194,
+          "sha256": "e2c2d5b685901aba5cdcc3a12db274971bb720526969efef6e96c20f875045f0"
+        }
+      },
+      "source_rgb_sha256": "a2e34d02e004b758335c7718a5b09ff49cdf96d33e21ca9a247da60e370e152f"
+    },
+    {
+      "frame": 195,
+      "sim_s": 3.25,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 192,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 194,
+          "sha256": "1a905d57460def039807d130f7612d67b5dc9ca34a60ee57898c0866df049c7f"
+        },
+        "rgb": {
+          "tick": 194,
+          "sha256": "e2c2d5b685901aba5cdcc3a12db274971bb720526969efef6e96c20f875045f0"
+        }
+      },
+      "source_rgb_sha256": "e0d34c5777eb80f3d7c9068ff757d090acc44b6789b69d32447d32b86f096dbd"
+    },
+    {
+      "frame": 196,
+      "sim_s": 3.2666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 192,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 196,
+          "sha256": "a256c9a37a56dc7820b9bc699a1980bd782cf0940c752a69d282b1ebf1db01af"
+        },
+        "rgb": {
+          "tick": 196,
+          "sha256": "f83f6e3aac105a3547d976e90ff73281feb7c50bcbde604591809765be98efc3"
+        }
+      },
+      "source_rgb_sha256": "ddc9e6b3a15a54d8f8705d76cf3774183eb6496d1a66c0d2e3365e0e35405b01"
+    },
+    {
+      "frame": 197,
+      "sim_s": 3.283333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 192,
+          "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87"
+        },
+        "depth": {
+          "tick": 196,
+          "sha256": "a256c9a37a56dc7820b9bc699a1980bd782cf0940c752a69d282b1ebf1db01af"
+        },
+        "rgb": {
+          "tick": 196,
+          "sha256": "f83f6e3aac105a3547d976e90ff73281feb7c50bcbde604591809765be98efc3"
+        }
+      },
+      "source_rgb_sha256": "50fe230235358a96ded82359f1f2b23404db7b54a7c0fd941c44972c839b70ab"
+    },
+    {
+      "frame": 198,
+      "sim_s": 3.3,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 198,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 198,
+          "sha256": "4b72e4f38d25765cc71a217e4139ad1bf8b145ad0cb3bfa27330e2270f7b038c"
+        },
+        "rgb": {
+          "tick": 198,
+          "sha256": "77c2911a2c924308febed6b27c80d4cb74822fe070b08bb97ec6908c94ee48c2"
+        }
+      },
+      "source_rgb_sha256": "f26f5546ea9c4fd961ec346164fe83ae5ddac2063309c05b3e48c3c9daef4a70"
+    },
+    {
+      "frame": 199,
+      "sim_s": 3.316666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 198,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 198,
+          "sha256": "4b72e4f38d25765cc71a217e4139ad1bf8b145ad0cb3bfa27330e2270f7b038c"
+        },
+        "rgb": {
+          "tick": 198,
+          "sha256": "77c2911a2c924308febed6b27c80d4cb74822fe070b08bb97ec6908c94ee48c2"
+        }
+      },
+      "source_rgb_sha256": "b57fe5fa9871d8ab1e876c9dd0154bfd70ae706dfae1e9c9e04e737a9a8f3a2a"
+    },
+    {
+      "frame": 200,
+      "sim_s": 3.3333333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 198,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 200,
+          "sha256": "974b16aefef5199317b2a65ca6cde4003f9f8a3dd2ee28a6f4b5057702f4b109"
+        },
+        "rgb": {
+          "tick": 200,
+          "sha256": "da48ddfb1f2f0130fcb0eec18b7a839ce283965881048c00b9fdae18137ec956"
+        }
+      },
+      "source_rgb_sha256": "6372fbb18dd853b81fadc0160882857132283bf1a6c2c4c6efdb22c0a772c1ec"
+    },
+    {
+      "frame": 201,
+      "sim_s": 3.35,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 198,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 200,
+          "sha256": "974b16aefef5199317b2a65ca6cde4003f9f8a3dd2ee28a6f4b5057702f4b109"
+        },
+        "rgb": {
+          "tick": 200,
+          "sha256": "da48ddfb1f2f0130fcb0eec18b7a839ce283965881048c00b9fdae18137ec956"
+        }
+      },
+      "source_rgb_sha256": "e4255c014724e5fc8d0b2c9e7f827458ee2651e600c5c66fa639edadfaee9cf7"
+    },
+    {
+      "frame": 202,
+      "sim_s": 3.3666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 198,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 202,
+          "sha256": "b7a842722a88580a6486e4aff97cb25030582b47bbb1d0342ae0848b3233d965"
+        },
+        "rgb": {
+          "tick": 202,
+          "sha256": "30874049e3c2091f563b7f5bd326be924c6cd9516b4514c90aee791cfea5623d"
+        }
+      },
+      "source_rgb_sha256": "4fc4c67fcd0673dceacf8c491c2db2b55e038dc2d8b96d8ecd1e7dbe3784b63f"
+    },
+    {
+      "frame": 203,
+      "sim_s": 3.3833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 198,
+          "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3"
+        },
+        "depth": {
+          "tick": 202,
+          "sha256": "b7a842722a88580a6486e4aff97cb25030582b47bbb1d0342ae0848b3233d965"
+        },
+        "rgb": {
+          "tick": 202,
+          "sha256": "30874049e3c2091f563b7f5bd326be924c6cd9516b4514c90aee791cfea5623d"
+        }
+      },
+      "source_rgb_sha256": "6ec9c86a4fc9a8cc94529366ae100a53f5c785901f5a9c8e6f392a9a5218142d"
+    },
+    {
+      "frame": 204,
+      "sim_s": 3.4,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 204,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 204,
+          "sha256": "2e44681aac0d2f15a43194f4a50becde0e4bda616ae2838ee364b020079302a7"
+        },
+        "rgb": {
+          "tick": 204,
+          "sha256": "7bc21b7eb1d87139677bf393b1b6ebf7d7e58068b2fb291f13153f2ad82e8b9c"
+        }
+      },
+      "source_rgb_sha256": "b798d54dc302b2093e5c584bbf10d48e689058b75b72476d8dd6abd8a7a1321e"
+    },
+    {
+      "frame": 205,
+      "sim_s": 3.4166666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 204,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 204,
+          "sha256": "2e44681aac0d2f15a43194f4a50becde0e4bda616ae2838ee364b020079302a7"
+        },
+        "rgb": {
+          "tick": 204,
+          "sha256": "7bc21b7eb1d87139677bf393b1b6ebf7d7e58068b2fb291f13153f2ad82e8b9c"
+        }
+      },
+      "source_rgb_sha256": "ed669d7e3347dbdf4322d18d523364d5b5b255059a2106592d5247740756ed69"
+    },
+    {
+      "frame": 206,
+      "sim_s": 3.433333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 204,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 206,
+          "sha256": "acafa7506dd93afe174486ec820fd7035a14ca76e2511e11f80007c7c9e73076"
+        },
+        "rgb": {
+          "tick": 206,
+          "sha256": "ca241bb8d2b166c306220942cca2bdfebed968c8a9ce0ec8553b7d1984b90df0"
+        }
+      },
+      "source_rgb_sha256": "e88278605c66616e3b1c9643f5f7c1c6edcf9d4ecea7f280a33bafbbd91a233e"
+    },
+    {
+      "frame": 207,
+      "sim_s": 3.45,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 204,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 206,
+          "sha256": "acafa7506dd93afe174486ec820fd7035a14ca76e2511e11f80007c7c9e73076"
+        },
+        "rgb": {
+          "tick": 206,
+          "sha256": "ca241bb8d2b166c306220942cca2bdfebed968c8a9ce0ec8553b7d1984b90df0"
+        }
+      },
+      "source_rgb_sha256": "af21c32aaad7d699536676ab02b64ea614dc7ac57a8e20802dd684d717bab702"
+    },
+    {
+      "frame": 208,
+      "sim_s": 3.466666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 204,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 208,
+          "sha256": "ca475403377c770788c8938955f4823c23bcec5ac3dff3973417a26baa1e14ed"
+        },
+        "rgb": {
+          "tick": 208,
+          "sha256": "48066d3200c9466208b95aadfb1b4b1dbf7df6cb11e26aa39ce33e4571a7f510"
+        }
+      },
+      "source_rgb_sha256": "fa3d9a7816cc24b50b4e44f695474891f5a81655e88aac250cdef292c928c917"
+    },
+    {
+      "frame": 209,
+      "sim_s": 3.4833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 204,
+          "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862"
+        },
+        "depth": {
+          "tick": 208,
+          "sha256": "ca475403377c770788c8938955f4823c23bcec5ac3dff3973417a26baa1e14ed"
+        },
+        "rgb": {
+          "tick": 208,
+          "sha256": "48066d3200c9466208b95aadfb1b4b1dbf7df6cb11e26aa39ce33e4571a7f510"
+        }
+      },
+      "source_rgb_sha256": "d0c8eb09a3a3d6c7dd4f9e1fb513718f56e2643e4d8e90ca193f0e84c6cd817f"
+    },
+    {
+      "frame": 210,
+      "sim_s": 3.5,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 210,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 210,
+          "sha256": "58a16f550ec3f0758a5d5c6f6e60f3a18b209798705fcc29561a4529d2c6db6c"
+        },
+        "rgb": {
+          "tick": 210,
+          "sha256": "612d12d699edd4bc652e526cf72d9a58354c5f4fb2cdfb4ad8babc291ca83008"
+        }
+      },
+      "source_rgb_sha256": "35ad50a214ce1aaf11cbee599ece9a42f4937c9bcbc5dd35f34c81e49ea24806"
+    },
+    {
+      "frame": 211,
+      "sim_s": 3.5166666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 210,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 210,
+          "sha256": "58a16f550ec3f0758a5d5c6f6e60f3a18b209798705fcc29561a4529d2c6db6c"
+        },
+        "rgb": {
+          "tick": 210,
+          "sha256": "612d12d699edd4bc652e526cf72d9a58354c5f4fb2cdfb4ad8babc291ca83008"
+        }
+      },
+      "source_rgb_sha256": "23cbe8241951c3e8199a64ef115ce8b22254f22f010365ebf70fd476493ffcb5"
+    },
+    {
+      "frame": 212,
+      "sim_s": 3.533333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 210,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 212,
+          "sha256": "c255a81f871a8f6c75b353f196899e3e86485d0e4351804432a0bb5b49104a8f"
+        },
+        "rgb": {
+          "tick": 212,
+          "sha256": "71d35292f322e7320b97c8b3d9a56e18db16aa8f25ee828f2b8a202864436c9c"
+        }
+      },
+      "source_rgb_sha256": "b74a5c72e09a46974cb879f8a9c26bba101b6d580eef00a73e95f08b996dd976"
+    },
+    {
+      "frame": 213,
+      "sim_s": 3.55,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 210,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 212,
+          "sha256": "c255a81f871a8f6c75b353f196899e3e86485d0e4351804432a0bb5b49104a8f"
+        },
+        "rgb": {
+          "tick": 212,
+          "sha256": "71d35292f322e7320b97c8b3d9a56e18db16aa8f25ee828f2b8a202864436c9c"
+        }
+      },
+      "source_rgb_sha256": "ca848d21122a8fdc4946c7e891ebebcc245915d31f8793d27820caae459d8f52"
+    },
+    {
+      "frame": 214,
+      "sim_s": 3.566666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 210,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 214,
+          "sha256": "cc69350e4133e183abc23ab48260f9f6cceeec21e23904163f7f3d0d5f5520ac"
+        },
+        "rgb": {
+          "tick": 214,
+          "sha256": "bc73e18cceed57e5416c069aaaa4c7dfe2a0fcadf97c142164cf4947c730a243"
+        }
+      },
+      "source_rgb_sha256": "c9ff01653b76aec4dd10c2bc6f4228437a99f4f4ebe05098e44aed5eb15b458b"
+    },
+    {
+      "frame": 215,
+      "sim_s": 3.5833333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 210,
+          "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4"
+        },
+        "depth": {
+          "tick": 214,
+          "sha256": "cc69350e4133e183abc23ab48260f9f6cceeec21e23904163f7f3d0d5f5520ac"
+        },
+        "rgb": {
+          "tick": 214,
+          "sha256": "bc73e18cceed57e5416c069aaaa4c7dfe2a0fcadf97c142164cf4947c730a243"
+        }
+      },
+      "source_rgb_sha256": "24fdcc647fcd140f75e21d98f4c50fe151ef4d0e577400bb839d2928ff8c3856"
+    },
+    {
+      "frame": 216,
+      "sim_s": 3.6,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 216,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 216,
+          "sha256": "b5a4d7f264bfdb2c0d60242a2736d08708f95dadced4a78afa79bae4fa2b1c2a"
+        },
+        "rgb": {
+          "tick": 216,
+          "sha256": "1d2406118e95183dae8fe668e7f924e8a04bc54603f3ce63f34b61495e10c160"
+        }
+      },
+      "source_rgb_sha256": "c6e25facd449b8871c36d02a6f1ef44f6caba0d674f89c273a4ce9675b5fd5e1"
+    },
+    {
+      "frame": 217,
+      "sim_s": 3.6166666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 216,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 216,
+          "sha256": "b5a4d7f264bfdb2c0d60242a2736d08708f95dadced4a78afa79bae4fa2b1c2a"
+        },
+        "rgb": {
+          "tick": 216,
+          "sha256": "1d2406118e95183dae8fe668e7f924e8a04bc54603f3ce63f34b61495e10c160"
+        }
+      },
+      "source_rgb_sha256": "1bbe1a792add8a2b0825eb34d59aa17c06053b91219ef28c4bdbcc1371c44ed3"
+    },
+    {
+      "frame": 218,
+      "sim_s": 3.6333333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 216,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 218,
+          "sha256": "34ba519d4a96d34af52de7484d306776a500c968cafbb3ef539b09bd41373485"
+        },
+        "rgb": {
+          "tick": 218,
+          "sha256": "bfd11eb145efd4e7d56b11859e57bd98fa9b636c658f302547e80af19b54dc35"
+        }
+      },
+      "source_rgb_sha256": "66fdadac989279133ac2f6da50fa22604b88df4b77297e245a6972e5ee9536d8"
+    },
+    {
+      "frame": 219,
+      "sim_s": 3.65,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 216,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 218,
+          "sha256": "34ba519d4a96d34af52de7484d306776a500c968cafbb3ef539b09bd41373485"
+        },
+        "rgb": {
+          "tick": 218,
+          "sha256": "bfd11eb145efd4e7d56b11859e57bd98fa9b636c658f302547e80af19b54dc35"
+        }
+      },
+      "source_rgb_sha256": "cbf8696b02f86c80456243e6a0c6eb2563261cbcaf6c5f11a2c66f32bb739e1b"
+    },
+    {
+      "frame": 220,
+      "sim_s": 3.6666666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 216,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 220,
+          "sha256": "8ba46def22ef5404c79ed65557281d52a47f7c4e560731a4b9cbc39d17911081"
+        },
+        "rgb": {
+          "tick": 220,
+          "sha256": "a37ffc40d24903eac8c7945f5e83d74d0195954c22b0ec68c5df975e43af33ff"
+        }
+      },
+      "source_rgb_sha256": "721a93200b254078f117d9ab09e7f18648462e21ef47a67ff341ebc7e21c5252"
+    },
+    {
+      "frame": 221,
+      "sim_s": 3.683333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 216,
+          "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c"
+        },
+        "depth": {
+          "tick": 220,
+          "sha256": "8ba46def22ef5404c79ed65557281d52a47f7c4e560731a4b9cbc39d17911081"
+        },
+        "rgb": {
+          "tick": 220,
+          "sha256": "a37ffc40d24903eac8c7945f5e83d74d0195954c22b0ec68c5df975e43af33ff"
+        }
+      },
+      "source_rgb_sha256": "fbc639efc15cc00cd10cca44940398f3f0c883d62f2a33cddb4fffa35e7bb946"
+    },
+    {
+      "frame": 222,
+      "sim_s": 3.7,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 222,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 222,
+          "sha256": "24acf801a7f8e16e4576c956f21fb38f022a8fd0e5e02469a3e5bceaf59d49f4"
+        },
+        "rgb": {
+          "tick": 222,
+          "sha256": "291eaa8b06d396042b694ba033b453698c72269695e57eaae87770b5d159dc6c"
+        }
+      },
+      "source_rgb_sha256": "8625dc919067befe96bf7d9e22733221b091b654593008d4ce5f33183b0c6f91"
+    },
+    {
+      "frame": 223,
+      "sim_s": 3.716666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 222,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 222,
+          "sha256": "24acf801a7f8e16e4576c956f21fb38f022a8fd0e5e02469a3e5bceaf59d49f4"
+        },
+        "rgb": {
+          "tick": 222,
+          "sha256": "291eaa8b06d396042b694ba033b453698c72269695e57eaae87770b5d159dc6c"
+        }
+      },
+      "source_rgb_sha256": "080fdb3be61bd416071bc8d8523fd78542a09ab0c4d0a2339923cb62b53274f5"
+    },
+    {
+      "frame": 224,
+      "sim_s": 3.7333333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 222,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 224,
+          "sha256": "cb589f4b287564f9802b50078e5dd8ac0e26b30a4a6f4ffa7d41e273ec0efb1e"
+        },
+        "rgb": {
+          "tick": 224,
+          "sha256": "814a5c581a73d97eb66349a6d8be26216bbfd275764e58080f146789a19dc1db"
+        }
+      },
+      "source_rgb_sha256": "9d44b4734ea03e02da6077370b7095b5f19559f63c096ac2b14e9684e18b7ccd"
+    },
+    {
+      "frame": 225,
+      "sim_s": 3.75,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 222,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 224,
+          "sha256": "cb589f4b287564f9802b50078e5dd8ac0e26b30a4a6f4ffa7d41e273ec0efb1e"
+        },
+        "rgb": {
+          "tick": 224,
+          "sha256": "814a5c581a73d97eb66349a6d8be26216bbfd275764e58080f146789a19dc1db"
+        }
+      },
+      "source_rgb_sha256": "b541c9f0fea9e383e8c394822a7dbd71c802382e64c2fa6eb83451e8fa056956"
+    },
+    {
+      "frame": 226,
+      "sim_s": 3.7666666666666666,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 222,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 226,
+          "sha256": "b6e41a8c84d32be7086940f0971c05d4c7ba306633950c6f6ffb6bbd802c0987"
+        },
+        "rgb": {
+          "tick": 226,
+          "sha256": "44f5de2b14f38e0274372bc0909388e96bad7bfee2a5be4f72003d752c5f6365"
+        }
+      },
+      "source_rgb_sha256": "497da3f8e065f68afe1314267363fa1bec76e6ce4d163cd46f477451f7e32120"
+    },
+    {
+      "frame": 227,
+      "sim_s": 3.783333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 222,
+          "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe"
+        },
+        "depth": {
+          "tick": 226,
+          "sha256": "b6e41a8c84d32be7086940f0971c05d4c7ba306633950c6f6ffb6bbd802c0987"
+        },
+        "rgb": {
+          "tick": 226,
+          "sha256": "44f5de2b14f38e0274372bc0909388e96bad7bfee2a5be4f72003d752c5f6365"
+        }
+      },
+      "source_rgb_sha256": "3790a48676dd79d1ac1e9cd891eb4b399ec68c222d02a0f3e7717f589d39ada1"
+    },
+    {
+      "frame": 228,
+      "sim_s": 3.8,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 228,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 228,
+          "sha256": "dec8303284db6d6b9d1dafc28c52e64fc3973304a65e735ddff19bf8095b0682"
+        },
+        "rgb": {
+          "tick": 228,
+          "sha256": "4e901a32fbca0c465d06a7e5399cdf9de751e89e2e406f2bb75dbeac1f4881b5"
+        }
+      },
+      "source_rgb_sha256": "db25995396ec225bc560c741736fead69123d0fa8ccbdeee36a70f7120392e46"
+    },
+    {
+      "frame": 229,
+      "sim_s": 3.816666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 228,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 228,
+          "sha256": "dec8303284db6d6b9d1dafc28c52e64fc3973304a65e735ddff19bf8095b0682"
+        },
+        "rgb": {
+          "tick": 228,
+          "sha256": "4e901a32fbca0c465d06a7e5399cdf9de751e89e2e406f2bb75dbeac1f4881b5"
+        }
+      },
+      "source_rgb_sha256": "4ee840cbd265f3982aea1360859a20a4719b917a190d33ecb494e5845686c534"
+    },
+    {
+      "frame": 230,
+      "sim_s": 3.8333333333333335,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 228,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 230,
+          "sha256": "59f2cdf21a89e68a0b95c78216b36cd6ec2c208d4c47c333edd35c34e6af3368"
+        },
+        "rgb": {
+          "tick": 230,
+          "sha256": "67b7e4284c1f396303e26893f85ef8ac84951b394fc1d7a68d3e9e4bb081a93a"
+        }
+      },
+      "source_rgb_sha256": "04b70b8ee4a4c3fce11a3c80b0bc3af51fc282ecdc913ad084aaf40e160e4eae"
+    },
+    {
+      "frame": 231,
+      "sim_s": 3.85,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 228,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 230,
+          "sha256": "59f2cdf21a89e68a0b95c78216b36cd6ec2c208d4c47c333edd35c34e6af3368"
+        },
+        "rgb": {
+          "tick": 230,
+          "sha256": "67b7e4284c1f396303e26893f85ef8ac84951b394fc1d7a68d3e9e4bb081a93a"
+        }
+      },
+      "source_rgb_sha256": "dacd462bad94857a51b36a292559df740b7d528e2fd39491d54c5da686fa966b"
+    },
+    {
+      "frame": 232,
+      "sim_s": 3.8666666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 228,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 232,
+          "sha256": "a30b06ee3af9828aae2ca5953835b9bda3df66a828feea89272506149bcdb3e4"
+        },
+        "rgb": {
+          "tick": 232,
+          "sha256": "8e0838cef7b513f417c9ca7c4b40fb4c3703875d538195b41860bc220b1ab182"
+        }
+      },
+      "source_rgb_sha256": "754c8baad596759bf76c8c9b5b3a7f1a847c6ed1a762f7d09d28ad90ef63d74c"
+    },
+    {
+      "frame": 233,
+      "sim_s": 3.8833333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 228,
+          "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38"
+        },
+        "depth": {
+          "tick": 232,
+          "sha256": "a30b06ee3af9828aae2ca5953835b9bda3df66a828feea89272506149bcdb3e4"
+        },
+        "rgb": {
+          "tick": 232,
+          "sha256": "8e0838cef7b513f417c9ca7c4b40fb4c3703875d538195b41860bc220b1ab182"
+        }
+      },
+      "source_rgb_sha256": "e5fea0f46f0568660ea0a51027e938e93d2380c3755cd6b7bbd24e1fe21878f8"
+    },
+    {
+      "frame": 234,
+      "sim_s": 3.9,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 234,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 234,
+          "sha256": "23614d2a36a07da9d873b41c7f7b6b39e501417207667004862d10885b0dcc24"
+        },
+        "rgb": {
+          "tick": 234,
+          "sha256": "d29da8ec965aba9b486e1550e3985ca306d15a4a3ed96dc20133515687050a42"
+        }
+      },
+      "source_rgb_sha256": "11f316238110ad6792fbdd8820c3bee8c1f349d6afb439300a992d4cbe7da853"
+    },
+    {
+      "frame": 235,
+      "sim_s": 3.9166666666666665,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 234,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 234,
+          "sha256": "23614d2a36a07da9d873b41c7f7b6b39e501417207667004862d10885b0dcc24"
+        },
+        "rgb": {
+          "tick": 234,
+          "sha256": "d29da8ec965aba9b486e1550e3985ca306d15a4a3ed96dc20133515687050a42"
+        }
+      },
+      "source_rgb_sha256": "761c489a60d48efb775d4c41eb0ca6e2a673e4fa370b69c5ddeddc89cd4f22bd"
+    },
+    {
+      "frame": 236,
+      "sim_s": 3.933333333333333,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 234,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 236,
+          "sha256": "df22abcb0d50ebb424d88b8f4d252200a606fd4ef997805f240797140e172dc3"
+        },
+        "rgb": {
+          "tick": 236,
+          "sha256": "b8f39df65322649d7faef2865664b543548df22cc2509d0920341fa86353971d"
+        }
+      },
+      "source_rgb_sha256": "56e85cbaa00eb3cf8024b9c0511f4ee757b5286e7a8b858f0b9404db83b7c57e"
+    },
+    {
+      "frame": 237,
+      "sim_s": 3.95,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 234,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 236,
+          "sha256": "df22abcb0d50ebb424d88b8f4d252200a606fd4ef997805f240797140e172dc3"
+        },
+        "rgb": {
+          "tick": 236,
+          "sha256": "b8f39df65322649d7faef2865664b543548df22cc2509d0920341fa86353971d"
+        }
+      },
+      "source_rgb_sha256": "ef0537a9acd9e1f3282d953ea98f3dfb16f1acde66bb03a8d73f2ce1a9d6437e"
+    },
+    {
+      "frame": 238,
+      "sim_s": 3.966666666666667,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 234,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 238,
+          "sha256": "9eb3715f31d6d9f49013b271c5535b4ca5b7e1926bc02b59e9e195d087d445a9"
+        },
+        "rgb": {
+          "tick": 238,
+          "sha256": "185ef18ec206d53abca2a350b006ec2bd150e1810a3a8864a38ae1da52bf78a5"
+        }
+      },
+      "source_rgb_sha256": "450e3c5a6c5a47d2b34938661f6637f119cb204be698d37d373b7d3cf9b0cf6c"
+    },
+    {
+      "frame": 239,
+      "sim_s": 3.9833333333333334,
+      "sensor_payloads": {
+        "lidar": {
+          "tick": 234,
+          "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873"
+        },
+        "depth": {
+          "tick": 238,
+          "sha256": "9eb3715f31d6d9f49013b271c5535b4ca5b7e1926bc02b59e9e195d087d445a9"
+        },
+        "rgb": {
+          "tick": 238,
+          "sha256": "185ef18ec206d53abca2a350b006ec2bd150e1810a3a8864a38ae1da52bf78a5"
+        }
+      },
+      "source_rgb_sha256": "dec14418525c4ad8bb2aae32f87708dabac85e3205292a96a15ef10effcdb7ca"
+    }
+  ]
+}
