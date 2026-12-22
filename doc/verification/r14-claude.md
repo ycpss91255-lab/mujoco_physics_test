@@ -4,7 +4,7 @@ Independent Claude verification of the rc2 candidate against the Isaac repos the
 
 ## mujoco_physics_test (8ccfb92, core.cyc-nuc-002)
 
-Re-run in the stream-stage image built from mujoco main 334778f. Of the seven results with baselines at `8ccfb92`, six have identical measurement blocks. C-221-artic differs in 16 values by at most 1.09 × 10⁻¹⁹, within [cmp.py](evidence/r14-claude/cmp.py) tolerance. All seven match on checks and verdicts. The files differ in `timestamp_utc`, `image` and `git_sha`. The direct planar re-run also adds `params.command_source="direct"`. The separate ROS trace had no baseline at that revision.
+Re-run in the stream-stage image built from mujoco main 334778f. Of the seven results with baselines at `8ccfb92`, six have identical measurement blocks. C-221-artic differs in 16 values by at most 1.09 × 10⁻¹⁹, within [cmp.py](evidence/r14-claude/cmp.py) tolerance. All seven match on checks and verdicts. The files differ in `timestamp_utc`, `image` and `git_sha`. The direct planar re-run also adds `params.command_source="direct"`. The separate ROS trace had no baseline at that revision. In the seven archived result JSONs with a non-null `image`, the tag from `phys.sh` and `phys2.sh` was neutralised after the run to `local/mujoco-r14:stream`.
 
 | Item | R14 verdict |
 |---|---|
@@ -34,7 +34,7 @@ Clips are rendered at one frame per 1/60 s of simulated time; the HUD text chang
 3. **STILL OPEN** in SIM_DIFFERENCES. Match D1 by stiffness and feed-forward lane and list uncovered Isaac cases with a reason for each missing counterpart.
 4. **FIXED** by [#110](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/110) (`4a2050c`). The user-prefixed image tag at `8ccfb92` was replaced by a neutral `local/` tag in [REPRODUCE.md](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/f4d99b9/doc/experiments/REPRODUCE.md#L13).
 5. **FIXED** for #64 by [#117](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/117) (`2ccfa85`, closes #108). The C-221-artic video has ffprobe proof at 60 fps and `mpdecimate=hi=0:lo=0:frac=0` retained 1,320/1,320 frames.
-6. Open at `8ccfb92`: A-212/D1 time series, payload-gap metric, integration tests, experiments in CI.
+6. Open at `8ccfb92`, the A-212 time series was **FIXED** by [#123](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/123) (`3310170`). At `0522654`, all five [A-212 points](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/0522654/test/results/A-212.json) have `time_series` and none of the eight [D1 points](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/0522654/test/results/D1.json) do. The D1 time series is **STILL OPEN**.
 
 ![A-212 sag vs stiffness with law and Isaac; planar ROS lane trajectories](evidence/r14-claude/physics-rerun.png)
 
@@ -127,7 +127,7 @@ Statuses describe the pinned R14 revisions unless a later fix is cited.
 | 16 | Viewer status-transition e2e | PRESENT (gazebo `mock.mjs` stalled→ended, mujoco `scene.mjs` stalled) | source read |
 | 17 | mujoco_web_viewer arm64 runtime | PRESENT, and already present at R11 (f16d2ce): the R11 Claude claim was a false FAIL | workflow |
 | 18 | Collision approximation / fork insertion experiments | STILL OPEN (asset layer, out of scope) | — |
-| 19 | A-212/D1 time series in result JSON; load `payload_gap` metric; experiments in CI; mujoco integration tests; Model B wheel | STILL OPEN | result JSON, ci.yaml |
+| 19 | A-212/D1 time series in result JSON; load `payload_gap` metric; experiments in CI; mujoco integration tests; Model B wheel | A-212 time series **FIXED** by #123 (`3310170`). D1 time series and the other items **STILL OPEN** | `A-212.json` and `D1.json` at `0522654`, ci.yaml |
 | 20 | Codex: Isaac B-218 pitch, aligned D1 traces, timed planar trajectory | STILL OPEN (no new Isaac runs) | isaac_physics_test |
 | 21 | Process: PRs without issue, non-60 fps screen PRs | FIXED for the audited PRs, including #64 after #117 | PR audit and #117 ffprobe proof |
 | 22 | Codex: host override, two isolated instances and stop in the published-image integration job | STILL OPEN: `stream_visual_e2e.sh` runs one instance with the pinned image | source read |
@@ -147,4 +147,4 @@ Ranked R14 follow-ups, with the shared record updated after re-reading main
 5. MuJoCo: document `MJ_IO_PLUGIN=mjviz.ros:setup_ros` in the top-level README; ship `imageio_ffmpeg` (or document the venv) for REPRODUCE §3.
 6. Gazebo warehouse_pushback default camera framing (the push is a few pixels).
 7. mujoco_web_viewer real-producer gate pinned to an old simulator commit.
-8. The CI/hygiene/docs parity items (#12–#15, #19).
+8. The CI, hygiene and documentation items in #12–#15 still need review. For #19, the D1 time series, payload-gap metric, experiments in CI, MuJoCo integration tests and Model B wheel are **STILL OPEN**. The A-212 time series was **FIXED** by #123 (`3310170`).
