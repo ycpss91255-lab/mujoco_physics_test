@@ -150,3 +150,38 @@ step. The suspended control uses zero stiffness and a reduced gain of
 and triggers a QACC warning with ground contact. The grounded trials
 retain 0.02 N·m·s/rad. Settling times depend on these gains and the
 sampling interval. They cannot establish Isaac settling times.
+
+### Jetbot wheel velocity convergence at 240 Hz (#137)
+
+Use MuJoCo 4.1.0 with NumPy, Matplotlib, Pillow and imageio-ffmpeg on a MuJoCo
+experiment host. Set `ISAAC_TEST_MODELS` to the local model root (default
+`~/isaac_test_models`). The runner uses the Jetbot 4.2 conversion from #132
+at `converted/jetbot-4.2.xml`, with its adjacent mesh directory.
+
+```sh
+MPLBACKEND=Agg MUJOCO_GL=egl python -m src.script.exp_jetbot_240hz \
+  --host local-wsl2 --out 137.json --chart 137-jetbot-240hz.png \
+  --video 137-jetbot-240hz.mp4
+```
+
+Each case steps from rest to 10 rad/s after a one-second settling interval. The
+PI loop updates at 240 Hz and holds torque through one or ten integration
+steps. Compare the 10–15 s and 60–80 s windows using measured minus commanded
+velocity for each wheel. Each window excludes its left endpoint and includes
+its right endpoint. The first peak is the maximum in the first 15 s
+for each wheel, using its earliest occurrence in case of ties.
+
+The spectrum uses the mean of the two wheel traces over all 80 seconds and a Hann window. Its strongest bin in
+the 12–30 second period band must reach 0.01 rad/s to be reported. A peak in
+this full-run spectrum can describe a decaying transient.
+
+For a slow spectral amplitude of at least 0.5 rad/s, the runner also measures
+the mean interval between above-target maxima of the wheel average. Each
+maximum must be the highest sample within six seconds on either side, with
+both sides fully observed. Peak timestamps have 1/240 s resolution.
+
+The ten-substep Newton/implicitfast case at 0.1 kg·m² also runs with
+Kp = 0.5 and Ki = 2.0, up from 0.005 and 0.02. Each trial records its gains
+and the left and right wheel mass matrix diagonals (`dof_M0`) at the reference
+pose after updating armature. These include the added inertia. Isaac measured
+effective inertia from torque and acceleration in air.
