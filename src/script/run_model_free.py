@@ -50,7 +50,7 @@ LOCAL_MODELS = (
     "exp_vendor_collision",
     "exp_vlp16_lidar_cost",
 )
-LOCAL_VARIANTS = ("exp_planar_drive --openbase", "exp_modela_stability --local-model")
+LOCAL_VARIANTS = ("exp_modela_stability --local-model", "exp_planar_drive --jetbot", "exp_planar_drive --openbase")
 
 
 def pocket(driver):

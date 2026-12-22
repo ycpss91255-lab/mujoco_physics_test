@@ -360,3 +360,48 @@ Each pass spans the first rate below real time and the last rate at or above
 real time, ordered from low to high to include rebounds. For each solver and substep count,
 the lowest and highest endpoints describe what we observed across 3 passes on this host.
 The overall verdict includes all laws and all checks.
+
+## Jetbot control loop placement and DDS cadence
+
+Run on a MuJoCo host with ROS 2 Jazzy sourced and the local NVIDIA Jetbot
+conversion at `$ISAAC_TEST_MODELS/converted/jetbot-4.2.xml`. The model root
+defaults to `~/isaac_test_models`. The experiment also needs Matplotlib,
+Pillow and imageio-ffmpeg for the chart and video. The rc2 derivative in
+`tools/jetbot.Dockerfile` supplies these dependencies. Source
+`/opt/ros/jazzy/setup.bash` and set PHYSICS_IMAGE to the pinned base,
+PHYSICS_GPU and PHYSICS_RENDERER to the verified device and GL renderer,
+and PHYSICS_GIT_SHA to the tested commit. Hold the shared performance lock
+for the run. The driver samples the one-minute load from /proc/loadavg
+around the six trials before rendering. Use the shared conversion with SHA-256
+`44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c`.
+
+```sh
+export ROS_DOMAIN_ID=157 ROS_LOCALHOST_ONLY=1 MUJOCO_GL=egl
+ros2 topic list --no-daemon --spin-time 2
+python -m src.script.exp_planar_drive --jetbot --out test/results/157.json \
+  --chart doc/experiments/charts/157-jetbot-loop-placement.png --video jetbot-loop-placement.mp4
+```
+
+Confirm the isolated ROS graph shows only `/parameter_events` and `/rosout`
+before starting. The two 60 Hz trials compare PI placement with physics-step
+telemetry in both. Each physics step has its own wall deadline, including
+at 240 Hz. Only video sampling uses a four-step stride. The external PI consumes each distinct joint-state
+stamp and derives its integration interval from simulation time. The timer
+trials publish the latest snapshot at 240 or 60 wall Hz. The JSON preserves
+DDS receipt times and joint-state stamps, including repeated stamps.
+
+Applied effort Hz counts changes of the integrated torque pair per simulated
+second over (1, 7]. Held commands do not count. Command ages include only
+feedback stamps that reached integration. The pre-step baseline is the last
+zero-input sample at 1 s. Reaction requires both speeds to rise by 0.05 rad/s
+above that baseline. The 60, 120 and 240 Hz controllers share the PI, saturation
+and lag implementation with #137.
+
+Rise time uses the first 10% and 90% crossings of the mean wheel speed
+after the step, at physics sample resolution. Overshoot uses its maximum
+above the 10 rad/s target as a percentage of that target.
+Settling time starts at the setpoint and ends at the first sample that stays
+within 2% of target through the end of the trial. A null value means the
+trace ended outside the band. Both metrics also use a trailing 150 ms mean
+of post-step samples, starting at the first complete window. This smoothing
+is for analysis only. The 120 Hz trial uses external PI and step publication.
