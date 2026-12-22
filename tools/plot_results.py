@@ -97,6 +97,17 @@ def charts(result, isaac=None):
     if result.get("item") == "decomp-pocket":
         return [pocket_chart(result)]
 
+    if result.get("item") == "#162":
+        grouped = {}
+        for row in result["measurements"]["trials"]:
+            grouped.setdefault(row["mode"], []).append((row["repeat"], row["wall_s"]))
+        lines = []
+        for mode, samples in grouped.items():
+            repeats, durations = zip(*sorted(samples))
+            lines.append(Series(mode, repeats, durations))
+        name = "jetbot-six" if len(result.get("params", {}).get("cases", [])) == 6 else "wall-time"
+        return [Chart(name, "Trial", "Batch wall time (s)", lines)]
+
     groups = list(trace_groups(result, "MuJoCo"))
     if isaac is not None:
         groups.extend(trace_groups(isaac, "Isaac"))
@@ -133,6 +144,10 @@ def render(plot, title, path):
         axis.axvline(time, color="0.45", alpha=0.35, linewidth=0.7)
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
     axis.grid(alpha=0.25)
+    if plot.xlabel == "Trial":
+        axis.set_xticks(sorted({x for line in plot.series for x in line.x}))
+        for line in axis.lines:
+            line.set_marker("o")
     axis.legend()
     figure.savefig(path, dpi=150)
 
@@ -151,8 +166,9 @@ def main(argv=None):
     except ValueError as error:
         parser.error(str(error))
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    stem = "162" if item == "#162" else item
     for plot in figures:
-        render(plot, item, args.out_dir / f"{item}-{plot.name}.png")
+        render(plot, item, args.out_dir / f"{stem}-{plot.name}.png")
 
 
 def openbase_velocity_charts(result):

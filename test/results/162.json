@@ -1,0 +1,3018 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#162",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5"
+  },
+  "driver": "src/script/exp_batch_throughput.py",
+  "git_sha": "9e534f41f2d8d71cb894b57d8774feb0b6c8e4b8",
+  "image": null,
+  "timestamp_utc": "2026-12-22T04:14:44.828477+00:00",
+  "params": {
+    "host": "local-wsl2",
+    "python": "3.14.4",
+    "cpu_count": 32,
+    "workers": 4,
+    "repeats": 6,
+    "cases": [
+      "P0",
+      "A-212",
+      "A-227",
+      "A-189",
+      "A-216",
+      "A-219",
+      "B-215",
+      "B-220",
+      "B-218",
+      "C-221",
+      "C-229",
+      "D1",
+      "D2",
+      "#94",
+      "jetbot-position",
+      "jetbot-position-slow",
+      "jetbot-velocity",
+      "jetbot-velocity-slow",
+      "jetbot-effort",
+      "franka-baseline",
+      "franka-zero-armature",
+      "franka-one-substep",
+      "franka-forty-substeps",
+      "franka-240-hz"
+    ],
+    "robot_duration_s": 10,
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "jetbot_cases": {
+      "jetbot-position": [
+        "position",
+        5.0
+      ],
+      "jetbot-position-slow": [
+        "position",
+        2.5
+      ],
+      "jetbot-velocity": [
+        "velocity",
+        5.0
+      ],
+      "jetbot-velocity-slow": [
+        "velocity",
+        2.5
+      ],
+      "jetbot-effort": [
+        "effort",
+        0.03
+      ]
+    },
+    "franka_cases": {
+      "franka-baseline": [
+        60,
+        10,
+        0.1
+      ],
+      "franka-zero-armature": [
+        60,
+        10,
+        0.0
+      ],
+      "franka-one-substep": [
+        60,
+        1,
+        0.1
+      ],
+      "franka-forty-substeps": [
+        60,
+        40,
+        0.1
+      ],
+      "franka-240-hz": [
+        240,
+        10,
+        0.1
+      ]
+    }
+  },
+  "measurements": {
+    "trials": [
+      {
+        "mode": "solo",
+        "wall_s": 90.29716900799394,
+        "cases_per_s": 0.26578906364024873,
+        "load_before": [
+          31.4619140625,
+          23.0087890625,
+          21.439453125
+        ],
+        "startup_s": [
+          0.22253568899759557,
+          0.23182134300441248,
+          0.18562817200290738,
+          0.205322180998337,
+          0.2832336880019284,
+          0.2001855490016169,
+          0.2153077589973691,
+          0.22682855399762047,
+          0.22474424200481735,
+          0.19546773599722655,
+          0.18506622900167713,
+          0.20390374700218672,
+          0.15966206199664157,
+          0.19937125000433298,
+          0.21639009500358952,
+          0.1965212610011804,
+          0.29157080800359836,
+          0.33982530000503175,
+          0.19664674099476542,
+          0.1833394569985103,
+          0.16820279400417348,
+          0.17271484099910595,
+          0.16289615899586352,
+          0.20961182600149186
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.36328401399805443,
+          "A-212": 0.6020809790061321,
+          "A-227": 0.09002745099860476,
+          "A-189": 0.14529192600457463,
+          "A-216": 3.2424779889988713,
+          "A-219": 0.7040725789993303,
+          "B-215": 1.5600945810001576,
+          "B-220": 0.6247290309984237,
+          "B-218": 7.012854054002673,
+          "C-221": 6.97356815400417,
+          "C-229": 0.17776084799697855,
+          "D1": 15.445138563998626,
+          "D2": 18.423184815997956,
+          "#94": 4.653892588998133,
+          "jetbot-position": 3.996015375996649,
+          "jetbot-position-slow": 3.974404302003677,
+          "jetbot-velocity": 4.4537370309990365,
+          "jetbot-velocity-slow": 4.584511129003658,
+          "jetbot-effort": 3.9285045679935138,
+          "franka-baseline": 0.22662134299753234,
+          "franka-zero-armature": 0.07938148300308967,
+          "franka-one-substep": 0.1004764429962961,
+          "franka-forty-substeps": 0.6989746999970521,
+          "franka-240-hz": 0.6580365839981823
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 1
+      },
+      {
+        "mode": "packed",
+        "wall_s": 63.716885731999355,
+        "cases_per_s": 0.37666624355978096,
+        "load_before": [
+          22.02734375,
+          21.74658203125,
+          21.11865234375
+        ],
+        "startup_s": [
+          0.1846960940019926
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.2542694419971667,
+          "A-212": 0.5113315470007365,
+          "A-227": 0.08854750699538272,
+          "A-189": 0.131960368998989,
+          "A-216": 2.211366571005783,
+          "A-219": 0.5315383880006266,
+          "B-215": 1.741834264001227,
+          "B-220": 0.452597647003131,
+          "B-218": 6.529187528998591,
+          "C-221": 7.345058523998887,
+          "C-229": 0.17955792100110557,
+          "D1": 14.247470330999931,
+          "D2": 15.00554163599736,
+          "#94": 4.1966599020015565,
+          "jetbot-position": 3.600833849995979,
+          "jetbot-position-slow": 0.9770445549947908,
+          "jetbot-velocity": 1.0195410860033007,
+          "jetbot-velocity-slow": 1.3209643619993585,
+          "jetbot-effort": 1.2460662390003563,
+          "franka-baseline": 0.3196598909999011,
+          "franka-zero-armature": 0.023207829995953944,
+          "franka-one-substep": 0.04506491900247056,
+          "franka-forty-substeps": 0.6508787619968643,
+          "franka-240-hz": 0.6951562859976548
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 1
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 29.10479615499935,
+        "cases_per_s": 0.8246063594531482,
+        "load_before": [
+          18.77685546875,
+          20.99951171875,
+          20.912109375
+        ],
+        "startup_s": [
+          0.21700605600199196,
+          0.20857663900096668,
+          0.20821073799743317,
+          0.20811631999822566
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.3376104690032662,
+          "A-216": 2.5479926020052517,
+          "B-218": 6.116985321001266,
+          "D2": 16.050779302000592,
+          "jetbot-velocity": 3.5265183040028205,
+          "franka-zero-armature": 0.14726714700373122,
+          "A-212": 0.671043620997807,
+          "A-219": 0.6897171210002853,
+          "C-221": 7.829163318005158,
+          "#94": 4.260890848003328,
+          "jetbot-velocity-slow": 4.4632374639986665,
+          "franka-one-substep": 0.2047355949980556,
+          "A-227": 0.12259666699537775,
+          "B-215": 2.1141797969976324,
+          "C-229": 0.22363242100254865,
+          "jetbot-position": 4.1212229969969485,
+          "jetbot-effort": 1.0968059910010197,
+          "franka-forty-substeps": 0.8910963150046882,
+          "A-189": 0.13893915499647846,
+          "B-220": 0.5169533940061228,
+          "D1": 17.42955999499827,
+          "jetbot-position-slow": 3.489240448005148,
+          "franka-baseline": 0.3250098299977253,
+          "franka-240-hz": 0.6281051589976414
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 1
+      },
+      {
+        "mode": "packed",
+        "wall_s": 61.04946585399739,
+        "cases_per_s": 0.39312383268671186,
+        "load_before": [
+          18.5478515625,
+          20.75439453125,
+          20.833984375
+        ],
+        "startup_s": [
+          0.18387951900513144
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.2483393980000983,
+          "A-212": 0.5255747039991547,
+          "A-227": 0.09359268000116572,
+          "A-189": 0.11105845299607608,
+          "A-216": 2.030824132998532,
+          "A-219": 0.47664451799937524,
+          "B-215": 1.602545759997156,
+          "B-220": 0.37626761599676684,
+          "B-218": 5.840107926997007,
+          "C-221": 6.146550558994932,
+          "C-229": 0.15890014500473626,
+          "D1": 14.14210801399895,
+          "D2": 15.161124512000242,
+          "#94": 4.072509083001933,
+          "jetbot-position": 3.5410083050010144,
+          "jetbot-position-slow": 1.1106571509953937,
+          "jetbot-velocity": 1.0081548579983064,
+          "jetbot-velocity-slow": 1.0839546550050727,
+          "jetbot-effort": 0.9635139439997147,
+          "franka-baseline": 0.3097822239942616,
+          "franka-zero-armature": 0.018791558002703823,
+          "franka-one-substep": 0.04370420699706301,
+          "franka-forty-substeps": 0.7430641019964241,
+          "franka-240-hz": 0.8247569680024753
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 2
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 35.48543556799996,
+        "cases_per_s": 0.6763338145873771,
+        "load_before": [
+          14.41015625,
+          19.1708984375,
+          20.28271484375
+        ],
+        "startup_s": [
+          0.2041106890028459,
+          0.20355701300286455,
+          0.201170390995685,
+          0.19891395200102124
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.2785155300007318,
+          "A-216": 2.3869533909964957,
+          "B-218": 6.814581391998217,
+          "D2": 18.599909087002743,
+          "jetbot-velocity": 6.548850692997803,
+          "franka-zero-armature": 0.31984982499852777,
+          "A-212": 0.5628285040002083,
+          "A-219": 0.5637833240034524,
+          "C-221": 8.266020030001528,
+          "#94": 3.751510728005087,
+          "jetbot-velocity-slow": 4.682516865999787,
+          "franka-one-substep": 0.21949252099875594,
+          "A-227": 0.09846660699986387,
+          "B-215": 1.8496701479962212,
+          "C-229": 0.1997334609986865,
+          "jetbot-position": 3.910081269001239,
+          "jetbot-effort": 1.3718006719936966,
+          "franka-forty-substeps": 1.1741968490023282,
+          "A-189": 0.1328272430037032,
+          "B-220": 0.48426882499916246,
+          "D1": 18.270301422999182,
+          "jetbot-position-slow": 4.311169101994892,
+          "franka-baseline": 0.6400027439958649,
+          "franka-240-hz": 1.1292046160015161
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 2
+      },
+      {
+        "mode": "solo",
+        "wall_s": 101.18483518800349,
+        "cases_per_s": 0.23718969305437432,
+        "load_before": [
+          26.462890625,
+          21.34619140625,
+          20.95263671875
+        ],
+        "startup_s": [
+          0.3383334140016814,
+          0.3124201059981715,
+          0.24460818099760218,
+          0.28464080399862723,
+          0.2403135169952293,
+          0.34821044000273105,
+          0.2688098180005909,
+          0.17237154099711915,
+          0.22100545799912652,
+          0.1781732480012579,
+          0.24117054299858864,
+          0.2296092899996438,
+          0.19501183299871627,
+          0.2136649669992039,
+          0.2138631979978527,
+          0.19189232400094625,
+          0.1817582180010504,
+          0.20096733399986988,
+          0.20723108200036222,
+          0.19418817199766636,
+          0.2023851010017097,
+          0.18461049200413981,
+          0.18295027099520667,
+          0.20434597300481983
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.463591820000147,
+          "A-212": 0.8363424150011269,
+          "A-227": 0.13247905400203308,
+          "A-189": 0.16928051900322316,
+          "A-216": 2.7973616880044574,
+          "A-219": 0.9433671449951362,
+          "B-215": 1.9737899920000928,
+          "B-220": 0.46953917700011516,
+          "B-218": 6.637277085996175,
+          "C-221": 8.7562852129995,
+          "C-229": 0.2561795619985787,
+          "D1": 23.745021210997947,
+          "D2": 18.372209198998462,
+          "#94": 5.210298390993557,
+          "jetbot-position": 5.145999216001655,
+          "jetbot-position-slow": 3.8096085659999517,
+          "jetbot-velocity": 3.9370050450015697,
+          "jetbot-velocity-slow": 4.000982306002697,
+          "jetbot-effort": 3.7887458620025427,
+          "franka-baseline": 0.22954549400310498,
+          "franka-zero-armature": 0.09352417499758303,
+          "franka-one-substep": 0.1014874280008371,
+          "franka-forty-substeps": 0.7016865279947524,
+          "franka-240-hz": 0.6605542280012742
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 2
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 43.05260540100426,
+        "cases_per_s": 0.5574575516732878,
+        "load_before": [
+          20.18896484375,
+          21.23779296875,
+          20.994140625
+        ],
+        "startup_s": [
+          0.17035886400117306,
+          0.16906863899930613,
+          0.168495639001776,
+          0.17890640800032998
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.29381479199946625,
+          "A-216": 2.3995412810036214,
+          "B-218": 6.121695059999183,
+          "D2": 28.59435003699764,
+          "jetbot-velocity": 5.016143328997714,
+          "franka-zero-armature": 0.22586673000478186,
+          "A-212": 0.6629042600034154,
+          "A-219": 0.6608665469975676,
+          "C-221": 7.542086711000593,
+          "#94": 8.233921049002674,
+          "jetbot-velocity-slow": 7.621558081002149,
+          "franka-one-substep": 0.2285139009982231,
+          "A-227": 0.10017155400419142,
+          "B-215": 1.885347356001148,
+          "C-229": 0.15613751499768114,
+          "jetbot-position": 3.8209417770049185,
+          "jetbot-effort": 1.140480818998185,
+          "franka-forty-substeps": 0.8581574929994531,
+          "A-189": 0.1276450000004843,
+          "B-220": 0.5699878130035358,
+          "D1": 25.189056798997626,
+          "jetbot-position-slow": 6.049553269003809,
+          "franka-baseline": 0.5146488890022738,
+          "franka-240-hz": 1.090484958003799
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 3
+      },
+      {
+        "mode": "solo",
+        "wall_s": 89.40648681300081,
+        "cases_per_s": 0.2684368982107247,
+        "load_before": [
+          27.6328125,
+          23.09814453125,
+          21.6357421875
+        ],
+        "startup_s": [
+          0.2206894269984332,
+          0.20505807600420667,
+          0.20170029399741907,
+          0.20718497600319097,
+          0.1973832930016215,
+          0.3145422950037755,
+          0.1817430519949994,
+          0.17805437900096877,
+          0.16948009499901673,
+          0.23269538699969416,
+          0.18211803900339874,
+          0.19364677800331265,
+          0.18874640599824488,
+          0.16230351199919824,
+          0.20984722200228134,
+          0.207470684996224,
+          0.609201800005394,
+          0.3536599299986847,
+          0.32658406699920306,
+          0.19601466099993559,
+          0.18099824400269426,
+          0.17380855599913048,
+          0.20162381399859441,
+          0.23822510500031058
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.36248194300424075,
+          "A-212": 0.669453587004682,
+          "A-227": 0.11239385599765228,
+          "A-189": 0.12466070699883858,
+          "A-216": 2.5401903730016784,
+          "A-219": 0.609934484004043,
+          "B-215": 1.837448090001999,
+          "B-220": 0.3767212580060004,
+          "B-218": 5.469332273998589,
+          "C-221": 7.0771464179997565,
+          "C-229": 0.17109728399373125,
+          "D1": 16.087431834006566,
+          "D2": 14.173381567001343,
+          "#94": 3.535656232998008,
+          "jetbot-position": 4.015430705003382,
+          "jetbot-position-slow": 5.486400763002166,
+          "jetbot-velocity": 6.264491057001578,
+          "jetbot-velocity-slow": 4.9216102920036064,
+          "jetbot-effort": 4.703251774997625,
+          "franka-baseline": 0.21221619700372685,
+          "franka-zero-armature": 0.09537975800049026,
+          "franka-one-substep": 0.10076060899882577,
+          "franka-forty-substeps": 0.8728201019985136,
+          "franka-240-hz": 0.9848011990034138
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 3
+      },
+      {
+        "mode": "packed",
+        "wall_s": 88.24436258600326,
+        "cases_per_s": 0.2719720478076944,
+        "load_before": [
+          19.9697265625,
+          21.31689453125,
+          21.11328125
+        ],
+        "startup_s": [
+          0.2932028509967495
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.4180122979960288,
+          "A-212": 0.7077976389991818,
+          "A-227": 0.12143748000380583,
+          "A-189": 0.15562925300037023,
+          "A-216": 2.636640331998933,
+          "A-219": 0.7217022920012823,
+          "B-215": 2.721517236001091,
+          "B-220": 0.6625069699948654,
+          "B-218": 9.003253972994571,
+          "C-221": 7.7673108560047694,
+          "C-229": 0.1917579239961924,
+          "D1": 26.771353551004722,
+          "D2": 20.526424212002894,
+          "#94": 4.778725016003591,
+          "jetbot-position": 4.205676277000748,
+          "jetbot-position-slow": 1.033506492000015,
+          "jetbot-velocity": 1.0730865890000132,
+          "jetbot-velocity-slow": 1.009507130998827,
+          "jetbot-effort": 0.8958728099969449,
+          "franka-baseline": 0.2351409879993298,
+          "franka-zero-armature": 0.016094521000923123,
+          "franka-one-substep": 0.03404629499709699,
+          "franka-forty-substeps": 0.6220045200025197,
+          "franka-240-hz": 1.1846101110058953
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 3
+      },
+      {
+        "mode": "solo",
+        "wall_s": 95.23879381699953,
+        "cases_per_s": 0.2519981515737776,
+        "load_before": [
+          21.310546875,
+          21.8720703125,
+          21.34912109375
+        ],
+        "startup_s": [
+          0.39992530699964846,
+          0.33906545299396385,
+          0.39103428299858933,
+          0.588977512998099,
+          0.32502723400102695,
+          0.5628034550027223,
+          0.4270443669956876,
+          0.2821694970043609,
+          0.2800940390006872,
+          0.19134975100314477,
+          0.26925932899757754,
+          0.2644251120000263,
+          0.16161212600127328,
+          0.15477535600075498,
+          0.16441995700006373,
+          0.1993701780011179,
+          0.19051629699970363,
+          0.23443475899694022,
+          0.1879769929946633,
+          0.2576439680051408,
+          0.2146783839998534,
+          0.18235898899729364,
+          0.20372187500470318,
+          0.21874812999885762
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.6219935459957924,
+          "A-212": 1.0854901939965202,
+          "A-227": 0.27291143200272927,
+          "A-189": 0.2757328189982218,
+          "A-216": 3.788502024995978,
+          "A-219": 1.1920467409945559,
+          "B-215": 2.7488224879998597,
+          "B-220": 0.7159337199991569,
+          "B-218": 8.130122310001752,
+          "C-221": 8.476467255000898,
+          "C-229": 0.31775162100529997,
+          "D1": 17.51565641000343,
+          "D2": 14.827086356002837,
+          "#94": 3.5862645849992987,
+          "jetbot-position": 3.8499924939969787,
+          "jetbot-position-slow": 4.020507120992988,
+          "jetbot-velocity": 4.063986445995397,
+          "jetbot-velocity-slow": 4.106755164000788,
+          "jetbot-effort": 3.9559856519990717,
+          "franka-baseline": 0.2899076670000795,
+          "franka-zero-armature": 0.07920750400080578,
+          "franka-one-substep": 0.09924817200226244,
+          "franka-forty-substeps": 0.7630034419998992,
+          "franka-240-hz": 0.739167407999048
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 4
+      },
+      {
+        "mode": "packed",
+        "wall_s": 61.901910887994745,
+        "cases_per_s": 0.3877101636397877,
+        "load_before": [
+          16.7626953125,
+          20.85888671875,
+          21.08837890625
+        ],
+        "startup_s": [
+          0.16857312599313445
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.24284835000435123,
+          "A-212": 0.5589138539944543,
+          "A-227": 0.10935566999978619,
+          "A-189": 0.11469662500167033,
+          "A-216": 2.351267584002926,
+          "A-219": 0.5579509840026731,
+          "B-215": 2.199601457999961,
+          "B-220": 0.41311885599861853,
+          "B-218": 5.379054611999891,
+          "C-221": 6.6100679820010555,
+          "C-229": 0.17331216899765423,
+          "D1": 14.209666277005454,
+          "D2": 15.2178005129972,
+          "#94": 3.8657397400020272,
+          "jetbot-position": 3.7388483329996234,
+          "jetbot-position-slow": 1.2887062139998307,
+          "jetbot-velocity": 1.141313653999532,
+          "jetbot-velocity-slow": 1.0641566800040891,
+          "jetbot-effort": 0.860427270999935,
+          "franka-baseline": 0.23927004500001203,
+          "franka-zero-armature": 0.030106356003670953,
+          "franka-one-substep": 0.03466155799833359,
+          "franka-forty-substeps": 0.634166149997327,
+          "franka-240-hz": 0.5412140839980566
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 4
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 28.78044614799728,
+        "cases_per_s": 0.8338995120709783,
+        "load_before": [
+          11.3134765625,
+          18.51708984375,
+          20.26611328125
+        ],
+        "startup_s": [
+          0.2379466440033866,
+          0.22204175899969414,
+          0.22070425499987323,
+          0.2268182009938755
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.47246547100075986,
+          "A-216": 2.464427674000035,
+          "B-218": 5.632838849996915,
+          "D2": 15.714390832996287,
+          "jetbot-velocity": 3.9322034520009765,
+          "franka-zero-armature": 0.14727327699802117,
+          "A-212": 0.6285655639949255,
+          "A-219": 0.6191134749969933,
+          "C-221": 6.724155157004134,
+          "#94": 3.805035275996488,
+          "jetbot-velocity-slow": 4.092957720000413,
+          "franka-one-substep": 0.17000321600062307,
+          "A-227": 0.12773068700334989,
+          "B-215": 1.8400626549992012,
+          "C-229": 0.21287322200078052,
+          "jetbot-position": 3.9145053530010046,
+          "jetbot-effort": 1.042492697997659,
+          "franka-forty-substeps": 0.7561636169994017,
+          "A-189": 0.19298644499940565,
+          "B-220": 0.4713368129960145,
+          "D1": 15.54377500800183,
+          "jetbot-position-slow": 3.771245796000585,
+          "franka-baseline": 0.3236791449962766,
+          "franka-240-hz": 0.550143216001743
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 4
+      },
+      {
+        "mode": "packed",
+        "wall_s": 76.34705543600285,
+        "cases_per_s": 0.31435397033901014,
+        "load_before": [
+          11.87548828125,
+          17.970703125,
+          20.0283203125
+        ],
+        "startup_s": [
+          0.16266290900239255
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.24155011599941645,
+          "A-212": 0.5495453600015026,
+          "A-227": 0.09699478599941358,
+          "A-189": 0.13493629499862436,
+          "A-216": 2.0874589890008792,
+          "A-219": 0.49458323800354265,
+          "B-215": 2.091448703999049,
+          "B-220": 0.37809415700030513,
+          "B-218": 12.270270152002922,
+          "C-221": 10.734303787001409,
+          "C-229": 0.2693456499982858,
+          "D1": 17.205524787001195,
+          "D2": 15.53018436700222,
+          "#94": 3.7202580200028024,
+          "jetbot-position": 4.158484070998384,
+          "jetbot-position-slow": 1.0911545759954606,
+          "jetbot-velocity": 1.0479729049984599,
+          "jetbot-velocity-slow": 1.211682604996895,
+          "jetbot-effort": 1.0342505570006324,
+          "franka-baseline": 0.28109606100042583,
+          "franka-zero-armature": 0.01872919499874115,
+          "franka-one-substep": 0.03204236899910029,
+          "franka-forty-substeps": 0.6137736300006509,
+          "franka-240-hz": 0.6234541079975315
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 5
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 30.869645145001414,
+        "cases_per_s": 0.7774627757224548,
+        "load_before": [
+          18.90771484375,
+          19.41552734375,
+          20.412109375
+        ],
+        "startup_s": [
+          0.18422918899887009,
+          0.1995998439961113,
+          0.19653676999587333,
+          0.1839778909998131
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.29668109100020956,
+          "A-216": 2.475998646004882,
+          "B-218": 6.827916677997564,
+          "D2": 17.01196295000409,
+          "jetbot-velocity": 3.7163334610013408,
+          "franka-zero-armature": 0.16727181900205323,
+          "A-212": 0.582705676999467,
+          "A-219": 0.7129505209959461,
+          "C-221": 8.49332141999912,
+          "#94": 4.673235412003123,
+          "jetbot-velocity-slow": 4.471499331004452,
+          "franka-one-substep": 0.1789890110012493,
+          "A-227": 0.10793542199826334,
+          "B-215": 1.9364295980049064,
+          "C-229": 0.2080418639961863,
+          "jetbot-position": 4.708016419004707,
+          "jetbot-effort": 1.0628328950042487,
+          "franka-forty-substeps": 0.7612561770001776,
+          "A-189": 0.1344936030000099,
+          "B-220": 0.5056244789957418,
+          "D1": 19.190149787005794,
+          "jetbot-position-slow": 3.923772545000247,
+          "franka-baseline": 0.31221654799446696,
+          "franka-240-hz": 0.6889737749952474
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 5
+      },
+      {
+        "mode": "solo",
+        "wall_s": 99.06932836699707,
+        "cases_per_s": 0.24225459479338826,
+        "load_before": [
+          16.44775390625,
+          18.78125,
+          20.16943359375
+        ],
+        "startup_s": [
+          0.17770630100130802,
+          0.1918543130013859,
+          0.19670002599741565,
+          0.17476341200381285,
+          0.17454572499991627,
+          0.19770202100335155,
+          0.1790070199931506,
+          0.3143081429952872,
+          0.24307576999854064,
+          0.21763889499561628,
+          0.2139497800017125,
+          0.2185104579984909,
+          0.2268514840034186,
+          0.2376945380019606,
+          0.1669484910016763,
+          0.2071715249985573,
+          0.2946692030018312,
+          0.23585664299753262,
+          0.16354997899907175,
+          0.1758237399990321,
+          0.15610669199668337,
+          0.16181506800057832,
+          0.16514210199966328,
+          0.15950094700383488
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.256627420996665,
+          "A-212": 0.5827200759958941,
+          "A-227": 0.10864057800063165,
+          "A-189": 0.10949809799785726,
+          "A-216": 1.959467446002236,
+          "A-219": 0.4730158990059863,
+          "B-215": 2.4913582910012337,
+          "B-220": 0.7591166950005572,
+          "B-218": 7.79104429599829,
+          "C-221": 8.236025284000789,
+          "C-229": 0.2436484459976782,
+          "D1": 17.571524236998812,
+          "D2": 26.17495894199965,
+          "#94": 4.589575439000328,
+          "jetbot-position": 4.226256729001761,
+          "jetbot-position-slow": 3.70025427499786,
+          "jetbot-velocity": 3.613767825998366,
+          "jetbot-velocity-slow": 3.552763187995879,
+          "jetbot-effort": 3.4961714849996497,
+          "franka-baseline": 0.21237107100023422,
+          "franka-zero-armature": 0.0829668210062664,
+          "franka-one-substep": 0.09518471299816156,
+          "franka-forty-substeps": 0.5799356079951394,
+          "franka-240-hz": 1.0188667769980384
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 5
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 34.05238719099725,
+        "cases_per_s": 0.7047964028303163,
+        "load_before": [
+          20.66259765625,
+          19.74560546875,
+          20.37255859375
+        ],
+        "startup_s": [
+          0.27693269799783593,
+          0.2922910409979522,
+          0.2998235240011127,
+          0.2742552500058082
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.4993808610015549,
+          "A-216": 2.5051608339999802,
+          "B-218": 5.84975247100374,
+          "D2": 20.79865507800423,
+          "jetbot-velocity": 3.8264493489987217,
+          "franka-zero-armature": 0.14268159699713578,
+          "A-212": 0.9428151039974182,
+          "A-219": 0.7783029559941497,
+          "C-221": 7.3337967340048635,
+          "#94": 3.7340626219956903,
+          "jetbot-velocity-slow": 5.476057877996936,
+          "franka-one-substep": 0.2572758270034683,
+          "A-227": 0.16299851299845614,
+          "B-215": 2.3459032780010602,
+          "C-229": 0.17042049299925566,
+          "jetbot-position": 3.914446142000088,
+          "jetbot-effort": 1.2085092480047024,
+          "franka-forty-substeps": 0.6858009929928812,
+          "A-189": 0.19818279900209745,
+          "B-220": 0.7870239029944059,
+          "D1": 18.347407214998384,
+          "jetbot-position-slow": 4.663777515001129,
+          "franka-baseline": 0.4696662979986286,
+          "franka-240-hz": 0.9064870349975536
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 6
+      },
+      {
+        "mode": "solo",
+        "wall_s": 83.80505424999865,
+        "cases_per_s": 0.2863789089427191,
+        "load_before": [
+          17.3515625,
+          19.00341796875,
+          20.09912109375
+        ],
+        "startup_s": [
+          0.18930266499955906,
+          0.181389814002614,
+          0.18687618499825476,
+          0.18564179899840383,
+          0.17454964500211645,
+          0.17233050899812952,
+          0.21589587000198662,
+          0.17161722899618326,
+          0.1584800959972199,
+          0.18175692899967544,
+          0.20930830099678133,
+          0.1704170669981977,
+          0.1967813869996462,
+          0.18725948000064818,
+          0.19144705699727638,
+          0.22257987299963133,
+          0.17825666400312912,
+          0.17323305399622768,
+          0.18441419799637515,
+          0.2316687170023215,
+          0.18151898199721472,
+          0.1890549169984297,
+          0.17935339899850078,
+          0.17036656500567915
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.3064900539975497,
+          "A-212": 0.5680090619935072,
+          "A-227": 0.11335684300138382,
+          "A-189": 0.17228962200169917,
+          "A-216": 2.1049481790032587,
+          "A-219": 0.48211956299928715,
+          "B-215": 1.5453319139996893,
+          "B-220": 0.36605834899819456,
+          "B-218": 5.4582350040000165,
+          "C-221": 6.845202607997635,
+          "C-229": 0.22176833899720805,
+          "D1": 16.346186836002744,
+          "D2": 16.772010920998582,
+          "#94": 4.445787782999105,
+          "jetbot-position": 3.820385814004112,
+          "jetbot-position-slow": 3.9372277240036055,
+          "jetbot-velocity": 3.8897063089971198,
+          "jetbot-velocity-slow": 4.002705876002437,
+          "jetbot-effort": 4.198978861000796,
+          "franka-baseline": 0.22054899099748582,
+          "franka-zero-armature": 0.0853136169971549,
+          "franka-one-substep": 0.12413687299704179,
+          "franka-forty-substeps": 0.6344846680003684,
+          "franka-240-hz": 0.6039325710007688
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 6
+      },
+      {
+        "mode": "packed",
+        "wall_s": 61.7352451830011,
+        "cases_per_s": 0.3887568588876106,
+        "load_before": [
+          13.81298828125,
+          17.56787109375,
+          19.50732421875
+        ],
+        "startup_s": [
+          0.16629250099504134
+        ],
+        "digests": {
+          "P0": "1ee8335bca15a7d70a3795fed1c94fccf53886fe12012c1580a2ade553a63023",
+          "A-212": "52f29e74d642d0ff7e9bc761d2c04fd72fa323a692e9e04adb330a5ea4cd46b0",
+          "A-227": "829b9a13286ae4a8825ae95ea14ed4ddaf9575073383ab00ae4b7f2dd3c1981a",
+          "A-189": "fe904ba0552126ea0ae7a8089b26fccfe560f21232bd369ccc184bfa177966fc",
+          "A-216": "471eff10f0c27dbe2080158fb22c3a77ada9012d282c049d2da6db84893b4126",
+          "A-219": "cf2679d97e20a13c4317c640a7ca0c3c68b69acddbe788f85affe7066829a9a7",
+          "B-215": "90d35e065ea6aac8efeaf833e5a6f59d430f912499604b0dbea71b2209ba2279",
+          "B-220": "bfaa7fa485f53cd52b7791de9632c2ea642d9a9da4dcfcc29f570cc1d5e3d30c",
+          "B-218": "e1ac16f32607041f01c9c730ef4a6f27664b88dba7ca4c97d4f78a537b0973dd",
+          "C-221": "fc70702ae81b4867b442967cc7d3f16bcf65d2410fb1a9a6f45d827974d69029",
+          "C-229": "1dbc20215de14b343cc28bd5737414f9d460f49c938a6427a086faa0caa95a06",
+          "D1": "653eb2fa896dfebce7368d87afc14324cb691e5ae37622110760ddb3d2a5a5af",
+          "D2": "a2ee20e9805381d9bb6b0a1fd370ad11252025f21cd873ad649a714b0becf796",
+          "#94": "6ebac0d4c8f55be5451e52115fd973976a3b1b3a95966d631d5913fa070646ca",
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-position-slow": "47e3a6fc751063d366c9a8982a65f05624a44a0e648067bf7c31a9fd81eefb81",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-velocity-slow": "0e379d0e8860f47863ee5396ab9272bb45dad39258210067f324e9350e91c4f4",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "franka-baseline": "02b2a1669417bfb29048e5f16385aa23ae0a5b30c64c892c3e57e4895d0fb204",
+          "franka-zero-armature": "902d11e48d12a508d4e52d77ce29083bf0c814a38da2ec04d8a471f512d8fca1",
+          "franka-one-substep": "24304530e22754f3a7d1d17385e077925415d9bf8b4cc23b5a1677323815e3bb",
+          "franka-forty-substeps": "78582fe07e82547ba01772fc912e45510fe8078f46bb2b76480e321a2598a9f6",
+          "franka-240-hz": "73146eae780bca31a31fe1234fc11602f0c62339fd9daaef7e1d667023276261"
+        },
+        "case_wall_s": {
+          "P0": 0.23086376299761469,
+          "A-212": 0.505152083998837,
+          "A-227": 0.08462040500307921,
+          "A-189": 0.10395353599597001,
+          "A-216": 2.1183487520029303,
+          "A-219": 0.5429358729961677,
+          "B-215": 1.6327158720014268,
+          "B-220": 0.3469002689962508,
+          "B-218": 4.982526810999843,
+          "C-221": 6.842122443995322,
+          "C-229": 0.16745626799820457,
+          "D1": 14.57914115099993,
+          "D2": 14.580732820002595,
+          "#94": 4.170442918002664,
+          "jetbot-position": 4.246221089997562,
+          "jetbot-position-slow": 1.1685406870019506,
+          "jetbot-velocity": 1.024930707004387,
+          "jetbot-velocity-slow": 1.0521847780037206,
+          "jetbot-effort": 1.0008291289996123,
+          "franka-baseline": 0.26815067999996245,
+          "franka-zero-armature": 0.025100827995629515,
+          "franka-one-substep": 0.045525809000537265,
+          "franka-forty-substeps": 0.837042413004383,
+          "franka-240-hz": 0.7534596580007928
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-slow": {
+            "state_sha256": "ca5ea601eb039b791cdaf5c80e7a3dbd7d7769fbaaa087f0067e0fa42c257a18",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-slow": {
+            "state_sha256": "65d8d215d63115ab00c93b59792775a149832614c0f48ce718ce38d2dec99bd3",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "franka-baseline": {
+            "state_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "finite_steps": 6000,
+            "planned_steps": 6000,
+            "warning_indices": []
+          },
+          "franka-zero-armature": {
+            "state_sha256": "16c81ca50fadf511e401e073b71494b0ad866b7f70dd9481d356f3d044886d41",
+            "finite_steps": 163,
+            "planned_steps": 6000,
+            "warning_indices": [
+              5
+            ]
+          },
+          "franka-one-substep": {
+            "state_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "finite_steps": 600,
+            "planned_steps": 600,
+            "warning_indices": []
+          },
+          "franka-forty-substeps": {
+            "state_sha256": "801be930c64deccdac72af73e521fa3d9d4c04d7b92b35b12ec1c00ff8d75bb1",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          },
+          "franka-240-hz": {
+            "state_sha256": "27353d671639000176023669b0aa68a3864b2d7da2ebef49c95b3933e197a183",
+            "finite_steps": 24000,
+            "planned_steps": 24000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 6
+      }
+    ],
+    "summaries": {
+      "solo": {
+        "wall_range_s": [
+          83.80505424999865,
+          101.18483518800349
+        ],
+        "paired_speedup_range": [
+          1.0,
+          1.0
+        ],
+        "median_paired_speedup": 1.0,
+        "median_wall_s": 92.76798141249674,
+        "median_cases_per_s": 0.2588936076070132,
+        "median_startup_s": 0.19977839950297493,
+        "processes": 24
+      },
+      "packed": {
+        "wall_range_s": [
+          61.04946585399739,
+          88.24436258600326
+        ],
+        "paired_speedup_range": [
+          1.013169387742644,
+          1.65742375912005
+        ],
+        "median_paired_speedup": 1.3873267729887298,
+        "median_wall_s": 62.80939830999705,
+        "median_cases_per_s": 0.38218820359978434,
+        "median_startup_s": 0.17622632249913295,
+        "processes": 1
+      },
+      "parallel": {
+        "wall_range_s": [
+          28.78044614799728,
+          43.05260540100426
+        ],
+        "paired_speedup_range": [
+          2.07668005177023,
+          3.309149320592684
+        ],
+        "median_paired_speedup": 2.9769655284521876,
+        "median_wall_s": 32.46101616799933,
+        "median_cases_per_s": 0.7411295892763856,
+        "median_startup_s": 0.20611350450053578,
+        "processes": 4
+      }
+    },
+    "mismatches": [],
+    "shared": [
+      {
+        "case": "jetbot-position",
+        "kd_multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 1.4521677299999283,
+        "cases_per_s": 1.3772513730215579,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 4.416926730998966,
+            "first_difference_step": null,
+            "solo_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "shared_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 4.416926730998966,
+            "first_difference_step": null,
+            "solo_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "shared_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "jetbot-position",
+        "kd_multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 1.506887702998938,
+        "cases_per_s": 1.3272389150297614,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 4.416926730998966,
+            "first_difference_step": null,
+            "solo_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "shared_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 0.9327334420013358,
+            "first_difference_step": null,
+            "solo_sha256": "73f4fa95fd845046105464114fd328c64673e48ce8778469bc0063cc8c1983d8",
+            "shared_sha256": "73f4fa95fd845046105464114fd328c64673e48ce8778469bc0063cc8c1983d8",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "franka-baseline",
+        "kd_multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 0.2668234540033154,
+        "cases_per_s": 7.4955929472944645,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.16547444999741856,
+            "first_difference_step": 401,
+            "solo_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "shared_sha256": "e071795c6633a78d82076ff900ebfa0a9fdf5ea32c0bf0c51d7cc176afb302e4",
+            "max_abs_by_coordinate": [
+              2.1094237467877974e-15,
+              2.6645352591003757e-15,
+              8.951173136040325e-16,
+              7.105427357601002e-15,
+              5.6066262743570405e-15,
+              4.440892098500626e-15,
+              1.6653345369377348e-15,
+              6.296178856057821e-15,
+              3.570863223167908e-14,
+              5.875508413133446e-15,
+              3.063174713879846e-14,
+              1.7388868123191514e-14,
+              7.038813976123492e-14,
+              1.2559397966072083e-14,
+              6.973310817670608e-13,
+              4.272351786585582e-12,
+              6.208367153703875e-13,
+              1.2962964035523328e-12,
+              9.466316619466397e-13,
+              1.165013612382075e-11,
+              2.005950960892733e-12
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.16547444999741856,
+            "first_difference_step": 401,
+            "solo_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "shared_sha256": "ac83ed54184874f6dc9ecf5d8f52a9ef95e3807b1cb8ccdac0c9f55a9760d8ef",
+            "max_abs_by_coordinate": [
+              6.106226635438361e-16,
+              1.5543122344752192e-15,
+              1.5612511283791264e-16,
+              4.440892098500626e-15,
+              3.219646771412954e-15,
+              2.886579864025407e-15,
+              1.2212453270876722e-15,
+              3.0166841247236675e-15,
+              1.286926294696844e-14,
+              2.108122704180815e-15,
+              1.1928825982554514e-14,
+              5.773159728050814e-15,
+              3.226802505751358e-14,
+              8.243405957841787e-15,
+              6.212864424315345e-13,
+              3.400374383108473e-12,
+              5.105360578738782e-13,
+              1.0901279878794412e-12,
+              6.239175842637223e-13,
+              9.90203231909792e-12,
+              1.8136603330276557e-12
+            ]
+          }
+        ]
+      },
+      {
+        "case": "franka-baseline",
+        "kd_multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 0.2545964780001668,
+        "cases_per_s": 7.8555682141003125,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.16547444999741856,
+            "first_difference_step": 401,
+            "solo_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "shared_sha256": "e071795c6633a78d82076ff900ebfa0a9fdf5ea32c0bf0c51d7cc176afb302e4",
+            "max_abs_by_coordinate": [
+              2.1094237467877974e-15,
+              2.6645352591003757e-15,
+              8.951173136040325e-16,
+              7.105427357601002e-15,
+              5.6066262743570405e-15,
+              4.440892098500626e-15,
+              1.6653345369377348e-15,
+              6.296178856057821e-15,
+              3.570863223167908e-14,
+              5.875508413133446e-15,
+              3.063174713879846e-14,
+              1.7388868123191514e-14,
+              7.038813976123492e-14,
+              1.2559397966072083e-14,
+              6.973310817670608e-13,
+              4.272351786585582e-12,
+              6.208367153703875e-13,
+              1.2962964035523328e-12,
+              9.466316619466397e-13,
+              1.165013612382075e-11,
+              2.005950960892733e-12
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.1041759559957427,
+            "first_difference_step": 467,
+            "solo_sha256": "11b60b4417b8f89398f956746166701187371a5963f9c8e86bf12d636dc98e6a",
+            "shared_sha256": "90a69a0ff27b71183b90d46d795da794e96c7b5ade5c27f15905c3994b8ed209",
+            "max_abs_by_coordinate": [
+              1.1657341758564144e-15,
+              6.661338147750939e-15,
+              7.121039868884793e-16,
+              6.217248937900877e-15,
+              1.7486012637846216e-15,
+              9.992007221626409e-15,
+              9.992007221626409e-16,
+              7.839649068808185e-15,
+              8.738973086841462e-14,
+              1.1441910786891274e-14,
+              7.466943729994568e-14,
+              2.0684842727547448e-14,
+              1.6016094700477268e-13,
+              1.4236441886472662e-14,
+              3.8202861013525435e-13,
+              6.1022298325497104e-12,
+              1.1263004418005096e-12,
+              2.5413560145182146e-12,
+              7.003772561908761e-13,
+              8.988053357139592e-12,
+              1.2371492719154276e-12
+            ]
+          }
+        ]
+      }
+    ],
+    "mjx": {
+      "status": "measured",
+      "backend": "cpu",
+      "jax": "0.12.2",
+      "mjx": "4.1.0",
+      "case": "A-212",
+      "damping_factors": [
+        0.25,
+        0.5,
+        1,
+        2
+      ],
+      "steps": 31623,
+      "native_solo_wall_s": 0.3550300220013014,
+      "cold_wall_s": 3.9133569870027713,
+      "warm_wall_s": 0.3430712749977829,
+      "warm_cases_per_s": 11.659384773691269,
+      "repeat_identical": true,
+      "mjx_solo_identical": true,
+      "max_mjx_solo_error_m": 0.0,
+      "native_identical": false,
+      "max_native_error_m": 1.1102230246251565e-16,
+      "settled_m": [
+        0.2999019,
+        0.2999018999999999,
+        0.2999019000000002,
+        0.29990189999999906
+      ]
+    }
+  },
+  "laws": [],
+  "checks": [
+    {
+      "id": "bit_identical_to_first_solo",
+      "pass": true
+    },
+    {
+      "id": "existing_law_checks",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [],
+  "pass": true,
+  "artifacts": {
+    "png": [
+      "doc/experiments/charts/assets/162-wall-time.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}

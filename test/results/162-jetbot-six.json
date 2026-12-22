@@ -1,0 +1,1667 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#162",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5"
+  },
+  "driver": "src/script/exp_batch_throughput.py",
+  "git_sha": "abcc38248aa37201b27ba6b127b652d1565823bd",
+  "image": null,
+  "timestamp_utc": "2026-12-22T05:08:55.303840+00:00",
+  "params": {
+    "host": "local-wsl2",
+    "python": "3.14.4",
+    "cpu_count": 32,
+    "workers": 4,
+    "repeats": 3,
+    "cases": [
+      "jetbot-position",
+      "jetbot-velocity",
+      "jetbot-effort",
+      "jetbot-position-cg",
+      "jetbot-velocity-cg",
+      "jetbot-effort-cg"
+    ],
+    "robot_duration_s": 10,
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "jetbot_cases": {
+      "jetbot-position": [
+        "position",
+        5.0
+      ],
+      "jetbot-position-slow": [
+        "position",
+        2.5
+      ],
+      "jetbot-velocity": [
+        "velocity",
+        5.0
+      ],
+      "jetbot-velocity-slow": [
+        "velocity",
+        2.5
+      ],
+      "jetbot-effort": [
+        "effort",
+        0.03
+      ]
+    },
+    "franka_cases": {
+      "franka-baseline": [
+        60,
+        10,
+        0.1
+      ],
+      "franka-zero-armature": [
+        60,
+        10,
+        0.0
+      ],
+      "franka-one-substep": [
+        60,
+        1,
+        0.1
+      ],
+      "franka-forty-substeps": [
+        60,
+        40,
+        0.1
+      ],
+      "franka-240-hz": [
+        240,
+        10,
+        0.1
+      ]
+    }
+  },
+  "measurements": {
+    "trials": [
+      {
+        "mode": "solo",
+        "wall_s": 29.3030253859979,
+        "cases_per_s": 0.2047570147097176,
+        "load_before": [
+          16.48779296875,
+          14.27294921875,
+          13.208984375
+        ],
+        "startup_s": [
+          0.27257265499792993,
+          0.24931463899702067,
+          0.2756897170038428,
+          0.25139250500069465,
+          0.15871186600270448,
+          0.18868293299601646
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91"
+        },
+        "model_load_s": {
+          "jetbot-position": 4.321756113000447,
+          "jetbot-velocity": 4.2958239750005305,
+          "jetbot-effort": 4.2415801730021485,
+          "jetbot-position-cg": 3.225576124001236,
+          "jetbot-velocity-cg": 3.0984277030001977,
+          "jetbot-effort-cg": 3.5983415029986645
+        },
+        "case_wall_s": {
+          "jetbot-position": 5.013678121002158,
+          "jetbot-velocity": 5.14159713400295,
+          "jetbot-effort": 4.872548191997339,
+          "jetbot-position-cg": 3.620161900995299,
+          "jetbot-velocity-cg": 3.526884257000347,
+          "jetbot-effort-cg": 4.143508019995352
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 1
+      },
+      {
+        "mode": "packed",
+        "wall_s": 12.95985242399911,
+        "cases_per_s": 0.4629682347994314,
+        "load_before": [
+          20.04931640625,
+          15.35888671875,
+          13.60107421875
+        ],
+        "startup_s": [
+          0.22132548700028565
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91"
+        },
+        "model_load_s": {
+          "jetbot-position": 4.479198389002704,
+          "jetbot-velocity": 0.9131779219969758,
+          "jetbot-effort": 0.7493785740007297,
+          "jetbot-position-cg": 0.6579248330017435,
+          "jetbot-velocity-cg": 0.6147709520009812,
+          "jetbot-effort-cg": 0.5892703999998048
+        },
+        "case_wall_s": {
+          "jetbot-position": 5.384696353001345,
+          "jetbot-velocity": 1.6550382979985443,
+          "jetbot-effort": 1.3675186559994472,
+          "jetbot-position-cg": 1.4267805620038416,
+          "jetbot-velocity-cg": 1.374655122999684,
+          "jetbot-effort-cg": 1.2324160179996397
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 1
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 8.370102974004112,
+        "cases_per_s": 0.7168370590702188,
+        "load_before": [
+          20.85302734375,
+          15.7919921875,
+          13.7724609375
+        ],
+        "startup_s": [
+          0.2832162140039145,
+          0.2836278510003467,
+          0.28255641799478326,
+          0.2788446760023362
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152"
+        },
+        "model_load_s": {
+          "jetbot-position": 5.531438851998246,
+          "jetbot-velocity-cg": 0.8145891169988317,
+          "jetbot-velocity": 5.604172087994812,
+          "jetbot-effort-cg": 0.7807350720031536,
+          "jetbot-effort": 5.481518854001479,
+          "jetbot-position-cg": 5.503289304004284
+        },
+        "case_wall_s": {
+          "jetbot-position": 6.163842731999466,
+          "jetbot-velocity-cg": 1.604278239996347,
+          "jetbot-velocity": 6.424877340999956,
+          "jetbot-effort-cg": 1.3699459509953158,
+          "jetbot-effort": 6.0772665870026685,
+          "jetbot-position-cg": 6.124726194997493
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 1
+      },
+      {
+        "mode": "packed",
+        "wall_s": 11.181921814000816,
+        "cases_per_s": 0.5365803928701627,
+        "load_before": [
+          20.32763671875,
+          15.8486328125,
+          13.81298828125
+        ],
+        "startup_s": [
+          0.2565123289969051
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91"
+        },
+        "model_load_s": {
+          "jetbot-position": 3.9210477390006417,
+          "jetbot-velocity": 0.6023980840036529,
+          "jetbot-effort": 0.5987602889945265,
+          "jetbot-position-cg": 0.5286537770007271,
+          "jetbot-velocity-cg": 0.6377357230012421,
+          "jetbot-effort-cg": 0.6344188929942902
+        },
+        "case_wall_s": {
+          "jetbot-position": 4.47783445299865,
+          "jetbot-velocity": 1.271875299004023,
+          "jetbot-effort": 1.0980406099988613,
+          "jetbot-position-cg": 1.1621387889972539,
+          "jetbot-velocity-cg": 1.4329921919998014,
+          "jetbot-effort-cg": 1.1949702740021166
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 2
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 9.357265127000574,
+        "cases_per_s": 0.6412129953106578,
+        "load_before": [
+          20.08203125,
+          15.9375,
+          13.86376953125
+        ],
+        "startup_s": [
+          0.25934767199942144,
+          0.25116679100028705,
+          0.25450627600366715,
+          0.2510766230043373
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152"
+        },
+        "model_load_s": {
+          "jetbot-position": 5.190155113996298,
+          "jetbot-velocity-cg": 1.0824363189967698,
+          "jetbot-velocity": 5.410740457999054,
+          "jetbot-effort-cg": 1.0426320129990927,
+          "jetbot-effort": 5.413592292003159,
+          "jetbot-position-cg": 5.293319192001945
+        },
+        "case_wall_s": {
+          "jetbot-position": 6.296077997998509,
+          "jetbot-velocity-cg": 2.434910440002568,
+          "jetbot-velocity": 6.780946782004321,
+          "jetbot-effort-cg": 2.0546831820029183,
+          "jetbot-effort": 6.346897370996885,
+          "jetbot-position-cg": 6.352094339003088
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 2
+      },
+      {
+        "mode": "solo",
+        "wall_s": 33.46280766700511,
+        "cases_per_s": 0.17930354379426747,
+        "load_before": [
+          22.15478515625,
+          16.51708984375,
+          14.07470703125
+        ],
+        "startup_s": [
+          0.29079410200210987,
+          0.2596736269988469,
+          0.2416641979943961,
+          0.20969849600078305,
+          0.25111617000220576,
+          0.296260262002761
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91"
+        },
+        "model_load_s": {
+          "jetbot-position": 4.436717584998405,
+          "jetbot-velocity": 4.425467136999941,
+          "jetbot-effort": 4.1538796669992735,
+          "jetbot-position-cg": 4.0623803210037295,
+          "jetbot-velocity-cg": 4.478408373994171,
+          "jetbot-effort-cg": 4.3761804009991465
+        },
+        "case_wall_s": {
+          "jetbot-position": 5.137069921998773,
+          "jetbot-velocity": 5.1271345959976315,
+          "jetbot-effort": 4.715066634002142,
+          "jetbot-position-cg": 4.809909139999945,
+          "jetbot-velocity-cg": 5.287620195005729,
+          "jetbot-effort-cg": 4.958562246996735
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 2
+      },
+      {
+        "mode": "parallel",
+        "wall_s": 9.373884286003886,
+        "cases_per_s": 0.640076175141033,
+        "load_before": [
+          24.046875,
+          17.55615234375,
+          14.501953125
+        ],
+        "startup_s": [
+          0.2639884460004396,
+          0.2646307090035407,
+          0.2668046300022979,
+          0.27001229600136867
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152"
+        },
+        "model_load_s": {
+          "jetbot-position": 5.4500406670049415,
+          "jetbot-velocity-cg": 1.0018172709969804,
+          "jetbot-velocity": 5.43978602700372,
+          "jetbot-effort-cg": 1.0428674450013204,
+          "jetbot-effort": 5.284180251001089,
+          "jetbot-position-cg": 5.195427562997793
+        },
+        "case_wall_s": {
+          "jetbot-position": 6.433117924992985,
+          "jetbot-velocity-cg": 2.379079947997525,
+          "jetbot-velocity": 6.648220342001878,
+          "jetbot-effort-cg": 2.0521274729981087,
+          "jetbot-effort": 6.13727508699958,
+          "jetbot-position-cg": 6.1337757729997975
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 3
+      },
+      {
+        "mode": "solo",
+        "wall_s": 29.298028715005785,
+        "cases_per_s": 0.204791935265151,
+        "load_before": [
+          22.79638671875,
+          17.50439453125,
+          14.51806640625
+        ],
+        "startup_s": [
+          0.3115702159993816,
+          0.1809529659949476,
+          0.16317890799837187,
+          0.2140748470046674,
+          0.2213922070004628,
+          0.20655764699768042
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91"
+        },
+        "model_load_s": {
+          "jetbot-position": 3.8095360090010217,
+          "jetbot-velocity": 3.476650172000518,
+          "jetbot-effort": 4.071757970996259,
+          "jetbot-position-cg": 4.262987246002012,
+          "jetbot-velocity-cg": 3.8604819539978052,
+          "jetbot-effort-cg": 3.90418135800428
+        },
+        "case_wall_s": {
+          "jetbot-position": 4.255279254000925,
+          "jetbot-velocity": 4.034089854998456,
+          "jetbot-effort": 4.628810358000919,
+          "jetbot-position-cg": 4.744394253997598,
+          "jetbot-velocity-cg": 4.50894689100096,
+          "jetbot-effort-cg": 4.291905466998287
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 3
+      },
+      {
+        "mode": "packed",
+        "wall_s": 8.963779655998223,
+        "cases_per_s": 0.6693604963822405,
+        "load_before": [
+          19.44970703125,
+          17.1611328125,
+          14.49658203125
+        ],
+        "startup_s": [
+          0.17133527399710147
+        ],
+        "digests": {
+          "jetbot-position": "93db8f9418e4c3e7dd87dd4230ed7489403e7985835152166ac0b5a53b6723e7",
+          "jetbot-velocity": "6220dcb38e9e67cba92e25a314ed4e5f018b53756a12c9d43fae3b8de8f66c3e",
+          "jetbot-effort": "0c165d0fab6c9c228d43d28b9f4ab3cb079e9bd2a5dd87ddeea17c8379c63862",
+          "jetbot-position-cg": "9455b1ad29f7dc28888159e4909d778a7e098dd41b28fcfdffc94568bf0d1152",
+          "jetbot-velocity-cg": "3a38fa5e8e5be079ce409d7794c760c3c12557ee00c7fed1577f679f4ffc8718",
+          "jetbot-effort-cg": "f195da2ecf708769cd5e62307097be42a99c0af2d5000d0cf69359d9ae71da91"
+        },
+        "model_load_s": {
+          "jetbot-position": 3.427631642000051,
+          "jetbot-velocity": 0.6457568429977982,
+          "jetbot-effort": 0.5461294289998477,
+          "jetbot-position-cg": 0.502523340001062,
+          "jetbot-velocity-cg": 0.48455120700236876,
+          "jetbot-effort-cg": 0.39616411500173854
+        },
+        "case_wall_s": {
+          "jetbot-position": 3.8848760839973693,
+          "jetbot-velocity": 1.1531687879978563,
+          "jetbot-effort": 0.972806858997501,
+          "jetbot-position-cg": 0.921677358004672,
+          "jetbot-velocity-cg": 0.943364102000487,
+          "jetbot-effort-cg": 0.7285701009968761
+        },
+        "law_failures": {},
+        "robot": {
+          "jetbot-position": {
+            "state_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity": {
+            "state_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort": {
+            "state_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-position-cg": {
+            "state_sha256": "cc3fd1cb47aadf62e2d44de8b6518cce910246bb428ec4b060115d5304f29384",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-velocity-cg": {
+            "state_sha256": "dc4ace8bf1209040249c71d8c55310949b8856aa07d6923aad39ca8f3b488d3d",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          },
+          "jetbot-effort-cg": {
+            "state_sha256": "20ba260535d8fe0c68e4b524fa5a3c85dc32ed0835f14df211fa957c89528eff",
+            "finite_steps": 10000,
+            "planned_steps": 10000,
+            "warning_indices": []
+          }
+        },
+        "repeat": 3
+      }
+    ],
+    "summaries": {
+      "solo": {
+        "wall_range_s": [
+          29.298028715005785,
+          33.46280766700511
+        ],
+        "paired_speedup_range": [
+          1.0,
+          1.0
+        ],
+        "median_paired_speedup": 1.0,
+        "median_wall_s": 29.3030253859979,
+        "median_cases_per_s": 0.2047570147097176,
+        "median_startup_s": 0.24548941849570838,
+        "processes": 6
+      },
+      "packed": {
+        "wall_range_s": [
+          8.963779655998223,
+          12.95985242399911
+        ],
+        "paired_speedup_range": [
+          2.2610616562063957,
+          3.2684905072829014
+        ],
+        "median_paired_speedup": 2.992581080750049,
+        "median_wall_s": 11.181921814000816,
+        "median_cases_per_s": 0.5365803928701627,
+        "median_startup_s": 0.22132548700028565,
+        "processes": 1
+      },
+      "parallel": {
+        "wall_range_s": [
+          8.370102974004112,
+          9.373884286003886
+        ],
+        "paired_speedup_range": [
+          3.125495026512176,
+          3.576131189277465
+        ],
+        "median_paired_speedup": 3.500915756593116,
+        "median_wall_s": 9.357265127000574,
+        "median_cases_per_s": 0.6412129953106578,
+        "median_startup_s": 0.2657176695029193,
+        "processes": 4
+      }
+    },
+    "mismatches": [],
+    "shared": [
+      {
+        "case": "jetbot-position",
+        "multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 2.0036352289971546,
+        "cases_per_s": 0.9981856832298891,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 4.376153189004981,
+            "first_difference_step": null,
+            "solo_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "shared_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 4.376153189004981,
+            "first_difference_step": null,
+            "solo_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "shared_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "jetbot-position",
+        "multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 1.7297665770020103,
+        "cases_per_s": 1.1562253697064442,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 4.376153189004981,
+            "first_difference_step": null,
+            "solo_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "shared_sha256": "cd86da80430c666d8ade4bcdb5f349933f5f196382c9f7e3ed6f3ae777309b92",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 0.9830886740019196,
+            "first_difference_step": null,
+            "solo_sha256": "73f4fa95fd845046105464114fd328c64673e48ce8778469bc0063cc8c1983d8",
+            "shared_sha256": "73f4fa95fd845046105464114fd328c64673e48ce8778469bc0063cc8c1983d8",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "jetbot-velocity",
+        "multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 1.6802046689990675,
+        "cases_per_s": 1.1903311762557125,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 1.122866261001036,
+            "first_difference_step": null,
+            "solo_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "shared_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 1.122866261001036,
+            "first_difference_step": null,
+            "solo_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "shared_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "jetbot-velocity",
+        "multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 1.736215821998485,
+        "cases_per_s": 1.151930523071656,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 1.122866261001036,
+            "first_difference_step": null,
+            "solo_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "shared_sha256": "dc8391aa845c931dfef97f20b3f7da73df43255e8a13cd1f1bec1bfaaf7de6b2",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 1.1134120160058956,
+            "first_difference_step": null,
+            "solo_sha256": "ba125803268fc3a9babeb65933bf5e96c174d0d782f14650287131be2b0e863f",
+            "shared_sha256": "ba125803268fc3a9babeb65933bf5e96c174d0d782f14650287131be2b0e863f",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "jetbot-effort",
+        "multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 1.4645033500055433,
+        "cases_per_s": 1.365650682869677,
+        "comparisons": [
+          {
+            "identical": true,
+            "solo_wall_s": 0.7557209869992221,
+            "first_difference_step": null,
+            "solo_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "shared_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "identical": true,
+            "solo_wall_s": 0.7557209869992221,
+            "first_difference_step": null,
+            "solo_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "shared_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "max_abs_by_coordinate": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "case": "jetbot-effort",
+        "multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 1.4162387320029666,
+        "cases_per_s": 1.4121912886617838,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.7557209869992221,
+            "first_difference_step": 1537,
+            "solo_sha256": "831020ae49cc0c6e7e69943b165b17ec4e9f4db8ea1ab488d7167fc8fbbb75ad",
+            "shared_sha256": "0baa6ae03f5f8b680708d111976b7cae8eee9d91f2cbe9094349b968b4f5e12a",
+            "max_abs_by_coordinate": [
+              3.9968028886505635e-15,
+              3.885780586188048e-15,
+              5.551115123125783e-17,
+              1.8221535391660382e-14,
+              3.471615356298585e-16,
+              5.043708506402567e-16,
+              2.1066481892262345e-14,
+              1.1368683772161603e-13,
+              5.417888360170764e-14,
+              6.689093723366568e-15,
+              6.453171330633722e-15,
+              1.1934897514720433e-15,
+              1.9984014443252818e-14,
+              2.2849560785132006e-14,
+              4.085620730620576e-14,
+              1.6697754290362354e-13,
+              1.865174681370263e-13,
+              1.5187850976872141e-13,
+              1.3233858453531866e-13,
+              2.3881764621425106e-13,
+              3.0459523792103482e-12,
+              3.570588269496966e-12,
+              9.454659277707833e-13,
+              1.5157652910602337e-11,
+              1.2787104708422703e-11
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.7466267160052666,
+            "first_difference_step": 1378,
+            "solo_sha256": "46bd78c8cf8a329b48b1923a042f7e04187274fff3efce300e088a502ad6f1ed",
+            "shared_sha256": "343785199d583eae5d5f58c6c652c1dc8cfc70d21e7d57b4ab8d00fe54a8659d",
+            "max_abs_by_coordinate": [
+              1.4844043988548883e-05,
+              2.9276859196514238e-05,
+              9.950839788830379e-06,
+              3.656910608576536e-05,
+              3.233174849961995e-05,
+              4.0035077593675306e-05,
+              3.061838752066448e-05,
+              7.459949756594142e-05,
+              2.7822356059914455e-05,
+              0.0012250776264695062,
+              0.0007368615511760268,
+              0.0010305374003456436,
+              0.0018336888454086875,
+              0.0016736027065391568,
+              0.0017582691791915295,
+              0.0016084204507933464,
+              0.0017269875029342074,
+              0.5400811217091359,
+              0.27331966031306365,
+              0.5076790623104728,
+              0.9049225185444811,
+              0.925041190191223,
+              0.7430488485406386,
+              0.9356219120027163,
+              0.9290745923462964
+            ]
+          }
+        ]
+      },
+      {
+        "case": "franka-baseline",
+        "multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 0.22737170299660647,
+        "cases_per_s": 8.79616932820286,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.17025291999743786,
+            "first_difference_step": 401,
+            "solo_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "shared_sha256": "e071795c6633a78d82076ff900ebfa0a9fdf5ea32c0bf0c51d7cc176afb302e4",
+            "max_abs_by_coordinate": [
+              2.1094237467877974e-15,
+              2.6645352591003757e-15,
+              8.951173136040325e-16,
+              7.105427357601002e-15,
+              5.6066262743570405e-15,
+              4.440892098500626e-15,
+              1.6653345369377348e-15,
+              6.296178856057821e-15,
+              3.570863223167908e-14,
+              5.875508413133446e-15,
+              3.063174713879846e-14,
+              1.7388868123191514e-14,
+              7.038813976123492e-14,
+              1.2559397966072083e-14,
+              6.973310817670608e-13,
+              4.272351786585582e-12,
+              6.208367153703875e-13,
+              1.2962964035523328e-12,
+              9.466316619466397e-13,
+              1.165013612382075e-11,
+              2.005950960892733e-12
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.17025291999743786,
+            "first_difference_step": 401,
+            "solo_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "shared_sha256": "ac83ed54184874f6dc9ecf5d8f52a9ef95e3807b1cb8ccdac0c9f55a9760d8ef",
+            "max_abs_by_coordinate": [
+              6.106226635438361e-16,
+              1.5543122344752192e-15,
+              1.5612511283791264e-16,
+              4.440892098500626e-15,
+              3.219646771412954e-15,
+              2.886579864025407e-15,
+              1.2212453270876722e-15,
+              3.0166841247236675e-15,
+              1.286926294696844e-14,
+              2.108122704180815e-15,
+              1.1928825982554514e-14,
+              5.773159728050814e-15,
+              3.226802505751358e-14,
+              8.243405957841787e-15,
+              6.212864424315345e-13,
+              3.400374383108473e-12,
+              5.105360578738782e-13,
+              1.0901279878794412e-12,
+              6.239175842637223e-13,
+              9.90203231909792e-12,
+              1.8136603330276557e-12
+            ]
+          }
+        ]
+      },
+      {
+        "case": "franka-baseline",
+        "multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 0.20796404399879975,
+        "cases_per_s": 9.617047069980726,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.17025291999743786,
+            "first_difference_step": 401,
+            "solo_sha256": "3f4f059908e97e26c6f49a4cf79687b4f477abec1f061c83e7ab63d3bec9cf18",
+            "shared_sha256": "e071795c6633a78d82076ff900ebfa0a9fdf5ea32c0bf0c51d7cc176afb302e4",
+            "max_abs_by_coordinate": [
+              2.1094237467877974e-15,
+              2.6645352591003757e-15,
+              8.951173136040325e-16,
+              7.105427357601002e-15,
+              5.6066262743570405e-15,
+              4.440892098500626e-15,
+              1.6653345369377348e-15,
+              6.296178856057821e-15,
+              3.570863223167908e-14,
+              5.875508413133446e-15,
+              3.063174713879846e-14,
+              1.7388868123191514e-14,
+              7.038813976123492e-14,
+              1.2559397966072083e-14,
+              6.973310817670608e-13,
+              4.272351786585582e-12,
+              6.208367153703875e-13,
+              1.2962964035523328e-12,
+              9.466316619466397e-13,
+              1.165013612382075e-11,
+              2.005950960892733e-12
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.11403431199869374,
+            "first_difference_step": 467,
+            "solo_sha256": "11b60b4417b8f89398f956746166701187371a5963f9c8e86bf12d636dc98e6a",
+            "shared_sha256": "90a69a0ff27b71183b90d46d795da794e96c7b5ade5c27f15905c3994b8ed209",
+            "max_abs_by_coordinate": [
+              1.1657341758564144e-15,
+              6.661338147750939e-15,
+              7.121039868884793e-16,
+              6.217248937900877e-15,
+              1.7486012637846216e-15,
+              9.992007221626409e-15,
+              9.992007221626409e-16,
+              7.839649068808185e-15,
+              8.738973086841462e-14,
+              1.1441910786891274e-14,
+              7.466943729994568e-14,
+              2.0684842727547448e-14,
+              1.6016094700477268e-13,
+              1.4236441886472662e-14,
+              3.8202861013525435e-13,
+              6.1022298325497104e-12,
+              1.1263004418005096e-12,
+              2.5413560145182146e-12,
+              7.003772561908761e-13,
+              8.988053357139592e-12,
+              1.2371492719154276e-12
+            ]
+          }
+        ]
+      },
+      {
+        "case": "franka-one-substep",
+        "multipliers": [
+          1,
+          1
+        ],
+        "wall_s": 0.09843384400301147,
+        "cases_per_s": 20.318214941791894,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.03168647699931171,
+            "first_difference_step": 41,
+            "solo_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "shared_sha256": "f5cd62384c92765f4dfbd5cf99a31e41a3fe0c638887967f82e6cde5efcbf829",
+            "max_abs_by_coordinate": [
+              4.996003610813204e-16,
+              1.1102230246251565e-15,
+              3.3306690738754696e-16,
+              2.6645352591003757e-15,
+              1.1102230246251565e-15,
+              2.220446049250313e-15,
+              6.661338147750939e-16,
+              1.6328084717631697e-15,
+              2.0913826226376386e-14,
+              1.635844237846129e-15,
+              7.567297483079827e-15,
+              3.247402347028583e-15,
+              3.68817389823084e-14,
+              5.193328406205566e-15,
+              1.1559503354519052e-13,
+              1.5990507122630795e-12,
+              1.0282172249048704e-13,
+              2.4982099722237194e-13,
+              1.0258894428405441e-13,
+              3.4057766440495803e-12,
+              2.34558900080728e-13
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.03168647699931171,
+            "first_difference_step": 41,
+            "solo_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "shared_sha256": "0d67e870eddd4c4be46165db8a597b175dbb512c9b6a236d30a9a5d77326b30b",
+            "max_abs_by_coordinate": [
+              6.661338147750939e-16,
+              1.6653345369377348e-15,
+              3.5735303605122226e-16,
+              3.9968028886505635e-15,
+              1.304512053934559e-15,
+              2.6645352591003757e-15,
+              6.661338147750939e-16,
+              1.8344700758454735e-15,
+              3.2740520364282766e-14,
+              1.9522144317773993e-15,
+              8.923417560424696e-15,
+              3.1780134079895106e-15,
+              4.609051855453128e-14,
+              6.086710996333622e-15,
+              1.1669896819721526e-13,
+              2.104168957670939e-12,
+              1.3810523905033456e-13,
+              2.745303984141856e-13,
+              1.682751160636542e-13,
+              4.1772335441473026e-12,
+              2.0434619708159518e-13
+            ]
+          }
+        ]
+      },
+      {
+        "case": "franka-one-substep",
+        "multipliers": [
+          1,
+          2
+        ],
+        "wall_s": 0.08838645799551159,
+        "cases_per_s": 22.6279007594304,
+        "comparisons": [
+          {
+            "identical": false,
+            "solo_wall_s": 0.03168647699931171,
+            "first_difference_step": 41,
+            "solo_sha256": "1628cb3b7b62451fa4156ddd0ebff8597038e8577b61cfccc203ab03add8be28",
+            "shared_sha256": "f5cd62384c92765f4dfbd5cf99a31e41a3fe0c638887967f82e6cde5efcbf829",
+            "max_abs_by_coordinate": [
+              4.996003610813204e-16,
+              1.1102230246251565e-15,
+              3.3306690738754696e-16,
+              2.6645352591003757e-15,
+              1.1102230246251565e-15,
+              2.220446049250313e-15,
+              6.661338147750939e-16,
+              1.6328084717631697e-15,
+              2.0913826226376386e-14,
+              1.635844237846129e-15,
+              7.567297483079827e-15,
+              3.247402347028583e-15,
+              3.68817389823084e-14,
+              5.193328406205566e-15,
+              1.1559503354519052e-13,
+              1.5990507122630795e-12,
+              1.0282172249048704e-13,
+              2.4982099722237194e-13,
+              1.0258894428405441e-13,
+              3.4057766440495803e-12,
+              2.34558900080728e-13
+            ]
+          },
+          {
+            "identical": false,
+            "solo_wall_s": 0.025509401995805092,
+            "first_difference_step": 48,
+            "solo_sha256": "841eeff6658d8c5a9d74e6774a535b27b0cdd746a1c9e770dbef50f82d500466",
+            "shared_sha256": "25024ea72e37edd3022ff502c23c5a08dab49144205a308cd4d9f48209783cf9",
+            "max_abs_by_coordinate": [
+              7.771561172376096e-16,
+              2.6645352591003757e-15,
+              4.432218481120742e-16,
+              2.6645352591003757e-15,
+              1.7208456881689926e-15,
+              4.6629367034256575e-15,
+              4.440892098500626e-16,
+              2.394352077716988e-15,
+              1.5827616994812388e-14,
+              3.3663393253502427e-15,
+              1.1438766600591066e-14,
+              5.023759186428833e-15,
+              2.6463206626026192e-14,
+              4.9916668021232624e-15,
+              8.495114334206022e-14,
+              1.4185490076427248e-12,
+              3.0052349497822206e-13,
+              2.8033131371785203e-13,
+              1.7635892746170612e-13,
+              2.465688731748822e-12,
+              3.4909575230557266e-13
+            ]
+          }
+        ]
+      }
+    ],
+    "mjx": {
+      "status": "measured",
+      "backend": "cpu",
+      "jax": "0.12.2",
+      "mjx": "4.1.0",
+      "case": "A-212",
+      "damping_factors": [
+        0.25,
+        0.5,
+        1,
+        2
+      ],
+      "steps": 31623,
+      "native_solo_wall_s": 0.31822241299960297,
+      "cold_wall_s": 3.541743437999685,
+      "warm_wall_s": 0.2871460300011677,
+      "warm_cases_per_s": 13.930194333467657,
+      "repeat_identical": true,
+      "mjx_solo_identical": true,
+      "max_mjx_solo_error_m": 0.0,
+      "native_identical": false,
+      "max_native_error_m": 1.1102230246251565e-16,
+      "native_settled_m": [
+        0.2999019,
+        0.2999018999999999,
+        0.2999019000000002,
+        0.29990189999999906
+      ],
+      "settled_m": [
+        0.2999019,
+        0.2999018999999999,
+        0.2999019000000002,
+        0.29990189999999906
+      ]
+    }
+  },
+  "laws": [],
+  "checks": [
+    {
+      "id": "bit_identical_to_first_solo",
+      "pass": true
+    },
+    {
+      "id": "existing_law_checks",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [],
+  "pass": true,
+  "artifacts": {
+    "png": [
+      "doc/experiments/charts/assets/162-jetbot-six.png"
+    ],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}
