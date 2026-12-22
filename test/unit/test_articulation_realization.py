@@ -28,10 +28,8 @@ def test_contact_pushes_and_releases_while_weld_pulls(measurements):
     assert weld["retreat_min_force_n"] < -1
 
 
-def test_mocap_carries_dynamic_chain(measurements):
+def test_hinge_relaxes_under_gravity(measurements):
     hybrid = measurements["hybrid"]
-    assert hybrid["base_tracking_error_m"] < 1e-10
-    assert hybrid["mount_error_m"] < 1e-10
     assert hybrid["hinge_excursion_rad"] > 0.1
     assert hybrid["settled_droop_m"] == pytest.approx(hybrid["predicted_droop_m"], rel=0.01)
 
@@ -40,3 +38,27 @@ def test_prismatic_limit_under_overcommand(measurements):
     limit = measurements["limit"]
     assert 0 < limit["settled_limit_violation_m"] < 0.001
     assert limit["peak_limit_violation_m"] < 0.005
+
+
+def test_se2_motion_against_stationary_control(measurements):
+    hybrid = measurements["hybrid"]
+    assert hybrid.get("x_span_m", 0) > .5
+    assert hybrid["y_span_m"] > .1
+    assert hybrid["yaw_span_rad"] > .5
+    assert hybrid["hinge_delta_vs_static_rad"] < 1e-10
+    assert hybrid["lift_delta_vs_static_m"] < 1e-10
+    assert hybrid["settled_sub_mm"] is False
+
+
+def test_tick_force_balance(measurements):
+    contact, weld = measurements["interfaces"]
+    assert contact.get("peak_force_balance_error_n", float("inf")) < 1e-8
+    assert weld["peak_force_balance_error_n"] < 1e-8
+    assert 14 < contact["retreat_peak_force_n"] < 16
+
+
+def test_archived_limit_load(measurements):
+    limit = measurements["limit"]
+    assert limit.get("overcommand_m") == 1.5
+    assert limit["peak_effort_n"] > 1e5
+    assert limit["saturated_steps"] == 0

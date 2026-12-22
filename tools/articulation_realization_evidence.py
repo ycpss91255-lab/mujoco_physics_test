@@ -18,27 +18,31 @@ def plot(trace, path):
     measured = [1000 * sum(trace[f"Drive {k:g} N/m"]["droop_m"][-60:]) / 60 for k in gains]
     sag.loglog(gains, [98100 / gain for gain in gains], "--", label="10 kg × g / stiffness")
     sag.loglog(gains, measured, "o-", label="MuJoCo")
+    sag.loglog(gains, [19.432324, 9.630191, .856447, .117528, .037867], "s:", label="Isaac 6.2 A-212")
     sag.set(title="Settled sag", xlabel="Stiffness (N/m)", ylabel="Sag (mm)")
     sag.legend()
     for label in ("Contact", "Weld"):
         lane = trace[label]
         contact.plot(lane["time_s"], lane["force_n"], label=label)
+    lane = trace["Contact"]
+    contact.plot(lane["time_s"], lane["balance_n"], "k:", label="Contact from momentum balance")
     contact.axvline(1, color="grey", linestyle=":", label="Retreat begins")
     contact.axhline(0, color="grey", linewidth=0.6)
-    contact.set(title="Push and retreat", ylabel="Force on slider along +X (N)")
+    contact.set(title="Push and retreat · tick means", ylabel="Force on slider along +X (N)")
     contact.legend()
     lane = trace["Prismatic limit"]
-    limit.plot(lane["time_s"][:180], [1000 * e for e in lane["limit_violation_m"][:180]])
-    limit.set(title="Prismatic limit under overcommand", ylabel="Range violation (mm)")
+    limit.plot(lane["time_s"][:180], [1000 * e for e in lane["tick_peak_violation_m"][:180]])
+    limit.set(title="Prismatic limit under overcommand", ylabel="Tick peak violation (mm)")
     lane = trace["Mocap base and dynamic chain"]
     time = lane["time_s"][:180]
-    hybrid.plot(time, [1000 * e for e in lane["droop_m"][:180]], label="Lift tracking error")
-    hybrid.plot(time, [1000 * e for e in lane["base_error_m"][:180]], label="Base pose error")
-    hybrid.plot(time, [1000 * e for e in lane["mount_error_m"][:180]], "--", label="Hinge mount error")
-    hybrid.set(title="Moving mocap base with live joints", ylabel="Error (mm)")
+    for key, label in (("base_x_m", "X (m)"), ("base_y_m", "Y (m)"), ("yaw_rad", "Yaw (rad)")):
+        hybrid.plot(time, lane[key][:180], label=label)
+    hybrid.set(title="Carriage world pose on prescribed SE(2) base", ylabel="Position (m) or yaw (rad)")
     hybrid.legend()
-    hinge.plot(time, lane["hinge_rad"][:180], color="tab:green")
-    hinge.set(title="Passive hinge response on moving base", ylabel="Hinge position (rad)")
+    hinge.plot(time, lane["hinge_rad"][:180], label="Moving parent", linewidth=3)
+    hinge.plot(time, trace["Stationary control"]["hinge_rad"][:180], "--", label="Stationary parent")
+    hinge.set(title="Gravity relaxation from 0.65 rad · curves overlap", ylabel="Hinge position (rad)")
+    hinge.legend()
     for axis in axes.flat:
         if axis is not sag:
             axis.set_xlabel("Simulation time (s)")
@@ -70,8 +74,8 @@ def record(path, hash_path):
                     renderer = None
                 camera = mujoco.MjvCamera()
                 is_interface = label in ("Contact", "Weld")
-                camera.lookat[:] = (0, 0, .23 if is_interface else .57)
-                camera.distance = 1.15 if is_interface else 1.65
+                camera.lookat[:] = (0, 0, .23 if is_interface else .64)
+                camera.distance = 1.15 if is_interface else 2.05
                 camera.azimuth, camera.elevation = 78, -19
                 seen = set()
 
@@ -79,6 +83,7 @@ def record(path, hash_path):
                     nonlocal renderer
                     if renderer is None:
                         renderer = mujoco.Renderer(model, width=width, height=height)
+                    mujoco.mj_forward(model, data)
                     renderer.update_scene(data, camera=camera)
                     pixels = renderer.render()
                     digest = sha256(pixels.tobytes()).hexdigest()

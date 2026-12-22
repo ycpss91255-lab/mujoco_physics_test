@@ -1,6 +1,6 @@
 import argparse
 import json
-from math import cos, pi, sin
+from math import atan2, cos, pi, sin
 from pathlib import Path
 
 import mujoco
@@ -22,7 +22,10 @@ MASS = 10
 GRAVITY = 9.81
 TARGET = 0.3
 GAINS = (5000, 10000, 100000, 500000, 1000000)
-UPPER_LIMIT = 0.4
+LOWER_LIMIT = -2.0
+UPPER_LIMIT = 0.5
+LIMIT_TARGET = 2.0
+EFFORT = 1e6
 HEIGHT = 0.6
 
 
@@ -47,10 +50,10 @@ def ramp(step):
     return (1 - cos(pi * min(step / FPS, 1))) / 2
 
 
-def drive_trial(stiffness, capture=None, *, hybrid=False, target=TARGET):
+def drive_trial(stiffness, capture=None, *, hybrid=False, moving=True, target=TARGET):
     base = '<geom type="box" size=".19 .16 .06" rgba=".26 .66 .87 1"/>'
     payload = f'<geom type="box" size=".13 .13 .09" mass="{MASS}" rgba=".96 .64 .22 1"/>'
-    joint = f'<joint name="lift" type="slide" axis="0 0 1" range="-.4 {UPPER_LIMIT}" solreflimit=".004 1" solimplimit=".999 .9999 .001"/>'
+    joint = f'<joint name="lift" type="slide" axis="0 0 1" range="{LOWER_LIMIT} {UPPER_LIMIT}" solreflimit=".004 1" solimplimit=".999 .9999 .001"/>'
     actuator = ""
     if stiffness is None:
         bodies = f"""
@@ -62,7 +65,6 @@ def drive_trial(stiffness, capture=None, *, hybrid=False, target=TARGET):
         <body name="arm">
           <joint name="hinge" axis="0 1 0" damping=".5"/>
           <geom type="capsule" fromto="0 0 0 0 0 -.28" size=".036" mass="1" rgba=".38 .87 .64 1"/>
-          <site name="pivot"/>
         </body>
         """ if hybrid else ""
         mocap = 'mocap="true"' if hybrid else ""
@@ -70,29 +72,46 @@ def drive_trial(stiffness, capture=None, *, hybrid=False, target=TARGET):
         <body name="base" {mocap} pos="0 0 .13">
           {base}
           <body name="carriage" pos="0 0 {HEIGHT - .13}">
-            {joint}{payload}{arm}<site name="mount"/>
+            {joint}{payload}{arm}
           </body>
         </body>
         """
         damping = critical_damping(stiffness, MASS + int(hybrid))
-        actuator = f'<position joint="lift" kp="{stiffness}" kv="{damping}" forcerange="-100000 100000"/>'
+        actuator = f'<position joint="lift" kp="{stiffness}" kv="{damping}" forcerange="{-EFFORT} {EFFORT}"/>'
 
     model, data = model_data(bodies, actuator=actuator)
     if hybrid:
         data.joint("hinge").qpos[0] = 0.65
     trace = {name: [] for name in ("time_s", "target_m", "droop_m", "transverse_error_m",
-                                    "limit_violation_m", "base_error_m", "mount_error_m",
+                                    "limit_violation_m", "base_x_m", "base_y_m", "yaw_rad",
                                     "hinge_rad")}
+    if target > UPPER_LIMIT:
+        trace["tick_peak_violation_m"] = []
+    peak_effort = peak_violation = saturated = 0
     for step in range(1, STEPS + 1):
         command = target * ramp(step)
-        base_x = 0.3 * sin(2 * pi * step / (3 * FPS)) if hybrid and step < 3 * FPS else 0
         if stiffness is None:
             data.mocap_pos[0, 2] = HEIGHT + command
         else:
             data.ctrl[0] = command
             if hybrid:
-                data.mocap_pos[0, 0] = base_x
-        mujoco.mj_step(model, data, nstep=SUBSTEPS)
+                phase = 2 * pi * min(step / (3 * FPS), 1) if moving else 0
+                yaw = .4 * sin(phase)
+                data.mocap_pos[0, :2] = .3 * sin(phase), .1 * (1 - cos(phase))
+                data.mocap_quat[0] = cos(yaw / 2), 0, 0, sin(yaw / 2)
+        if target > UPPER_LIMIT:
+            tick_peak = 0.
+            for _ in range(SUBSTEPS):
+                mujoco.mj_step(model, data)
+                effort = abs(float(data.actuator_force[0]))
+                peak_effort = max(peak_effort, effort)
+                saturated += int(effort >= EFFORT)
+                tick_peak = max(tick_peak, float(data.qpos[0]) - UPPER_LIMIT,
+                                LOWER_LIMIT - float(data.qpos[0]))
+            trace["tick_peak_violation_m"].append(tick_peak)
+            peak_violation = max(peak_violation, tick_peak)
+        else:
+            mujoco.mj_step(model, data, nstep=SUBSTEPS)
         mujoco.mj_kinematics(model, data)
         carriage = data.body("carriage").xpos
         base_pos = data.body("base").xpos
@@ -101,11 +120,12 @@ def drive_trial(stiffness, capture=None, *, hybrid=False, target=TARGET):
         trace["target_m"].append(command)
         trace["droop_m"].append(command - displacement)
         trace["transverse_error_m"].append(float(np.linalg.norm(carriage[:2] - base_pos[:2])))
-        trace["limit_violation_m"].append(max(0., displacement - UPPER_LIMIT, -.4 - displacement))
-        trace["base_error_m"].append(abs(float(base_pos[0]) - base_x))
+        trace["limit_violation_m"].append(max(0., displacement - UPPER_LIMIT, LOWER_LIMIT - displacement))
         if hybrid:
-            trace["mount_error_m"].append(float(np.linalg.norm(
-                data.site("mount").xpos - data.site("pivot").xpos)))
+            trace["base_x_m"].append(float(carriage[0]))
+            trace["base_y_m"].append(float(carriage[1]))
+            quat = data.body("carriage").xquat
+            trace["yaw_rad"].append(2 * atan2(quat[3], quat[0]))
             trace["hinge_rad"].append(float(data.joint("hinge").qpos[0]))
         if capture and step <= (3 * FPS if hybrid else FPS):
             capture(step, model, data)
@@ -121,10 +141,15 @@ def drive_trial(stiffness, capture=None, *, hybrid=False, target=TARGET):
         "peak_limit_violation_m": max(trace["limit_violation_m"]),
         "settled_limit_violation_m": float(np.mean(trace["limit_violation_m"][-FPS:])),
     }
+    if target > UPPER_LIMIT:
+        summary.update(overcommand_m=target - UPPER_LIMIT, peak_effort_n=peak_effort,
+                       saturated_steps=saturated, peak_limit_violation_m=peak_violation)
     if hybrid:
         summary.update(
-            base_tracking_error_m=max(trace["base_error_m"]),
-            mount_error_m=max(trace["mount_error_m"]),
+            x_span_m=float(np.ptp(trace["base_x_m"])),
+            y_span_m=float(np.ptp(trace["base_y_m"])),
+            yaw_span_rad=float(np.ptp(trace["yaw_rad"])),
+            settled_sub_mm=abs(summary["settled_droop_m"]) < .001,
             hinge_excursion_rad=max(trace["hinge_rad"]) - min(trace["hinge_rad"]),
         )
     return summary, {key: values for key, values in trace.items() if values}
@@ -147,22 +172,29 @@ def interface_trial(welded, capture=None):
         model.geom_conaffinity[1:] = 0
     wrench = np.zeros(6)
     minimum_normal = float("inf")
-    trace = {name: [] for name in ("time_s", "force_n", "normal_force_n", "gap_m",
+    trace = {name: [] for name in ("time_s", "force_n", "balance_n", "normal_force_n", "gap_m",
                                    "pusher_displacement_m", "slider_displacement_m")}
     for step in range(1, 3 * FPS + 1):
-        command = .15 * ramp(step) if step <= FPS else .15 - .30 * ramp((step - FPS) / 2)
-        data.mocap_pos[0, 0] = -.2 + command
-        mujoco.mj_step(model, data, nstep=SUBSTEPS)
-        mujoco.mj_forward(model, data)
-        normals = []
-        for index in range(data.ncon):
-            mujoco.mj_contactForce(model, data, index, wrench)
-            normal = float(wrench[0])
-            minimum_normal = min(minimum_normal, normal)
-            normals.append(normal)
+        start_velocity = float(data.qvel[0])
+        force = normal_sum = resistance = 0.
+        for substep in range(1, SUBSTEPS + 1):
+            tick = step - 1 + substep / SUBSTEPS
+            command = .15 * ramp(tick) if tick <= FPS else .15 - .30 * ramp((tick - FPS) / 2)
+            data.mocap_pos[0, 0] = -.2 + command
+            resistance += 100 * data.qpos[0]
+            mujoco.mj_step(model, data)
+            resistance += 20 * data.qvel[0]
+            force += data.qfrc_constraint[0]
+            for index in range(data.ncon):
+                mujoco.mj_contactForce(model, data, index, wrench)
+                normal = float(wrench[0])
+                minimum_normal = min(minimum_normal, normal)
+                normal_sum += normal
+        mujoco.mj_kinematics(model, data)
         trace["time_s"].append(step / FPS)
-        trace["force_n"].append(float(data.qfrc_constraint[0]))
-        trace["normal_force_n"].append(sum(normals))
+        trace["force_n"].append(float(force / SUBSTEPS))
+        trace["balance_n"].append(float((data.qvel[0] - start_velocity) * FPS + resistance / SUBSTEPS))
+        trace["normal_force_n"].append(normal_sum / SUBSTEPS)
         trace["gap_m"].append(float(data.body("slider").xpos[0] - command))
         trace["pusher_displacement_m"].append(command)
         trace["slider_displacement_m"].append(float(data.joint("slide").qpos[0]))
@@ -174,6 +206,8 @@ def interface_trial(welded, capture=None):
         "interface": "weld" if welded else "contact",
         "peak_forward_force_n": max(trace["force_n"][:FPS]),
         "min_normal_force_n": minimum_normal if np.isfinite(minimum_normal) else None,
+        "peak_force_balance_error_n": max(abs(a - b) for a, b in zip(trace["force_n"], trace["balance_n"])),
+        "retreat_peak_force_n": max(retreat),
         "retreat_min_force_n": min(retreat),
         "separated_retreat_steps": len(separated),
         "separated_retreat_force_max_n": max(separated, default=None),
@@ -190,7 +224,12 @@ def run(record=lambda label: None):
         drives.append(summary)
     hybrid, traces["Mocap base and dynamic chain"] = drive_trial(
         GAINS[2], record("Mocap base and dynamic chain"), hybrid=True)
-    limit, traces["Prismatic limit"] = drive_trial(GAINS[2], record("Prismatic limit"), target=.55)
+    _, control = drive_trial(GAINS[2], hybrid=True, moving=False)
+    traces["Stationary control"] = control
+    moving = traces["Mocap base and dynamic chain"]
+    for metric, key in (("hinge_delta_vs_static_rad", "hinge_rad"), ("lift_delta_vs_static_m", "droop_m")):
+        hybrid[metric] = max(abs(a - b) for a, b in zip(moving[key], control[key]))
+    limit, traces["Prismatic limit"] = drive_trial(GAINS[2], record("Prismatic limit"), target=LIMIT_TARGET)
     interfaces = []
     for welded, label in ((False, "Contact"), (True, "Weld")):
         summary, traces[label] = interface_trial(welded, record(label))
@@ -216,24 +255,31 @@ def main():
         {"id": "prescribed_pose", "pass": drives[0]["peak_tracking_error_m"] < 1e-12},
         {"id": "prismatic_axis", "pass": max(lane["transverse_error_m"] for lane in drives) < 1e-10},
         {"id": "prismatic_limit", "pass": 0 <= limit["settled_limit_violation_m"] < .001
-         and limit["peak_limit_violation_m"] < .005},
+         and limit["peak_limit_violation_m"] < .005 and limit["saturated_steps"] == 0},
         {"id": "unilateral_contact", "pass": contact["peak_forward_force_n"] > 1
          and contact["min_normal_force_n"] is not None and contact["min_normal_force_n"] >= 0 and contact["retreat_min_force_n"] >= -1e-10
          and contact["separated_retreat_steps"] > 0 and contact["separated_retreat_force_max_n"] == 0
+         and max(contact["peak_force_balance_error_n"], weld["peak_force_balance_error_n"]) < 1e-8
          and weld["retreat_min_force_n"] < -1},
-        {"id": "moving_mocap_base_and_live_joints", "pass": hybrid["base_tracking_error_m"] < 1e-10
-         and hybrid["mount_error_m"] < 1e-10 and hybrid["hinge_excursion_rad"] > .1},
+        {"id": "se2_pose_without_inertial_coupling", "pass": hybrid["x_span_m"] > .5
+         and hybrid["y_span_m"] > .1 and hybrid["yaw_span_rad"] > .5
+         and hybrid["hinge_delta_vs_static_rad"] < 1e-10 and hybrid["lift_delta_vs_static_m"] < 1e-10
+         and hybrid["hinge_excursion_rad"] > .1},
     ]
     payload = result(
         "160-articulation-realization", "mujoco", engine_version(),
         "src/script/exp_l2_l3_articulation_realization.py",
         {"outer_dt_s": 1 / FPS, "substeps": SUBSTEPS, "drive_steps": STEPS, "payload_kg": MASS,
          "target_m": TARGET, "gravity_m_per_s2": GRAVITY, "solver": "Newton",
-         "integrator": "implicitfast", "prismatic_limit_m": [-.4, UPPER_LIMIT], "limit_target_m": .55,
+         "integrator": "implicitfast", "prismatic_limit_m": [LOWER_LIMIT, UPPER_LIMIT], "limit_target_m": LIMIT_TARGET,
+         "effort_cap_n": EFFORT, "hybrid_y_amplitude_m": .1, "hybrid_yaw_amplitude_rad": .4,
          "contact_slider_mass_kg": 1, "contact_spring_n_per_m": 100,
          "contact_damping_n_s_per_m": 20, "contact_advance_s": 1, "contact_retreat_s": 2,
          "hybrid_base_amplitude_m": .3, "hybrid_base_period_s": 3, "hybrid_arm_mass_kg": 1},
         measurements, laws, checks,
+        differences=["Mocap parenting changes world pose without transmitting inertial load to the hinge."],
+        artifacts={"png": ["doc/experiments/charts/assets/160-articulation-realization.png"],
+                   "mp4": "160-articulation-realization.mp4", "trace": str(args.trace) if not args.trace.is_absolute() else args.trace.name},
     )
     write(args.out, payload)
     args.trace.write_text(json.dumps(traces, allow_nan=False))
