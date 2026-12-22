@@ -1,0 +1,4448 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "#163",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.9.0"
+  },
+  "driver": "src/script/exp_openbase_sensor_scene.py",
+  "git_sha": "d0dad48f59ea0c509df447570502c49f530298cf",
+  "image": null,
+  "timestamp_utc": "2026-12-22T08:39:35.927688+00:00",
+  "params": {
+    "tick_hz": 60,
+    "ticks": 240,
+    "paced": true
+  },
+  "measurements": {
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "sim_s": 4.0,
+    "wall_s": 5.360314477002248,
+    "sensors": {
+      "lidar": {
+        "pass": true,
+        "checks": {
+          "cadence": true,
+          "output": true,
+          "geometry": true,
+          "frame": true,
+          "freshness": true
+        },
+        "max_error_m": 2.3841282814629494e-07,
+        "type": "rangefinder rays",
+        "parent_frame": "base_link",
+        "sensor_frame": "lidar",
+        "mount_xyz_m": [
+          0,
+          0,
+          0.28
+        ],
+        "axes_in_base": "+X forward, +Z up",
+        "target_sim_hz": 10,
+        "output_shape": [
+          1810,
+          16
+        ],
+        "wall_hz": 7.462248748952127,
+        "tolerance_m": 0.001,
+        "samples": [
+          {
+            "tick": 0,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.350358009338379,
+            "expected_forward_m": 2.350357995531158,
+            "ready_s": 0.14151331999892136
+          },
+          {
+            "tick": 6,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.4520559310913086,
+            "expected_forward_m": 2.4520558879543772,
+            "ready_s": 0.28372260500327684
+          },
+          {
+            "tick": 12,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.5512497425079346,
+            "expected_forward_m": 2.551249640750182,
+            "ready_s": 0.40749053499894217
+          },
+          {
+            "tick": 18,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.6454968452453613,
+            "expected_forward_m": 2.6454967745195495,
+            "ready_s": 0.5629483910015551
+          },
+          {
+            "tick": 24,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.7324767112731934,
+            "expected_forward_m": 2.7324766120407724,
+            "ready_s": 0.7299637480027741
+          },
+          {
+            "tick": 30,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.8100473880767822,
+            "expected_forward_m": 2.810047421044548,
+            "ready_s": 0.8771455550013343
+          },
+          {
+            "tick": 36,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.8762991428375244,
+            "expected_forward_m": 2.876299150770449,
+            "ready_s": 0.9986638840055093
+          },
+          {
+            "tick": 42,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.929600477218628,
+            "expected_forward_m": 2.9296004637557376,
+            "ready_s": 1.1130596540024271
+          },
+          {
+            "tick": 48,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.9686388969421387,
+            "expected_forward_m": 2.9686389047778006,
+            "ready_s": 1.2361712300044019
+          },
+          {
+            "tick": 54,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.9924533367156982,
+            "expected_forward_m": 2.9924532178575176,
+            "ready_s": 1.3504475080044358
+          },
+          {
+            "tick": 60,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "7d3002adec1f55dfc95f98d300bf0505e0431375118a19aacd004b505311e945",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 3.0004570484161377,
+            "expected_forward_m": 3.000457015571691,
+            "ready_s": 1.4572070050053298
+          },
+          {
+            "tick": 66,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "c8bfaf5239d82a1d39ab4dacb1822d937a8513455b182b0cccbace15f112f5f4",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.9924533367156982,
+            "expected_forward_m": 2.9924532178575176,
+            "ready_s": 1.5754754390000016
+          },
+          {
+            "tick": 72,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "84e1301746d330cf570707cc7ba20a9fb790d6ef24fc4f56ebb175639831e578",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.9686388969421387,
+            "expected_forward_m": 2.9686389047778006,
+            "ready_s": 1.6987429200016777
+          },
+          {
+            "tick": 78,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "7e3363ffd7a2b4a3778ccedb81ed6cd3ae70176dcdd9bf44c81b71417cf95b52",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.929600477218628,
+            "expected_forward_m": 2.9296004637557376,
+            "ready_s": 1.818735122004
+          },
+          {
+            "tick": 84,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "9c2593f8e1eba48bd5cf7087879be1257958f439175526310184ab5815414f74",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.8762991428375244,
+            "expected_forward_m": 2.876299150770449,
+            "ready_s": 1.953699638004764
+          },
+          {
+            "tick": 90,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "8ea5f64d0ddf295839b3a61bbc9007f247c4ad39f3f5ab18c311dda45e940119",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.8100473880767822,
+            "expected_forward_m": 2.810047421044548,
+            "ready_s": 2.0802661490015453
+          },
+          {
+            "tick": 96,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "e7a4c6253646e84570d1b8cfd90a27cbcb6c2cd03f844b587ca03a3fd9da3488",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.7324767112731934,
+            "expected_forward_m": 2.7324766120407724,
+            "ready_s": 2.2032445020013256
+          },
+          {
+            "tick": 102,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "3a74b9b85f6850e6ce2f20e80a6798edb812d27289badc697e17aaf969d83c05",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.6454968452453613,
+            "expected_forward_m": 2.6454967745195495,
+            "ready_s": 2.322688667001785
+          },
+          {
+            "tick": 108,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "30b7f6ffd9a35a36a0d12411c9a88bbed5d0b7ca28a9e3aa25f23dc5ea90d9d3",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.5512497425079346,
+            "expected_forward_m": 2.551249640750182,
+            "ready_s": 2.4356627900051535
+          },
+          {
+            "tick": 114,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "1c315168dea327625ae47d5dbb09167a3aef5d66b2d0283b44477180fa6b25c0",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.4520559310913086,
+            "expected_forward_m": 2.4520558879543772,
+            "ready_s": 2.5586811850007507
+          },
+          {
+            "tick": 120,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "360da8f222bea98a64e70b3d42e53deafb0ac7772cfcb8ff2f2242a6e9a22ebd",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.350358009338379,
+            "expected_forward_m": 2.350357995531158,
+            "ready_s": 2.711511834000703
+          },
+          {
+            "tick": 126,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.248660087585449,
+            "expected_forward_m": 2.248660103107939,
+            "ready_s": 2.845288005999464
+          },
+          {
+            "tick": 132,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.1494662761688232,
+            "expected_forward_m": 2.1494663503121334,
+            "ready_s": 2.97563777200412
+          },
+          {
+            "tick": 138,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.0552191734313965,
+            "expected_forward_m": 2.055219216542767,
+            "ready_s": 3.116632663004566
+          },
+          {
+            "tick": 144,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.968239426612854,
+            "expected_forward_m": 1.9682393790215438,
+            "ready_s": 3.2489650860006805
+          },
+          {
+            "tick": 150,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.890668511390686,
+            "expected_forward_m": 1.890668570017768,
+            "ready_s": 3.3739191710046725
+          },
+          {
+            "tick": 156,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.8244168758392334,
+            "expected_forward_m": 1.8244168402918672,
+            "ready_s": 3.4965296529990155
+          },
+          {
+            "tick": 162,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7711155414581299,
+            "expected_forward_m": 1.7711155273065786,
+            "ready_s": 3.6159120130032534
+          },
+          {
+            "tick": 168,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7320771217346191,
+            "expected_forward_m": 1.7320770862845156,
+            "ready_s": 3.747419979001279
+          },
+          {
+            "tick": 174,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7082628011703491,
+            "expected_forward_m": 1.7082627732047988,
+            "ready_s": 3.8796221570009948
+          },
+          {
+            "tick": 180,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "f879b4284b377964d58d18b657d343eff4015dde60a3ae0e4c510e2cf21ab2be",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7002589702606201,
+            "expected_forward_m": 1.7002589754906252,
+            "ready_s": 4.00881394300086
+          },
+          {
+            "tick": 186,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "ee7234c696502eb73e89f169fcda29e1e289d598e20be3d7dc234cfd3d37ae3a",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7082628011703491,
+            "expected_forward_m": 1.7082627732047988,
+            "ready_s": 4.149650939005369
+          },
+          {
+            "tick": 192,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "5030ce1b5d8047934a8b8485d51b3d627bcf8a4a08c4995f81922315d1b10f87",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7320771217346191,
+            "expected_forward_m": 1.7320770862845156,
+            "ready_s": 4.291697388005559
+          },
+          {
+            "tick": 198,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "ce6fc5cd32258142c45606b61ef9b362e3829422e891fa05333319e49f8026e3",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.7711155414581299,
+            "expected_forward_m": 1.7711155273065784,
+            "ready_s": 4.436334607002209
+          },
+          {
+            "tick": 204,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "a6d945156dc3ca962b98137374232287c6bbaa5d89a046e462a5bc2e6f97b862",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.8244168758392334,
+            "expected_forward_m": 1.8244168402918672,
+            "ready_s": 4.604187256001751
+          },
+          {
+            "tick": 210,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "99f5823967a261a911871b47a6df3b443f04474d8189c8fb9fcf0f1319cfadd4",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.890668511390686,
+            "expected_forward_m": 1.890668570017768,
+            "ready_s": 4.748444124001253
+          },
+          {
+            "tick": 216,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "29e42882d03e555fbc959f562863b5bdcabd8a79829cbd0cf794e12035da377c",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 1.968239426612854,
+            "expected_forward_m": 1.9682393790215438,
+            "ready_s": 4.882383782998659
+          },
+          {
+            "tick": 222,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "dfed0d25af940567edb567d0d016d06a3caee3f13442317c3c211b171f93d2fe",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.0552191734313965,
+            "expected_forward_m": 2.0552192165427665,
+            "ready_s": 5.014862730000459
+          },
+          {
+            "tick": 228,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "d0d689d2820f7a77425646b435b6ae4f63221785900b604bc5e6602467b76c38",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.1494662761688232,
+            "expected_forward_m": 2.1494663503121334,
+            "ready_s": 5.151319438999053
+          },
+          {
+            "tick": 234,
+            "valid": true,
+            "error_m": 2.3841282814629494e-07,
+            "sha256": "f8278ce052e4a7e9f7a9e4eb07ce2f041742169dcb0b2a53690ee979ac543873",
+            "hits": 28960,
+            "expected_hits": 28960,
+            "forward_m": 2.248660087585449,
+            "expected_forward_m": 2.2486601031079387,
+            "ready_s": 5.27834728200105
+          }
+        ],
+        "range_m": [
+          1.0,
+          100.0
+        ]
+      },
+      "depth": {
+        "pass": true,
+        "checks": {
+          "cadence": true,
+          "output": true,
+          "geometry": true,
+          "frame": true,
+          "freshness": true,
+          "projection": true
+        },
+        "max_error_m": 4.0295687497859944e-07,
+        "max_width_error_px": 0.745582772347916,
+        "type": "pinhole axial depth",
+        "parent_frame": "base_link",
+        "sensor_frame": "depth",
+        "mount_xyz_m": [
+          0,
+          0,
+          0.28
+        ],
+        "axes_in_base": "+X right, +Y up, -Z forward (camera local)",
+        "target_sim_hz": 30,
+        "output_shape": [
+          720,
+          1280
+        ],
+        "wall_hz": 22.38674624685638,
+        "tolerance_m": 0.001,
+        "samples": [
+          {
+            "tick": 0,
+            "valid": true,
+            "error_m": 9.536743172944284e-08,
+            "sha256": "ef7d5c0210e9ade550ff67c1c0ba817eebdd3cd2c82318790871cb6da1767d34",
+            "center_m": 2.3499999046325684,
+            "expected_center_m": 2.35,
+            "target_width_px": 373,
+            "expected_width_px": 373.08300605691943,
+            "width_error_px": 0.0830060569194302,
+            "ready_s": 0.14151331999892136
+          },
+          {
+            "tick": 2,
+            "valid": true,
+            "error_m": 1.8880339691662584e-07,
+            "sha256": "72801d351b056aa50c9e14fce6d13bcfa10cf2a870cc2b170909a2c62bcf61da",
+            "center_m": 2.3840181827545166,
+            "expected_center_m": 2.3840183715579135,
+            "target_width_px": 368,
+            "expected_width_px": 367.7593573495927,
+            "width_error_px": 0.2406426504073238,
+            "ready_s": 0.1778462100046454
+          },
+          {
+            "tick": 4,
+            "valid": true,
+            "error_m": 2.149252193994755e-07,
+            "sha256": "68d995fe3ec59f8c322e0ee0a96460c9e62ecfe4f0bd34d39fcbc24f254f486c",
+            "center_m": 2.4179437160491943,
+            "expected_center_m": 2.417943501123975,
+            "target_width_px": 362,
+            "expected_width_px": 362.59948333209934,
+            "width_error_px": 0.5994833320993393,
+            "ready_s": 0.2146415790048195
+          },
+          {
+            "tick": 6,
+            "valid": true,
+            "error_m": 1.6532028546123456e-07,
+            "sha256": "43d73146f3c099c0ee446b2c542d6fe9afe75ed0e0639d846d2e95508608c29d",
+            "center_m": 2.4516825675964355,
+            "expected_center_m": 2.45168240227615,
+            "target_width_px": 358,
+            "expected_width_px": 357.6095596312914,
+            "width_error_px": 0.390440368708596,
+            "ready_s": 0.28372260500327684
+          },
+          {
+            "tick": 8,
+            "valid": true,
+            "error_m": 3.680439948361425e-07,
+            "sha256": "ac7e85236a3ee739b8c4de62155fe2b63f0a6e3b64d60385754d4285663e2588",
+            "center_m": 2.485142230987549,
+            "expected_center_m": 2.4851425990315437,
+            "target_width_px": 353,
+            "expected_width_px": 352.7946704448376,
+            "width_error_px": 0.20532955516239326,
+            "ready_s": 0.3177987419985584
+          },
+          {
+            "tick": 10,
+            "valid": true,
+            "error_m": 3.37355836599329e-08,
+            "sha256": "1c764cdf14b1e3255de352627cfa07eae78b95ebc4137feb205223f34c7ce8eb",
+            "center_m": 2.5182323455810547,
+            "expected_center_m": 2.5182323793166383,
+            "target_width_px": 348,
+            "expected_width_px": 348.1589195003835,
+            "width_error_px": 0.15891950038349023,
+            "ready_s": 0.3528027540014591
+          },
+          {
+            "tick": 12,
+            "valid": true,
+            "error_m": 4.0295687497859944e-07,
+            "sha256": "361198e959f8e3824b2ed79879e3b5f9c8ff75eef8d4dea46700913c8abe61ac",
+            "center_m": 2.550860643386841,
+            "expected_center_m": 2.550861046343716,
+            "target_width_px": 344,
+            "expected_width_px": 343.70553640718526,
+            "width_error_px": 0.29446359281473633,
+            "ready_s": 0.40749053499894217
+          },
+          {
+            "tick": 14,
+            "valid": true,
+            "error_m": 2.5767380540386853e-07,
+            "sha256": "f033eba4eef05f75f3954a9439b7e0051970d2af4ca918f69ab738eddd4af091",
+            "center_m": 2.5829389095306396,
+            "expected_center_m": 2.582939167204445,
+            "target_width_px": 340,
+            "expected_width_px": 339.4369775973762,
+            "width_error_px": 0.5630224026238011,
+            "ready_s": 0.44795149700075854
+          },
+          {
+            "tick": 16,
+            "valid": true,
+            "error_m": 1.1113891362768413e-07,
+            "sha256": "19cf72e482989b1729a363f786c8fb5fe2826355191aa505f17de5d90ffb45d5",
+            "center_m": 2.6143789291381836,
+            "expected_center_m": 2.61437881799927,
+            "target_width_px": 336,
+            "expected_width_px": 335.35502131428507,
+            "width_error_px": 0.644978685714932,
+            "ready_s": 0.4867321530036861
+          },
+          {
+            "tick": 18,
+            "valid": true,
+            "error_m": 1.4540260506734626e-07,
+            "sha256": "f69b40a4a7dbe56be5af315f88aeaac966e5f4cc6c3b4a01909732b4b2477e06",
+            "center_m": 2.6450936794281006,
+            "expected_center_m": 2.6450938248307057,
+            "target_width_px": 332,
+            "expected_width_px": 331.460856323263,
+            "width_error_px": 0.5391436767370124,
+            "ready_s": 0.5629483910015551
+          },
+          {
+            "tick": 20,
+            "valid": true,
+            "error_m": 4.7683716086766026e-08,
+            "sha256": "741ad29e1340e520fb63a8440ef6462447e90167ac22a3855a3ab5d3ba6b0dec",
+            "center_m": 2.674999952316284,
+            "expected_center_m": 2.6750000000000003,
+            "target_width_px": 328,
+            "expected_width_px": 327.7551641995367,
+            "width_error_px": 0.24483580046330644,
+            "ready_s": 0.6086947369985864
+          },
+          {
+            "tick": 22,
+            "valid": true,
+            "error_m": 1.206331767811264e-07,
+            "sha256": "0e98d4090e0c0e55ebf491ced703d87f1febdbf80ca8a33245c0efa7986cc37f",
+            "center_m": 2.7040154933929443,
+            "expected_center_m": 2.7040153727597676,
+            "target_width_px": 324,
+            "expected_width_px": 324.2381951915231,
+            "width_error_px": 0.2381951915231184,
+            "ready_s": 0.6580496090027736
+          },
+          {
+            "tick": 24,
+            "valid": true,
+            "error_m": 2.5686255344936626e-07,
+            "sha256": "e45280b67ba13487f94f9d2cc6c9560699d1e89f9a83fe421c5b93d53bbe76f0",
+            "center_m": 2.732060670852661,
+            "expected_center_m": 2.7320604139901077,
+            "target_width_px": 321,
+            "expected_width_px": 320.90983777086245,
+            "width_error_px": 0.09016222913754746,
+            "ready_s": 0.7299637480027741
+          },
+          {
+            "tick": 26,
+            "valid": true,
+            "error_m": 1.710658859011005e-08,
+            "sha256": "280242343f13d7c7d08ec6b32eb6dab1f525dcde017dba323363e751bd91d089",
+            "center_m": 2.7590582370758057,
+            "expected_center_m": 2.7590582541823943,
+            "target_width_px": 318,
+            "expected_width_px": 317.76968206623496,
+            "width_error_px": 0.2303179337650363,
+            "ready_s": 0.7747176550037693
+          },
+          {
+            "tick": 28,
+            "valid": true,
+            "error_m": 1.0342533585117053e-07,
+            "sha256": "4940d9683f09a6b0e3814f2f60d74d986865a7679be5ff09b7c06c498b92161c",
+            "center_m": 2.7849349975585938,
+            "expected_center_m": 2.784934894133258,
+            "target_width_px": 315,
+            "expected_width_px": 314.8170774407371,
+            "width_error_px": 0.18292255926292,
+            "ready_s": 0.8150445700011915
+          },
+          {
+            "tick": 30,
+            "valid": true,
+            "error_m": 1.8956038960737942e-08,
+            "sha256": "05e94b6ad8ec2ea08f8c10fee1a9ccbd34d9b1a0864e403b7d65bfb094cda3f1",
+            "center_m": 2.809619426727295,
+            "expected_center_m": 2.809619407771256,
+            "target_width_px": 312,
+            "expected_width_px": 312.05118451585685,
+            "width_error_px": 0.05118451585684625,
+            "ready_s": 0.8771455550013343
+          },
+          {
+            "tick": 32,
+            "valid": true,
+            "error_m": 8.443628285448312e-08,
+            "sha256": "90421fcbb9f7e788e4d80248237f57aab2fc4cb43cb62c4697f8ea799eb12acf",
+            "center_m": 2.8330440521240234,
+            "expected_center_m": 2.8330441365603063,
+            "target_width_px": 310,
+            "expected_width_px": 309.4710219722331,
+            "width_error_px": 0.5289780277669252,
+            "ready_s": 0.9121312159986701
+          },
+          {
+            "tick": 34,
+            "valid": true,
+            "error_m": 1.3579602997637608e-07,
+            "sha256": "57cef1fd1592239623140ee842a4e8dfc3a4d844ea1f812c90488391cbb5413a",
+            "center_m": 2.855144739151001,
+            "expected_center_m": 2.855144874947031,
+            "target_width_px": 307,
+            "expected_width_px": 307.0755084713613,
+            "width_error_px": 0.07550847136127459,
+            "ready_s": 0.9456348509993404
+          },
+          {
+            "tick": 36,
+            "valid": true,
+            "error_m": 1.1685458023436013e-07,
+            "sha256": "3cf9600d422e65a02fff58beca550d70a80725d650f7f55e6755e1fc47f03adc",
+            "center_m": 2.8758609294891357,
+            "expected_center_m": 2.875861046343716,
+            "target_width_px": 305,
+            "expected_width_px": 304.8635000458135,
+            "width_error_px": 0.1364999541864904,
+            "ready_s": 0.9986638840055093
+          },
+          {
+            "tick": 38,
+            "valid": true,
+            "error_m": 2.2806650301632203e-07,
+            "sha256": "679f0a63d07cebdb09fc0d6aa006c9827472edb99f95bf6dea5e8d0530d70a89",
+            "center_m": 2.8951356410980225,
+            "expected_center_m": 2.8951358691645255,
+            "target_width_px": 303,
+            "expected_width_px": 302.8338233005868,
+            "width_error_px": 0.16617669941319946,
+            "ready_s": 1.0319300570045016
+          },
+          {
+            "tick": 40,
+            "valid": true,
+            "error_m": 9.056962646525335e-08,
+            "sha256": "61c89c46a9dcaed6b39ae7c7f641d54764621fec0a3b26d42eb8935d28e1483e",
+            "center_m": 2.912916421890259,
+            "expected_center_m": 2.9129165124598853,
+            "target_width_px": 301,
+            "expected_width_px": 300.98530475676813,
+            "width_error_px": 0.014695243231869881,
+            "ready_s": 1.0626130500022555
+          },
+          {
+            "tick": 42,
+            "valid": true,
+            "error_m": 8.308388954603174e-08,
+            "sha256": "76d49183921569e33390e503e2858899a0b386c5d117561f4580bcd4f7920a3f",
+            "center_m": 2.92915415763855,
+            "expected_center_m": 2.9291542407224394,
+            "target_width_px": 300,
+            "expected_width_px": 299.31679665237516,
+            "width_error_px": 0.6832033476248398,
+            "ready_s": 1.1130596540024271
+          },
+          {
+            "tick": 44,
+            "valid": true,
+            "error_m": 4.498050820700428e-08,
+            "sha256": "93befab2885612eecfe94ca79af6d9585634a77e423237d765bf2e974511e322",
+            "center_m": 2.9438045024871826,
+            "expected_center_m": 2.943804547467691,
+            "target_width_px": 298,
+            "expected_width_px": 297.82719949527603,
+            "width_error_px": 0.17280050472396624,
+            "ready_s": 1.1441974120025407
+          },
+          {
+            "tick": 46,
+            "valid": true,
+            "error_m": 1.1352689233135038e-07,
+            "sha256": "d93114d94f3cc4978592534cbc0944aa09ca9a099ea5dc963546a4b66c0a0ebc",
+            "center_m": 2.956827163696289,
+            "expected_center_m": 2.9568272772231814,
+            "target_width_px": 296,
+            "expected_width_px": 296.5154816405544,
+            "width_error_px": 0.5154816405544125,
+            "ready_s": 1.182352357005584
+          },
+          {
+            "tick": 48,
+            "valid": true,
+            "error_m": 1.1869426685962026e-07,
+            "sha256": "96258db8f4bf8e2ab6a52ccbfaac80921660bbbbaefa169e3203687881e0ee02",
+            "center_m": 2.968186616897583,
+            "expected_center_m": 2.96818673559185,
+            "target_width_px": 296,
+            "expected_width_px": 295.3806961403793,
+            "width_error_px": 0.6193038596206861,
+            "ready_s": 1.2361712300044019
+          },
+          {
+            "tick": 50,
+            "valid": true,
+            "error_m": 1.5783069251540383e-07,
+            "sha256": "22bb89f0a90930e1da3ec8123fa510d33c5d3c8cf7c28ebbb5ec25d14d151fb2",
+            "center_m": 2.977851629257202,
+            "expected_center_m": 2.9778517870878947,
+            "target_width_px": 294,
+            "expected_width_px": 294.42199508899955,
+            "width_error_px": 0.4219950889995516,
+            "ready_s": 1.2707260470051551
+          },
+          {
+            "tick": 52,
+            "valid": true,
+            "error_m": 2.0416410739798607e-07,
+            "sha256": "5b4ab0833c5a002bc16356b84f222c53fb5836c0a5ba232a0990acb14a32c1ad",
+            "center_m": 2.985795736312866,
+            "expected_center_m": 2.9857959404769736,
+            "target_width_px": 294,
+            "expected_width_px": 293.6386416593837,
+            "width_error_px": 0.3613583406162775,
+            "ready_s": 1.3025071930023842
+          },
+          {
+            "tick": 54,
+            "valid": true,
+            "error_m": 1.7941296270862495e-07,
+            "sha256": "ee6c8f943e58abdaae22e717591212107a23127e7e3938db2a92c7de3ec76b89",
+            "center_m": 2.991997241973877,
+            "expected_center_m": 2.9919974213868397,
+            "target_width_px": 293,
+            "expected_width_px": 293.03002000161314,
+            "width_error_px": 0.030020001613138447,
+            "ready_s": 1.3504475080044358
+          },
+          {
+            "tick": 56,
+            "valid": true,
+            "error_m": 2.518868389422835e-07,
+            "sha256": "fd02cfbe549d8888da176a3907c01befad5b88e15b75f5809ec0fe915dd5ea40",
+            "center_m": 2.996438980102539,
+            "expected_center_m": 2.996439231989378,
+            "target_width_px": 292,
+            "expected_width_px": 292.5956431466415,
+            "width_error_px": 0.5956431466415211,
+            "ready_s": 1.380573654998443
+          },
+          {
+            "tick": 58,
+            "valid": true,
+            "error_m": 1.6782057565833952e-07,
+            "sha256": "170a3524eb4cca511f1978d3cb43eb57391225ddfe3fae18aca0e4e4ce25a017",
+            "center_m": 2.9991090297698975,
+            "expected_center_m": 2.999109197590473,
+            "target_width_px": 292,
+            "expected_width_px": 292.3351590326054,
+            "width_error_px": 0.3351590326054179,
+            "ready_s": 1.4091194360007648
+          },
+          {
+            "tick": 60,
+            "valid": true,
+            "error_m": 2.384185791015625e-07,
+            "sha256": "d2c8b2cdf6e8a4e5514850151999483dcc3808de79b08b88eae71525bf2a21bf",
+            "center_m": 2.999999761581421,
+            "expected_center_m": 3.0,
+            "target_width_px": 292,
+            "expected_width_px": 292.2483547445869,
+            "width_error_px": 0.24835474458689077,
+            "ready_s": 1.4572070050053298
+          },
+          {
+            "tick": 62,
+            "valid": true,
+            "error_m": 1.6782057565833952e-07,
+            "sha256": "170a3524eb4cca511f1978d3cb43eb57391225ddfe3fae18aca0e4e4ce25a017",
+            "center_m": 2.9991090297698975,
+            "expected_center_m": 2.999109197590473,
+            "target_width_px": 292,
+            "expected_width_px": 292.3351590326054,
+            "width_error_px": 0.3351590326054179,
+            "ready_s": 1.4888428790000034
+          },
+          {
+            "tick": 64,
+            "valid": true,
+            "error_m": 2.518868389422835e-07,
+            "sha256": "fd02cfbe549d8888da176a3907c01befad5b88e15b75f5809ec0fe915dd5ea40",
+            "center_m": 2.996438980102539,
+            "expected_center_m": 2.996439231989378,
+            "target_width_px": 292,
+            "expected_width_px": 292.5956431466415,
+            "width_error_px": 0.5956431466415211,
+            "ready_s": 1.5205098260048544
+          },
+          {
+            "tick": 66,
+            "valid": true,
+            "error_m": 1.7941296270862495e-07,
+            "sha256": "ee6c8f943e58abdaae22e717591212107a23127e7e3938db2a92c7de3ec76b89",
+            "center_m": 2.991997241973877,
+            "expected_center_m": 2.9919974213868397,
+            "target_width_px": 293,
+            "expected_width_px": 293.03002000161314,
+            "width_error_px": 0.030020001613138447,
+            "ready_s": 1.5754754390000016
+          },
+          {
+            "tick": 68,
+            "valid": true,
+            "error_m": 2.0416410739798607e-07,
+            "sha256": "5b4ab0833c5a002bc16356b84f222c53fb5836c0a5ba232a0990acb14a32c1ad",
+            "center_m": 2.985795736312866,
+            "expected_center_m": 2.9857959404769736,
+            "target_width_px": 294,
+            "expected_width_px": 293.6386416593837,
+            "width_error_px": 0.3613583406162775,
+            "ready_s": 1.611735721999139
+          },
+          {
+            "tick": 70,
+            "valid": true,
+            "error_m": 1.5783069251540383e-07,
+            "sha256": "22bb89f0a90930e1da3ec8123fa510d33c5d3c8cf7c28ebbb5ec25d14d151fb2",
+            "center_m": 2.977851629257202,
+            "expected_center_m": 2.9778517870878947,
+            "target_width_px": 294,
+            "expected_width_px": 294.42199508899955,
+            "width_error_px": 0.4219950889995516,
+            "ready_s": 1.646488317004696
+          },
+          {
+            "tick": 72,
+            "valid": true,
+            "error_m": 1.1869426685962026e-07,
+            "sha256": "96258db8f4bf8e2ab6a52ccbfaac80921660bbbbaefa169e3203687881e0ee02",
+            "center_m": 2.968186616897583,
+            "expected_center_m": 2.96818673559185,
+            "target_width_px": 296,
+            "expected_width_px": 295.3806961403793,
+            "width_error_px": 0.6193038596206861,
+            "ready_s": 1.6987429200016777
+          },
+          {
+            "tick": 74,
+            "valid": true,
+            "error_m": 1.1352689233135038e-07,
+            "sha256": "d93114d94f3cc4978592534cbc0944aa09ca9a099ea5dc963546a4b66c0a0ebc",
+            "center_m": 2.956827163696289,
+            "expected_center_m": 2.9568272772231814,
+            "target_width_px": 296,
+            "expected_width_px": 296.5154816405544,
+            "width_error_px": 0.5154816405544125,
+            "ready_s": 1.7295082030032063
+          },
+          {
+            "tick": 76,
+            "valid": true,
+            "error_m": 4.498050820700428e-08,
+            "sha256": "93befab2885612eecfe94ca79af6d9585634a77e423237d765bf2e974511e322",
+            "center_m": 2.9438045024871826,
+            "expected_center_m": 2.943804547467691,
+            "target_width_px": 298,
+            "expected_width_px": 297.82719949527603,
+            "width_error_px": 0.17280050472396624,
+            "ready_s": 1.7653328700034763
+          },
+          {
+            "tick": 78,
+            "valid": true,
+            "error_m": 8.308388954603174e-08,
+            "sha256": "76d49183921569e33390e503e2858899a0b386c5d117561f4580bcd4f7920a3f",
+            "center_m": 2.92915415763855,
+            "expected_center_m": 2.9291542407224394,
+            "target_width_px": 300,
+            "expected_width_px": 299.31679665237516,
+            "width_error_px": 0.6832033476248398,
+            "ready_s": 1.818735122004
+          },
+          {
+            "tick": 80,
+            "valid": true,
+            "error_m": 9.056962646525335e-08,
+            "sha256": "61c89c46a9dcaed6b39ae7c7f641d54764621fec0a3b26d42eb8935d28e1483e",
+            "center_m": 2.912916421890259,
+            "expected_center_m": 2.9129165124598853,
+            "target_width_px": 301,
+            "expected_width_px": 300.98530475676813,
+            "width_error_px": 0.014695243231869881,
+            "ready_s": 1.8534278020015336
+          },
+          {
+            "tick": 82,
+            "valid": true,
+            "error_m": 2.2806650301632203e-07,
+            "sha256": "679f0a63d07cebdb09fc0d6aa006c9827472edb99f95bf6dea5e8d0530d70a89",
+            "center_m": 2.8951356410980225,
+            "expected_center_m": 2.8951358691645255,
+            "target_width_px": 303,
+            "expected_width_px": 302.8338233005868,
+            "width_error_px": 0.16617669941319946,
+            "ready_s": 1.8874173799995333
+          },
+          {
+            "tick": 84,
+            "valid": true,
+            "error_m": 1.1685458023436013e-07,
+            "sha256": "3cf9600d422e65a02fff58beca550d70a80725d650f7f55e6755e1fc47f03adc",
+            "center_m": 2.8758609294891357,
+            "expected_center_m": 2.875861046343716,
+            "target_width_px": 305,
+            "expected_width_px": 304.8635000458135,
+            "width_error_px": 0.1364999541864904,
+            "ready_s": 1.953699638004764
+          },
+          {
+            "tick": 86,
+            "valid": true,
+            "error_m": 1.3579603042046529e-07,
+            "sha256": "57cef1fd1592239623140ee842a4e8dfc3a4d844ea1f812c90488391cbb5413a",
+            "center_m": 2.855144739151001,
+            "expected_center_m": 2.8551448749470314,
+            "target_width_px": 307,
+            "expected_width_px": 307.0755084713612,
+            "width_error_px": 0.07550847136121774,
+            "ready_s": 1.9933319760020822
+          },
+          {
+            "tick": 88,
+            "valid": true,
+            "error_m": 8.443628329857233e-08,
+            "sha256": "90421fcbb9f7e788e4d80248237f57aab2fc4cb43cb62c4697f8ea799eb12acf",
+            "center_m": 2.8330440521240234,
+            "expected_center_m": 2.8330441365603067,
+            "target_width_px": 310,
+            "expected_width_px": 309.471021972233,
+            "width_error_px": 0.528978027766982,
+            "ready_s": 2.027681683000992
+          },
+          {
+            "tick": 90,
+            "valid": true,
+            "error_m": 1.8956038960737942e-08,
+            "sha256": "05e94b6ad8ec2ea08f8c10fee1a9ccbd34d9b1a0864e403b7d65bfb094cda3f1",
+            "center_m": 2.809619426727295,
+            "expected_center_m": 2.809619407771256,
+            "target_width_px": 312,
+            "expected_width_px": 312.05118451585685,
+            "width_error_px": 0.05118451585684625,
+            "ready_s": 2.0802661490015453
+          },
+          {
+            "tick": 92,
+            "valid": true,
+            "error_m": 1.0342533585117053e-07,
+            "sha256": "4940d9683f09a6b0e3814f2f60d74d986865a7679be5ff09b7c06c498b92161c",
+            "center_m": 2.7849349975585938,
+            "expected_center_m": 2.784934894133258,
+            "target_width_px": 315,
+            "expected_width_px": 314.8170774407371,
+            "width_error_px": 0.18292255926292,
+            "ready_s": 2.11278510500415
+          },
+          {
+            "tick": 94,
+            "valid": true,
+            "error_m": 1.710658859011005e-08,
+            "sha256": "280242343f13d7c7d08ec6b32eb6dab1f525dcde017dba323363e751bd91d089",
+            "center_m": 2.7590582370758057,
+            "expected_center_m": 2.7590582541823943,
+            "target_width_px": 318,
+            "expected_width_px": 317.76968206623496,
+            "width_error_px": 0.2303179337650363,
+            "ready_s": 2.1473992390019703
+          },
+          {
+            "tick": 96,
+            "valid": true,
+            "error_m": 2.5686255344936626e-07,
+            "sha256": "e45280b67ba13487f94f9d2cc6c9560699d1e89f9a83fe421c5b93d53bbe76f0",
+            "center_m": 2.732060670852661,
+            "expected_center_m": 2.7320604139901077,
+            "target_width_px": 321,
+            "expected_width_px": 320.90983777086245,
+            "width_error_px": 0.09016222913754746,
+            "ready_s": 2.2032445020013256
+          },
+          {
+            "tick": 98,
+            "valid": true,
+            "error_m": 1.2063317633703718e-07,
+            "sha256": "0e98d4090e0c0e55ebf491ced703d87f1febdbf80ca8a33245c0efa7986cc37f",
+            "center_m": 2.7040154933929443,
+            "expected_center_m": 2.704015372759768,
+            "target_width_px": 324,
+            "expected_width_px": 324.23819519152306,
+            "width_error_px": 0.23819519152306157,
+            "ready_s": 2.2346201180043863
+          },
+          {
+            "tick": 100,
+            "valid": true,
+            "error_m": 4.7683716086766026e-08,
+            "sha256": "741ad29e1340e520fb63a8440ef6462447e90167ac22a3855a3ab5d3ba6b0dec",
+            "center_m": 2.674999952316284,
+            "expected_center_m": 2.6750000000000003,
+            "target_width_px": 328,
+            "expected_width_px": 327.7551641995367,
+            "width_error_px": 0.24483580046330644,
+            "ready_s": 2.2675704270004644
+          },
+          {
+            "tick": 102,
+            "valid": true,
+            "error_m": 1.4540260506734626e-07,
+            "sha256": "f69b40a4a7dbe56be5af315f88aeaac966e5f4cc6c3b4a01909732b4b2477e06",
+            "center_m": 2.6450936794281006,
+            "expected_center_m": 2.6450938248307057,
+            "target_width_px": 332,
+            "expected_width_px": 331.460856323263,
+            "width_error_px": 0.5391436767370124,
+            "ready_s": 2.322688667001785
+          },
+          {
+            "tick": 104,
+            "valid": true,
+            "error_m": 1.1113891362768413e-07,
+            "sha256": "19cf72e482989b1729a363f786c8fb5fe2826355191aa505f17de5d90ffb45d5",
+            "center_m": 2.6143789291381836,
+            "expected_center_m": 2.61437881799927,
+            "target_width_px": 336,
+            "expected_width_px": 335.35502131428507,
+            "width_error_px": 0.644978685714932,
+            "ready_s": 2.3538994760019705
+          },
+          {
+            "tick": 106,
+            "valid": true,
+            "error_m": 2.5767380584795774e-07,
+            "sha256": "f033eba4eef05f75f3954a9439b7e0051970d2af4ca918f69ab738eddd4af091",
+            "center_m": 2.5829389095306396,
+            "expected_center_m": 2.5829391672044455,
+            "target_width_px": 340,
+            "expected_width_px": 339.43697759737614,
+            "width_error_px": 0.5630224026238579,
+            "ready_s": 2.384696191002149
+          },
+          {
+            "tick": 108,
+            "valid": true,
+            "error_m": 4.0295687497859944e-07,
+            "sha256": "361198e959f8e3824b2ed79879e3b5f9c8ff75eef8d4dea46700913c8abe61ac",
+            "center_m": 2.550860643386841,
+            "expected_center_m": 2.550861046343716,
+            "target_width_px": 344,
+            "expected_width_px": 343.70553640718526,
+            "width_error_px": 0.29446359281473633,
+            "ready_s": 2.4356627900051535
+          },
+          {
+            "tick": 110,
+            "valid": true,
+            "error_m": 3.373558410402211e-08,
+            "sha256": "1c764cdf14b1e3255de352627cfa07eae78b95ebc4137feb205223f34c7ce8eb",
+            "center_m": 2.5182323455810547,
+            "expected_center_m": 2.518232379316639,
+            "target_width_px": 348,
+            "expected_width_px": 348.15891950038343,
+            "width_error_px": 0.1589195003834334,
+            "ready_s": 2.465282504002971
+          },
+          {
+            "tick": 112,
+            "valid": true,
+            "error_m": 3.680439948361425e-07,
+            "sha256": "ac7e85236a3ee739b8c4de62155fe2b63f0a6e3b64d60385754d4285663e2588",
+            "center_m": 2.485142230987549,
+            "expected_center_m": 2.4851425990315437,
+            "target_width_px": 353,
+            "expected_width_px": 352.7946704448376,
+            "width_error_px": 0.20532955516239326,
+            "ready_s": 2.500536601000931
+          },
+          {
+            "tick": 114,
+            "valid": true,
+            "error_m": 1.6532028546123456e-07,
+            "sha256": "43d73146f3c099c0ee446b2c542d6fe9afe75ed0e0639d846d2e95508608c29d",
+            "center_m": 2.4516825675964355,
+            "expected_center_m": 2.45168240227615,
+            "target_width_px": 358,
+            "expected_width_px": 357.6095596312914,
+            "width_error_px": 0.390440368708596,
+            "ready_s": 2.5586811850007507
+          },
+          {
+            "tick": 116,
+            "valid": true,
+            "error_m": 2.149252193994755e-07,
+            "sha256": "68d995fe3ec59f8c322e0ee0a96460c9e62ecfe4f0bd34d39fcbc24f254f486c",
+            "center_m": 2.4179437160491943,
+            "expected_center_m": 2.417943501123975,
+            "target_width_px": 362,
+            "expected_width_px": 362.59948333209934,
+            "width_error_px": 0.5994833320993393,
+            "ready_s": 2.6072377560049063
+          },
+          {
+            "tick": 118,
+            "valid": true,
+            "error_m": 1.8880339736071505e-07,
+            "sha256": "72801d351b056aa50c9e14fce6d13bcfa10cf2a870cc2b170909a2c62bcf61da",
+            "center_m": 2.3840181827545166,
+            "expected_center_m": 2.384018371557914,
+            "target_width_px": 368,
+            "expected_width_px": 367.7593573495926,
+            "width_error_px": 0.24064265040738064,
+            "ready_s": 2.6467554760019993
+          },
+          {
+            "tick": 120,
+            "valid": true,
+            "error_m": 9.536743172944284e-08,
+            "sha256": "ef7d5c0210e9ade550ff67c1c0ba817eebdd3cd2c82318790871cb6da1767d34",
+            "center_m": 2.3499999046325684,
+            "expected_center_m": 2.35,
+            "target_width_px": 373,
+            "expected_width_px": 373.08300605691943,
+            "width_error_px": 0.0830060569194302,
+            "ready_s": 2.711511834000703
+          },
+          {
+            "tick": 122,
+            "valid": true,
+            "error_m": 1.931466542259841e-09,
+            "sha256": "9eb3715f31d6d9f49013b271c5535b4ca5b7e1926bc02b59e9e195d087d445a9",
+            "center_m": 2.31598162651062,
+            "expected_center_m": 2.3159816284420867,
+            "target_width_px": 378,
+            "expected_width_px": 378.5630479389981,
+            "width_error_px": 0.5630479389981247,
+            "ready_s": 2.7505671170001733
+          },
+          {
+            "tick": 124,
+            "valid": true,
+            "error_m": 1.672415037567987e-07,
+            "sha256": "df22abcb0d50ebb424d88b8f4d252200a606fd4ef997805f240797140e172dc3",
+            "center_m": 2.2820563316345215,
+            "expected_center_m": 2.2820564988760252,
+            "target_width_px": 384,
+            "expected_width_px": 384.19077909139475,
+            "width_error_px": 0.19077909139474514,
+            "ready_s": 2.789854863003711
+          },
+          {
+            "tick": 126,
+            "valid": true,
+            "error_m": 1.1763656981855775e-07,
+            "sha256": "23614d2a36a07da9d873b41c7f7b6b39e501417207667004862d10885b0dcc24",
+            "center_m": 2.2483174800872803,
+            "expected_center_m": 2.24831759772385,
+            "target_width_px": 390,
+            "expected_width_px": 389.95605652927287,
+            "width_error_px": 0.0439434707271289,
+            "ready_s": 2.845288005999464
+          },
+          {
+            "tick": 128,
+            "valid": true,
+            "error_m": 6.110944772430571e-08,
+            "sha256": "a30b06ee3af9828aae2ca5953835b9bda3df66a828feea89272506149bcdb3e4",
+            "center_m": 2.214857339859009,
+            "expected_center_m": 2.2148574009684565,
+            "target_width_px": 396,
+            "expected_width_px": 395.8471835931288,
+            "width_error_px": 0.1528164068711817,
+            "ready_s": 2.880485346999194
+          },
+          {
+            "tick": 130,
+            "valid": true,
+            "error_m": 1.5699927979895278e-07,
+            "sha256": "59f2cdf21a89e68a0b95c78216b36cd6ec2c208d4c47c333edd35c34e6af3368",
+            "center_m": 2.181767463684082,
+            "expected_center_m": 2.181767620683362,
+            "target_width_px": 402,
+            "expected_width_px": 401.8508002053634,
+            "width_error_px": 0.14919979463661548,
+            "ready_s": 2.917831024999032
+          },
+          {
+            "tick": 132,
+            "valid": true,
+            "error_m": 2.619656713775953e-08,
+            "sha256": "dec8303284db6d6b9d1dafc28c52e64fc3973304a65e735ddff19bf8095b0682",
+            "center_m": 2.149138927459717,
+            "expected_center_m": 2.149138953656284,
+            "target_width_px": 408,
+            "expected_width_px": 407.9517812201827,
+            "width_error_px": 0.04821877981731859,
+            "ready_s": 2.97563777200412
+          },
+          {
+            "tick": 134,
+            "valid": true,
+            "error_m": 1.7147963671249045e-07,
+            "sha256": "b6e41a8c84d32be7086940f0971c05d4c7ba306633950c6f6ffb6bbd802c0987",
+            "center_m": 2.117060661315918,
+            "expected_center_m": 2.1170608327955547,
+            "target_width_px": 414,
+            "expected_width_px": 414.1331466021355,
+            "width_error_px": 0.13314660213552543,
+            "ready_s": 3.0119051950023277
+          },
+          {
+            "tick": 136,
+            "valid": true,
+            "error_m": 6.345519798500732e-08,
+            "sha256": "cb589f4b287564f9802b50078e5dd8ac0e26b30a4a6f4ffa7d41e273ec0efb1e",
+            "center_m": 2.0856211185455322,
+            "expected_center_m": 2.08562118200073,
+            "target_width_px": 420,
+            "expected_width_px": 420.3759876434999,
+            "width_error_px": 0.37598764349991143,
+            "ready_s": 3.049530030002643
+          },
+          {
+            "tick": 138,
+            "valid": true,
+            "error_m": 4.5332258835628636e-08,
+            "sha256": "24acf801a7f8e16e4576c956f21fb38f022a8fd0e5e02469a3e5bceaf59d49f4",
+            "center_m": 2.054906129837036,
+            "expected_center_m": 2.054906175169295,
+            "target_width_px": 426,
+            "expected_width_px": 426.6594138593843,
+            "width_error_px": 0.6594138593843013,
+            "ready_s": 3.116632663004566
+          },
+          {
+            "tick": 140,
+            "valid": true,
+            "error_m": 1.4305114737211966e-07,
+            "sha256": "8ba46def22ef5404c79ed65557281d52a47f7c4e560731a4b9cbc39d17911081",
+            "center_m": 2.0249998569488525,
+            "expected_center_m": 2.025,
+            "target_width_px": 433,
+            "expected_width_px": 432.9605255475362,
+            "width_error_px": 0.03947445246382131,
+            "ready_s": 3.156815592003113
+          },
+          {
+            "tick": 142,
+            "valid": true,
+            "error_m": 1.6546911796311292e-07,
+            "sha256": "34ba519d4a96d34af52de7484d306776a500c968cafbb3ef539b09bd41373485",
+            "center_m": 1.9959847927093506,
+            "expected_center_m": 1.9959846272402326,
+            "target_width_px": 440,
+            "expected_width_px": 439.2544172276521,
+            "width_error_px": 0.745582772347916,
+            "ready_s": 3.1932191400046577
+          },
+          {
+            "tick": 144,
+            "valid": true,
+            "error_m": 2.9239741294873056e-08,
+            "sha256": "b5a4d7f264bfdb2c0d60242a2736d08708f95dadced4a78afa79bae4fa2b1c2a",
+            "center_m": 1.9679396152496338,
+            "expected_center_m": 1.9679395860098925,
+            "target_width_px": 446,
+            "expected_width_px": 445.5142172384521,
+            "width_error_px": 0.48578276154790956,
+            "ready_s": 3.2489650860006805
+          },
+          {
+            "tick": 146,
+            "valid": true,
+            "error_m": 5.4418985317994384e-08,
+            "sha256": "cc69350e4133e183abc23ab48260f9f6cceeec21e23904163f7f3d0d5f5520ac",
+            "center_m": 1.9409416913986206,
+            "expected_center_m": 1.940941745817606,
+            "target_width_px": 452,
+            "expected_width_px": 451.7111686236822,
+            "width_error_px": 0.28883137631777345,
+            "ready_s": 3.2846287460051826
+          },
+          {
+            "tick": 148,
+            "valid": true,
+            "error_m": 1.8267695889306879e-07,
+            "sha256": "c255a81f871a8f6c75b353f196899e3e86485d0e4351804432a0bb5b49104a8f",
+            "center_m": 1.9150652885437012,
+            "expected_center_m": 1.9150651058667423,
+            "target_width_px": 458,
+            "expected_width_px": 457.81475603512354,
+            "width_error_px": 0.185243964876463,
+            "ready_s": 3.3196316180037684
+          },
+          {
+            "tick": 150,
+            "valid": true,
+            "error_m": 2.8727676681938874e-08,
+            "sha256": "58a16f550ec3f0758a5d5c6f6e60f3a18b209798705fcc29561a4529d2c6db6c",
+            "center_m": 1.890380620956421,
+            "expected_center_m": 1.8903805922287442,
+            "target_width_px": 464,
+            "expected_width_px": 463.7928826808812,
+            "width_error_px": 0.20711731911882225,
+            "ready_s": 3.3739191710046725
+          },
+          {
+            "tick": 152,
+            "valid": true,
+            "error_m": 1.291070894637869e-08,
+            "sha256": "ca475403377c770788c8938955f4823c23bcec5ac3dff3973417a26baa1e14ed",
+            "center_m": 1.8669558763504028,
+            "expected_center_m": 1.8669558634396939,
+            "target_width_px": 470,
+            "expected_width_px": 469.61210031952163,
+            "width_error_px": 0.38789968047836965,
+            "ready_s": 3.4106655930008856
+          },
+          {
+            "tick": 154,
+            "valid": true,
+            "error_m": 1.834797460631421e-07,
+            "sha256": "acafa7506dd93afe174486ec820fd7035a14ca76e2511e11f80007c7c9e73076",
+            "center_m": 1.8448553085327148,
+            "expected_center_m": 1.8448551250529688,
+            "target_width_px": 475,
+            "expected_width_px": 475.23789392871043,
+            "width_error_px": 0.23789392871043447,
+            "ready_s": 3.4429659050001646
+          },
+          {
+            "tick": 156,
+            "valid": true,
+            "error_m": 7.388028322452556e-08,
+            "sha256": "2e44681aac0d2f15a43194f4a50becde0e4bda616ae2838ee364b020079302a7",
+            "center_m": 1.824138879776001,
+            "expected_center_m": 1.8241389536562842,
+            "target_width_px": 480,
+            "expected_width_px": 480.6350209650545,
+            "width_error_px": 0.6350209650544798,
+            "ready_s": 3.4965296529990155
+          },
+          {
+            "tick": 158,
+            "valid": true,
+            "error_m": 1.565409293302622e-07,
+            "sha256": "b7a842722a88580a6486e4aff97cb25030582b47bbb1d0342ae0848b3233d965",
+            "center_m": 1.8048642873764038,
+            "expected_center_m": 1.8048641308354745,
+            "target_width_px": 486,
+            "expected_width_px": 485.76790310964515,
+            "width_error_px": 0.23209689035485326,
+            "ready_s": 3.5310975270040217
+          },
+          {
+            "tick": 160,
+            "valid": true,
+            "error_m": 1.0016523721567694e-07,
+            "sha256": "974b16aefef5199317b2a65ca6cde4003f9f8a3dd2ee28a6f4b5057702f4b109",
+            "center_m": 1.787083387374878,
+            "expected_center_m": 1.7870834875401151,
+            "target_width_px": 490,
+            "expected_width_px": 490.60106612063373,
+            "width_error_px": 0.6010661206337318,
+            "ready_s": 3.562574287003372
+          },
+          {
+            "tick": 162,
+            "valid": true,
+            "error_m": 1.3076760496666395e-07,
+            "sha256": "4b72e4f38d25765cc71a217e4139ad1bf8b145ad0cb3bfa27330e2270f7b038c",
+            "center_m": 1.770845890045166,
+            "expected_center_m": 1.770845759277561,
+            "target_width_px": 495,
+            "expected_width_px": 495.0996209807905,
+            "width_error_px": 0.09962098079051884,
+            "ready_s": 3.6159120130032534
+          },
+          {
+            "tick": 164,
+            "valid": true,
+            "error_m": 9.266422384968109e-08,
+            "sha256": "a256c9a37a56dc7820b9bc699a1980bd782cf0940c752a69d282b1ebf1db01af",
+            "center_m": 1.7561955451965332,
+            "expected_center_m": 1.7561954525323094,
+            "target_width_px": 499,
+            "expected_width_px": 499.2297770555985,
+            "width_error_px": 0.22977705559850392,
+            "ready_s": 3.6506722699996317
+          },
+          {
+            "tick": 166,
+            "valid": true,
+            "error_m": 4.200131820120134e-08,
+            "sha256": "1a905d57460def039807d130f7612d67b5dc9ca34a60ee57898c0866df049c7f",
+            "center_m": 1.7431727647781372,
+            "expected_center_m": 1.743172722776819,
+            "target_width_px": 503,
+            "expected_width_px": 502.95937561318283,
+            "width_error_px": 0.0406243868171714,
+            "ready_s": 3.6866340810011025
+          },
+          {
+            "tick": 168,
+            "valid": true,
+            "error_m": 1.6637798250229707e-07,
+            "sha256": "592f44ef0354435ceb9fafce263fd2f5b544dcda8c85c35871e1e0f1e0b527ba",
+            "center_m": 1.7318134307861328,
+            "expected_center_m": 1.7318132644081503,
+            "target_width_px": 506,
+            "expected_width_px": 506.2584299661139,
+            "width_error_px": 0.25842996611390845,
+            "ready_s": 3.747419979001279
+          },
+          {
+            "tick": 170,
+            "valid": true,
+            "error_m": 3.290417094348186e-08,
+            "sha256": "8a84130cd151a407db66325af311d3a7509578cac941d062b8f0e80114be1640",
+            "center_m": 1.7221481800079346,
+            "expected_center_m": 1.7221482129121055,
+            "target_width_px": 509,
+            "expected_width_px": 509.09965684730975,
+            "width_error_px": 0.09965684730974544,
+            "ready_s": 3.785140723004588
+          },
+          {
+            "tick": 172,
+            "valid": true,
+            "error_m": 1.3263853348988164e-07,
+            "sha256": "c7931a4bcaca0153e9471961e1e728c133bfa762f6e16a762713cf12b5b4b777",
+            "center_m": 1.71420419216156,
+            "expected_center_m": 1.7142040595230266,
+            "target_width_px": 512,
+            "expected_width_px": 511.458982589105,
+            "width_error_px": 0.5410174108949946,
+            "ready_s": 3.8215796850054176
+          },
+          {
+            "tick": 174,
+            "valid": true,
+            "error_m": 1.1321900750260738e-08,
+            "sha256": "e8ce5c2f77f9a5debd00cc52468ed021362243616f666aab395864f48446a583",
+            "center_m": 1.7080025672912598,
+            "expected_center_m": 1.7080025786131605,
+            "target_width_px": 514,
+            "expected_width_px": 513.3160073713984,
+            "width_error_px": 0.6839926286015725,
+            "ready_s": 3.8796221570009948
+          },
+          {
+            "tick": 176,
+            "valid": true,
+            "error_m": 6.115197526135319e-08,
+            "sha256": "93373850f599986bc13340c0dc041f2a391e1b85360b18724433bf5b58dbaa65",
+            "center_m": 1.7035608291625977,
+            "expected_center_m": 1.7035607680106224,
+            "target_width_px": 514,
+            "expected_width_px": 514.6544113349139,
+            "width_error_px": 0.6544113349139025,
+            "ready_s": 3.915044272005616
+          },
+          {
+            "tick": 178,
+            "valid": true,
+            "error_m": 2.2914287800546163e-08,
+            "sha256": "99f83e7f052703bd07395d0965c289f092b9a14e884bbac9d555533b95961b35",
+            "center_m": 1.7008907794952393,
+            "expected_center_m": 1.700890802409527,
+            "target_width_px": 516,
+            "expected_width_px": 515.4622877563571,
+            "width_error_px": 0.5377122436428863,
+            "ready_s": 3.951168592000613
+          },
+          {
+            "tick": 180,
+            "valid": true,
+            "error_m": 1.6689300519345807e-07,
+            "sha256": "7b7a00d12d866e6ea0dbab8c6e7039bde72cc87484f57bbb233931df304da24e",
+            "center_m": 1.7000001668930054,
+            "expected_center_m": 1.7000000000000002,
+            "target_width_px": 516,
+            "expected_width_px": 515.7323907257415,
+            "width_error_px": 0.2676092742584615,
+            "ready_s": 4.00881394300086
+          },
+          {
+            "tick": 182,
+            "valid": true,
+            "error_m": 2.2914287800546163e-08,
+            "sha256": "99f83e7f052703bd07395d0965c289f092b9a14e884bbac9d555533b95961b35",
+            "center_m": 1.7008907794952393,
+            "expected_center_m": 1.700890802409527,
+            "target_width_px": 516,
+            "expected_width_px": 515.4622877563571,
+            "width_error_px": 0.5377122436428863,
+            "ready_s": 4.0501105100047425
+          },
+          {
+            "tick": 184,
+            "valid": true,
+            "error_m": 6.115197526135319e-08,
+            "sha256": "93373850f599986bc13340c0dc041f2a391e1b85360b18724433bf5b58dbaa65",
+            "center_m": 1.7035608291625977,
+            "expected_center_m": 1.7035607680106224,
+            "target_width_px": 514,
+            "expected_width_px": 514.6544113349139,
+            "width_error_px": 0.6544113349139025,
+            "ready_s": 4.08849556199857
+          },
+          {
+            "tick": 186,
+            "valid": true,
+            "error_m": 1.1321900750260738e-08,
+            "sha256": "e8ce5c2f77f9a5debd00cc52468ed021362243616f666aab395864f48446a583",
+            "center_m": 1.7080025672912598,
+            "expected_center_m": 1.7080025786131605,
+            "target_width_px": 514,
+            "expected_width_px": 513.3160073713984,
+            "width_error_px": 0.6839926286015725,
+            "ready_s": 4.149650939005369
+          },
+          {
+            "tick": 188,
+            "valid": true,
+            "error_m": 1.3263853348988164e-07,
+            "sha256": "c7931a4bcaca0153e9471961e1e728c133bfa762f6e16a762713cf12b5b4b777",
+            "center_m": 1.71420419216156,
+            "expected_center_m": 1.7142040595230266,
+            "target_width_px": 512,
+            "expected_width_px": 511.458982589105,
+            "width_error_px": 0.5410174108949946,
+            "ready_s": 4.186480158001359
+          },
+          {
+            "tick": 190,
+            "valid": true,
+            "error_m": 3.290417094348186e-08,
+            "sha256": "8a84130cd151a407db66325af311d3a7509578cac941d062b8f0e80114be1640",
+            "center_m": 1.7221481800079346,
+            "expected_center_m": 1.7221482129121055,
+            "target_width_px": 509,
+            "expected_width_px": 509.09965684730975,
+            "width_error_px": 0.09965684730974544,
+            "ready_s": 4.223926525002753
+          },
+          {
+            "tick": 192,
+            "valid": true,
+            "error_m": 1.6637798250229707e-07,
+            "sha256": "592f44ef0354435ceb9fafce263fd2f5b544dcda8c85c35871e1e0f1e0b527ba",
+            "center_m": 1.7318134307861328,
+            "expected_center_m": 1.7318132644081503,
+            "target_width_px": 506,
+            "expected_width_px": 506.2584299661139,
+            "width_error_px": 0.25842996611390845,
+            "ready_s": 4.291697388005559
+          },
+          {
+            "tick": 194,
+            "valid": true,
+            "error_m": 4.200131842324595e-08,
+            "sha256": "1a905d57460def039807d130f7612d67b5dc9ca34a60ee57898c0866df049c7f",
+            "center_m": 1.7431727647781372,
+            "expected_center_m": 1.7431727227768188,
+            "target_width_px": 503,
+            "expected_width_px": 502.9593756131829,
+            "width_error_px": 0.040624386817114555,
+            "ready_s": 4.327668689998973
+          },
+          {
+            "tick": 196,
+            "valid": true,
+            "error_m": 9.266422384968109e-08,
+            "sha256": "a256c9a37a56dc7820b9bc699a1980bd782cf0940c752a69d282b1ebf1db01af",
+            "center_m": 1.7561955451965332,
+            "expected_center_m": 1.7561954525323094,
+            "target_width_px": 499,
+            "expected_width_px": 499.2297770555985,
+            "width_error_px": 0.22977705559850392,
+            "ready_s": 4.361866858998837
+          },
+          {
+            "tick": 198,
+            "valid": true,
+            "error_m": 1.3076760518870856e-07,
+            "sha256": "4b72e4f38d25765cc71a217e4139ad1bf8b145ad0cb3bfa27330e2270f7b038c",
+            "center_m": 1.770845890045166,
+            "expected_center_m": 1.7708457592775608,
+            "target_width_px": 495,
+            "expected_width_px": 495.0996209807906,
+            "width_error_px": 0.09962098079057569,
+            "ready_s": 4.436334607002209
+          },
+          {
+            "tick": 200,
+            "valid": true,
+            "error_m": 1.0016523699363233e-07,
+            "sha256": "974b16aefef5199317b2a65ca6cde4003f9f8a3dd2ee28a6f4b5057702f4b109",
+            "center_m": 1.787083387374878,
+            "expected_center_m": 1.787083487540115,
+            "target_width_px": 490,
+            "expected_width_px": 490.6010661206338,
+            "width_error_px": 0.6010661206337886,
+            "ready_s": 4.4890253440025845
+          },
+          {
+            "tick": 202,
+            "valid": true,
+            "error_m": 1.565409295523068e-07,
+            "sha256": "b7a842722a88580a6486e4aff97cb25030582b47bbb1d0342ae0848b3233d965",
+            "center_m": 1.8048642873764038,
+            "expected_center_m": 1.8048641308354743,
+            "target_width_px": 486,
+            "expected_width_px": 485.7679031096452,
+            "width_error_px": 0.23209689035479641,
+            "ready_s": 4.535163003005437
+          },
+          {
+            "tick": 204,
+            "valid": true,
+            "error_m": 7.388028322452556e-08,
+            "sha256": "2e44681aac0d2f15a43194f4a50becde0e4bda616ae2838ee364b020079302a7",
+            "center_m": 1.824138879776001,
+            "expected_center_m": 1.8241389536562842,
+            "target_width_px": 480,
+            "expected_width_px": 480.6350209650545,
+            "width_error_px": 0.6350209650544798,
+            "ready_s": 4.604187256001751
+          },
+          {
+            "tick": 206,
+            "valid": true,
+            "error_m": 1.834797460631421e-07,
+            "sha256": "acafa7506dd93afe174486ec820fd7035a14ca76e2511e11f80007c7c9e73076",
+            "center_m": 1.8448553085327148,
+            "expected_center_m": 1.8448551250529688,
+            "target_width_px": 475,
+            "expected_width_px": 475.23789392871043,
+            "width_error_px": 0.23789392871043447,
+            "ready_s": 4.644775927001319
+          },
+          {
+            "tick": 208,
+            "valid": true,
+            "error_m": 1.291070894637869e-08,
+            "sha256": "ca475403377c770788c8938955f4823c23bcec5ac3dff3973417a26baa1e14ed",
+            "center_m": 1.8669558763504028,
+            "expected_center_m": 1.8669558634396939,
+            "target_width_px": 470,
+            "expected_width_px": 469.61210031952163,
+            "width_error_px": 0.38789968047836965,
+            "ready_s": 4.68470485600119
+          },
+          {
+            "tick": 210,
+            "valid": true,
+            "error_m": 2.8727676681938874e-08,
+            "sha256": "58a16f550ec3f0758a5d5c6f6e60f3a18b209798705fcc29561a4529d2c6db6c",
+            "center_m": 1.890380620956421,
+            "expected_center_m": 1.8903805922287442,
+            "target_width_px": 464,
+            "expected_width_px": 463.7928826808812,
+            "width_error_px": 0.20711731911882225,
+            "ready_s": 4.748444124001253
+          },
+          {
+            "tick": 212,
+            "valid": true,
+            "error_m": 1.82676959337158e-07,
+            "sha256": "c255a81f871a8f6c75b353f196899e3e86485d0e4351804432a0bb5b49104a8f",
+            "center_m": 1.9150652885437012,
+            "expected_center_m": 1.9150651058667418,
+            "target_width_px": 458,
+            "expected_width_px": 457.81475603512365,
+            "width_error_px": 0.1852439648763493,
+            "ready_s": 4.785866878999514
+          },
+          {
+            "tick": 214,
+            "valid": true,
+            "error_m": 5.4418985317994384e-08,
+            "sha256": "cc69350e4133e183abc23ab48260f9f6cceeec21e23904163f7f3d0d5f5520ac",
+            "center_m": 1.9409416913986206,
+            "expected_center_m": 1.940941745817606,
+            "target_width_px": 452,
+            "expected_width_px": 451.7111686236822,
+            "width_error_px": 0.28883137631777345,
+            "ready_s": 4.822337973004323
+          },
+          {
+            "tick": 216,
+            "valid": true,
+            "error_m": 2.9239741294873056e-08,
+            "sha256": "b5a4d7f264bfdb2c0d60242a2736d08708f95dadced4a78afa79bae4fa2b1c2a",
+            "center_m": 1.9679396152496338,
+            "expected_center_m": 1.9679395860098925,
+            "target_width_px": 446,
+            "expected_width_px": 445.5142172384521,
+            "width_error_px": 0.48578276154790956,
+            "ready_s": 4.882383782998659
+          },
+          {
+            "tick": 218,
+            "valid": true,
+            "error_m": 1.6546911796311292e-07,
+            "sha256": "34ba519d4a96d34af52de7484d306776a500c968cafbb3ef539b09bd41373485",
+            "center_m": 1.9959847927093506,
+            "expected_center_m": 1.9959846272402326,
+            "target_width_px": 440,
+            "expected_width_px": 439.2544172276521,
+            "width_error_px": 0.745582772347916,
+            "ready_s": 4.921383500004595
+          },
+          {
+            "tick": 220,
+            "valid": true,
+            "error_m": 1.4305114737211966e-07,
+            "sha256": "8ba46def22ef5404c79ed65557281d52a47f7c4e560731a4b9cbc39d17911081",
+            "center_m": 2.0249998569488525,
+            "expected_center_m": 2.025,
+            "target_width_px": 433,
+            "expected_width_px": 432.9605255475362,
+            "width_error_px": 0.03947445246382131,
+            "ready_s": 4.956722577000619
+          },
+          {
+            "tick": 222,
+            "valid": true,
+            "error_m": 4.5332258391539426e-08,
+            "sha256": "24acf801a7f8e16e4576c956f21fb38f022a8fd0e5e02469a3e5bceaf59d49f4",
+            "center_m": 2.054906129837036,
+            "expected_center_m": 2.0549061751692945,
+            "target_width_px": 426,
+            "expected_width_px": 426.6594138593844,
+            "width_error_px": 0.659413859384415,
+            "ready_s": 5.014862730000459
+          },
+          {
+            "tick": 224,
+            "valid": true,
+            "error_m": 6.345519798500732e-08,
+            "sha256": "cb589f4b287564f9802b50078e5dd8ac0e26b30a4a6f4ffa7d41e273ec0efb1e",
+            "center_m": 2.0856211185455322,
+            "expected_center_m": 2.08562118200073,
+            "target_width_px": 420,
+            "expected_width_px": 420.3759876434999,
+            "width_error_px": 0.37598764349991143,
+            "ready_s": 5.05262573499931
+          },
+          {
+            "tick": 226,
+            "valid": true,
+            "error_m": 1.7147963671249045e-07,
+            "sha256": "b6e41a8c84d32be7086940f0971c05d4c7ba306633950c6f6ffb6bbd802c0987",
+            "center_m": 2.117060661315918,
+            "expected_center_m": 2.1170608327955547,
+            "target_width_px": 414,
+            "expected_width_px": 414.1331466021355,
+            "width_error_px": 0.13314660213552543,
+            "ready_s": 5.090832792004221
+          },
+          {
+            "tick": 228,
+            "valid": true,
+            "error_m": 2.619656713775953e-08,
+            "sha256": "dec8303284db6d6b9d1dafc28c52e64fc3973304a65e735ddff19bf8095b0682",
+            "center_m": 2.149138927459717,
+            "expected_center_m": 2.149138953656284,
+            "target_width_px": 408,
+            "expected_width_px": 407.9517812201827,
+            "width_error_px": 0.04821877981731859,
+            "ready_s": 5.151319438999053
+          },
+          {
+            "tick": 230,
+            "valid": true,
+            "error_m": 1.5699927979895278e-07,
+            "sha256": "59f2cdf21a89e68a0b95c78216b36cd6ec2c208d4c47c333edd35c34e6af3368",
+            "center_m": 2.181767463684082,
+            "expected_center_m": 2.181767620683362,
+            "target_width_px": 402,
+            "expected_width_px": 401.8508002053634,
+            "width_error_px": 0.14919979463661548,
+            "ready_s": 5.186030032004055
+          },
+          {
+            "tick": 232,
+            "valid": true,
+            "error_m": 6.11094472802165e-08,
+            "sha256": "a30b06ee3af9828aae2ca5953835b9bda3df66a828feea89272506149bcdb3e4",
+            "center_m": 2.214857339859009,
+            "expected_center_m": 2.214857400968456,
+            "target_width_px": 396,
+            "expected_width_px": 395.84718359312893,
+            "width_error_px": 0.152816406871068,
+            "ready_s": 5.220667375004268
+          },
+          {
+            "tick": 234,
+            "valid": true,
+            "error_m": 1.1763656937446854e-07,
+            "sha256": "23614d2a36a07da9d873b41c7f7b6b39e501417207667004862d10885b0dcc24",
+            "center_m": 2.2483174800872803,
+            "expected_center_m": 2.2483175977238496,
+            "target_width_px": 390,
+            "expected_width_px": 389.956056529273,
+            "width_error_px": 0.04394347072701521,
+            "ready_s": 5.27834728200105
+          },
+          {
+            "tick": 236,
+            "valid": true,
+            "error_m": 1.6724150331270948e-07,
+            "sha256": "df22abcb0d50ebb424d88b8f4d252200a606fd4ef997805f240797140e172dc3",
+            "center_m": 2.2820563316345215,
+            "expected_center_m": 2.282056498876025,
+            "target_width_px": 384,
+            "expected_width_px": 384.1907790913948,
+            "width_error_px": 0.19077909139480198,
+            "ready_s": 5.3154477900025086
+          },
+          {
+            "tick": 238,
+            "valid": true,
+            "error_m": 1.931466542259841e-09,
+            "sha256": "9eb3715f31d6d9f49013b271c5535b4ca5b7e1926bc02b59e9e195d087d445a9",
+            "center_m": 2.31598162651062,
+            "expected_center_m": 2.3159816284420867,
+            "target_width_px": 378,
+            "expected_width_px": 378.5630479389981,
+            "width_error_px": 0.5630479389981247,
+            "ready_s": 5.354063488004613
+          }
+        ],
+        "range_m": [
+          0.6,
+          6.0
+        ],
+        "fov_deg": [
+          87,
+          58
+        ]
+      },
+      "rgb": {
+        "pass": true,
+        "checks": {
+          "cadence": true,
+          "output": true,
+          "geometry": true,
+          "frame": true,
+          "freshness": true,
+          "projection": true
+        },
+        "max_error_m": null,
+        "max_width_error_px": 1.2429187616956483,
+        "type": "pinhole RGB",
+        "parent_frame": "base_link",
+        "sensor_frame": "rgb",
+        "mount_xyz_m": [
+          0,
+          0,
+          0.28
+        ],
+        "axes_in_base": "+X right, +Y up, -Z forward (camera local)",
+        "target_sim_hz": 30,
+        "output_shape": [
+          800,
+          1280,
+          3
+        ],
+        "wall_hz": 22.38674624685638,
+        "tolerance_m": null,
+        "samples": [
+          {
+            "tick": 0,
+            "valid": true,
+            "error_m": null,
+            "sha256": "c4c2a5f5c6d699caa7d59fcc43828f7fe943b82455de0e8f7912f613b96c49e9",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 354,
+            "expected_width_px": 354.0425531914894,
+            "width_error_px": 0.04255319148938952,
+            "ready_s": 0.14151331999892136
+          },
+          {
+            "tick": 2,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8f2fe67825fa19bb81e10e689579c9ec73e924a10a413fba04066a9d398d5ad8",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 348,
+            "expected_width_px": 348.99059920259884,
+            "width_error_px": 0.9905992025988439,
+            "ready_s": 0.1778462100046454
+          },
+          {
+            "tick": 4,
+            "valid": true,
+            "error_m": null,
+            "sha256": "a9629f1fede1082ea790eed762c87a25f7ef27de49674e184e061a9d1459866e",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 344,
+            "expected_width_px": 344.0940615912849,
+            "width_error_px": 0.09406159128491254,
+            "ready_s": 0.2146415790048195
+          },
+          {
+            "tick": 6,
+            "valid": true,
+            "error_m": null,
+            "sha256": "91ee2d68d73ad1aca6101268bec4728b3e984d3a8cb682c7b6351e04cc3260e1",
+            "target_rgb": [
+              255,
+              90,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 340,
+            "expected_width_px": 339.35880080860744,
+            "width_error_px": 0.641199191392559,
+            "ready_s": 0.28372260500327684
+          },
+          {
+            "tick": 8,
+            "valid": true,
+            "error_m": null,
+            "sha256": "baa56c367fbbb879cb8e5aeeeddf7e5b37b81aeab143bef3873ed037fe5429c6",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 334,
+            "expected_width_px": 334.78964157800414,
+            "width_error_px": 0.7896415780041366,
+            "ready_s": 0.3177987419985584
+          },
+          {
+            "tick": 10,
+            "valid": true,
+            "error_m": null,
+            "sha256": "935ab73e9d4733392d3e8b75f009e36f35589e7343d07c503ef2e63d9980036a",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 330,
+            "expected_width_px": 330.39047819160214,
+            "width_error_px": 0.39047819160214203,
+            "ready_s": 0.3528027540014591
+          },
+          {
+            "tick": 12,
+            "valid": true,
+            "error_m": null,
+            "sha256": "ef30ee24c70e4ba430ba438cf7b767ddbd99f16ef977e3d1b1dbcd7514f52dba",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 326,
+            "expected_width_px": 326.1643754341499,
+            "width_error_px": 0.1643754341499175,
+            "ready_s": 0.40749053499894217
+          },
+          {
+            "tick": 14,
+            "valid": true,
+            "error_m": null,
+            "sha256": "9c245a3eb1c92bf4316f885883d1fc47e8ab375603eac33d24592f3ad6a620e1",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 322,
+            "expected_width_px": 322.11366437270243,
+            "width_error_px": 0.11366437270243068,
+            "ready_s": 0.44795149700075854
+          },
+          {
+            "tick": 16,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f86b1e5f103d675edefa35fb852282330e1c492d7430444655d29cdfea60f0de",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 318,
+            "expected_width_px": 318.24003249716986,
+            "width_error_px": 0.24003249716986375,
+            "ready_s": 0.4867321530036861
+          },
+          {
+            "tick": 18,
+            "valid": true,
+            "error_m": null,
+            "sha256": "367942a13ef877041339f5db153c318bdf4bf7d9ce9c88632a185a36f02f51bc",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 314,
+            "expected_width_px": 314.5446079037483,
+            "width_error_px": 0.5446079037482718,
+            "ready_s": 0.5629483910015551
+          },
+          {
+            "tick": 20,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8058c9bc406254968dec01ac457ffba4b142de180ac9c7ccfe8ef1d98f748f6e",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 310,
+            "expected_width_px": 311.0280373831776,
+            "width_error_px": 1.0280373831776046,
+            "ready_s": 0.6086947369985864
+          },
+          {
+            "tick": 22,
+            "valid": true,
+            "error_m": null,
+            "sha256": "674d39b097fc93638457d7f50be3d471d468f75fca9c47e960b7beb1064813ac",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 308,
+            "expected_width_px": 307.69055841233836,
+            "width_error_px": 0.3094415876616381,
+            "ready_s": 0.6580496090027736
+          },
+          {
+            "tick": 24,
+            "valid": true,
+            "error_m": null,
+            "sha256": "c3d1c565591ac85c9e8da4ad235f977666eb786dd41c601d318b40574cae7d07",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 304,
+            "expected_width_px": 304.5320651547688,
+            "width_error_px": 0.5320651547688158,
+            "ready_s": 0.7299637480027741
+          },
+          {
+            "tick": 26,
+            "valid": true,
+            "error_m": null,
+            "sha256": "c05661839d9e24cf7fd337e86306cceddbe8d5bb294fff73263dcac9eb9075c6",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 302,
+            "expected_width_px": 301.55216865710975,
+            "width_error_px": 0.44783134289025384,
+            "ready_s": 0.7747176550037693
+          },
+          {
+            "tick": 28,
+            "valid": true,
+            "error_m": null,
+            "sha256": "2bde1990baa118501e91ed3e79bbe7b686b07bf5b2f0325e544697e80b35d6d8",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 298,
+            "expected_width_px": 298.7502514879938,
+            "width_error_px": 0.7502514879938076,
+            "ready_s": 0.8150445700011915
+          },
+          {
+            "tick": 30,
+            "valid": true,
+            "error_m": null,
+            "sha256": "fa50957d905ac88d0338064330e32553905421ed2342d8d1dabfa1f9451b3927",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 296,
+            "expected_width_px": 296.1255171069551,
+            "width_error_px": 0.1255171069551011,
+            "ready_s": 0.8771455550013343
+          },
+          {
+            "tick": 32,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4d3cf5a0389e848d3c5adff3151ae788110233ef2ecfbdef3b2168556aa531b5",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 294,
+            "expected_width_px": 293.6770342766912,
+            "width_error_px": 0.3229657233088119,
+            "ready_s": 0.9121312159986701
+          },
+          {
+            "tick": 34,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4d1625fe5d76bcc7621ea434acde5367eee4340980a7afa45565a608db2373de",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 292,
+            "expected_width_px": 291.40377684527675,
+            "width_error_px": 0.5962231547232477,
+            "ready_s": 0.9456348509993404
+          },
+          {
+            "tick": 36,
+            "valid": true,
+            "error_m": null,
+            "sha256": "08683d22b36aa36d98952d4b6c5ec27294a2a212959c63f60ab3e3db5a554d61",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 290,
+            "expected_width_px": 289.3046592281571,
+            "width_error_px": 0.6953407718428934,
+            "ready_s": 0.9986638840055093
+          },
+          {
+            "tick": 38,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4549850abf09c65e18da66127ccbd3f3b9853067d24eb1938574092ccc2c3220",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 288,
+            "expected_width_px": 287.3785679150518,
+            "width_error_px": 0.6214320849481965,
+            "ready_s": 1.0319300570045016
+          },
+          {
+            "tick": 40,
+            "valid": true,
+            "error_m": null,
+            "sha256": "b7d5fefa3b7a2a779341245d8ea299a0e3b424528ad697402ae2bd6489e0cba5",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 286,
+            "expected_width_px": 285.6243893160525,
+            "width_error_px": 0.37561068394751373,
+            "ready_s": 1.0626130500022555
+          },
+          {
+            "tick": 42,
+            "valid": true,
+            "error_m": null,
+            "sha256": "809c39c6a35768d68cb99ca0d2e46e036f2ac9792e4921c798bf52de783c63d3",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 284,
+            "expected_width_px": 284.04103424570695,
+            "width_error_px": 0.04103424570695324,
+            "ready_s": 1.1130596540024271
+          },
+          {
+            "tick": 44,
+            "valid": true,
+            "error_m": null,
+            "sha256": "dc031e10626a13ceeedfb90f748e438caba4eb702ac5c1d5349b8fb38557b8ce",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 282,
+            "expected_width_px": 282.6274593249407,
+            "width_error_px": 0.6274593249406735,
+            "ready_s": 1.1441974120025407
+          },
+          {
+            "tick": 46,
+            "valid": true,
+            "error_m": null,
+            "sha256": "10c9d7889692bd1e10d72e400c17aa78eda1990ae08721b41f96247f26b701e8",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 282,
+            "expected_width_px": 281.3826855592826,
+            "width_error_px": 0.6173144407173936,
+            "ready_s": 1.182352357005584
+          },
+          {
+            "tick": 48,
+            "valid": true,
+            "error_m": null,
+            "sha256": "73ac5ab9d0313609e54783b26568056985c13bc3b4faa78e441a38a719474b90",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 280,
+            "expected_width_px": 280.3058143287946,
+            "width_error_px": 0.3058143287946109,
+            "ready_s": 1.2361712300044019
+          },
+          {
+            "tick": 50,
+            "valid": true,
+            "error_m": null,
+            "sha256": "00c286ab4d4eaf4773b4842c62ff36720e613935422e8b73ca4d0ece2752e03d",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 280,
+            "expected_width_px": 279.3960410009629,
+            "width_error_px": 0.6039589990371041,
+            "ready_s": 1.2707260470051551
+          },
+          {
+            "tick": 52,
+            "valid": true,
+            "error_m": null,
+            "sha256": "a1ddd0aaf51e041d7cf05f872faf4572c11c2638805cec7ebdb1acd77afd49c5",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 278.65266635304295,
+            "width_error_px": 0.652666353042946,
+            "ready_s": 1.3025071930023842
+          },
+          {
+            "tick": 54,
+            "valid": true,
+            "error_m": null,
+            "sha256": "2391e3d0561f67046f312c46d6c7dd061ce7f4314fbfe407a742278fd4d1f559",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 278.0751059652834,
+            "width_error_px": 0.07510596528339875,
+            "ready_s": 1.3504475080044358
+          },
+          {
+            "tick": 56,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f32aa67668bda6d7efd28612374933b951a76f9230c497b8605ad3f9d1d2c008",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 277.66289772131427,
+            "width_error_px": 0.33710227868573384,
+            "ready_s": 1.380573654998443
+          },
+          {
+            "tick": 58,
+            "valid": true,
+            "error_m": null,
+            "sha256": "247471f581939c654f6f37c053ded4104f967db15df69b861c247e5c4552fb03",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 277.4157075269019,
+            "width_error_px": 0.5842924730981167,
+            "ready_s": 1.4091194360007648
+          },
+          {
+            "tick": 60,
+            "valid": true,
+            "error_m": null,
+            "sha256": "08217975f67cc8279d47763f3f731f0f95f1aae0d39e80a794aedae9fa2330a2",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 277.33333333333337,
+            "width_error_px": 0.6666666666666288,
+            "ready_s": 1.4572070050053298
+          },
+          {
+            "tick": 62,
+            "valid": true,
+            "error_m": null,
+            "sha256": "247471f581939c654f6f37c053ded4104f967db15df69b861c247e5c4552fb03",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 277.4157075269019,
+            "width_error_px": 0.5842924730981167,
+            "ready_s": 1.4888428790000034
+          },
+          {
+            "tick": 64,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f32aa67668bda6d7efd28612374933b951a76f9230c497b8605ad3f9d1d2c008",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 277.66289772131427,
+            "width_error_px": 0.33710227868573384,
+            "ready_s": 1.5205098260048544
+          },
+          {
+            "tick": 66,
+            "valid": true,
+            "error_m": null,
+            "sha256": "2391e3d0561f67046f312c46d6c7dd061ce7f4314fbfe407a742278fd4d1f559",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 278.0751059652834,
+            "width_error_px": 0.07510596528339875,
+            "ready_s": 1.5754754390000016
+          },
+          {
+            "tick": 68,
+            "valid": true,
+            "error_m": null,
+            "sha256": "a1ddd0aaf51e041d7cf05f872faf4572c11c2638805cec7ebdb1acd77afd49c5",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 278,
+            "expected_width_px": 278.65266635304295,
+            "width_error_px": 0.652666353042946,
+            "ready_s": 1.611735721999139
+          },
+          {
+            "tick": 70,
+            "valid": true,
+            "error_m": null,
+            "sha256": "00c286ab4d4eaf4773b4842c62ff36720e613935422e8b73ca4d0ece2752e03d",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 280,
+            "expected_width_px": 279.3960410009629,
+            "width_error_px": 0.6039589990371041,
+            "ready_s": 1.646488317004696
+          },
+          {
+            "tick": 72,
+            "valid": true,
+            "error_m": null,
+            "sha256": "73ac5ab9d0313609e54783b26568056985c13bc3b4faa78e441a38a719474b90",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 280,
+            "expected_width_px": 280.3058143287946,
+            "width_error_px": 0.3058143287946109,
+            "ready_s": 1.6987429200016777
+          },
+          {
+            "tick": 74,
+            "valid": true,
+            "error_m": null,
+            "sha256": "10c9d7889692bd1e10d72e400c17aa78eda1990ae08721b41f96247f26b701e8",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 282,
+            "expected_width_px": 281.3826855592826,
+            "width_error_px": 0.6173144407173936,
+            "ready_s": 1.7295082030032063
+          },
+          {
+            "tick": 76,
+            "valid": true,
+            "error_m": null,
+            "sha256": "dc031e10626a13ceeedfb90f748e438caba4eb702ac5c1d5349b8fb38557b8ce",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 282,
+            "expected_width_px": 282.6274593249407,
+            "width_error_px": 0.6274593249406735,
+            "ready_s": 1.7653328700034763
+          },
+          {
+            "tick": 78,
+            "valid": true,
+            "error_m": null,
+            "sha256": "809c39c6a35768d68cb99ca0d2e46e036f2ac9792e4921c798bf52de783c63d3",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 284,
+            "expected_width_px": 284.04103424570695,
+            "width_error_px": 0.04103424570695324,
+            "ready_s": 1.818735122004
+          },
+          {
+            "tick": 80,
+            "valid": true,
+            "error_m": null,
+            "sha256": "b7d5fefa3b7a2a779341245d8ea299a0e3b424528ad697402ae2bd6489e0cba5",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 286,
+            "expected_width_px": 285.6243893160525,
+            "width_error_px": 0.37561068394751373,
+            "ready_s": 1.8534278020015336
+          },
+          {
+            "tick": 82,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4549850abf09c65e18da66127ccbd3f3b9853067d24eb1938574092ccc2c3220",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 288,
+            "expected_width_px": 287.3785679150518,
+            "width_error_px": 0.6214320849481965,
+            "ready_s": 1.8874173799995333
+          },
+          {
+            "tick": 84,
+            "valid": true,
+            "error_m": null,
+            "sha256": "08683d22b36aa36d98952d4b6c5ec27294a2a212959c63f60ab3e3db5a554d61",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 290,
+            "expected_width_px": 289.3046592281571,
+            "width_error_px": 0.6953407718428934,
+            "ready_s": 1.953699638004764
+          },
+          {
+            "tick": 86,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4d1625fe5d76bcc7621ea434acde5367eee4340980a7afa45565a608db2373de",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 292,
+            "expected_width_px": 291.4037768452767,
+            "width_error_px": 0.5962231547233046,
+            "ready_s": 1.9933319760020822
+          },
+          {
+            "tick": 88,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4d3cf5a0389e848d3c5adff3151ae788110233ef2ecfbdef3b2168556aa531b5",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 294,
+            "expected_width_px": 293.6770342766912,
+            "width_error_px": 0.3229657233088119,
+            "ready_s": 2.027681683000992
+          },
+          {
+            "tick": 90,
+            "valid": true,
+            "error_m": null,
+            "sha256": "fa50957d905ac88d0338064330e32553905421ed2342d8d1dabfa1f9451b3927",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 296,
+            "expected_width_px": 296.1255171069551,
+            "width_error_px": 0.1255171069551011,
+            "ready_s": 2.0802661490015453
+          },
+          {
+            "tick": 92,
+            "valid": true,
+            "error_m": null,
+            "sha256": "2bde1990baa118501e91ed3e79bbe7b686b07bf5b2f0325e544697e80b35d6d8",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 298,
+            "expected_width_px": 298.7502514879938,
+            "width_error_px": 0.7502514879938076,
+            "ready_s": 2.11278510500415
+          },
+          {
+            "tick": 94,
+            "valid": true,
+            "error_m": null,
+            "sha256": "c05661839d9e24cf7fd337e86306cceddbe8d5bb294fff73263dcac9eb9075c6",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 302,
+            "expected_width_px": 301.55216865710975,
+            "width_error_px": 0.44783134289025384,
+            "ready_s": 2.1473992390019703
+          },
+          {
+            "tick": 96,
+            "valid": true,
+            "error_m": null,
+            "sha256": "bd7bafd01f2dcffb41027358b97ba810e0a53d5dae539b882bfd264855daaf54",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 304,
+            "expected_width_px": 304.5320651547688,
+            "width_error_px": 0.5320651547688158,
+            "ready_s": 2.2032445020013256
+          },
+          {
+            "tick": 98,
+            "valid": true,
+            "error_m": null,
+            "sha256": "674d39b097fc93638457d7f50be3d471d468f75fca9c47e960b7beb1064813ac",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 308,
+            "expected_width_px": 307.6905584123383,
+            "width_error_px": 0.30944158766169494,
+            "ready_s": 2.2346201180043863
+          },
+          {
+            "tick": 100,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8058c9bc406254968dec01ac457ffba4b142de180ac9c7ccfe8ef1d98f748f6e",
+            "target_rgb": [
+              255,
+              91,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 310,
+            "expected_width_px": 311.0280373831776,
+            "width_error_px": 1.0280373831776046,
+            "ready_s": 2.2675704270004644
+          },
+          {
+            "tick": 102,
+            "valid": true,
+            "error_m": null,
+            "sha256": "367942a13ef877041339f5db153c318bdf4bf7d9ce9c88632a185a36f02f51bc",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 314,
+            "expected_width_px": 314.5446079037483,
+            "width_error_px": 0.5446079037482718,
+            "ready_s": 2.322688667001785
+          },
+          {
+            "tick": 104,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f86b1e5f103d675edefa35fb852282330e1c492d7430444655d29cdfea60f0de",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 318,
+            "expected_width_px": 318.24003249716986,
+            "width_error_px": 0.24003249716986375,
+            "ready_s": 2.3538994760019705
+          },
+          {
+            "tick": 106,
+            "valid": true,
+            "error_m": null,
+            "sha256": "7d1369dba626fb83e6b441221bc15b9a1ab45f6793f55d1c60e6e46c96cbf708",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 322,
+            "expected_width_px": 322.1136643727024,
+            "width_error_px": 0.11366437270237384,
+            "ready_s": 2.384696191002149
+          },
+          {
+            "tick": 108,
+            "valid": true,
+            "error_m": null,
+            "sha256": "ef30ee24c70e4ba430ba438cf7b767ddbd99f16ef977e3d1b1dbcd7514f52dba",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 326,
+            "expected_width_px": 326.1643754341499,
+            "width_error_px": 0.1643754341499175,
+            "ready_s": 2.4356627900051535
+          },
+          {
+            "tick": 110,
+            "valid": true,
+            "error_m": null,
+            "sha256": "935ab73e9d4733392d3e8b75f009e36f35589e7343d07c503ef2e63d9980036a",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 330,
+            "expected_width_px": 330.3904781916021,
+            "width_error_px": 0.3904781916020852,
+            "ready_s": 2.465282504002971
+          },
+          {
+            "tick": 112,
+            "valid": true,
+            "error_m": null,
+            "sha256": "baa56c367fbbb879cb8e5aeeeddf7e5b37b81aeab143bef3873ed037fe5429c6",
+            "target_rgb": [
+              255,
+              90,
+              75
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 334,
+            "expected_width_px": 334.78964157800414,
+            "width_error_px": 0.7896415780041366,
+            "ready_s": 2.500536601000931
+          },
+          {
+            "tick": 114,
+            "valid": true,
+            "error_m": null,
+            "sha256": "91ee2d68d73ad1aca6101268bec4728b3e984d3a8cb682c7b6351e04cc3260e1",
+            "target_rgb": [
+              255,
+              90,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 340,
+            "expected_width_px": 339.35880080860744,
+            "width_error_px": 0.641199191392559,
+            "ready_s": 2.5586811850007507
+          },
+          {
+            "tick": 116,
+            "valid": true,
+            "error_m": null,
+            "sha256": "a9629f1fede1082ea790eed762c87a25f7ef27de49674e184e061a9d1459866e",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 344,
+            "expected_width_px": 344.0940615912849,
+            "width_error_px": 0.09406159128491254,
+            "ready_s": 2.6072377560049063
+          },
+          {
+            "tick": 118,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8f2fe67825fa19bb81e10e689579c9ec73e924a10a413fba04066a9d398d5ad8",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 348,
+            "expected_width_px": 348.9905992025988,
+            "width_error_px": 0.9905992025987871,
+            "ready_s": 2.6467554760019993
+          },
+          {
+            "tick": 120,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f9b7f4c898626371a8a8b21a3e7527b43248b13fbe3c97536a64dd3ddcf6115b",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 354,
+            "expected_width_px": 354.0425531914894,
+            "width_error_px": 0.04255319148938952,
+            "ready_s": 2.711511834000703
+          },
+          {
+            "tick": 122,
+            "valid": true,
+            "error_m": null,
+            "sha256": "185ef18ec206d53abca2a350b006ec2bd150e1810a3a8864a38ae1da52bf78a5",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 358,
+            "expected_width_px": 359.24291876169565,
+            "width_error_px": 1.2429187616956483,
+            "ready_s": 2.7505671170001733
+          },
+          {
+            "tick": 124,
+            "valid": true,
+            "error_m": null,
+            "sha256": "b8f39df65322649d7faef2865664b543548df22cc2509d0920341fa86353971d",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 364,
+            "expected_width_px": 364.58343621631747,
+            "width_error_px": 0.583436216317466,
+            "ready_s": 2.789854863003711
+          },
+          {
+            "tick": 126,
+            "valid": true,
+            "error_m": null,
+            "sha256": "d29da8ec965aba9b486e1550e3985ca306d15a4a3ed96dc20133515687050a42",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 370,
+            "expected_width_px": 370.0544802221446,
+            "width_error_px": 0.054480222144604795,
+            "ready_s": 2.845288005999464
+          },
+          {
+            "tick": 128,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8e0838cef7b513f417c9ca7c4b40fb4c3703875d538195b41860bc220b1ab182",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 376,
+            "expected_width_px": 375.6449510637589,
+            "width_error_px": 0.3550489362410758,
+            "ready_s": 2.880485346999194
+          },
+          {
+            "tick": 130,
+            "valid": true,
+            "error_m": null,
+            "sha256": "67b7e4284c1f396303e26893f85ef8ac84951b394fc1d7a68d3e9e4bb081a93a",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 382,
+            "expected_width_px": 381.3421705009104,
+            "width_error_px": 0.657829499089587,
+            "ready_s": 2.917831024999032
+          },
+          {
+            "tick": 132,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4e901a32fbca0c465d06a7e5399cdf9de751e89e2e406f2bb75dbeac1f4881b5",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 386,
+            "expected_width_px": 387.1317853061741,
+            "width_error_px": 1.1317853061740948,
+            "ready_s": 2.97563777200412
+          },
+          {
+            "tick": 134,
+            "valid": true,
+            "error_m": null,
+            "sha256": "44f5de2b14f38e0274372bc0909388e96bad7bfee2a5be4f72003d752c5f6365",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 392,
+            "expected_width_px": 392.99768202756536,
+            "width_error_px": 0.9976820275653608,
+            "ready_s": 3.0119051950023277
+          },
+          {
+            "tick": 136,
+            "valid": true,
+            "error_m": null,
+            "sha256": "814a5c581a73d97eb66349a6d8be26216bbfd275764e58080f146789a19dc1db",
+            "target_rgb": [
+              255,
+              87,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 398,
+            "expected_width_px": 398.9219169714536,
+            "width_error_px": 0.9219169714535838,
+            "ready_s": 3.049530030002643
+          },
+          {
+            "tick": 138,
+            "valid": true,
+            "error_m": null,
+            "sha256": "291eaa8b06d396042b694ba033b453698c72269695e57eaae87770b5d159dc6c",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 404,
+            "expected_width_px": 404.8846658078952,
+            "width_error_px": 0.8846658078952032,
+            "ready_s": 3.116632663004566
+          },
+          {
+            "tick": 140,
+            "valid": true,
+            "error_m": null,
+            "sha256": "a37ffc40d24903eac8c7945f5e83d74d0195954c22b0ec68c5df975e43af33ff",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 410,
+            "expected_width_px": 410.8641975308643,
+            "width_error_px": 0.8641975308643168,
+            "ready_s": 3.156815592003113
+          },
+          {
+            "tick": 142,
+            "valid": true,
+            "error_m": null,
+            "sha256": "bfd11eb145efd4e7d56b11859e57bd98fa9b636c658f302547e80af19b54dc35",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 416,
+            "expected_width_px": 416.8368777220358,
+            "width_error_px": 0.8368777220358083,
+            "ready_s": 3.1932191400046577
+          },
+          {
+            "tick": 144,
+            "valid": true,
+            "error_m": null,
+            "sha256": "1d2406118e95183dae8fe668e7f924e8a04bc54603f3ce63f34b61495e10c160",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 422,
+            "expected_width_px": 422.7772061270065,
+            "width_error_px": 0.7772061270064796,
+            "ready_s": 3.2489650860006805
+          },
+          {
+            "tick": 146,
+            "valid": true,
+            "error_m": null,
+            "sha256": "bc73e18cceed57e5416c069aaaa4c7dfe2a0fcadf97c142164cf4947c730a243",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 428,
+            "expected_width_px": 428.65789341324455,
+            "width_error_px": 0.6578934132445511,
+            "ready_s": 3.2846287460051826
+          },
+          {
+            "tick": 148,
+            "valid": true,
+            "error_m": null,
+            "sha256": "71d35292f322e7320b97c8b3d9a56e18db16aa8f25ee828f2b8a202864436c9c",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 434,
+            "expected_width_px": 434.4499815965494,
+            "width_error_px": 0.4499815965493781,
+            "ready_s": 3.3196316180037684
+          },
+          {
+            "tick": 150,
+            "valid": true,
+            "error_m": null,
+            "sha256": "25e8e089657ddc2cc937753da2c9dc46b43b524711b47077dc4ce5c81bb95f17",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 440,
+            "expected_width_px": 440.1230119587075,
+            "width_error_px": 0.12301195870747961,
+            "ready_s": 3.3739191710046725
+          },
+          {
+            "tick": 152,
+            "valid": true,
+            "error_m": null,
+            "sha256": "48066d3200c9466208b95aadfb1b4b1dbf7df6cb11e26aa39ce33e4571a7f510",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 446,
+            "expected_width_px": 445.64524330377947,
+            "width_error_px": 0.35475669622053374,
+            "ready_s": 3.4106655930008856
+          },
+          {
+            "tick": 154,
+            "valid": true,
+            "error_m": null,
+            "sha256": "ca241bb8d2b166c306220942cca2bdfebed968c8a9ce0ec8553b7d1984b90df0",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 450,
+            "expected_width_px": 450.9839220985507,
+            "width_error_px": 0.9839220985506927,
+            "ready_s": 3.4429659050001646
+          },
+          {
+            "tick": 156,
+            "valid": true,
+            "error_m": null,
+            "sha256": "7bc21b7eb1d87139677bf393b1b6ebf7d7e58068b2fb291f13153f2ad82e8b9c",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 456,
+            "expected_width_px": 456.10560441810003,
+            "width_error_px": 0.10560441810002885,
+            "ready_s": 3.4965296529990155
+          },
+          {
+            "tick": 158,
+            "valid": true,
+            "error_m": null,
+            "sha256": "30874049e3c2091f563b7f5bd326be924c6cd9516b4514c90aee791cfea5623d",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 460,
+            "expected_width_px": 460.97652769844007,
+            "width_error_px": 0.9765276984400657,
+            "ready_s": 3.5310975270040217
+          },
+          {
+            "tick": 160,
+            "valid": true,
+            "error_m": null,
+            "sha256": "da48ddfb1f2f0130fcb0eec18b7a839ce283965881048c00b9fdae18137ec956",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 466,
+            "expected_width_px": 465.5630281410252,
+            "width_error_px": 0.4369718589748004,
+            "ready_s": 3.562574287003372
+          },
+          {
+            "tick": 162,
+            "valid": true,
+            "error_m": null,
+            "sha256": "77c2911a2c924308febed6b27c80d4cb74822fe070b08bb97ec6908c94ee48c2",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 470,
+            "expected_width_px": 469.83199730473706,
+            "width_error_px": 0.16800269526294187,
+            "ready_s": 3.6159120130032534
+          },
+          {
+            "tick": 164,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f83f6e3aac105a3547d976e90ff73281feb7c50bcbde604591809765be98efc3",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 474,
+            "expected_width_px": 473.751369074732,
+            "width_error_px": 0.248630925268003,
+            "ready_s": 3.6506722699996317
+          },
+          {
+            "tick": 166,
+            "valid": true,
+            "error_m": null,
+            "sha256": "e2c2d5b685901aba5cdcc3a12db274971bb720526969efef6e96c20f875045f0",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 478,
+            "expected_width_px": 477.29062595395044,
+            "width_error_px": 0.709374046049561,
+            "ready_s": 3.6866340810011025
+          },
+          {
+            "tick": 168,
+            "valid": true,
+            "error_m": null,
+            "sha256": "3b904e5c757e3e9fd9e627b1f85507fd126a4f4998055f496d15dbdc8a90617d",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 480,
+            "expected_width_px": 480.42131163854856,
+            "width_error_px": 0.42131163854855913,
+            "ready_s": 3.747419979001279
+          },
+          {
+            "tick": 170,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8f6af16e94a60bfd9c6a6aedcf8c0d5bce6e2d6085df402448ccb590e3464fdb",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 482,
+            "expected_width_px": 483.1175352748013,
+            "width_error_px": 1.1175352748012983,
+            "ready_s": 3.785140723004588
+          },
+          {
+            "tick": 172,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4aa0c5afd5099f592f739f81e716cc8f388a8d837e61cc2c57a6ead63d2aeeb4",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 486,
+            "expected_width_px": 485.3564518051032,
+            "width_error_px": 0.6435481948968231,
+            "ready_s": 3.8215796850054176
+          },
+          {
+            "tick": 174,
+            "valid": true,
+            "error_m": null,
+            "sha256": "862fc39a8c827244f1748a80e788f5ab05147ae2c39254e84bdb807542f0d708",
+            "target_rgb": [
+              255,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 486,
+            "expected_width_px": 487.11870252301117,
+            "width_error_px": 1.1187025230111658,
+            "ready_s": 3.8796221570009948
+          },
+          {
+            "tick": 176,
+            "valid": true,
+            "error_m": null,
+            "sha256": "19046dd258b3a2847395776e847618bb22292bfa59303da7f5a7185800995797",
+            "target_rgb": [
+              254,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 488,
+            "expected_width_px": 488.3888004603381,
+            "width_error_px": 0.388800460338075,
+            "ready_s": 3.915044272005616
+          },
+          {
+            "tick": 178,
+            "valid": true,
+            "error_m": null,
+            "sha256": "93d5b19af1f23b2e1e82bdfb999533c0618ff6a3562744c1092fe51ef3474a04",
+            "target_rgb": [
+              254,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 488,
+            "expected_width_px": 489.155446558572,
+            "width_error_px": 1.1554465585720095,
+            "ready_s": 3.951168592000613
+          },
+          {
+            "tick": 180,
+            "valid": true,
+            "error_m": null,
+            "sha256": "b2f5593f0b885daf7a74458165f71f9e6b46c202ce6e1cabeb23d301a7807e27",
+            "target_rgb": [
+              254,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 490,
+            "expected_width_px": 489.4117647058824,
+            "width_error_px": 0.5882352941176237,
+            "ready_s": 4.00881394300086
+          },
+          {
+            "tick": 182,
+            "valid": true,
+            "error_m": null,
+            "sha256": "93d5b19af1f23b2e1e82bdfb999533c0618ff6a3562744c1092fe51ef3474a04",
+            "target_rgb": [
+              254,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 488,
+            "expected_width_px": 489.155446558572,
+            "width_error_px": 1.1554465585720095,
+            "ready_s": 4.0501105100047425
+          },
+          {
+            "tick": 184,
+            "valid": true,
+            "error_m": null,
+            "sha256": "19046dd258b3a2847395776e847618bb22292bfa59303da7f5a7185800995797",
+            "target_rgb": [
+              254,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 488,
+            "expected_width_px": 488.3888004603381,
+            "width_error_px": 0.388800460338075,
+            "ready_s": 4.08849556199857
+          },
+          {
+            "tick": 186,
+            "valid": true,
+            "error_m": null,
+            "sha256": "862fc39a8c827244f1748a80e788f5ab05147ae2c39254e84bdb807542f0d708",
+            "target_rgb": [
+              255,
+              84,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 486,
+            "expected_width_px": 487.11870252301117,
+            "width_error_px": 1.1187025230111658,
+            "ready_s": 4.149650939005369
+          },
+          {
+            "tick": 188,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4aa0c5afd5099f592f739f81e716cc8f388a8d837e61cc2c57a6ead63d2aeeb4",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 486,
+            "expected_width_px": 485.3564518051032,
+            "width_error_px": 0.6435481948968231,
+            "ready_s": 4.186480158001359
+          },
+          {
+            "tick": 190,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8f6af16e94a60bfd9c6a6aedcf8c0d5bce6e2d6085df402448ccb590e3464fdb",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 482,
+            "expected_width_px": 483.1175352748013,
+            "width_error_px": 1.1175352748012983,
+            "ready_s": 4.223926525002753
+          },
+          {
+            "tick": 192,
+            "valid": true,
+            "error_m": null,
+            "sha256": "3b904e5c757e3e9fd9e627b1f85507fd126a4f4998055f496d15dbdc8a90617d",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 480,
+            "expected_width_px": 480.42131163854856,
+            "width_error_px": 0.42131163854855913,
+            "ready_s": 4.291697388005559
+          },
+          {
+            "tick": 194,
+            "valid": true,
+            "error_m": null,
+            "sha256": "e2c2d5b685901aba5cdcc3a12db274971bb720526969efef6e96c20f875045f0",
+            "target_rgb": [
+              255,
+              85,
+              72
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 478,
+            "expected_width_px": 477.29062595395055,
+            "width_error_px": 0.7093740460494473,
+            "ready_s": 4.327668689998973
+          },
+          {
+            "tick": 196,
+            "valid": true,
+            "error_m": null,
+            "sha256": "f83f6e3aac105a3547d976e90ff73281feb7c50bcbde604591809765be98efc3",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 474,
+            "expected_width_px": 473.751369074732,
+            "width_error_px": 0.248630925268003,
+            "ready_s": 4.361866858998837
+          },
+          {
+            "tick": 198,
+            "valid": true,
+            "error_m": null,
+            "sha256": "77c2911a2c924308febed6b27c80d4cb74822fe070b08bb97ec6908c94ee48c2",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 470,
+            "expected_width_px": 469.8319973047371,
+            "width_error_px": 0.16800269526288503,
+            "ready_s": 4.436334607002209
+          },
+          {
+            "tick": 200,
+            "valid": true,
+            "error_m": null,
+            "sha256": "da48ddfb1f2f0130fcb0eec18b7a839ce283965881048c00b9fdae18137ec956",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 466,
+            "expected_width_px": 465.56302814102526,
+            "width_error_px": 0.43697185897474355,
+            "ready_s": 4.4890253440025845
+          },
+          {
+            "tick": 202,
+            "valid": true,
+            "error_m": null,
+            "sha256": "30874049e3c2091f563b7f5bd326be924c6cd9516b4514c90aee791cfea5623d",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 460,
+            "expected_width_px": 460.9765276984401,
+            "width_error_px": 0.9765276984401225,
+            "ready_s": 4.535163003005437
+          },
+          {
+            "tick": 204,
+            "valid": true,
+            "error_m": null,
+            "sha256": "7bc21b7eb1d87139677bf393b1b6ebf7d7e58068b2fb291f13153f2ad82e8b9c",
+            "target_rgb": [
+              255,
+              85,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 456,
+            "expected_width_px": 456.10560441810003,
+            "width_error_px": 0.10560441810002885,
+            "ready_s": 4.604187256001751
+          },
+          {
+            "tick": 206,
+            "valid": true,
+            "error_m": null,
+            "sha256": "ca241bb8d2b166c306220942cca2bdfebed968c8a9ce0ec8553b7d1984b90df0",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 450,
+            "expected_width_px": 450.9839220985507,
+            "width_error_px": 0.9839220985506927,
+            "ready_s": 4.644775927001319
+          },
+          {
+            "tick": 208,
+            "valid": true,
+            "error_m": null,
+            "sha256": "48066d3200c9466208b95aadfb1b4b1dbf7df6cb11e26aa39ce33e4571a7f510",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 446,
+            "expected_width_px": 445.64524330377947,
+            "width_error_px": 0.35475669622053374,
+            "ready_s": 4.68470485600119
+          },
+          {
+            "tick": 210,
+            "valid": true,
+            "error_m": null,
+            "sha256": "612d12d699edd4bc652e526cf72d9a58354c5f4fb2cdfb4ad8babc291ca83008",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 440,
+            "expected_width_px": 440.1230119587075,
+            "width_error_px": 0.12301195870747961,
+            "ready_s": 4.748444124001253
+          },
+          {
+            "tick": 212,
+            "valid": true,
+            "error_m": null,
+            "sha256": "71d35292f322e7320b97c8b3d9a56e18db16aa8f25ee828f2b8a202864436c9c",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 434,
+            "expected_width_px": 434.4499815965495,
+            "width_error_px": 0.44998159654949177,
+            "ready_s": 4.785866878999514
+          },
+          {
+            "tick": 214,
+            "valid": true,
+            "error_m": null,
+            "sha256": "bc73e18cceed57e5416c069aaaa4c7dfe2a0fcadf97c142164cf4947c730a243",
+            "target_rgb": [
+              255,
+              86,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 428,
+            "expected_width_px": 428.65789341324455,
+            "width_error_px": 0.6578934132445511,
+            "ready_s": 4.822337973004323
+          },
+          {
+            "tick": 216,
+            "valid": true,
+            "error_m": null,
+            "sha256": "1d2406118e95183dae8fe668e7f924e8a04bc54603f3ce63f34b61495e10c160",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 422,
+            "expected_width_px": 422.7772061270065,
+            "width_error_px": 0.7772061270064796,
+            "ready_s": 4.882383782998659
+          },
+          {
+            "tick": 218,
+            "valid": true,
+            "error_m": null,
+            "sha256": "bfd11eb145efd4e7d56b11859e57bd98fa9b636c658f302547e80af19b54dc35",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 416,
+            "expected_width_px": 416.8368777220358,
+            "width_error_px": 0.8368777220358083,
+            "ready_s": 4.921383500004595
+          },
+          {
+            "tick": 220,
+            "valid": true,
+            "error_m": null,
+            "sha256": "a37ffc40d24903eac8c7945f5e83d74d0195954c22b0ec68c5df975e43af33ff",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 410,
+            "expected_width_px": 410.8641975308643,
+            "width_error_px": 0.8641975308643168,
+            "ready_s": 4.956722577000619
+          },
+          {
+            "tick": 222,
+            "valid": true,
+            "error_m": null,
+            "sha256": "291eaa8b06d396042b694ba033b453698c72269695e57eaae87770b5d159dc6c",
+            "target_rgb": [
+              255,
+              87,
+              73
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 404,
+            "expected_width_px": 404.8846658078953,
+            "width_error_px": 0.8846658078953169,
+            "ready_s": 5.014862730000459
+          },
+          {
+            "tick": 224,
+            "valid": true,
+            "error_m": null,
+            "sha256": "814a5c581a73d97eb66349a6d8be26216bbfd275764e58080f146789a19dc1db",
+            "target_rgb": [
+              255,
+              87,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 398,
+            "expected_width_px": 398.9219169714536,
+            "width_error_px": 0.9219169714535838,
+            "ready_s": 5.05262573499931
+          },
+          {
+            "tick": 226,
+            "valid": true,
+            "error_m": null,
+            "sha256": "44f5de2b14f38e0274372bc0909388e96bad7bfee2a5be4f72003d752c5f6365",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 392,
+            "expected_width_px": 392.99768202756536,
+            "width_error_px": 0.9976820275653608,
+            "ready_s": 5.090832792004221
+          },
+          {
+            "tick": 228,
+            "valid": true,
+            "error_m": null,
+            "sha256": "4e901a32fbca0c465d06a7e5399cdf9de751e89e2e406f2bb75dbeac1f4881b5",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 386,
+            "expected_width_px": 387.1317853061741,
+            "width_error_px": 1.1317853061740948,
+            "ready_s": 5.151319438999053
+          },
+          {
+            "tick": 230,
+            "valid": true,
+            "error_m": null,
+            "sha256": "67b7e4284c1f396303e26893f85ef8ac84951b394fc1d7a68d3e9e4bb081a93a",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 382,
+            "expected_width_px": 381.3421705009104,
+            "width_error_px": 0.657829499089587,
+            "ready_s": 5.186030032004055
+          },
+          {
+            "tick": 232,
+            "valid": true,
+            "error_m": null,
+            "sha256": "8e0838cef7b513f417c9ca7c4b40fb4c3703875d538195b41860bc220b1ab182",
+            "target_rgb": [
+              255,
+              88,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 376,
+            "expected_width_px": 375.64495106375904,
+            "width_error_px": 0.3550489362409621,
+            "ready_s": 5.220667375004268
+          },
+          {
+            "tick": 234,
+            "valid": true,
+            "error_m": null,
+            "sha256": "d29da8ec965aba9b486e1550e3985ca306d15a4a3ed96dc20133515687050a42",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 370,
+            "expected_width_px": 370.05448022214466,
+            "width_error_px": 0.05448022214466164,
+            "ready_s": 5.27834728200105
+          },
+          {
+            "tick": 236,
+            "valid": true,
+            "error_m": null,
+            "sha256": "b8f39df65322649d7faef2865664b543548df22cc2509d0920341fa86353971d",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 364,
+            "expected_width_px": 364.5834362163176,
+            "width_error_px": 0.5834362163175797,
+            "ready_s": 5.3154477900025086
+          },
+          {
+            "tick": 238,
+            "valid": true,
+            "error_m": null,
+            "sha256": "185ef18ec206d53abca2a350b006ec2bd150e1810a3a8864a38ae1da52bf78a5",
+            "target_rgb": [
+              255,
+              89,
+              74
+            ],
+            "wall_rgb": [
+              7,
+              12,
+              27
+            ],
+            "target_width_px": 358,
+            "expected_width_px": 359.24291876169565,
+            "width_error_px": 1.2429187616956483,
+            "ready_s": 5.354063488004613
+          }
+        ],
+        "range_m": [
+          0.1,
+          20.0
+        ],
+        "fov_deg": [
+          90,
+          65
+        ]
+      }
+    },
+    "robot": {
+      "upstream_commit": "05dfe70f8efb207b20a9f2b79d7883473ce044cc",
+      "hinge_joints": 27,
+      "root": "fixed"
+    }
+  },
+  "laws": [],
+  "checks": [
+    {
+      "id": "lidar",
+      "pass": true
+    },
+    {
+      "id": "depth",
+      "pass": true
+    },
+    {
+      "id": "rgb",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [
+    "Instantaneous CPU LiDAR sweep",
+    "Rasterized axial depth and RGB",
+    "Fixture-defined mount poses"
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [],
+    "mp4": null,
+    "trace": null
+  },
+  "error": null
+}
