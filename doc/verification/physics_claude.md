@@ -11,9 +11,9 @@ Date: 2026-12-08. Verifier: Claude. I did not read other verdict files.
 - `gazebo` main 941f33f
 - `mujoco` main 065da2a
 
-**Images.** The committed results were recorded with local images: `cyc/gazebo:test` and `cyc/mujoco-mujoco-scratch-b6b2e543b1e8:test`. I could not tie those images to main, so I built the `headless` stage from the fresh sim-repo clones:
-- `claude-physverify/gazebo:main-941f33f` (gz-sim 8.11.0)
-- `claude-physverify/mujoco:main-065da2a` (`/opt/mujoco-venv`, mujoco 3.12.0)
+**Images.** The committed results were recorded with local images: `local/gazebo:test` and `local/mujoco-mujoco-scratch-b6b2e543b1e8:test`. I could not tie those images to main, so I built the `headless` stage from the fresh sim-repo clones:
+- `local/gazebo:main-941f33f` (gz-sim 8.11.0)
+- `local/mujoco:main-065da2a` (`/opt/mujoco-venv`, mujoco 3.12.0)
 
 I built `physics_probe` from source inside the Gazebo image.
 
@@ -142,12 +142,12 @@ Key: **Fid** = scene fidelity to the spec; **Repro** = my re-run against the com
 
 ## Appendix: reproducible evidence for my own probes
 
-Run each from a fresh clone at the SHAs above. Images: MuJoCo is `docker build --target headless --build-arg TEST_TOOLS_IMAGE=<test-tools tag> -t claude-physverify/mujoco:main-065da2a .` in `mujoco@065da2a`; Gazebo is the same in `gazebo@941f33f`. Probe scripts are mounted read-only at /probe.
+Run each from a fresh clone at the SHAs above. Images: MuJoCo is `docker build --target headless --build-arg TEST_TOOLS_IMAGE=<test-tools tag> -t local/mujoco:main-065da2a .` in `mujoco@065da2a`; Gazebo is the same in `gazebo@941f33f`. Probe scripts are mounted read-only at /probe.
 
 ### A. MuJoCo B-218, μ = 1 fine grid and pitch (`mujoco_physics_test@48435ab` mounted at /work)
 
 ```bash
-docker run --rm --user 0:0 -v "$PWD:/work" -v "$PROBE:/probe:ro" -w /work --entrypoint /opt/mujoco-venv/bin/python claude-physverify/mujoco:main-065da2a /probe/mj_b218.py   # then mj_b218b.py
+docker run --rm --user 0:0 -v "$PWD:/work" -v "$PROBE:/probe:ro" -w /work --entrypoint /opt/mujoco-venv/bin/python local/mujoco:main-065da2a /probe/mj_b218.py   # then mj_b218b.py
 ```
 ```python
 import sys, math
@@ -217,7 +217,7 @@ mu=0.2 f=0.9 carried=True lag=0.9070 pred=0.8910 max|pitch|(every 40 ms)=0.1 deg
 ### B. Gazebo B-218, μ = 1 fine grid (`gazebo_physics_test@7a7be47` at /work, plugin built into /work/build)
 
 ```bash
-docker run --rm --user 0:0 -v "$PWD:/work" -v "$PROBE:/probe:ro" -w /work --entrypoint bash claude-physverify/gazebo:main-941f33f -ec 'source /opt/ros/jazzy/setup.bash; python3 /probe/gz_b218.py'
+docker run --rm --user 0:0 -v "$PWD:/work" -v "$PROBE:/probe:ro" -w /work --entrypoint bash local/gazebo:main-941f33f -ec 'source /opt/ros/jazzy/setup.bash; python3 /probe/gz_b218.py'
 ```
 ```python
 import sys

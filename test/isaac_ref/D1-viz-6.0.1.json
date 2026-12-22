@@ -26,7 +26,7 @@
     0.0,
     0.3
   ],
-  "viz_dir": "/home/yunchien/work/doc/viz",
+  "viz_dir": "doc/viz",
   "marker": "bright-green emissive vertical bar placed each frame at the COMMANDED plate front face (cmd_x + plate_half_x); the blue plate front face trails it by exactly the back-off, so the visible gap IS the back-off",
   "hud_fields": [
     "k",
@@ -40,8 +40,8 @@
   "per_k": {
     "k1e4": {
       "stiffness": 10000.0,
-      "mp4": "/home/yunchien/work/doc/viz/push_k1e4.mp4",
-      "png_dir": "/home/yunchien/work/doc/viz",
+      "mp4": "doc/viz/push_k1e4.mp4",
+      "png_dir": "doc/viz",
       "png_pattern": "push_k1e4_NNN.png",
       "n_frames": 32,
       "n_nonblack": 32,
@@ -499,8 +499,8 @@
     },
     "k1e6": {
       "stiffness": 1000000.0,
-      "mp4": "/home/yunchien/work/doc/viz/push_k1e6.mp4",
-      "png_dir": "/home/yunchien/work/doc/viz",
+      "mp4": "doc/viz/push_k1e6.mp4",
+      "png_dir": "doc/viz",
       "png_pattern": "push_k1e6_NNN.png",
       "n_frames": 32,
       "n_nonblack": 32,

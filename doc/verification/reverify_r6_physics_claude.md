@@ -8,7 +8,7 @@ Fresh GitHub clones on 2026-12-08, scratch [evidence/claude-r6/](evidence/claude
 | mujoco_physics_test | `224441e61ce3251fa9d1129bf4236aed57ac94b5` (merge of PR #7 `fix/cleanup-r6`) |
 | gazebo | `4f5bb783c0c41cfa233bec6954283f23aea5fc7d` |
 
-Image: `claude-r6verify/gazebo:headless` (`sha256:ef3b850e…`, `--target headless`, `TEST_TOOLS_IMAGE=scratch`, label `owner=claude-r6verify`), Gazebo Sim 8.11.0 / gz-physics 7.6.0. Removed afterwards; no containers or images with that label remain.
+Image: `local/gazebo:headless` (`sha256:ef3b850e…`, `--target headless`, `TEST_TOOLS_IMAGE=scratch`, label `owner=claude-r6verify`), Gazebo Sim 8.11.0 / gz-physics 7.6.0. Removed afterwards; no containers or images with that label remain.
 
 Frozen evidence revisions cited by the R6 reports: Gazebo `d746657`, MuJoCo `bea1736` (the `fix:` commits on each branch). `git diff --stat <frozen> HEAD -- test/results` is empty in both repos.
 

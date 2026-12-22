@@ -1,0 +1,18 @@
+{
+  "issue": 107,
+  "scan": {
+    "before": {
+      "local_path_lines": 9,
+      "local_image_tag_lines": 13
+    },
+    "after": {
+      "local_path_lines": 0,
+      "local_image_tag_lines": 0
+    }
+  },
+  "isaac_references": {
+    "changed_files": 5,
+    "only_checkout_prefix_changed": true,
+    "matching_adapter_outputs_excluding_timestamp": 14
+  }
+}
