@@ -26,7 +26,8 @@ STEPS = 400 * SUBSTEPS
 WARMUP_STEPS = 120 * SUBSTEPS
 TAIL_STEPS = 60 * SUBSTEPS
 TOLERANCE = 0.25
-GAIN = 0.02
+GROUNDED_GAIN = 0.02
+FIXED_GAIN = 1000
 SIZE = (768, 432)
 
 
@@ -55,8 +56,9 @@ def drive_model(source, grounded):
     if not grounded:
         base.remove(base.find("freejoint"))
     actuators = ET.SubElement(root, "actuator")
+    gain = GROUNDED_GAIN if grounded else FIXED_GAIN
     for group, joint in enumerate(JOINTS):
-        ET.SubElement(actuators, "velocity", name=joint, joint=joint, kv=str(GAIN), group=str(group))
+        ET.SubElement(actuators, "velocity", name=joint, joint=joint, kv=str(gain), group=str(group))
     return mujoco.MjModel.from_xml_string(ET.tostring(root, encoding="unicode"))
 
 
@@ -259,7 +261,8 @@ def main():
         {"dt_s": DT, "steps_per_case": STEPS, "physics_steps_per_video_frame": SUBSTEPS,
          "wheel_order": WHEELS,
          "ground_warmup_steps": WARMUP_STEPS, "steady_window_steps": TAIL_STEPS,
-         "settling_band_radps": TOLERANCE, "velocity_gain_nm_s_per_rad": GAIN,
+         "settling_band_radps": TOLERANCE, "velocity_gain_nm_s_per_rad": {
+             "grounded": GROUNDED_GAIN, "fixed": FIXED_GAIN},
          "model": MODEL.as_posix(), "model_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
          "twist_units": ["m/s", "m/s", "rad/s"]},
         {"cases": rows, "video_source_frames": frame_hashes}, twist_laws(rows), checks(rows),

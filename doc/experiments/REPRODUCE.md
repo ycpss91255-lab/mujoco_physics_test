@@ -140,3 +140,11 @@ For the contact diagnostic, average the signed moment arm of each wheel's
 floor contacts about the base along the drive tangent, counting each contact
 point once per step. Replace the hub offsets with these means and solve again
 using mean rim speeds. Both law checks retain the original hub geometry.
+
+The Isaac angular damping of 1000 N·m·s/degree converts to 1000 × 180/π
+N·m·s/rad. That gain triggered a QACC warning on the first fixed-base
+step. The suspended control uses zero stiffness and a reduced gain of
+1000 N·m·s/rad. This still settles within one physics step (1.67 ms)
+and triggers a QACC warning with ground contact. The grounded trials
+retain 0.02 N·m·s/rad. Settling times depend on these gains and the
+sampling interval. They cannot establish Isaac settling times.
