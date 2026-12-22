@@ -25,22 +25,23 @@ def test_local_model_repeatability():
     if not all(model_path(case).is_file() for case in MODEL_CASES):
         pytest.skip("needs local models under ISAAC_TEST_MODELS")
     pytest.importorskip("mujoco")
-    cases = ("jetbot-position", "franka-baseline")
+    cases = ("jetbot-position", "jetbot-velocity", "jetbot-effort", "franka-baseline", "franka-one-substep")
     solo = run_trial("solo", cases, 2)
     packed = run_trial("packed", cases, 2)
     parallel = run_trial("parallel", cases, 2)
     assert solo["digests"] == packed["digests"] == parallel["digests"]
     rows = shared_trials()
-    assert [(row["case"], row["kd_multipliers"]) for row in rows] == [
+    assert [(row["case"], row["multipliers"]) for row in rows] == [
         (case, gains) for case in cases for gains in ([1, 1], [1, 2])
     ]
     for row in rows:
         first, second = row["comparisons"]
         assert first["solo_sha256"] == solo["robot"][row["case"]]["state_sha256"]
-        assert (first["solo_sha256"] == second["solo_sha256"]) == (row["kd_multipliers"] == [1, 1])
+        assert (first["solo_sha256"] == second["solo_sha256"]) == (row["multipliers"] == [1, 1])
         for lane in row["comparisons"]:
             assert lane["identical"] == (lane["shared_sha256"] == lane["solo_sha256"])
-    assert [len(trial["startup_s"]) for trial in (solo, packed, parallel)] == [2, 1, 2]
+    assert [len(trial["startup_s"]) for trial in (solo, packed, parallel)] == [5, 1, 2]
+    assert all(packed["model_load_s"][case] > 0 for case in cases)
 
 
 def test_digest_preserves_float_bits_and_ignores_key_order():
@@ -98,3 +99,11 @@ def test_mjx_sag_agreement():
     assert measured["max_native_error_m"] < 1e-12
     assert measured["settled_m"] == pytest.approx([0.2999019] * 4)
     assert measured["warm_cases_per_s"] > 0
+
+
+def test_six_jetbots_and_shared_controls():
+    from src.script import exp_batch_throughput as batch
+
+    modes = ("jetbot-position", "jetbot-velocity", "jetbot-effort")
+    assert getattr(batch, "SIX", ()) == (*modes, *(case + "-cg" for case in modes))
+    assert set(batch.SHARED) == {*modes, "franka-baseline", "franka-one-substep"}

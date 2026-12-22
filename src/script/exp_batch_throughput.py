@@ -33,6 +33,9 @@ FRANKA_CASES = {
     "franka-240-hz": (240, 10, 0.1),
 }
 MODEL_CASES = (*JETBOT_CASES, *FRANKA_CASES)
+CONTROLS = ("jetbot-position", "jetbot-velocity", "jetbot-effort")
+SIX = (*CONTROLS, *(case + "-cg" for case in CONTROLS))
+SHARED = (*CONTROLS, "franka-baseline", "franka-one-substep")
 CHART = "doc/experiments/charts/assets/162-wall-time.png"
 
 
@@ -48,10 +51,14 @@ def digest(value):
 
 
 def replay_robot(case, mujoco, np):
+    cg = case.endswith("-cg")
+    case = case.removesuffix("-cg")
+    started = perf_counter()
     model = mujoco.MjModel.from_xml_path(str(model_path(case)))
+    load_s = perf_counter() - started
     if not model.nmesh:
         raise ValueError(f"Missing robot meshes for {case}")
-    model.opt.solver = mujoco.mjtSolver.mjSOL_NEWTON
+    model.opt.solver = mujoco.mjtSolver.mjSOL_CG if cg else mujoco.mjtSolver.mjSOL_NEWTON
     model.opt.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
     model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_AUTORESET
     if case in JETBOT_CASES:
@@ -114,7 +121,7 @@ def replay_robot(case, mujoco, np):
             break
         finite_steps += 1
     return dict(state_sha256=trace.hexdigest(), finite_steps=finite_steps,
-                planned_steps=planned_steps, warning_indices=warning)
+                planned_steps=planned_steps, warning_indices=warning), load_s
 
 
 def worker(cases, launched):
@@ -127,8 +134,9 @@ def worker(cases, launched):
     rows = {}
     for case in cases:
         started = perf_counter()
-        if case in MODEL_CASES:
-            data = replay_robot(case, mujoco, np)
+        load_s = None
+        if case in MODEL_CASES or case in SIX:
+            data, load_s = replay_robot(case, mujoco, np)
             checks = []
         else:
             params, measurements = RUNNERS[case]()
@@ -136,7 +144,7 @@ def worker(cases, launched):
             data = dict(params=params, measurements=measurements, checks=checks)
         rows[case] = dict(sha256=digest(data), wall_s=perf_counter() - started,
                           law_failures=[check["id"] for check in checks if check["pass"] is False],
-                          robot=data if case in MODEL_CASES else None)
+                          model_load_s=load_s, robot=data if load_s is not None else None)
     print(json.dumps(dict(startup_s=startup, cases=rows), allow_nan=False))
 
 
@@ -166,6 +174,8 @@ def run_trial(mode, cases, workers):
     return dict(mode=mode, wall_s=wall, cases_per_s=len(cases) / wall,
                 load_before=load_before, startup_s=[group["startup_s"] for group in groups],
                 digests={case: row["sha256"] for case, row in results.items()},
+                model_load_s={case: row["model_load_s"] for case, row in results.items()
+                              if row["model_load_s"] is not None},
                 case_wall_s={case: row["wall_s"] for case, row in results.items()},
                 law_failures={case: row["law_failures"] for case, row in results.items()
                               if row["law_failures"]},
@@ -213,11 +223,21 @@ def paired_trace(case, gains):
         limits = model.actuator_ctrlrange[[motor.id for motor in motors]]
         mujoco.mj_step(model, data, nstep=frequency // 4)
         initial = q[:, pos].copy()
-        command = JETBOT_CASES[case][1]
+        mode, command = JETBOT_CASES[case]
+        integral = np.zeros_like(initial)
 
         def control(tick):
-            error = initial + command * (tick + 1) / frequency - q[:, pos]
-            torque = 0.05 * error - 0.02 * scale * v[:, vel]
+            if mode == "position":
+                error = initial + command * (tick + 1) / frequency - q[:, pos]
+                torque = 0.05 * error - 0.02 * scale * v[:, vel]
+            elif mode == "velocity":
+                error = command - v[:, vel]
+                candidate = integral + error / frequency
+                torque = 0.02 * scale * error + 0.1 * candidate
+                limited = np.clip(torque, limits[:, 0], limits[:, 1])
+                integral[:] = np.where((torque - limited) * error <= 0, candidate, integral)
+            else:
+                torque = scale * command
             data.ctrl.reshape(count, -1)[:] = np.clip(torque, limits[:, 0], limits[:, 1])
     else:
         joints = [model.joint(f"panda_joint{i}").id for i in range(1, 8)]
@@ -251,7 +271,7 @@ def shared_trials():
     import numpy as np
 
     rows = []
-    for case in ("jetbot-position", "franka-baseline"):
+    for case in SHARED:
         solo = {gain: paired_trace(case, [gain]) for gain in (1, 2)}
         for gains in ([1, 1], [1, 2]):
             states, wall = paired_trace(case, gains)
@@ -265,7 +285,7 @@ def shared_trials():
                     solo_sha256=sha256(reference[0].tobytes()).hexdigest(),
                     shared_sha256=sha256(state.tobytes()).hexdigest(),
                     max_abs_by_coordinate=np.max(np.abs(state-reference[0]), axis=0).tolist()))
-            rows.append(dict(case=case, kd_multipliers=gains, wall_s=wall,
+            rows.append(dict(case=case, multipliers=gains, wall_s=wall,
                              cases_per_s=2/wall, comparisons=comparisons))
     return rows
 
@@ -331,7 +351,7 @@ def mjx_sag():
                 max_mjx_solo_error_m=float(np.max(np.abs(singles - warm))),
                 native_identical=solo.tobytes() == warm.tobytes(),
                 max_native_error_m=float(np.max(np.abs(solo - warm))),
-                settled_m=warm[:, -1].tolist())
+                native_settled_m=solo[:, -1].tolist(), settled_m=warm[:, -1].tolist())
 
 
 def positive(value):
@@ -350,10 +370,14 @@ def main():
     parser.add_argument("--host", required=True, choices=("local-wsl2", "core.cyc-nuc-002", "core.cyc-nuc-004"))
     parser.add_argument("--workers", type=positive, default=4)
     parser.add_argument("--repeats", type=positive, default=6)
-    parser.add_argument("--laws-only", action="store_true")
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument("--jetbot-six", action="store_true")
+    suite.add_argument("--laws-only", action="store_true")
     args = parser.parse_args()
     cases = LAW_CASES if args.laws_only else (*LAW_CASES, *MODEL_CASES)
-    missing = [case for case in cases if case in MODEL_CASES and not model_path(case).is_file()]
+    if args.jetbot_six:
+        cases = SIX
+    missing = [] if args.laws_only else [case for case in SHARED if not model_path(case).is_file()]
     if missing:
         parser.error(f"needs local models under ISAAC_TEST_MODELS for {', '.join(missing)}")
 
@@ -396,7 +420,7 @@ def main():
              jetbot_cases=JETBOT_CASES, franka_cases=FRANKA_CASES),
         dict(trials=trials, summaries=summaries, mismatches=mismatches,
              shared=[] if args.laws_only else shared_trials(), mjx=mjx_sag()),
-        [], checks, artifacts={"png": [CHART]},
+        [], checks, artifacts={"png": [CHART.replace("wall-time", "jetbot-six") if args.jetbot_six else CHART]},
     )
     write(args.out, payload)
     return 0 if payload["pass"] else 1

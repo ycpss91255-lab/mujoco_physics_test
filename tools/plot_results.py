@@ -84,7 +84,8 @@ def charts(result, isaac=None):
         for mode, samples in grouped.items():
             repeats, durations = zip(*sorted(samples))
             lines.append(Series(mode, repeats, durations))
-        return [Chart("wall-time", "Trial", "Batch wall time (s)", lines)]
+        name = "jetbot-six" if len(result.get("params", {}).get("cases", [])) == 6 else "wall-time"
+        return [Chart(name, "Trial", "Batch wall time (s)", lines)]
 
     groups = list(trace_groups(result, "MuJoCo"))
     if isaac is not None:
