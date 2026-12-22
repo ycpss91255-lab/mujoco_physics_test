@@ -105,12 +105,17 @@ The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218`
 
 ## OpenBase wheel velocity readback (#150)
 
-Use the staged `converted/mujoco/openbase-fixed-twist.xml` under `ISAAC_TEST_MODELS`
-(default `~/isaac_test_models`). The conversion and its pinned OpenBase geometry
-come from the [fixed-twist experiment](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/118).
-Run on a MuJoCo host with the local models, MuJoCo 4.1.0, and EGL.
+Set `ISAAC_TEST_MODELS` to the local staging root (default `~/isaac_test_models`).
+The local-only builder reads GuiRitter/OpenBase at 05dfe70f from
+`upstream/OpenBase/ROS/open_base`. It maps the URDF link frames, inertias and
+collision meshes to a free base and 27 passive hinges over a plane. Only
+robot–floor collisions are enabled. Use MuJoCo 4.1.0 and EGL. Regenerate
+the temporary model before running the experiment or its staged unit test.
 
 ```sh
+stage="${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}/tmp/mujoco_physics_test-150"
+python "$stage/build.py"
+sha256sum "$stage/openbase.xml"
 MUJOCO_GL=egl python -m src.script.exp_openbase_velocity \
   --out 150.json --video openbase-velocity.mp4
 python -m tools.plot_results 150.json --out-dir charts
@@ -119,6 +124,7 @@ ffprobe -v error -select_streams v:0 -count_frames \
   -of default=noprint_wrappers=1 openbase-velocity.mp4
 ffmpeg -i openbase-velocity.mp4 -vf 'mpdecimate=hi=0:lo=0:frac=0' \
   -fps_mode vfr -f null -
+unlink "$stage/openbase.xml"
 ```
 
 The four grounded trials start from independent two-second zero-target warmups.
@@ -126,3 +132,11 @@ The non-driven rims are passive during single-rim commands. The fixed control
 holds the chassis above the floor. Each trial records 4,000 physics steps at
 600 Hz and renders every tenth step. The JSON includes every wheel and chassis
 velocity sample and the hashes of the raw render and encoder input per frame.
+
+The final second supplies the mean body twist for both no-slip checks.
+Compare each component against predictions from the command and the measured
+rim speeds, with absolute limits of 0.006 m/s per axis and 0.12 rad/s in yaw.
+For the contact diagnostic, average the signed moment arm of each wheel's
+floor contacts about the base along the drive tangent, counting each contact
+point once per step. Replace the hub offsets with these means and solve again
+using mean rim speeds. Both law checks retain the original hub geometry.

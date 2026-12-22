@@ -3,6 +3,7 @@ from contextlib import nullcontext
 import hashlib
 import math
 import os
+import statistics
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -11,7 +12,7 @@ from .common.schema import result, write
 
 WHEELS = ("left", "back", "right")
 JOINTS = tuple(f"{wheel}_rim_joint" for wheel in WHEELS)
-MODEL = Path("converted/mujoco/openbase-fixed-twist.xml")
+MODEL = Path("tmp/mujoco_physics_test-150/openbase.xml")
 CASES = {
     "left": (True, (5, 0, 0)),
     "back": (True, (0, 5, 0)),
@@ -85,9 +86,15 @@ def wheel_geometry(model, data):
     return np.array(rows), np.array(radii)
 
 
+def yaw_errors(samples):
+    errors = [sample["body_twist"][2] - sample["wheel_predicted_twist"][2] for sample in samples]
+    return statistics.fmean(errors), statistics.pstdev(errors)
+
+
 def summarize(samples, targets, grounded):
     import numpy as np
 
+    bias, deviation = yaw_errors(samples[-TAIL_STEPS:]) if grounded else (None, None)
     times = [sample["t_s"] for sample in samples]
     velocities = np.array([sample["wheel_radps"] for sample in samples])
     measured = np.array([sample["body_twist"] for sample in samples])[-TAIL_STEPS:]
@@ -105,6 +112,8 @@ def summarize(samples, targets, grounded):
         },
         "mean_body_twist": measured.mean(axis=0).tolist(),
         "mean_wheel_predicted_twist": predicted.mean(axis=0).tolist() if grounded else None,
+        "yaw_bias_radps": bias,
+        "yaw_error_std_radps": deviation,
         "twist_rmse": np.sqrt(np.mean((measured - predicted)**2, axis=0)).tolist() if grounded else None,
         "floor_contact_fraction": sum(sample["floor_contact"] for sample in samples) / len(samples),
     }
@@ -133,6 +142,8 @@ def trial(source, name, grounded, targets, emit=None, frame_hashes=None):
     camera = mujoco.MjvCamera()
     camera.distance, camera.elevation, camera.azimuth = 0.30, -35, 135
     samples = []
+    arms = [[] for _ in JOINTS]
+    rims = [model.jnt_bodyid[model.joint(joint).id] for joint in JOINTS]
     context = mujoco.Renderer(model, width=SIZE[0], height=SIZE[1]) if emit else nullcontext()
     with context as renderer:
         for index in range(STEPS):
@@ -146,6 +157,15 @@ def trial(source, name, grounded, targets, emit=None, frame_hashes=None):
             twist = [cosine * velocity[3] + sine * velocity[4],
                      -sine * velocity[3] + cosine * velocity[4], velocity[2]]
             contacts = data.contact.geom[:data.ncon]
+            if grounded and index >= STEPS - TAIL_STEPS:
+                for contact in data.contact:
+                    if floor not in contact.geom:
+                        continue
+                    geom = contact.geom[1] if contact.geom[0] == floor else contact.geom[0]
+                    body = model.geom_bodyid[geom]
+                    wheel = rims.index(body if body in rims else model.body_parentid[body])
+                    x, y, _ = rotation.T @ (contact.pos - data.xpos[base])
+                    arms[wheel].append(x * rows[wheel, 1] - y * rows[wheel, 0])
             samples.append({
                 "t_s": data.time,
                 "wheel_radps": wheels.tolist(),
@@ -173,12 +193,34 @@ def trial(source, name, grounded, targets, emit=None, frame_hashes=None):
                     "encoder_input_sha256": hashlib.sha256(encoded).hexdigest(),
                 })
                 emit(encoded)
+    summary = summarize(samples, targets, grounded)
+    if grounded and all(arms):
+        contact_rows = rows.copy()
+        contact_rows[:, 2] = [np.mean(values) for values in arms]
+        adjusted = np.linalg.solve(contact_rows, radii * summary["wheel_mean_radps"])
+        summary["mean_contact_arms_m"] = contact_rows[:, 2].tolist()
+        summary["contact_arm_yaw_bias_radps"] = float(summary["mean_body_twist"][2] - adjusted[2])
     return {
         "case": name, "grounded": grounded, "target_radps": targets,
         "rolling_radius_m": radii.tolist(), "inverse_kinematic_rows": rows.tolist(),
         "nominal_target_twist": target_prediction.tolist() if grounded else None,
-        **summarize(samples, targets, grounded), "samples": samples,
+        **summary, "samples": samples,
     }
+
+
+def twist_laws(rows):
+    tolerance = [0.006, 0.006, 0.12]
+    laws = []
+    for row in rows:
+        if not row["grounded"]:
+            continue
+        for reference in ("mean_wheel_predicted_twist", "nominal_target_twist"):
+            errors = [actual - expected for actual, expected in
+                      zip(row["mean_body_twist"], row[reference], strict=True)]
+            laws.append({"id": f"{row['case']}.{reference}", "error": errors,
+                         "absolute_tolerance": tolerance,
+                         "pass": all(abs(e) <= t for e, t in zip(errors, tolerance, strict=True))})
+    return laws
 
 
 def checks(rows):
@@ -220,7 +262,7 @@ def main():
          "settling_band_radps": TOLERANCE, "velocity_gain_nm_s_per_rad": GAIN,
          "model": MODEL.as_posix(), "model_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
          "twist_units": ["m/s", "m/s", "rad/s"]},
-        {"cases": rows, "video_source_frames": frame_hashes}, [], checks(rows),
+        {"cases": rows, "video_source_frames": frame_hashes}, twist_laws(rows), checks(rows),
         ["Grounded trials leave uncommanded rims passive. The kinematic reference assumes no slip "
          "along the drive tangent and uses each mesh's outer rolling radius."],
     )
