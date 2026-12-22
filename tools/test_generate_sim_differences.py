@@ -89,6 +89,21 @@ class ReportTest(unittest.TestCase):
             self.assertIn(status, next(row for row in rows if item in row))
         self.assertIn("Partial", next(row for row in rows if "cmd_vel_planar_standalone_l2" in row))
 
+    def test_d1_report_grades_both_lanes_at_all_stiffnesses(self):
+        from pathlib import Path
+
+        report = (Path(__file__).resolve().parents[1] / "doc/SIM_DIFFERENCES.md").read_text()
+        rows = [line.split(" | ") for line in report.splitlines() if line.startswith("| backoff · ")]
+        self.assertEqual(len(rows), 8)
+        for lane in ("FF", "noFF"):
+            for gain in ("10000", "100000", "1e+06", "1e+07"):
+                key = f"| backoff · {lane}, K={gain},"
+                row, = [row for row in rows if row[0].startswith(key)]
+                self.assertEqual(row[2], "— N/A")
+                self.assertTrue(row[3].endswith("✓"))
+                self.assertTrue(row[4].endswith("✗" if gain == "1e+07" else "✓"))
+        self.assertIn("| D1 | FAIL | PASS | FAIL |", report)
+
     def test_records_may_have_an_explicit_verdict(self):
         self.assertEqual(summarize({"verdict": "ERROR", "pass": False}), "ERROR")
 
