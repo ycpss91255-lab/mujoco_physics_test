@@ -489,7 +489,9 @@ def _dynamic_push(params, data, engine):
             damping = params.get("cube_damping_N_s_per_m", 0 if engine == "gazebo" else 0.2)
             pred = push_backoff_mm(params.get("mu", 0.5), params.get("cube_mass_kg", 1),
                                    damping, params.get("speed_mps", 0.4), p["stiffness"])
-            tolerance = max(0.15 * abs(pred), 0.0002 if p["stiffness"] >= 1e7 else 0)
+            tolerance = 0.15 * abs(pred)
+            if engine != "mujoco" and p["stiffness"] >= 1e7:
+                tolerance = max(tolerance, 0.0002)
             checks.append(band(f"backoff_{i}", cube["contact_backoff_mm"],
                                pred - tolerance, pred + tolerance))
         else:
