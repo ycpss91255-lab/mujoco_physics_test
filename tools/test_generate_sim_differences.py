@@ -39,6 +39,56 @@ class ReportTest(unittest.TestCase):
         self.assertTrue(report["pass"])
         git.assert_called_once()
 
+    def test_rejects_an_unpinned_helper_checkout(self):
+        import generate_sim_differences as report
+
+        with patch.object(report, "git", return_value=b"wrong-revision"), \
+                patch.object(report, "isaac_normalized", side_effect=ValueError("read evidence before checking pin")):
+            with self.assertRaisesRegex(ValueError, "pinned Gazebo"):
+                report.render({"gazebo": report.Path(".")})
+
+    def test_sample_clocks_are_not_compared(self):
+        row = {"id": "sample_time · K=10000, x=0.36 m", "observed": 1.9, "pass": True}
+        result = {"laws": [row], "checks": [], "pass": True}
+        rows = measurement_table([result, None, dict(result, laws=[dict(row, observed=0.9)])])
+        self.assertIn("| 1.9 ✓ | missing | 0.9 ✓ | — |", rows[2])
+
+    def test_inventory_uses_engine_counterparts(self):
+        import generate_sim_differences as report
+
+        files = {"collision_import": "analytic-collision-import", "decomp_pocket": "convex-pocket",
+                 "import_fidelity": "urdf-inertial-fidelity", "pallet_entry_map": "pallet-entry-map",
+                 "real_asset_collision": "vendor-collision-inventory",
+                 "urdf_mesh_collision_path": "urdf-mesh-collision"}
+        tracked = {"isaac": set(), "gazebo": {f"test/results/{name}.json" for name in files.values()},
+                   "mujoco": {"test/results/planar-cmd-vel.json", "test/.verify-collision-import.json"}}
+        tracked["gazebo"].add("test/results/openbase-fixed-twist.json")
+        rows = {row.split(" | ")[0][2:]: row for row in report.coverage_rows(tracked)}
+        for item, name in files.items():
+            self.assertIn(f"/test/results/{name}.json) | missing |", rows["verify_" + item])
+        for item in report.OPENBASE_COMMANDS:
+            self.assertIn("openbase-fixed-twist.json", rows[item])
+            self.assertIn("planar-cmd-vel.json", rows[item])
+
+    def test_inventory_distinguishes_recorded_source_partial_and_missing(self):
+        import generate_sim_differences as report
+
+        tracked = {engine: set() for engine in report.PINS}
+        tracked["isaac"] = {
+            "test/verify_collision_import.py", "test/.verify-collision-import.json",
+            "src/script/velocity_test.py", "src/scene/warehouse_pushback.yaml",
+            "src/script/cmd_vel_planar_standalone_l2.py",
+        }
+        tracked["gazebo"] = {"test/results/planar-cmd-vel.json"}
+        rows = report.coverage_rows(tracked)
+        self.assertEqual(len(rows), 12)
+        for item, status in (("verify_collision_import", "Recorded"),
+                             ("velocity_test", "Script only"),
+                             ("warehouse_pushback", "Scene only")):
+            self.assertIn("| missing | missing |", next(row for row in rows if item in row))
+            self.assertIn(status, next(row for row in rows if item in row))
+        self.assertIn("Partial", next(row for row in rows if "cmd_vel_planar_standalone_l2" in row))
+
     def test_records_may_have_an_explicit_verdict(self):
         self.assertEqual(summarize({"verdict": "ERROR", "pass": False}), "ERROR")
 
