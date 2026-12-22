@@ -49,6 +49,8 @@ def digest(value):
 
 def replay_robot(case, mujoco, np):
     model = mujoco.MjModel.from_xml_path(str(model_path(case)))
+    if not model.nmesh:
+        raise ValueError(f"Missing robot meshes for {case}")
     model.opt.solver = mujoco.mjtSolver.mjSOL_NEWTON
     model.opt.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
     model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_AUTORESET
@@ -177,6 +179,161 @@ def package_version(name):
         return None
 
 
+def paired_trace(case, gains):
+    import mujoco
+    import numpy as np
+
+    started = perf_counter()
+    path = str(model_path(case))
+    spec = mujoco.MjSpec.from_file(path)
+    if len(gains) == 2:
+        child = mujoco.MjSpec.from_file(path)
+        for geom in child.geoms:
+            geom.contype <<= 1
+            geom.conaffinity <<= 1
+        spec.attach(child, prefix="peer_", frame=spec.worldbody.add_frame())
+    model = spec.compile()
+    model.opt.solver = mujoco.mjtSolver.mjSOL_NEWTON
+    model.opt.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+    model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_AUTORESET
+    jetbot = case in JETBOT_CASES
+    frequency, substeps = (1000, 1) if jetbot else FRANKA_CASES[case][:2]
+    model.opt.timestep = 1 / (frequency * substeps)
+    data = mujoco.MjData(model)
+    count = len(gains)
+    q = data.qpos.reshape(count, -1)
+    v = data.qvel.reshape(count, -1)
+    a = data.qacc.reshape(count, -1)
+    scale = np.array(gains)[:, None]
+    if jetbot:
+        motors = [model.actuator(name) for name in ("left_motor", "right_motor")]
+        joints = [motor.trnid[0] for motor in motors]
+        pos = model.jnt_qposadr[joints]
+        vel = model.jnt_dofadr[joints]
+        limits = model.actuator_ctrlrange[[motor.id for motor in motors]]
+        mujoco.mj_step(model, data, nstep=frequency // 4)
+        initial = q[:, pos].copy()
+        command = JETBOT_CASES[case][1]
+
+        def control(tick):
+            error = initial + command * (tick + 1) / frequency - q[:, pos]
+            torque = 0.05 * error - 0.02 * scale * v[:, vel]
+            data.ctrl.reshape(count, -1)[:] = np.clip(torque, limits[:, 0], limits[:, 1])
+    else:
+        joints = [model.joint(f"panda_joint{i}").id for i in range(1, 8)]
+        pos = model.jnt_qposadr[joints]
+        vel = model.jnt_dofadr[joints]
+        model.dof_armature.reshape(count, -1)[:, vel] = FRANKA_CASES[case][2]
+        q[:] = model.key("initial").qpos[:q.shape[1]]
+        mujoco.mj_forward(model, data)
+        target = q[:, pos].copy()
+        target[:, [0, 3]] = (0.5, -2.0)
+        kp = np.array((20, 20, 20, 20, 2, 2, 0.5))
+        kd = np.array((2, 2, 2, 2, 0.1, 0.1, 0.02))
+
+        def control(_tick):
+            force = kp * (target - q[:, pos]) - kd * scale * v[:, vel]
+            data.qfrc_applied.reshape(count, -1)[:, vel] = force
+
+    steps = 10 * frequency * substeps
+    states = np.empty((count, steps, q.shape[1] + 2 * v.shape[1]))
+    for step in range(steps):
+        if step % substeps == 0:
+            control(step // substeps)
+        mujoco.mj_step(model, data)
+        states[:, step] = np.concatenate((q, v, a), axis=1)
+    if any(data.warning.number) or not np.isfinite(states).all():
+        raise ValueError(f"Invalid shared trajectory for {case}")
+    return states, perf_counter() - started
+
+
+def shared_trials():
+    import numpy as np
+
+    rows = []
+    for case in ("jetbot-position", "franka-baseline"):
+        solo = {gain: paired_trace(case, [gain]) for gain in (1, 2)}
+        for gains in ([1, 1], [1, 2]):
+            states, wall = paired_trace(case, gains)
+            comparisons = []
+            for state, gain in zip(states, gains):
+                reference, duration = solo[gain]
+                different = np.flatnonzero(np.any(state.view("u8") != reference[0].view("u8"), axis=1))
+                comparisons.append(dict(
+                    identical=not different.size, solo_wall_s=duration,
+                    first_difference_step=int(different[0]+1) if different.size else None,
+                    solo_sha256=sha256(reference[0].tobytes()).hexdigest(),
+                    shared_sha256=sha256(state.tobytes()).hexdigest(),
+                    max_abs_by_coordinate=np.max(np.abs(state-reference[0]), axis=0).tolist()))
+            rows.append(dict(case=case, kd_multipliers=gains, wall_s=wall,
+                             cases_per_s=2/wall, comparisons=comparisons))
+    return rows
+
+
+def mjx_sag():
+    missing = [name for name in ("jax", "mujoco-mjx") if package_version(name) is None]
+    if missing:
+        return dict(status="N/A", missing=missing)
+
+    import math
+    import mujoco
+    import numpy as np
+
+    from .common import drive, drive_runs
+
+    stiffness, mass, target = 1000000, 10, 0.3
+    factors = (0.25, 0.5, 1, 2)
+    damping = [factor * drive.critical_damping(stiffness, mass) for factor in factors]
+    step = drive.stable_step(stiffness, mass)
+    steps = math.ceil(10 / step)
+    started = perf_counter()
+    solo = np.array([drive_runs._hold(stiffness, d, target, step)[1] for d in damping])
+    solo_wall = perf_counter() - started
+
+    started = perf_counter()
+    import jax
+    import jax.numpy as jnp
+    from mujoco import mjx
+
+    jax.config.update("jax_enable_x64", True)
+    with jax.default_device(jax.devices("cpu")[0]):
+        model = drive.model(f'<body pos="0 0 0.2">{drive.slide("lift", mass)}</body>',
+                            drive.position("lift", stiffness, damping[0]), 10 / steps)
+        data = mujoco.MjData(model)
+        data.ctrl[0] = target
+        base = mjx.put_model(model)
+        initial = mjx.put_data(model, data)
+
+        def simulate(d):
+            lane = base.replace(actuator_biasprm=base.actuator_biasprm.at[0, 2].set(-d))
+
+            def advance(state, _):
+                state = mjx.step(lane, state)
+                return state, state.qpos[0]
+
+            return jax.lax.scan(advance, initial, None, length=steps)[1]
+
+        batch = jax.jit(jax.vmap(simulate))
+        inputs = jnp.asarray(damping)
+        cold = np.asarray(batch(inputs))
+        cold_wall = perf_counter() - started
+        started = perf_counter()
+        warm = np.asarray(batch(inputs))
+        warm_wall = perf_counter() - started
+        single = jax.jit(simulate)
+        singles = np.stack([np.asarray(single(d)) for d in inputs])
+
+    return dict(status="measured", backend="cpu", jax=version("jax"), mjx=version("mujoco-mjx"),
+                case="A-212", damping_factors=factors, steps=steps, native_solo_wall_s=solo_wall,
+                cold_wall_s=cold_wall, warm_wall_s=warm_wall, warm_cases_per_s=len(factors)/warm_wall,
+                repeat_identical=cold.tobytes() == warm.tobytes(),
+                mjx_solo_identical=singles.tobytes() == warm.tobytes(),
+                max_mjx_solo_error_m=float(np.max(np.abs(singles - warm))),
+                native_identical=solo.tobytes() == warm.tobytes(),
+                max_native_error_m=float(np.max(np.abs(solo - warm))),
+                settled_m=warm[:, -1].tolist())
+
+
 def positive(value):
     number = int(value)
     if number < 1:
@@ -190,9 +347,9 @@ def main():
         return
     parser = argparse.ArgumentParser(description="Compare solo, packed and parallel MuJoCo batches.")
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--host", required=True, choices=("core.cyc-nuc-002", "core.cyc-nuc-004"))
+    parser.add_argument("--host", required=True, choices=("local-wsl2", "core.cyc-nuc-002", "core.cyc-nuc-004"))
     parser.add_argument("--workers", type=positive, default=4)
-    parser.add_argument("--repeats", type=positive, default=3)
+    parser.add_argument("--repeats", type=positive, default=6)
     parser.add_argument("--laws-only", action="store_true")
     args = parser.parse_args()
     cases = LAW_CASES if args.laws_only else (*LAW_CASES, *MODEL_CASES)
@@ -200,9 +357,6 @@ def main():
     if missing:
         parser.error(f"needs local models under ISAAC_TEST_MODELS for {', '.join(missing)}")
 
-    jax = package_version("jax")
-    mjx = (dict(status="N/A", reason="JAX is absent from the benchmark Python environment")
-           if jax is None else dict(status="not run", jax_version=jax))
     trials = []
     for repeat in range(args.repeats):
         offset = repeat % len(MODES)
@@ -217,7 +371,12 @@ def main():
     summaries = {}
     for mode in MODES:
         rows = [row for row in trials if row["mode"] == mode]
+        solo_times = {row["repeat"]: row["wall_s"] for row in trials if row["mode"] == "solo"}
+        speedups = [solo_times[row["repeat"]] / row["wall_s"] for row in rows]
         summaries[mode] = dict(
+            wall_range_s=[min(row["wall_s"] for row in rows), max(row["wall_s"] for row in rows)],
+            paired_speedup_range=[min(speedups), max(speedups)],
+            median_paired_speedup=median(speedups),
             median_wall_s=median(row["wall_s"] for row in rows),
             median_cases_per_s=median(row["cases_per_s"] for row in rows),
             median_startup_s=median(sample for row in rows for sample in row["startup_s"]),
@@ -236,7 +395,7 @@ def main():
                             ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS")},
              jetbot_cases=JETBOT_CASES, franka_cases=FRANKA_CASES),
         dict(trials=trials, summaries=summaries, mismatches=mismatches,
-             mjx=mjx),
+             shared=[] if args.laws_only else shared_trials(), mjx=mjx_sag()),
         [], checks, artifacts={"png": [CHART]},
     )
     write(args.out, payload)

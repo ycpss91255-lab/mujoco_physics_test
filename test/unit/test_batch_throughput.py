@@ -19,8 +19,8 @@ def test_local_model_repeatability():
     import os
 
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        pytest.skip("needs local models on a MuJoCo NUC")
-    from src.script.exp_batch_throughput import MODEL_CASES, model_path, run_trial
+        pytest.skip("needs local models")
+    from src.script.exp_batch_throughput import MODEL_CASES, model_path, run_trial, shared_trials
 
     if not all(model_path(case).is_file() for case in MODEL_CASES):
         pytest.skip("needs local models under ISAAC_TEST_MODELS")
@@ -30,6 +30,16 @@ def test_local_model_repeatability():
     packed = run_trial("packed", cases, 2)
     parallel = run_trial("parallel", cases, 2)
     assert solo["digests"] == packed["digests"] == parallel["digests"]
+    rows = shared_trials()
+    assert [(row["case"], row["kd_multipliers"]) for row in rows] == [
+        (case, gains) for case in cases for gains in ([1, 1], [1, 2])
+    ]
+    for row in rows:
+        first, second = row["comparisons"]
+        assert first["solo_sha256"] == solo["robot"][row["case"]]["state_sha256"]
+        assert (first["solo_sha256"] == second["solo_sha256"]) == (row["kd_multipliers"] == [1, 1])
+        for lane in row["comparisons"]:
+            assert lane["identical"] == (lane["shared_sha256"] == lane["solo_sha256"])
     assert [len(trial["startup_s"]) for trial in (solo, packed, parallel)] == [2, 1, 2]
 
 
@@ -54,3 +64,37 @@ def test_chart_uses_each_trial_in_order():
         ("packed", (1, 2), (2, 2)),
         ("parallel", (1, 2), (1, 1)),
     ]
+
+
+def test_chart_filename(tmp_path, monkeypatch):
+    import json
+    from tools import plot_results
+
+    source = tmp_path / "162.json"
+    source.write_text(json.dumps({"item": "#162", "measurements": {
+        "trials": [{"mode": "solo", "repeat": 1, "wall_s": 2}]}}))
+    paths = []
+    monkeypatch.setattr(plot_results, "render", lambda plot, title, path: paths.append(path.name))
+    plot_results.main([str(source), "--out-dir", str(tmp_path)])
+    assert paths == ["162-wall-time.png"]
+
+
+def test_shared_model_and_mjx_lanes(monkeypatch):
+    from src.script import exp_batch_throughput as batch
+
+    assert hasattr(batch, "shared_trials")
+    monkeypatch.setattr(batch, "package_version", lambda name: None)
+    assert batch.mjx_sag() == {"status": "N/A", "missing": ["jax", "mujoco-mjx"]}
+
+
+def test_mjx_sag_agreement():
+    pytest.importorskip("jax")
+    pytest.importorskip("mujoco.mjx")
+    from src.script.exp_batch_throughput import mjx_sag
+
+    measured = mjx_sag()
+    assert measured["repeat_identical"]
+    assert measured["max_mjx_solo_error_m"] < 1e-12
+    assert measured["max_native_error_m"] < 1e-12
+    assert measured["settled_m"] == pytest.approx([0.2999019] * 4)
+    assert measured["warm_cases_per_s"] > 0

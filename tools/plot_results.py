@@ -119,6 +119,10 @@ def render(plot, title, path):
         axis.set(xscale="log", yscale="log")
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
     axis.grid(alpha=0.25)
+    if plot.xlabel == "Trial":
+        axis.set_xticks(sorted({x for line in plot.series for x in line.x}))
+        for line in axis.lines:
+            line.set_marker("o")
     axis.legend()
     figure.savefig(path, dpi=150)
 
@@ -137,8 +141,9 @@ def main(argv=None):
     except ValueError as error:
         parser.error(str(error))
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    stem = "162" if item == "#162" else item
     for plot in figures:
-        render(plot, item, args.out_dir / f"{item}-{plot.name}.png")
+        render(plot, item, args.out_dir / f"{stem}-{plot.name}.png")
 
 
 if __name__ == "__main__":
