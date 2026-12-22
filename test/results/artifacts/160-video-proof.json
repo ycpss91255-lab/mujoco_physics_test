@@ -1,7 +1,6 @@
 {
   "ffprobe": {
     "programs": [],
-    "stream_groups": [],
     "streams": [
       {
         "codec_name": "h264",
@@ -36,7 +35,7 @@
     },
     "Prismatic limit": {
       "source_frames": 60,
-      "unique_source_frames": 49
+      "unique_source_frames": 51
     },
     "Contact": {
       "source_frames": 180,
@@ -47,5 +46,6 @@
       "unique_source_frames": 180
     }
   },
-  "video_sha256": "ca2c92b4908f0006bdbc643aecbfe06b58f51ac0ce9fc22aaccd471fa467dcae"
+  "video_sha256": "d905d520f76c395fec64705ab5c00bacee4f67001906dbc3aa56c328fb92d164",
+  "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)"
 }
