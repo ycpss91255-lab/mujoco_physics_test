@@ -10,8 +10,8 @@ from pathlib import Path
 
 PINS = {
     "isaac": "30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f",
-    "gazebo": "87412bcc6975d671d465322cfe73eb12cf49bd1b",
-    "mujoco": "90d37c1aed3e7787ba81a27195b890f877758bca",
+    "gazebo": "0e60b50c5f3069e461a5481d7ab65af372b36667",
+    "mujoco": "3bb3b2360645a34744800297b6d9762818f9b862",
 }
 MUJOCO_ROS_CHART = "doc/experiments/charts/planar-cmd-vel.svg"
 MUJOCO_ROS_IDS = {
@@ -33,8 +33,8 @@ EXTRAS = {
 EXTRA_NOTES = {
     "C-221-artic": "differs — Isaac 6.2.0 reports a backend kinematic-target error before measuring the seam. Gazebo's impulse lane follows at 1.0 in an informational lane without a law verdict. MuJoCo's articulated weld follows with finite seam give and rigid internal links.",
     "A-212-load": "agrees — measured droop meets the 2% law in all three engines. Isaac records nominal payload weight only, while the ports measure contact force.",
-    "planar-drive": "no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).",
-    "planar-cmd-vel": "no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.",
+    "planar-drive": "Isaac data pending (paused) — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).",
+    "planar-cmd-vel": "Isaac data pending (paused) — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.",
 }
 
 
@@ -110,9 +110,10 @@ def git(root, *args):
     return subprocess.check_output(["git", "-C", str(root), *args])
 
 
-SUPPLEMENTS = {
-    "test/results/162.json": "dbdca89e3b06e88da1e7561daf7e3c4c88fa0678",
-    "test/results/pallet-insertion.json": "2153aaf41ef2766ccdd036fca28a20665380bfe4",
+GAZEBO_EVIDENCE = {
+    "test/results/issue-83/94-local.json": "570c8ce4728b1b5961a5cc0c8102c3a64fbfa76a",
+    "test/results/convex-pocket.json": "05bfbb6ce2a883aebcad2abf9bec226c10a537ad",
+    "test/results/convex-pocket-fine.json": "05bfbb6ce2a883aebcad2abf9bec226c10a537ad",
 }
 
 
@@ -128,25 +129,29 @@ def snapshot():
 
     return f"""## Updated experiment coverage
 
-These pinned results supersede earlier inventory entries for the same fixtures. MuJoCo pallet and batch results use separate merge revisions after the main comparison pin. Pending numbers refer to Gazebo unless marked MuJoCo.
+These pinned results supersede earlier inventory entries for the same fixtures.
 
 | Experiment | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|
-| A-212 sag | {ix("sag-sweep")} settled values only. Compare final sag. Isaac data pending (paused) for traces | {gz("A-212")} final values. Per-step traces for every case pending PR #118 (#112), Gazebo-only in that comparison | {mj("A-212")} sag time series |
-| URDF mesh, 17 × 13 probes | {ix("verify-urdf-mesh-collision")} forces convexHull, 0/221 open | {gz("urdf-mesh-collision")} preserves triangles, 72/221 | Pending MuJoCo PR #120 for the 60-triangle import hull and raw mesh comparison |
+| A-212 sag | {ix("sag-sweep")} settled values only. Compare final sag. Isaac data pending (paused) for traces | {gz("A-212")} final values and per-step traces | {mj("A-212")} sag time series |
+| URDF mesh, 17 × 13 probes | {ix("verify-urdf-mesh-collision")} forces convexHull, 0/221 open | {gz("urdf-mesh-collision")} preserves triangles, 72/221 | {mj("103")} compares the 60-triangle import hull and raw mesh |
 | Sag across import and streaming modes | {ix("sag-live-l0-urdf")} 0.791 mm, 0.190 mm below mg/k | {gz("sag-import-modes")} URDF and native, streaming on/off, 0.981 mm = mg/k | {mj("sag-livestream-import")} URDF and MJCF, headless and mjviz, 0.981 mm, drift 5.6 × 10⁻¹⁴ mm |
 | OpenBase fixed twist | Staged openbase.usda has only base_link. Wheel settings are inert. Wheeled cases use URDF conversion | {gz("openbase-fixed-twist")} 1.50000003 m, 30 nm from rounding the 1/60 s step | {mj("openbase-fixed-twist")} fixed twist |
 | TB3 line / three-lap square error (mm), damping 1, ten substeps per 60 Hz command | PhysX 25.6 / 334, Newton 14.0 / 168 | {gz("132")} DART 1.323 / 3.305, Bullet Featherstone 1.802 / 8.431. 144 bit-identical reruns | {mj("131")} 6.56 / 39.6–40.0 across three solvers, bit-identical repeats |
 | TB3 wheel shape, 5 rad/s for 10 s, ideal 1.65 m | Newton cylinder > sphere > hull. PhysX cylinder stationary | Pending PR #129 (#126) | {mj("106")} hull 1.6434–1.6436 > cylinder 1.6422–1.6429 > sphere 1.6384–1.6388 m, 3–13 mm farther than Newton |
-| Cartpole, Newton USD, 0.2 rad initial angle | [Peak hinge travel](https://github.com/ycpss91255-lab/isaac/blob/fff882b15874bc5fa41138c903a11177aba5101d/doc/test/reference-physics.json) PhysX 1.7744 rad at 600 steps, Newton 5.5215 at 1000. Cart travel and energy — Isaac data pending (paused) | DART and Bullet Featherstone pending PR #130 (#127) | Pending MuJoCo PR #121 |
+| Cartpole, Newton USD, 0.2 rad initial angle | [Peak hinge travel](https://github.com/ycpss91255-lab/isaac/blob/fff882b15874bc5fa41138c903a11177aba5101d/doc/test/reference-physics.json) PhysX 1.7744 rad at 600 steps, Newton 5.5215 at 1000. Cart travel and energy — Isaac data pending (paused) | {gz("cartpole-engine-pair")} DART and Bullet Featherstone | {mj("105")} engine comparison |
 | Franka effort PD | Isaac data pending (paused) for matched sweep | No pinned counterpart | {mj("139-franka-effort-pd")} 36/180 diverge with zero armature and passive damping (BADQACC near 0.25 s). Passive damping 1.0 keeps all 6000 steps finite |
 | OpenBase wheel speed | {link("isaac", "src/script/velocity_test.py", "Script")} only. Isaac data pending (paused) | No pinned wheel readback | {mj("150")} damping 57295.78 destabilizes QACC. Fixed base uses 1000, grounded 0.02 |
 | Jetbot 240 Hz | [Original ROS error](https://github.com/ycpss91255-lab/isaac/issues/419) −1.16 rad/s. Raw trace — Isaac data pending (paused) | No pinned counterpart | {mj("137")} does not reproduce the offset. Period 14.07–14.24 s against 2π√(J/Ki) = 14.06 s |
 | CPU batch, 24 cases, no renderer | [Franka diverges on both engines](https://github.com/ycpss91255-lab/isaac/issues/449). Matched timings — Isaac data pending (paused) | No pinned counterpart | {mj("162")} solo 92.8 s, packed 62.8 s, parallel 32.5 s. Jetbot compile cold/hot 3.9/0.6 s. Shared-model Jetbot effort and Franka divergence disappears without contact |
 
+### Model A ordering
+
+Model A (94, converted fixture). Gazebo is not deterministic in this scene. DART registers collision shapes in an order that depends on skeleton memory addresses. This changes ODE pair order and the coupled contact solve. On Gazebo Sim 8.16.0 with one glibc arena, 30 blocking runs gave 14 full trajectories and 30 CLI runs gave 8. Pinning all 11 skeletons by name gave one identical trace in 24/24 processes (12 blocking, 12 CLI). Reverse name order gave a different trace in 24/24. With the same diagnostic and no sorting, blocking and CLI gave 4 and 5 traces in 10 processes each. The drop_b cube ended 7.86 mm below its predicted rest height despite meeting the settling speed limit. Compare final drop heights because the archived starting samples differ. {gz("issue-83/94-local")} ordering diagnostic. Isaac data pending (paused) for matched starting samples.
+
 ### Pocket height and fork contact
 
-{ix("verify-decomp-pocket")} records 0.7500/0.4625/0.4625 m. {mj("decomp-pocket")} matches the slot-entry decisions with the same geometry and V-HACD parameters. {gz("convex-pocket")} has baseline results. Gazebo breakdown pending #140.
+{ix("verify-decomp-pocket")} records 0.7500/0.4625/0.4625 m. {mj("decomp-pocket")} matches the slot-entry decisions with the same geometry and V-HACD parameters.
 
 | Height relative to 450 mm design (mm) | Isaac | MuJoCo hull top | Tilt | Penetration | Residual | Gap to Isaac |
 |---|---:|---:|---:|---:|---:|---:|
@@ -155,20 +160,22 @@ These pinned results supersede earlier inventory entries for the same fixtures. 
 
 The {mj("decomp-rest-gap")} breakdown leaves Isaac’s +12.5 mm unexplained. Using Isaac’s three separate boxes also gives a 306.784 mm hull top, weakening the input-mesh hypothesis. Isaac hull geometry and pose — Isaac data pending (paused).
 
+In Gazebo Sim 8.16.0 at 60 Hz, both caps end 35.783 mm below design and 48.283 mm below Isaac. The hull adds 8.036 mm and tilt adds 0.508 mm. Remaining impact penetration contributes −44.344 mm and the residual is +0.017 mm. Both probes still rise at 1.165 mm/s at 3.5 s. At 1 ms both finish 8.035 mm above design, 4.465 mm below Isaac. Isaac data pending (paused) for the individual terms. {gz("convex-pocket")} at 60 Hz and {gz("convex-pocket-fine")} at 1 ms.
+
 Real pallet insertion uses the [Isaac settings](https://github.com/ycpss91255-lab/isaac_physics_test/blob/{PINS["isaac"]}/test/verify_real_pallet_insertion.py) without tuning (64 hulls, resolution 500000, zero error, shrinkWrap, synchronous, drop rank < 3). At −0.15 m, {gz("pallet-insertion")} reaches 0.524 m and {mj("pallet-insertion")} 0.5243 m on the V-HACD lane. {ix("verify-real-pallet-insertion")} reaches 2.6284 m, consistent with free travel of 2.628333 m and Gazebo’s raw mesh control of 2.628 m. The fork may have missed hull contact in Isaac. Per-step confirmation — Isaac data pending (paused). At +0.15 m all reach about 2.628 m. At zero offset MuJoCo reaches 0.0076 m versus Isaac 0.0050 m.
 
 ### D1 and result metadata
 
-{ix("prove-D1-l25-push")} includes the 6.0.1 noFF run. The {ix("reval-6.2.0/D1-l25-push")} FF maximum resembles the noFF prediction only at 1 and 10 MN/m. At 10 kN/m it is 3.887 mm against 8.0 mm. Neither archive isolates steady contact back-off. Isaac data pending (paused).
+{ix("prove-D1-l25-push")} includes the 6.0.1 noFF run. The {ix("reval-6.2.0/D1-l25-push")} FF maximum control-following lag matches the noFF prediction to three decimal places only at 1 and 10 MN/m. At 10 kN/m it is 3.887 mm against 8.0 mm. At 100 kN/m it is 2.398 mm against 2.530 mm, while overall back-off reaches 2.526 mm. Neither archive isolates steady contact back-off. Isaac data pending (paused).
 
 All three columns use inclusive ±15% of predicted back-off (μmg + bv)/k at every stiffness, including 10⁷ N/m. Multiplying displacement error by k gives force error, so a fixed displacement floor would allow a larger force discrepancy at higher stiffness. {mj("D1")} exceeds the prediction by 21.85% at 10⁷ without FF. Plate friction increases floor drag. Servo force 6.092 N balances drag plus damping 6.091 N. Disabling tangential contact (condim=1) reduces the error to 0.10%.
 
-Gazebo #135 keeps ROS domain, partition, image, host, GPU and renderer in top-level `run_env`, excluded from comparison and separate from parameters and measurements, including the TB3 sweep. MuJoCo migration pending PR #175."""
+Gazebo #135 keeps ROS domain, partition, image, host, GPU and renderer in top-level `run_env`, excluded from comparison and separate from parameters and measurements, including the TB3 sweep. MuJoCo #175 also separates run metadata."""
 
 
 def revision(engine, path):
-    if engine == "mujoco" and path in SUPPLEMENTS:
-        return SUPPLEMENTS[path]
+    if engine == "gazebo" and path in GAZEBO_EVIDENCE:
+        return GAZEBO_EVIDENCE[path]
     return PINS[engine]
 
 
@@ -365,9 +372,8 @@ def render(roots):
     isaac.update(extra_isaac(roots, laws))
     tracked = {engine: set(git(roots[engine], "ls-tree", "-r", "--name-only", PINS[engine]).decode().splitlines())
                for engine in PINS}
-    for path in SUPPLEMENTS:
-        git(roots["mujoco"], "cat-file", "-e", f"{revision('mujoco', path)}:{path}")
-        tracked["mujoco"].add(path)
+    for path, sha in GAZEBO_EVIDENCE.items():
+        git(project, "cat-file", "-e", f"{sha}:{path}")
     lines = ["# Simulator differences", "", "## Evidence revisions", ""]
     lines.extend(f"- {engine} `{PINS[engine.lower()]}`" for engine in ENGINES)
     lines += ["", "Law verdicts apply to each engine's recorded test. Agreement describes behavior across engines. "
@@ -383,13 +389,17 @@ def render(roots):
         if item == "C-221-artic":
             results[1:] = [articulation(result, laws) for result in results[1:]]
         agreement = EXTRA_NOTES.get(item, laws.agreement_with_isaac(item, bool(results[1]), bool(results[2])))
+        if item == "C-221":
+            agreement = "partial — jointed carriage agrees. Isaac data pending (paused) for tree and spring controls."
+        if item == "D1-viz":
+            agreement = "partial — moving plate and command marker agree visually. Isaac data pending (paused) for pixel gaps."
         if item == "P0":
-            agreement = "no Isaac record — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound."
+            agreement = "Isaac data pending (paused) — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound."
         if item == "B-220":
             agreement = "partial — velocity-bearing push meets the law. Static pose-only Bullet Featherstone at 1 ms agrees with Isaac and MuJoCo. DART and the 60 Hz Bullet trials differ. Hypothesis: timestep-dependent solver and contact handling."
         if item == "B-218":
             law = "Sliding: critical speed = √(2μgL), lag = v²/(2μg), with L = 1.1 m. At μ ≥ w/h classify sliding versus tipping."
-            agreement = "partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation."
+            agreement = "partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: Isaac data pending (paused) because the pinned carry trace omits payload orientation."
         if item == "D1":
             archive = json.loads(raw(roots["isaac"], "isaac", "test/.prove-D1-l25-push.json"))
             for point in archive["points"]:

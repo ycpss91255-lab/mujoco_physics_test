@@ -3,74 +3,80 @@
 ## Evidence revisions
 
 - Isaac `30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f`
-- Gazebo `87412bcc6975d671d465322cfe73eb12cf49bd1b`
-- MuJoCo `90d37c1aed3e7787ba81a27195b890f877758bca`
+- Gazebo `0e60b50c5f3069e461a5481d7ab65af372b36667`
+- MuJoCo `3bb3b2360645a34744800297b6d9762818f9b862`
 
 Law verdicts apply to each engine's recorded test. Agreement describes behavior across engines. Max − min is the absolute cross-engine spread for reported numeric observations in the row's units. `missing` marks an absent matching case. N/A marks an ungraded check. A dash marks an unavailable observation, prediction, or numeric spread.
 
 ## Updated experiment coverage
 
-These pinned results supersede earlier inventory entries for the same fixtures. MuJoCo pallet and batch results use separate merge revisions after the main comparison pin. Pending numbers refer to Gazebo unless marked MuJoCo.
+These pinned results supersede earlier inventory entries for the same fixtures.
 
 | Experiment | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|
-| A-212 sag | [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.sag-sweep.json) settled values only. Compare final sag. Isaac data pending (paused) for traces | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-212.json) final values. Per-step traces for every case pending PR #118 (#112), Gazebo-only in that comparison | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-212.json) sag time series |
-| URDF mesh, 17 × 13 probes | [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-urdf-mesh-collision.json) forces convexHull, 0/221 open | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/urdf-mesh-collision.json) preserves triangles, 72/221 | Pending MuJoCo PR #120 for the 60-triangle import hull and raw mesh comparison |
-| Sag across import and streaming modes | [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.sag-live-l0-urdf.json) 0.791 mm, 0.190 mm below mg/k | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/sag-import-modes.json) URDF and native, streaming on/off, 0.981 mm = mg/k | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/sag-livestream-import.json) URDF and MJCF, headless and mjviz, 0.981 mm, drift 5.6 × 10⁻¹⁴ mm |
-| OpenBase fixed twist | Staged openbase.usda has only base_link. Wheel settings are inert. Wheeled cases use URDF conversion | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/openbase-fixed-twist.json) 1.50000003 m, 30 nm from rounding the 1/60 s step | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-fixed-twist.json) fixed twist |
-| TB3 line / three-lap square error (mm), damping 1, ten substeps per 60 Hz command | PhysX 25.6 / 334, Newton 14.0 / 168 | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/132.json) DART 1.323 / 3.305, Bullet Featherstone 1.802 / 8.431. 144 bit-identical reruns | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/131.json) 6.56 / 39.6–40.0 across three solvers, bit-identical repeats |
-| TB3 wheel shape, 5 rad/s for 10 s, ideal 1.65 m | Newton cylinder > sphere > hull. PhysX cylinder stationary | Pending PR #129 (#126) | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/106.json) hull 1.6434–1.6436 > cylinder 1.6422–1.6429 > sphere 1.6384–1.6388 m, 3–13 mm farther than Newton |
-| Cartpole, Newton USD, 0.2 rad initial angle | [Peak hinge travel](https://github.com/ycpss91255-lab/isaac/blob/fff882b15874bc5fa41138c903a11177aba5101d/doc/test/reference-physics.json) PhysX 1.7744 rad at 600 steps, Newton 5.5215 at 1000. Cart travel and energy — Isaac data pending (paused) | DART and Bullet Featherstone pending PR #130 (#127) | Pending MuJoCo PR #121 |
-| Franka effort PD | Isaac data pending (paused) for matched sweep | No pinned counterpart | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/139-franka-effort-pd.json) 36/180 diverge with zero armature and passive damping (BADQACC near 0.25 s). Passive damping 1.0 keeps all 6000 steps finite |
-| OpenBase wheel speed | [Script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/velocity_test.py) only. Isaac data pending (paused) | No pinned wheel readback | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/150.json) damping 57295.78 destabilizes QACC. Fixed base uses 1000, grounded 0.02 |
-| Jetbot 240 Hz | [Original ROS error](https://github.com/ycpss91255-lab/isaac/issues/419) −1.16 rad/s. Raw trace — Isaac data pending (paused) | No pinned counterpart | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/137.json) does not reproduce the offset. Period 14.07–14.24 s against 2π√(J/Ki) = 14.06 s |
-| CPU batch, 24 cases, no renderer | [Franka diverges on both engines](https://github.com/ycpss91255-lab/isaac/issues/449). Matched timings — Isaac data pending (paused) | No pinned counterpart | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/dbdca89e3b06e88da1e7561daf7e3c4c88fa0678/test/results/162.json) solo 92.8 s, packed 62.8 s, parallel 32.5 s. Jetbot compile cold/hot 3.9/0.6 s. Shared-model Jetbot effort and Franka divergence disappears without contact |
+| A-212 sag | [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.sag-sweep.json) settled values only. Compare final sag. Isaac data pending (paused) for traces | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-212.json) final values and per-step traces | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-212.json) sag time series |
+| URDF mesh, 17 × 13 probes | [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-urdf-mesh-collision.json) forces convexHull, 0/221 open | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/urdf-mesh-collision.json) preserves triangles, 72/221 | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/103.json) compares the 60-triangle import hull and raw mesh |
+| Sag across import and streaming modes | [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.sag-live-l0-urdf.json) 0.791 mm, 0.190 mm below mg/k | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/sag-import-modes.json) URDF and native, streaming on/off, 0.981 mm = mg/k | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/sag-livestream-import.json) URDF and MJCF, headless and mjviz, 0.981 mm, drift 5.6 × 10⁻¹⁴ mm |
+| OpenBase fixed twist | Staged openbase.usda has only base_link. Wheel settings are inert. Wheeled cases use URDF conversion | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/openbase-fixed-twist.json) 1.50000003 m, 30 nm from rounding the 1/60 s step | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-fixed-twist.json) fixed twist |
+| TB3 line / three-lap square error (mm), damping 1, ten substeps per 60 Hz command | PhysX 25.6 / 334, Newton 14.0 / 168 | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/132.json) DART 1.323 / 3.305, Bullet Featherstone 1.802 / 8.431. 144 bit-identical reruns | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/131.json) 6.56 / 39.6–40.0 across three solvers, bit-identical repeats |
+| TB3 wheel shape, 5 rad/s for 10 s, ideal 1.65 m | Newton cylinder > sphere > hull. PhysX cylinder stationary | Pending PR #129 (#126) | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/106.json) hull 1.6434–1.6436 > cylinder 1.6422–1.6429 > sphere 1.6384–1.6388 m, 3–13 mm farther than Newton |
+| Cartpole, Newton USD, 0.2 rad initial angle | [Peak hinge travel](https://github.com/ycpss91255-lab/isaac/blob/fff882b15874bc5fa41138c903a11177aba5101d/doc/test/reference-physics.json) PhysX 1.7744 rad at 600 steps, Newton 5.5215 at 1000. Cart travel and energy — Isaac data pending (paused) | [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/cartpole-engine-pair.json) DART and Bullet Featherstone | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/105.json) engine comparison |
+| Franka effort PD | Isaac data pending (paused) for matched sweep | No pinned counterpart | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/139-franka-effort-pd.json) 36/180 diverge with zero armature and passive damping (BADQACC near 0.25 s). Passive damping 1.0 keeps all 6000 steps finite |
+| OpenBase wheel speed | [Script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/velocity_test.py) only. Isaac data pending (paused) | No pinned wheel readback | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/150.json) damping 57295.78 destabilizes QACC. Fixed base uses 1000, grounded 0.02 |
+| Jetbot 240 Hz | [Original ROS error](https://github.com/ycpss91255-lab/isaac/issues/419) −1.16 rad/s. Raw trace — Isaac data pending (paused) | No pinned counterpart | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/137.json) does not reproduce the offset. Period 14.07–14.24 s against 2π√(J/Ki) = 14.06 s |
+| CPU batch, 24 cases, no renderer | [Franka diverges on both engines](https://github.com/ycpss91255-lab/isaac/issues/449). Matched timings — Isaac data pending (paused) | No pinned counterpart | [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/162.json) solo 92.8 s, packed 62.8 s, parallel 32.5 s. Jetbot compile cold/hot 3.9/0.6 s. Shared-model Jetbot effort and Franka divergence disappears without contact |
+
+### Model A ordering
+
+Model A (94, converted fixture). Gazebo is not deterministic in this scene. DART registers collision shapes in an order that depends on skeleton memory addresses. This changes ODE pair order and the coupled contact solve. On Gazebo Sim 8.16.0 with one glibc arena, 30 blocking runs gave 14 full trajectories and 30 CLI runs gave 8. Pinning all 11 skeletons by name gave one identical trace in 24/24 processes (12 blocking, 12 CLI). Reverse name order gave a different trace in 24/24. With the same diagnostic and no sorting, blocking and CLI gave 4 and 5 traces in 10 processes each. The drop_b cube ended 7.86 mm below its predicted rest height despite meeting the settling speed limit. Compare final drop heights because the archived starting samples differ. [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/570c8ce4728b1b5961a5cc0c8102c3a64fbfa76a/test/results/issue-83/94-local.json) ordering diagnostic. Isaac data pending (paused) for matched starting samples.
 
 ### Pocket height and fork contact
 
-[Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-decomp-pocket.json) records 0.7500/0.4625/0.4625 m. [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/decomp-pocket.json) matches the slot-entry decisions with the same geometry and V-HACD parameters. [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/convex-pocket.json) has baseline results. Gazebo breakdown pending #140.
+[Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-decomp-pocket.json) records 0.7500/0.4625/0.4625 m. [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/decomp-pocket.json) matches the slot-entry decisions with the same geometry and V-HACD parameters.
 
 | Height relative to 450 mm design (mm) | Isaac | MuJoCo hull top | Tilt | Penetration | Residual | Gap to Isaac |
 |---|---:|---:|---:|---:|---:|---:|
 | 8 hulls | +12.5 | +6.74 | −1.90 | −0.34 | ≈0 | −7.99 |
 | 64 hulls | +12.5 | +6.70 | −2.81 | −0.46 | −0.20 | −9.28 |
 
-The [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/decomp-rest-gap.json) breakdown leaves Isaac’s +12.5 mm unexplained. Using Isaac’s three separate boxes also gives a 306.784 mm hull top, weakening the input-mesh hypothesis. Isaac hull geometry and pose — Isaac data pending (paused).
+The [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/decomp-rest-gap.json) breakdown leaves Isaac’s +12.5 mm unexplained. Using Isaac’s three separate boxes also gives a 306.784 mm hull top, weakening the input-mesh hypothesis. Isaac hull geometry and pose — Isaac data pending (paused).
 
-Real pallet insertion uses the [Isaac settings](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_real_pallet_insertion.py) without tuning (64 hulls, resolution 500000, zero error, shrinkWrap, synchronous, drop rank < 3). At −0.15 m, [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/pallet-insertion.json) reaches 0.524 m and [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/2153aaf41ef2766ccdd036fca28a20665380bfe4/test/results/pallet-insertion.json) 0.5243 m on the V-HACD lane. [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-real-pallet-insertion.json) reaches 2.6284 m, consistent with free travel of 2.628333 m and Gazebo’s raw mesh control of 2.628 m. The fork may have missed hull contact in Isaac. Per-step confirmation — Isaac data pending (paused). At +0.15 m all reach about 2.628 m. At zero offset MuJoCo reaches 0.0076 m versus Isaac 0.0050 m.
+In Gazebo Sim 8.16.0 at 60 Hz, both caps end 35.783 mm below design and 48.283 mm below Isaac. The hull adds 8.036 mm and tilt adds 0.508 mm. Remaining impact penetration contributes −44.344 mm and the residual is +0.017 mm. Both probes still rise at 1.165 mm/s at 3.5 s. At 1 ms both finish 8.035 mm above design, 4.465 mm below Isaac. Isaac data pending (paused) for the individual terms. [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/05bfbb6ce2a883aebcad2abf9bec226c10a537ad/test/results/convex-pocket.json) at 60 Hz and [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/05bfbb6ce2a883aebcad2abf9bec226c10a537ad/test/results/convex-pocket-fine.json) at 1 ms.
+
+Real pallet insertion uses the [Isaac settings](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_real_pallet_insertion.py) without tuning (64 hulls, resolution 500000, zero error, shrinkWrap, synchronous, drop rank < 3). At −0.15 m, [Gazebo](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/pallet-insertion.json) reaches 0.524 m and [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/pallet-insertion.json) 0.5243 m on the V-HACD lane. [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-real-pallet-insertion.json) reaches 2.6284 m, consistent with free travel of 2.628333 m and Gazebo’s raw mesh control of 2.628 m. The fork may have missed hull contact in Isaac. Per-step confirmation — Isaac data pending (paused). At +0.15 m all reach about 2.628 m. At zero offset MuJoCo reaches 0.0076 m versus Isaac 0.0050 m.
 
 ### D1 and result metadata
 
-[Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.prove-D1-l25-push.json) includes the 6.0.1 noFF run. The [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/D1-l25-push.json) FF maximum resembles the noFF prediction only at 1 and 10 MN/m. At 10 kN/m it is 3.887 mm against 8.0 mm. Neither archive isolates steady contact back-off. Isaac data pending (paused).
+[Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.prove-D1-l25-push.json) includes the 6.0.1 noFF run. The [Isaac](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/D1-l25-push.json) FF maximum control-following lag matches the noFF prediction to three decimal places only at 1 and 10 MN/m. At 10 kN/m it is 3.887 mm against 8.0 mm. At 100 kN/m it is 2.398 mm against 2.530 mm, while overall back-off reaches 2.526 mm. Neither archive isolates steady contact back-off. Isaac data pending (paused).
 
-All three columns use inclusive ±15% of predicted back-off (μmg + bv)/k at every stiffness, including 10⁷ N/m. Multiplying displacement error by k gives force error, so a fixed displacement floor would allow a larger force discrepancy at higher stiffness. [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/D1.json) exceeds the prediction by 21.85% at 10⁷ without FF. Plate friction increases floor drag. Servo force 6.092 N balances drag plus damping 6.091 N. Disabling tangential contact (condim=1) reduces the error to 0.10%.
+All three columns use inclusive ±15% of predicted back-off (μmg + bv)/k at every stiffness, including 10⁷ N/m. Multiplying displacement error by k gives force error, so a fixed displacement floor would allow a larger force discrepancy at higher stiffness. [MuJoCo](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/D1.json) exceeds the prediction by 21.85% at 10⁷ without FF. Plate friction increases floor drag. Servo force 6.092 N balances drag plus damping 6.091 N. Disabling tangential contact (condim=1) reduces the error to 0.10%.
 
-Gazebo #135 keeps ROS domain, partition, image, host, GPU and renderer in top-level `run_env`, excluded from comparison and separate from parameters and measurements, including the TB3 sweep. MuJoCo migration pending PR #175.
+Gazebo #135 keeps ROS domain, partition, image, host, GPU and renderer in top-level `run_env`, excluded from comparison and separate from parameters and measurements, including the TB3 sweep. MuJoCo #175 also separates run metadata.
 
 ## Roll-up
 
 | Item | Isaac | Gazebo | MuJoCo | Behavioral agreement |
 |---|---|---|---|---|
-| P0 | N/A | PASS | PASS | no Isaac record — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound. |
+| P0 | N/A | PASS | PASS | Isaac data pending (paused) — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound. |
 | A-212 | FAIL | PASS | PASS | partial — Isaac high-gain undershoot and damping dependence. Hypothesis: PhysX-specific drive behavior. DART implicit spring at 1/60 s gives mg/k. |
 | A-227 | PASS | PASS | PASS | agrees — common measured behavior |
 | A-216 | PASS | PASS | PASS | partial — tracking improves with stiffness in all engines. Isaac uses overdamped per-degree gains and a coarser step. |
 | A-219 | FAIL | PASS | PASS | partial — effort-cap stall and position stop agree. Isaac held sag and velocity clamp deviate. |
 | A-189 | PASS | PASS | PASS | agrees — common measured behavior |
 | B-215 | PASS | PASS | PASS | agrees — common measured behavior |
-| B-218 | PASS | PASS | PASS | partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation. |
+| B-218 | PASS | PASS | PASS | partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: Isaac data pending (paused) because the pinned carry trace omits payload orientation. |
 | B-220 | PASS | PASS | PASS | partial — velocity-bearing push meets the law. Static pose-only Bullet Featherstone at 1 ms agrees with Isaac and MuJoCo. DART and the 60 Hz Bullet trials differ. Hypothesis: timestep-dependent solver and contact handling. |
-| C-221 | PASS | PASS | PASS | partial — jointed carriage agrees. Isaac tree and spring controls are unavailable. |
+| C-221 | PASS | PASS | PASS | partial — jointed carriage agrees. Isaac data pending (paused) for tree and spring controls. |
 | C-229 | PASS | PASS | PASS | partial — carriage and acceleration scaling agree. Isaac absolute pendulum peaks remain unexplained. |
 | D1 | FAIL | PASS | FAIL | partial — all push the cube and Isaac’s maximum lag exceeds the feed-forward bound at every gain. MuJoCo fails the ±15% contact band at 10⁷ N/m in both lanes. Steady contact back-off — Isaac data pending (paused). |
 | D2 | FAIL | PASS | PASS | differs — Isaac payload slips at high gain. Its finer step reduces slip at k=1e5, with substantial slip still measured at higher gain. |
-| D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable. |
+| D1-viz | FAIL | PASS | PASS | partial — moving plate and command marker agree visually. Isaac data pending (paused) for pixel gaps. |
 | #209 | PASS | PASS | PASS | agrees — common measured behavior |
 | #94 | PASS | PASS | PASS | agrees — common measured behavior |
 | C-221-artic | ERROR | N/A (informational) | PASS | differs — Isaac 6.2.0 reports a backend kinematic-target error before measuring the seam. Gazebo's impulse lane follows at 1.0 in an informational lane without a law verdict. MuJoCo's articulated weld follows with finite seam give and rigid internal links. |
 | A-212-load | PASS (droop only) | PASS | PASS | agrees — measured droop meets the 2% law in all three engines. Isaac records nominal payload weight only, while the ports measure contact force. |
-| planar-drive | N/A | PASS | PASS | no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap). |
-| planar-cmd-vel | N/A | PASS | PASS | no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors. |
+| planar-drive | N/A | PASS | PASS | Isaac data pending (paused) — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap). |
+| planar-cmd-vel | N/A | PASS | PASS | Isaac data pending (paused) — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors. |
 
 ## Additional Isaac experiment coverage
 
@@ -78,24 +84,24 @@ Statuses describe the pinned physics repositories. Recorded means archived outpu
 
 | Item | Isaac | Gazebo | MuJoCo |
 |---|---|---|---|
-| verify_collision_import | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-collision-import.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_collision_import.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/analytic-collision-import.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/urdf-collision-import.json) |
-| verify_decomp_pocket | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-decomp-pocket.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_decomp_pocket.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/convex-pocket.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/decomp-pocket.json) |
-| verify_import_fidelity | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-import-fidelity.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_import_fidelity.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/urdf-inertial-fidelity.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/urdf-import-fidelity.json) |
-| verify_pallet_entry_map | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.pallet-entry-map.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_pallet_entry_map.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/pallet-entry-map.json) | missing |
-| verify_real_asset_collision | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-real-asset-collision.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_real_asset_collision.py) | [Partial · collider inventory](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/vendor-collision-inventory.json) | missing |
-| verify_real_pallet_insertion | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-real-pallet-insertion.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_real_pallet_insertion.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/pallet-insertion.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/2153aaf41ef2766ccdd036fca28a20665380bfe4/test/results/pallet-insertion.json) |
-| verify_urdf_mesh_collision_path | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-urdf-mesh-collision.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_urdf_mesh_collision_path.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/urdf-mesh-collision.json) | missing |
-| velocity_test | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/velocity_test.py) | missing | [Recorded · modified damping](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/150.json) |
-| cmd_vel_planar_move | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_move.py) | [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/openbase-fixed-twist.json) · [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/planar-cmd-vel.json) | [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/planar-cmd-vel.json) · [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-fixed-twist.json) · [Partial · OpenBase ROS](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-ros-planar.json) |
-| cmd_vel_planar_standalone | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone.py) | [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/openbase-fixed-twist.json) · [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/planar-cmd-vel.json) | [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/planar-cmd-vel.json) · [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-fixed-twist.json) · [Partial · OpenBase ROS](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-ros-planar.json) |
-| cmd_vel_planar_standalone_l2 | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py) | [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/openbase-fixed-twist.json) · [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/planar-cmd-vel.json) | [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/planar-cmd-vel.json) · [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-fixed-twist.json) · [Partial · OpenBase ROS](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/openbase-ros-planar.json) |
+| verify_collision_import | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-collision-import.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_collision_import.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/analytic-collision-import.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/urdf-collision-import.json) |
+| verify_decomp_pocket | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-decomp-pocket.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_decomp_pocket.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/05bfbb6ce2a883aebcad2abf9bec226c10a537ad/test/results/convex-pocket.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/decomp-pocket.json) |
+| verify_import_fidelity | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-import-fidelity.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_import_fidelity.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/urdf-inertial-fidelity.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/urdf-import-fidelity.json) |
+| verify_pallet_entry_map | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.pallet-entry-map.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_pallet_entry_map.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/pallet-entry-map.json) | missing |
+| verify_real_asset_collision | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-real-asset-collision.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_real_asset_collision.py) | [Partial · collider inventory](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/vendor-collision-inventory.json) | missing |
+| verify_real_pallet_insertion | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-real-pallet-insertion.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_real_pallet_insertion.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/pallet-insertion.json) | [Recorded](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/pallet-insertion.json) |
+| verify_urdf_mesh_collision_path | [Recorded](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.verify-urdf-mesh-collision.json) · [script](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/verify_urdf_mesh_collision_path.py) | [Recorded](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/urdf-mesh-collision.json) | missing |
+| velocity_test | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/velocity_test.py) | missing | [Recorded · modified damping](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/150.json) |
+| cmd_vel_planar_move | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_move.py) | [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/openbase-fixed-twist.json) · [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/planar-cmd-vel.json) | [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/planar-cmd-vel.json) · [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-fixed-twist.json) · [Partial · OpenBase ROS](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-ros-planar.json) |
+| cmd_vel_planar_standalone | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone.py) | [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/openbase-fixed-twist.json) · [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/planar-cmd-vel.json) | [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/planar-cmd-vel.json) · [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-fixed-twist.json) · [Partial · OpenBase ROS](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-ros-planar.json) |
+| cmd_vel_planar_standalone_l2 | [Script only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py) | [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/openbase-fixed-twist.json) · [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/planar-cmd-vel.json) | [Partial · primitive chassis ROS tracking](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/planar-cmd-vel.json) · [Partial · OpenBase fixed twist](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-fixed-twist.json) · [Partial · OpenBase ROS](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/openbase-ros-planar.json) |
 | warehouse_pushback | [Scene only](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/scene/warehouse_pushback.yaml) | missing | missing |
 
 ## P0 · Velocity semantics
 
 Travel = plate travel − v²/(2μg), within 10%. Teleport travel < 5%.
 
-**Agreement** no Isaac record — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound.
+**Agreement** Isaac data pending (paused) — Gazebo and MuJoCo agree on velocity-bearing travel and the teleport bound.
 
 Isaac has no standalone P0 recording. Gazebo uses the same free-link pose and velocity overwrite as B-215, B-218, and B-220.
 
@@ -111,7 +117,7 @@ Isaac has no standalone P0 recording. Gazebo uses the same free-link pose and ve
 | teleport_mu_0.5_v_1.8 | 0.05 · strict upper bound | missing | 0.01030475 ✓ | 0.02147867 ✓ | 0.01117392 |
 | Law verdict | | **N/A** | **PASS** | **PASS** | |
 
-[gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/P0.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/P0.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/P0.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/P0.md)
+[gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/P0.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/P0.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/P0.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/P0.md)
 
 ## A-212 · Single-joint sag
 
@@ -137,7 +143,7 @@ Isaac’s fit is −1.156. DART’s implicit spring at 1/60 s still gives mg/k. 
 | damping_independence | 0.000981 · upper bound and verdict | 0.07161498 ✗ | 9.436896e-13 ✓ | 1.165734e-12 ✓ | 0.07161498 |
 | Law verdict | | **FAIL** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-212-sag.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-212.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/A-212.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-212.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/A-212.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-212-sag.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-212.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/A-212.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-212.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/A-212.md)
 
 ## A-227 · Serial-joint sag
 
@@ -161,7 +167,7 @@ Sag = supported weight / k within 5%. Held joints move >1 mm and return within 0
 | residual_joint_2 | 0.05 · strict upper bound | 0.001909211 ✓ | 5.030698e-14 ✓ | 8.84709e-14 ✓ | 0.001909211 |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-227-multijoint.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-227.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/A-227.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-227.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/A-227.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-227-multijoint.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-227.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/A-227.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-227.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/A-227.md)
 
 ## A-216 · Trajectory tracking
 
@@ -190,7 +196,7 @@ Isaac's damping ratio is 7.57 at dt = 1/60 s. Its slope describes the discretiza
 | slope · K=5000 to 50000 | [-0.6, -0.4] · inclusive interval | missing | -0.5099527 ✓ | -0.5099556 ✓ | 2.893568e-06 |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-216-tracking.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-216.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/A-216.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-216.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/A-216.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-216-tracking.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-216.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/A-216.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-216.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/A-216.md)
 
 ## A-219 · Drive limits
 
@@ -221,7 +227,7 @@ Isaac deviates on hold droop. PhysX drive behavior is a hypothesis. Its reported
 | velocity_limit | None · MuJoCo has no joint velocity limit | missing | missing | — N/A | — |
 | Law verdict | | **FAIL** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-219-limits.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-219.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/A-219.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-219.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/A-219.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-219-limits.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-219.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/A-219.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-219.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/A-219.md)
 
 ## A-189 · Gain units
 
@@ -258,7 +264,7 @@ Isaac stores angular gains per degree. The table shows SI values after one conve
 | range · upper bound | [3.141593, 3.141593] · inclusive interval | missing | missing | 3.141593 ✓ | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-189-gain.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-189.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/A-189.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-189.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/A-189.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/A-189-gain.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-189.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/A-189.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-189.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/A-189.md)
 
 ## B-215 · L2 pose tracking
 
@@ -294,13 +300,13 @@ Position <10⁻⁶ m, angle <10⁻⁴°, with contact on all shapes.
 | teleport_odd_shape_finite | True · finite | missing | True ✓ | True ✓ | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/B-215-hold.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/B-215.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/B-215.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/B-215.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/B-215.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/B-215-hold.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/B-215.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/B-215.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/B-215.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/B-215.md)
 
 ## B-218 · L2 carry speed
 
 Sliding: critical speed = √(2μgL), lag = v²/(2μg), with L = 1.1 m. At μ ≥ w/h classify sliding versus tipping.
 
-**Agreement** partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: no Isaac record because the pinned carry trace omits payload orientation.
+**Agreement** partial — carry and fall agree in sliding lanes. At μ=1 MuJoCo tips in some runs and Gazebo predominantly slides before falling. B-218 pitch: Isaac data pending (paused) because the pinned carry trace omits payload orientation.
 
 At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording has no orientation or teleport control.
 
@@ -358,7 +364,7 @@ At μ = 1 the payload reaches the tipping threshold. The pinned Isaac recording 
 | teleport_mu_1_v_1.8 | 0.05 · strict upper bound | missing | 0 ✓ | 3.955179e-14 ✓ | 3.955179e-14 |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/B-218-carry.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/B-218.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/B-218.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/B-218.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/B-218.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/B-218-carry.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/B-218.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/B-218.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/B-218.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/B-218.md)
 
 ## B-220 · L2 push
 
@@ -386,7 +392,7 @@ Geometric push 1.2 ±0.02 m, peak speed 0.36–0.48 m/s, final height 0.15 ±0.0
 | plate_angle_error | 0.0001 · strict upper bound | missing | 3.4349e-08 ✓ | missing | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/B-220-push.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/B-220.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/B-220.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/B-220.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/B-220.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/B-220-push.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/B-220.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/B-220.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/B-220.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/B-220.md)
 
 ### B-220 pose-only engine lanes
 
@@ -420,13 +426,13 @@ Isaac travels 1.193331 m. MuJoCo travels 1.206658 m. The supplementary agreement
 | teleport | 4.90703 | 0.1 |
 | nonstatic_teleport | 4.907105 | 0.1 |
 
-[Gazebo engine sweep JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/B-220-teleport.json)
+[Gazebo engine sweep JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/B-220-teleport.json)
 
 ## C-221 · L2 weld
 
 Rigid tree and loop attachment, with spring give mg/k as a control.
 
-**Agreement** partial — jointed carriage agrees. Isaac tree and spring controls are unavailable.
+**Agreement** partial — jointed carriage agrees. Isaac data pending (paused) for tree and spring controls.
 
 Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed-link tree, detachable weld and compliant spring seam.
 
@@ -538,7 +544,7 @@ Isaac's static give is at its float32 read-back floor. Gazebo measures its fixed
 | spring_monotonic_default_ramp | True · required | missing | missing | True ✓ | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/C-221-seam.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/C-221.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/C-221.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/C-221.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/C-221.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/C-221-seam.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/C-221.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/C-221.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/C-221.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/C-221.md)
 
 ## C-229 · L2 base and arm
 
@@ -576,7 +582,7 @@ Isaac's absolute joint-angle peaks are unexplained. The 6.0.1 unjointed trace pr
 | nested_freejoint_rejected | True · required | missing | missing | True ✓ | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/C-229-basecarry.json) · [isaac hierarchy JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.l2-basecarry.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/C-229.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/C-229.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/C-229.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/C-229.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/C-229-basecarry.json) · [isaac hierarchy JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.l2-basecarry.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/C-229.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/C-229.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/C-229.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/C-229.md)
 
 ## D1 · L2.5 push
 
@@ -632,7 +638,7 @@ Isaac 6.2.0 reports maximum following lag with feed-forward (FF). The 6.0.1 noFF
 | slope_FF | [-1.1, -0.9] · inclusive interval | missing | -0.9999976 ✓ | -0.9865855 ✓ | 0.0134121 |
 | Law verdict | | **FAIL** | **PASS** | **FAIL** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/D1-l25-push.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/D1.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/D1.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/D1.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/D1.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/D1-l25-push.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/D1.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/D1.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/D1.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/D1.md)
 
 ## D2 · L2.5 delivery
 
@@ -688,13 +694,13 @@ The Isaac 6.2.0 sweep uses feed-forward. Isaac’s fine-step control reduces pay
 | stable · FF, K=1e+07, D=6324.55532 | True · required | missing | missing | True ✓ | — |
 | Law verdict | | **FAIL** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/D2-l25-carry.json) · [isaac fine-step JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.l25-dynamic-carry-finedt.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/D2.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/D2.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/D2.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/D2.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/D2-l25-carry.json) · [isaac fine-step JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.l25-dynamic-carry-finedt.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/D2.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/D2.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/D2.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/D2.md)
 
 ## D1-viz · D1 visualization
 
 Frame statistics, steady following lag and visible reference gap.
 
-**Agreement** partial — moving plate and command marker agree visually. Isaac pixel-gap evidence is unavailable.
+**Agreement** partial — moving plate and command marker agree visually. Isaac data pending (paused) for pixel gaps.
 
 The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded plate position x within 4 mm (10 ms at 0.4 m/s). Ranges show the matched commands. Repeated hold samples retain their timestamps. Sample times use each engine’s clock, including a 1 s Isaac warm-up, so time spreads are omitted.
 
@@ -703,15 +709,15 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | gap | None · Historical Isaac trace has no calibrated pixel edges | — N/A | missing | missing | — |
 | frame_checks | None · Historical Isaac trace has no full image statistics | — N/A | missing | missing | — |
 | contact_lag | None · Historical Isaac trace has no synchronized contact measurement | — N/A | missing | missing | — |
-| sample_time · K=10000, x=0–0.0036 m | Isaac 1 · rel 1e-08<br>Gazebo 0.009 · rel 1e-08<br>MuJoCo 0 · rel 1e-08 | 1 ✓ | 0.009 ✓ | 0 ✓ | — |
+| sample_time · K=10000, x=0 m | Isaac 1 · rel 1e-08<br>Gazebo 0 · rel 1e-08<br>MuJoCo 0 · rel 1e-08 | 1 ✓ | 0 ✓ | 0 ✓ | — |
 | sample_time · K=10000, x=0.0933333333 m | 1.233333 · rel 1e-08 | 1.233333 ✓ | missing | missing | — |
 | sample_time · K=10000, x=0.18 m | 1.45 · rel 1e-08 | 1.45 ✓ | missing | missing | — |
 | sample_time · K=10000, x=0.273333333 m | 1.683333 · rel 1e-08 | 1.683333 ✓ | missing | missing | — |
 | lag · K=10000, x=0.273333333 m | 8 · rel 0.03 | 4.977934 ✗ | missing | missing | — |
 | sample_time · K=10000, x=0.36 m | 1.9 · rel 1e-08 | 1.9 ✓ | missing | missing | — |
 | lag · K=10000, x=0.36 m | 8 · rel 0.03 | 4.977927 ✗ | missing | missing | — |
-| sample_time · K=10000, x=0.45–0.453333333 m | Isaac 2.133333 · rel 1e-08<br>Gazebo 1.129 · rel 1e-08<br>MuJoCo 1.125 · rel 1e-08 | 2.133333 ✓ | 1.129 ✓ | 1.125 ✓ | — |
-| lag · K=10000, x=0.45–0.453333333 m | 8 · rel 0.03 | 4.977927 ✗ | 8 ✓ | 8 ✓ | 3.022073 |
+| sample_time · K=10000, x=0.453333333 m | 2.133333 · rel 1e-08 | 2.133333 ✓ | missing | missing | — |
+| lag · K=10000, x=0.453333333 m | 8 · rel 0.03 | 4.977927 ✗ | missing | missing | — |
 | sample_time · K=10000, x=0.54 m | 2.35 · rel 1e-08 | 2.35 ✓ | missing | missing | — |
 | lag · K=10000, x=0.54 m | 8 · rel 0.03 | 4.978158 ✗ | missing | missing | — |
 | sample_time · K=10000, x=0.633333333 m | 2.583333 · rel 1e-08 | 2.583333 ✓ | missing | missing | — |
@@ -719,7 +725,7 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | sample_time · K=10000, x=0.72 m | 2.8 · rel 1e-08 | 2.8 ✓ | missing | missing | — |
 | lag · K=10000, x=0.72 m | 8 · rel 0.03 | 4.978211 ✗ | missing | missing | — |
 | sample_time · K=10000, x=0.813333333 m | 3.033333 · rel 1e-08 | 3.033333 ✓ | missing | missing | — |
-| sample_time · K=10000, x=0.8996–0.9 m | Isaac 3.25 · rel 1e-08<br>Gazebo 2.249 · rel 1e-08<br>MuJoCo 2.249 · rel 1e-08 | 3.25 ✓ | 2.249 ✓ | 2.249 ✓ | — |
+| sample_time · K=10000, x=0.8996–0.9 m | Isaac 3.25 · rel 1e-08<br>Gazebo 2.25 · rel 1e-08<br>MuJoCo 2.249 · rel 1e-08 | 3.25 ✓ | 2.25 ✓ | 2.249 ✓ | — |
 | sample_time · K=10000, x=0.993333333 m | 3.483333 · rel 1e-08 | 3.483333 ✓ | missing | missing | — |
 | sample_time · K=10000, x=1.08 m | 3.7 · rel 1e-08 | 3.7 ✓ | missing | missing | — |
 | sample_time · K=10000, x=1.17333333 m | 3.933333 · rel 1e-08 | 3.933333 ✓ | missing | missing | — |
@@ -729,7 +735,7 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | sample_time · K=10000, x=1.53333333 m | 4.833333 · rel 1e-08 | 4.833333 ✓ | missing | missing | — |
 | sample_time · K=10000, x=1.62 m | 5.05 · rel 1e-08 | 5.05 ✓ | missing | missing | — |
 | sample_time · K=10000, x=1.71333333 m | 5.283333 · rel 1e-08 | 5.283333 ✓ | missing | missing | — |
-| sample_time · K=10000, x=1.7992–1.802 m | Isaac 5.5 · rel 1e-08<br>Gazebo 4.505 · rel 1e-08<br>MuJoCo 4.498 · rel 1e-08 | 5.5 ✓ | 4.505 ✓ | 4.498 ✓ | — |
+| sample_time · K=10000, x=1.7992–1.8 m | Isaac 5.5 · rel 1e-08<br>Gazebo 4.5 · rel 1e-08<br>MuJoCo 4.498 · rel 1e-08 | 5.5 ✓ | 4.5 ✓ | 4.498 ✓ | — |
 | sample_time · K=10000, x=1.89333333 m | 5.733333 · rel 1e-08 | 5.733333 ✓ | missing | missing | — |
 | sample_time · K=10000, x=1.98 m | 5.95 · rel 1e-08 | 5.95 ✓ | missing | missing | — |
 | sample_time · K=10000, x=2 m, t=6.18333333 s | 6.183333 · rel 1e-08 | 6.183333 ✓ | missing | missing | — |
@@ -741,15 +747,15 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | sample_time · K=10000, x=2 m, t=7.53333333 s | 7.533333 · rel 1e-08 | 7.533333 ✓ | missing | missing | — |
 | sample_time · K=10000, x=2 m, t=7.75 s | 7.75 · rel 1e-08 | 7.75 ✓ | missing | missing | — |
 | sample_time · K=10000, x=2 m, t=7.98333333 s | 7.983333 · rel 1e-08 | 7.983333 ✓ | missing | missing | — |
-| sample_time · K=1e+06, x=0–0.00348 m | Isaac 1 · rel 1e-08<br>Gazebo 0.0087 · rel 1e-08<br>MuJoCo 0 · rel 1e-08 | 1 ✓ | 0.0087 ✓ | 0 ✓ | — |
+| sample_time · K=1e+06, x=0 m | Isaac 1 · rel 1e-08<br>Gazebo 0 · rel 1e-08<br>MuJoCo 0 · rel 1e-08 | 1 ✓ | 0 ✓ | 0 ✓ | — |
 | sample_time · K=1e+06, x=0.0933333333 m | 1.233333 · rel 1e-08 | 1.233333 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=0.18 m | 1.45 · rel 1e-08 | 1.45 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=0.273333333 m | 1.683333 · rel 1e-08 | 1.683333 ✓ | missing | missing | — |
 | lag · K=1e+06, x=0.273333333 m | 0.8 · rel 0.03 | 0.0006779035 ✗ | missing | missing | — |
 | sample_time · K=1e+06, x=0.36 m | 1.9 · rel 1e-08 | 1.9 ✓ | missing | missing | — |
 | lag · K=1e+06, x=0.36 m | 0.8 · rel 0.03 | 0.0006711483 ✗ | missing | missing | — |
-| sample_time · K=1e+06, x=0.4498–0.453333333 m | Isaac 2.133333 · rel 1e-08<br>Gazebo 1.1287 · rel 1e-08<br>MuJoCo 1.1245 · rel 1e-08 | 2.133333 ✓ | 1.1287 ✓ | 1.1245 ✓ | — |
-| lag · K=1e+06, x=0.4498–0.453333333 m | 0.8 · rel 0.03 | 0.0006707509 ✗ | 0.8 ✓ | 0.8 ✓ | 0.7993292 |
+| sample_time · K=1e+06, x=0.453333333 m | 2.133333 · rel 1e-08 | 2.133333 ✓ | missing | missing | — |
+| lag · K=1e+06, x=0.453333333 m | 0.8 · rel 0.03 | 0.0006707509 ✗ | missing | missing | — |
 | sample_time · K=1e+06, x=0.54 m | 2.35 · rel 1e-08 | 2.35 ✓ | missing | missing | — |
 | lag · K=1e+06, x=0.54 m | 0.8 · rel 0.03 | 0.0006937981 ✗ | missing | missing | — |
 | sample_time · K=1e+06, x=0.633333333 m | 2.583333 · rel 1e-08 | 2.583333 ✓ | missing | missing | — |
@@ -757,7 +763,7 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | sample_time · K=1e+06, x=0.72 m | 2.8 · rel 1e-08 | 2.8 ✓ | missing | missing | — |
 | lag · K=1e+06, x=0.72 m | 0.8 · rel 0.03 | 0.0006866455 ✗ | missing | missing | — |
 | sample_time · K=1e+06, x=0.813333333 m | 3.033333 · rel 1e-08 | 3.033333 ✓ | missing | missing | — |
-| sample_time · K=1e+06, x=0.89948–0.9 m | Isaac 3.25 · rel 1e-08<br>Gazebo 2.2487 · rel 1e-08<br>MuJoCo 2.249 · rel 1e-08 | 3.25 ✓ | 2.2487 ✓ | 2.249 ✓ | — |
+| sample_time · K=1e+06, x=0.8996–0.9 m | Isaac 3.25 · rel 1e-08<br>Gazebo 2.25 · rel 1e-08<br>MuJoCo 2.249 · rel 1e-08 | 3.25 ✓ | 2.25 ✓ | 2.249 ✓ | — |
 | sample_time · K=1e+06, x=0.993333333 m | 3.483333 · rel 1e-08 | 3.483333 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=1.08 m | 3.7 · rel 1e-08 | 3.7 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=1.17333333 m | 3.933333 · rel 1e-08 | 3.933333 ✓ | missing | missing | — |
@@ -767,7 +773,7 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | sample_time · K=1e+06, x=1.53333333 m | 4.833333 · rel 1e-08 | 4.833333 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=1.62 m | 5.05 · rel 1e-08 | 5.05 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=1.71333333 m | 5.283333 · rel 1e-08 | 5.283333 ✓ | missing | missing | — |
-| sample_time · K=1e+06, x=1.79924–1.80188 m | Isaac 5.5 · rel 1e-08<br>Gazebo 4.5047 · rel 1e-08<br>MuJoCo 4.4981 · rel 1e-08 | 5.5 ✓ | 4.5047 ✓ | 4.4981 ✓ | — |
+| sample_time · K=1e+06, x=1.79924–1.8 m | Isaac 5.5 · rel 1e-08<br>Gazebo 4.5 · rel 1e-08<br>MuJoCo 4.4981 · rel 1e-08 | 5.5 ✓ | 4.5 ✓ | 4.4981 ✓ | — |
 | sample_time · K=1e+06, x=1.89333333 m | 5.733333 · rel 1e-08 | 5.733333 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=1.98 m | 5.95 · rel 1e-08 | 5.95 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=2 m, t=6.18333333 s | 6.183333 · rel 1e-08 | 6.183333 ✓ | missing | missing | — |
@@ -779,447 +785,451 @@ The Isaac source is a 6.0.1 render trace. Rows match stiffness K and commanded p
 | sample_time · K=1e+06, x=2 m, t=7.53333333 s | 7.533333 · rel 1e-08 | 7.533333 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=2 m, t=7.75 s | 7.75 · rel 1e-08 | 7.75 ✓ | missing | missing | — |
 | sample_time · K=1e+06, x=2 m, t=7.98333333 s | 7.983333 · rel 1e-08 | 7.983333 ✓ | missing | missing | — |
-| mean_lum · K=10000, x=0–0.0036 m | [12, 245] · inclusive interval | missing | 150.2264 ✓ | 128.5975 ✓ | 21.62892 |
-| nonblack_frac · K=10000, x=0–0.0036 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0–0.0036 m | 10 · inclusive interval | missing | 23.9365 ✓ | 56.25159 ✓ | 32.31509 |
-| lum_span · K=10000, x=0–0.0036 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| mean_lum · K=10000, x=0.0612–0.0644 m | [12, 245] · inclusive interval | missing | 149.8874 ✓ | 128.5716 ✓ | 21.31582 |
-| nonblack_frac · K=10000, x=0.0612–0.0644 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.0612–0.0644 m | 10 · inclusive interval | missing | 24.72325 ✓ | 56.24117 ✓ | 31.51792 |
-| lum_span · K=10000, x=0.0612–0.0644 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.0612–0.0644 m | Gazebo 0.153 · rel 1e-08<br>MuJoCo 0.161 · rel 1e-08 | missing | 0.153 ✓ | 0.161 ✓ | — |
-| mean_lum · K=10000, x=0.1284–0.1316 m | [12, 245] · inclusive interval | missing | 149.8849 ✓ | 128.5595 ✓ | 21.32543 |
-| nonblack_frac · K=10000, x=0.1284–0.1316 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.1284–0.1316 m | 10 · inclusive interval | missing | 24.7265 ✓ | 56.23985 ✓ | 31.51335 |
-| lum_span · K=10000, x=0.1284–0.1316 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.1284–0.1316 m | Gazebo 0.329 · rel 1e-08<br>MuJoCo 0.321 · rel 1e-08 | missing | 0.329 ✓ | 0.321 ✓ | — |
-| mean_lum · K=10000, x=0.1928–0.1956 m | [12, 245] · inclusive interval | missing | 149.8856 ✓ | 128.5478 ✓ | 21.33784 |
-| nonblack_frac · K=10000, x=0.1928–0.1956 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.1928–0.1956 m | 10 · inclusive interval | missing | 24.72576 ✓ | 56.23676 ✓ | 31.511 |
-| lum_span · K=10000, x=0.1928–0.1956 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.1928–0.1956 m | Gazebo 0.489 · rel 1e-08<br>MuJoCo 0.482 · rel 1e-08 | missing | 0.489 ✓ | 0.482 ✓ | — |
-| mean_lum · K=10000, x=0.2572–0.2596 m | [12, 245] · inclusive interval | missing | 149.886 ✓ | 128.5353 ✓ | 21.35066 |
-| nonblack_frac · K=10000, x=0.2572–0.2596 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.2572–0.2596 m | 10 · inclusive interval | missing | 24.72511 ✓ | 56.23496 ✓ | 31.50985 |
-| lum_span · K=10000, x=0.2572–0.2596 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.2572–0.2596 m | Gazebo 0.649 · rel 1e-08<br>MuJoCo 0.643 · rel 1e-08 | missing | 0.649 ✓ | 0.643 ✓ | — |
-| lag · K=10000, x=0.2572–0.2596 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 1.119105e-13 |
-| gap · K=10000, x=0.2572–0.2596 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.3212–0.3236 m | [12, 245] · inclusive interval | missing | 148.3486 ✓ | 128.524 ✓ | 19.82456 |
-| nonblack_frac · K=10000, x=0.3212–0.3236 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.3212–0.3236 m | 10 · inclusive interval | missing | 31.82643 ✓ | 56.23324 ✓ | 24.40681 |
-| lum_span · K=10000, x=0.3212–0.3236 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.3212–0.3236 m | Gazebo 0.809 · rel 1e-08<br>MuJoCo 0.803 · rel 1e-08 | missing | 0.809 ✓ | 0.803 ✓ | — |
-| lag · K=10000, x=0.3212–0.3236 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 5.595524e-14 |
-| gap · K=10000, x=0.3212–0.3236 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.3856–0.3876 m | [12, 245] · inclusive interval | missing | 145.8582 ✓ | 128.5126 ✓ | 17.34559 |
-| nonblack_frac · K=10000, x=0.3856–0.3876 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.3856–0.3876 m | 10 · inclusive interval | missing | 40.50413 ✓ | 56.23221 ✓ | 15.72808 |
-| lum_span · K=10000, x=0.3856–0.3876 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.3856–0.3876 m | Gazebo 0.969 · rel 1e-08<br>MuJoCo 0.964 · rel 1e-08 | missing | 0.969 ✓ | 0.964 ✓ | — |
-| lag · K=10000, x=0.3856–0.3876 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 0 |
-| gap · K=10000, x=0.3856–0.3876 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.45–0.453333333 m | [12, 245] · inclusive interval | missing | 144.0325 ✓ | 128.5001 ✓ | 15.53242 |
-| nonblack_frac · K=10000, x=0.45–0.453333333 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.45–0.453333333 m | 10 · inclusive interval | missing | 46.23923 ✓ | 56.23137 ✓ | 9.992148 |
-| lum_span · K=10000, x=0.45–0.453333333 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| gap · K=10000, x=0.45–0.453333333 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.514–0.5156 m | [12, 245] · inclusive interval | missing | 142.1832 ✓ | 128.4888 ✓ | 13.69435 |
-| nonblack_frac · K=10000, x=0.514–0.5156 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.514–0.5156 m | 10 · inclusive interval | missing | 51.04224 ✓ | 56.2301 ✓ | 5.187857 |
-| lum_span · K=10000, x=0.514–0.5156 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.514–0.5156 m | Gazebo 1.289 · rel 1e-08<br>MuJoCo 1.285 · rel 1e-08 | missing | 1.289 ✓ | 1.285 ✓ | — |
-| lag · K=10000, x=0.514–0.5156 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 1.119105e-13 |
-| gap · K=10000, x=0.514–0.5156 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.5784–0.5796 m | [12, 245] · inclusive interval | missing | 140.3474 ✓ | 128.47 ✓ | 11.87746 |
-| nonblack_frac · K=10000, x=0.5784–0.5796 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.5784–0.5796 m | 10 · inclusive interval | missing | 52.07789 ✓ | 56.23713 ✓ | 4.159237 |
-| lum_span · K=10000, x=0.5784–0.5796 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.5784–0.5796 m | Gazebo 1.449 · rel 1e-08<br>MuJoCo 1.446 · rel 1e-08 | missing | 1.449 ✓ | 1.446 ✓ | — |
-| lag · K=10000, x=0.5784–0.5796 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 1.119105e-13 |
-| gap · K=10000, x=0.5784–0.5796 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.6424–0.6436 m | [12, 245] · inclusive interval | missing | 138.4948 ✓ | 128.4386 ✓ | 10.05616 |
-| nonblack_frac · K=10000, x=0.6424–0.6436 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.6424–0.6436 m | 10 · inclusive interval | missing | 52.09002 ✓ | 56.23661 ✓ | 4.146594 |
-| lum_span · K=10000, x=0.6424–0.6436 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.6424–0.6436 m | Gazebo 1.609 · rel 1e-08<br>MuJoCo 1.606 · rel 1e-08 | missing | 1.609 ✓ | 1.606 ✓ | — |
-| lag · K=10000, x=0.6424–0.6436 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 2.23821e-13 |
-| gap · K=10000, x=0.6424–0.6436 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.7068–0.7076 m | [12, 245] · inclusive interval | missing | 137.4952 ✓ | 128.441 ✓ | 9.054156 |
-| nonblack_frac · K=10000, x=0.7068–0.7076 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.7068–0.7076 m | 10 · inclusive interval | missing | 52.09495 ✓ | 56.24382 ✓ | 4.148868 |
-| lum_span · K=10000, x=0.7068–0.7076 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.7068–0.7076 m | Gazebo 1.769 · rel 1e-08<br>MuJoCo 1.767 · rel 1e-08 | missing | 1.769 ✓ | 1.767 ✓ | — |
-| lag · K=10000, x=0.7068–0.7076 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 0 |
-| gap · K=10000, x=0.7068–0.7076 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
-| mean_lum · K=10000, x=0.7712–0.7716 m | [12, 245] · inclusive interval | missing | 138.3277 ✓ | 128.4003 ✓ | 9.927425 |
-| nonblack_frac · K=10000, x=0.7712–0.7716 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.7712–0.7716 m | 10 · inclusive interval | missing | 52.14058 ✓ | 56.26895 ✓ | 4.128375 |
-| lum_span · K=10000, x=0.7712–0.7716 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.7712–0.7716 m | Gazebo 1.929 · rel 1e-08<br>MuJoCo 1.928 · rel 1e-08 | missing | 1.929 ✓ | 1.928 ✓ | — |
-| mean_lum · K=10000, x=0.8352–0.8356 m | [12, 245] · inclusive interval | missing | 139.5251 ✓ | 128.3805 ✓ | 11.14461 |
-| nonblack_frac · K=10000, x=0.8352–0.8356 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.8352–0.8356 m | 10 · inclusive interval | missing | 52.09472 ✓ | 56.28483 ✓ | 4.190109 |
-| lum_span · K=10000, x=0.8352–0.8356 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=10000, x=0.8352–0.8356 m | Gazebo 2.089 · rel 1e-08<br>MuJoCo 2.088 · rel 1e-08 | missing | 2.089 ✓ | 2.088 ✓ | — |
-| mean_lum · K=10000, x=0.8996–0.9 m | [12, 245] · inclusive interval | missing | 139.5132 ✓ | 128.4072 ✓ | 11.10604 |
+| mean_lum · K=10000, x=0 m | [12, 245] · inclusive interval | missing | 150.4431 ✓ | 128.5975 ✓ | 21.84567 |
+| nonblack_frac · K=10000, x=0 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0 m | 10 · inclusive interval | missing | 23.6079 ✓ | 56.25159 ✓ | 32.64369 |
+| lum_span · K=10000, x=0 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| mean_lum · K=10000, x=0.0644–0.0668 m | [12, 245] · inclusive interval | missing | 149.9039 ✓ | 128.5716 ✓ | 21.33237 |
+| nonblack_frac · K=10000, x=0.0644–0.0668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.0644–0.0668 m | 10 · inclusive interval | missing | 24.72531 ✓ | 56.24117 ✓ | 31.51586 |
+| lum_span · K=10000, x=0.0644–0.0668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.0644–0.0668 m | Gazebo 0.167 · rel 1e-08<br>MuJoCo 0.161 · rel 1e-08 | missing | 0.167 ✓ | 0.161 ✓ | — |
+| mean_lum · K=10000, x=0.1268–0.1284 m | [12, 245] · inclusive interval | missing | 149.9022 ✓ | 128.5595 ✓ | 21.34268 |
+| nonblack_frac · K=10000, x=0.1268–0.1284 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.1268–0.1284 m | 10 · inclusive interval | missing | 24.72767 ✓ | 56.23985 ✓ | 31.51218 |
+| lum_span · K=10000, x=0.1268–0.1284 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.1268–0.1284 m | Gazebo 0.317 · rel 1e-08<br>MuJoCo 0.321 · rel 1e-08 | missing | 0.317 ✓ | 0.321 ✓ | — |
+| mean_lum · K=10000, x=0.1928–0.1936 m | [12, 245] · inclusive interval | missing | 149.9028 ✓ | 128.5478 ✓ | 21.35498 |
+| nonblack_frac · K=10000, x=0.1928–0.1936 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.1928–0.1936 m | 10 · inclusive interval | missing | 24.72691 ✓ | 56.23676 ✓ | 31.50985 |
+| lum_span · K=10000, x=0.1928–0.1936 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.1928–0.1936 m | Gazebo 0.484 · rel 1e-08<br>MuJoCo 0.482 · rel 1e-08 | missing | 0.484 ✓ | 0.482 ✓ | — |
+| mean_lum · K=10000, x=0.2572–0.26 m | [12, 245] · inclusive interval | missing | 149.9025 ✓ | 128.5353 ✓ | 21.36722 |
+| nonblack_frac · K=10000, x=0.2572–0.26 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.2572–0.26 m | 10 · inclusive interval | missing | 24.72701 ✓ | 56.23496 ✓ | 31.50795 |
+| lum_span · K=10000, x=0.2572–0.26 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.2572–0.26 m | Gazebo 0.65 · rel 1e-08<br>MuJoCo 0.643 · rel 1e-08 | missing | 0.65 ✓ | 0.643 ✓ | — |
+| lag · K=10000, x=0.2572–0.26 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 5.595524e-14 |
+| gap · K=10000, x=0.2572–0.26 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.32–0.3212 m | [12, 245] · inclusive interval | missing | 148.504 ✓ | 128.524 ✓ | 19.98004 |
+| nonblack_frac · K=10000, x=0.32–0.3212 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.32–0.3212 m | 10 · inclusive interval | missing | 31.3057 ✓ | 56.23324 ✓ | 24.92754 |
+| lum_span · K=10000, x=0.32–0.3212 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.32–0.3212 m | Gazebo 0.8 · rel 1e-08<br>MuJoCo 0.803 · rel 1e-08 | missing | 0.8 ✓ | 0.803 ✓ | — |
+| lag · K=10000, x=0.32–0.3212 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 5.595524e-14 |
+| gap · K=10000, x=0.32–0.3212 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.3856–0.3868 m | [12, 245] · inclusive interval | missing | 145.9013 ✓ | 128.5126 ✓ | 17.38872 |
+| nonblack_frac · K=10000, x=0.3856–0.3868 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.3856–0.3868 m | 10 · inclusive interval | missing | 40.39553 ✓ | 56.23221 ✓ | 15.83668 |
+| lum_span · K=10000, x=0.3856–0.3868 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.3856–0.3868 m | Gazebo 0.967 · rel 1e-08<br>MuJoCo 0.964 · rel 1e-08 | missing | 0.967 ✓ | 0.964 ✓ | — |
+| lag · K=10000, x=0.3856–0.3868 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 5.595524e-14 |
+| gap · K=10000, x=0.3856–0.3868 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.4468–0.45 m | [12, 245] · inclusive interval | missing | 144.1698 ✓ | 128.5001 ✓ | 15.66974 |
+| nonblack_frac · K=10000, x=0.4468–0.45 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.4468–0.45 m | 10 · inclusive interval | missing | 45.90017 ✓ | 56.23137 ✓ | 10.3312 |
+| lum_span · K=10000, x=0.4468–0.45 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.4468–0.45 m | Gazebo 1.117 · rel 1e-08<br>MuJoCo 1.125 · rel 1e-08 | missing | 1.117 ✓ | 1.125 ✓ | — |
+| lag · K=10000, x=0.4468–0.45 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 1.119105e-13 |
+| gap · K=10000, x=0.4468–0.45 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.5136–0.514 m | [12, 245] · inclusive interval | missing | 142.2612 ✓ | 128.4888 ✓ | 13.77236 |
+| nonblack_frac · K=10000, x=0.5136–0.514 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.5136–0.514 m | 10 · inclusive interval | missing | 50.90527 ✓ | 56.2301 ✓ | 5.324828 |
+| lum_span · K=10000, x=0.5136–0.514 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.5136–0.514 m | Gazebo 1.284 · rel 1e-08<br>MuJoCo 1.285 · rel 1e-08 | missing | 1.284 ✓ | 1.285 ✓ | — |
+| lag · K=10000, x=0.5136–0.514 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 0 |
+| gap · K=10000, x=0.5136–0.514 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.5784–0.58 m | [12, 245] · inclusive interval | missing | 140.3371 ✓ | 128.47 ✓ | 11.86712 |
+| nonblack_frac · K=10000, x=0.5784–0.58 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.5784–0.58 m | 10 · inclusive interval | missing | 52.08723 ✓ | 56.23713 ✓ | 4.149895 |
+| lum_span · K=10000, x=0.5784–0.58 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.5784–0.58 m | Gazebo 1.45 · rel 1e-08<br>MuJoCo 1.446 · rel 1e-08 | missing | 1.45 ✓ | 1.446 ✓ | — |
+| lag · K=10000, x=0.5784–0.58 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 0 |
+| gap · K=10000, x=0.5784–0.58 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.64–0.6424 m | [12, 245] · inclusive interval | missing | 138.608 ✓ | 128.4386 ✓ | 10.16937 |
+| nonblack_frac · K=10000, x=0.64–0.6424 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.64–0.6424 m | 10 · inclusive interval | missing | 52.10036 ✓ | 56.23661 ✓ | 4.136253 |
+| lum_span · K=10000, x=0.64–0.6424 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.64–0.6424 m | Gazebo 1.6 · rel 1e-08<br>MuJoCo 1.606 · rel 1e-08 | missing | 1.6 ✓ | 1.606 ✓ | — |
+| lag · K=10000, x=0.64–0.6424 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 2.23821e-13 |
+| gap · K=10000, x=0.64–0.6424 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.7068–0.7068 m | [12, 245] · inclusive interval | missing | 137.4914 ✓ | 128.441 ✓ | 9.050336 |
+| nonblack_frac · K=10000, x=0.7068–0.7068 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.7068–0.7068 m | 10 · inclusive interval | missing | 52.10389 ✓ | 56.24382 ✓ | 4.13993 |
+| lum_span · K=10000, x=0.7068–0.7068 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.7068–0.7068 m | 1.767 · rel 1e-08 | missing | 1.767 ✓ | 1.767 ✓ | — |
+| lag · K=10000, x=0.7068–0.7068 m | 8 · rel 0.03 | missing | 8 ✓ | 8 ✓ | 0 |
+| gap · K=10000, x=0.7068–0.7068 m | Gazebo [10.95048, 14.95048] · inclusive interval<br>MuJoCo [11.77976, 15.77976] · inclusive interval | missing | 13 ✓ | 13 ✓ | 0 |
+| mean_lum · K=10000, x=0.7712–0.7736 m | [12, 245] · inclusive interval | missing | 138.4026 ✓ | 128.4003 ✓ | 10.00231 |
+| nonblack_frac · K=10000, x=0.7712–0.7736 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.7712–0.7736 m | 10 · inclusive interval | missing | 52.14875 ✓ | 56.26895 ✓ | 4.120201 |
+| lum_span · K=10000, x=0.7712–0.7736 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.7712–0.7736 m | Gazebo 1.934 · rel 1e-08<br>MuJoCo 1.928 · rel 1e-08 | missing | 1.934 ✓ | 1.928 ✓ | — |
+| mean_lum · K=10000, x=0.8336–0.8352 m | [12, 245] · inclusive interval | missing | 139.5267 ✓ | 128.3805 ✓ | 11.14629 |
+| nonblack_frac · K=10000, x=0.8336–0.8352 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.8336–0.8352 m | 10 · inclusive interval | missing | 52.10661 ✓ | 56.28483 ✓ | 4.178217 |
+| lum_span · K=10000, x=0.8336–0.8352 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=10000, x=0.8336–0.8352 m | Gazebo 2.084 · rel 1e-08<br>MuJoCo 2.088 · rel 1e-08 | missing | 2.084 ✓ | 2.088 ✓ | — |
+| mean_lum · K=10000, x=0.8996–0.9 m | [12, 245] · inclusive interval | missing | 139.5158 ✓ | 128.4072 ✓ | 11.10858 |
 | nonblack_frac · K=10000, x=0.8996–0.9 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.8996–0.9 m | 10 · inclusive interval | missing | 52.09748 ✓ | 56.28492 ✓ | 4.187438 |
+| channel_std · K=10000, x=0.8996–0.9 m | 10 · inclusive interval | missing | 52.10697 ✓ | 56.28492 ✓ | 4.17795 |
 | lum_span · K=10000, x=0.8996–0.9 m | [40, 255] · inclusive interval | missing | 119 ✓ | 153 ✓ | 34 |
-| mean_lum · K=10000, x=0.9636–0.964 m | [12, 245] · inclusive interval | missing | 139.514 ✓ | 128.4328 ✓ | 11.08121 |
-| nonblack_frac · K=10000, x=0.9636–0.964 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=0.9636–0.964 m | 10 · inclusive interval | missing | 52.09752 ✓ | 56.28661 ✓ | 4.189094 |
-| lum_span · K=10000, x=0.9636–0.964 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=0.9636–0.964 m | Gazebo 2.409 · rel 1e-08<br>MuJoCo 2.41 · rel 1e-08 | missing | 2.409 ✓ | 2.41 ✓ | — |
-| mean_lum · K=10000, x=1.0276–1.028 m | [12, 245] · inclusive interval | missing | 139.5162 ✓ | 128.4403 ✓ | 11.07594 |
-| nonblack_frac · K=10000, x=1.0276–1.028 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.0276–1.028 m | 10 · inclusive interval | missing | 52.09689 ✓ | 56.28713 ✓ | 4.190241 |
-| lum_span · K=10000, x=1.0276–1.028 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.0276–1.028 m | Gazebo 2.569 · rel 1e-08<br>MuJoCo 2.57 · rel 1e-08 | missing | 2.569 ✓ | 2.57 ✓ | — |
-| contact · K=10000, x=1.0276–1.028 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.0276–1.028 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490398 ✓ | 8.511431 ✓ | 0.0210333 |
-| gap · K=10000, x=1.0276–1.028 m | Gazebo [11.74434, 15.74434] · inclusive interval<br>MuJoCo [12.66068, 16.66068] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.0916–1.0924 m | [12, 245] · inclusive interval | missing | 139.5161 ✓ | 128.4309 ✓ | 11.08522 |
-| nonblack_frac · K=10000, x=1.0916–1.0924 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.0916–1.0924 m | 10 · inclusive interval | missing | 52.09688 ✓ | 56.28314 ✓ | 4.186259 |
-| lum_span · K=10000, x=1.0916–1.0924 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.0916–1.0924 m | Gazebo 2.729 · rel 1e-08<br>MuJoCo 2.731 · rel 1e-08 | missing | 2.729 ✓ | 2.731 ✓ | — |
-| contact · K=10000, x=1.0916–1.0924 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.0916–1.0924 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.49048 ✓ | 8.571312 ✓ | 0.08083279 |
-| gap · K=10000, x=1.0916–1.0924 m | Gazebo [11.74448, 15.74448] · inclusive interval<br>MuJoCo [12.76383, 16.76383] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.1556–1.1568 m | [12, 245] · inclusive interval | missing | 139.5175 ✓ | 128.4184 ✓ | 11.09908 |
-| nonblack_frac · K=10000, x=1.1556–1.1568 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.1556–1.1568 m | 10 · inclusive interval | missing | 52.09657 ✓ | 56.28437 ✓ | 4.187799 |
-| lum_span · K=10000, x=1.1556–1.1568 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.1556–1.1568 m | Gazebo 2.889 · rel 1e-08<br>MuJoCo 2.892 · rel 1e-08 | missing | 2.889 ✓ | 2.892 ✓ | — |
-| contact · K=10000, x=1.1556–1.1568 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.1556–1.1568 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490496 ✓ | 8.536373 ✓ | 0.04587727 |
-| gap · K=10000, x=1.1556–1.1568 m | Gazebo [11.7445, 15.7445] · inclusive interval<br>MuJoCo [12.70364, 16.70364] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.2196–1.2208 m | [12, 245] · inclusive interval | missing | 139.5166 ✓ | 128.4055 ✓ | 11.11115 |
-| nonblack_frac · K=10000, x=1.2196–1.2208 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.2196–1.2208 m | 10 · inclusive interval | missing | 52.09679 ✓ | 56.28625 ✓ | 4.18946 |
-| lum_span · K=10000, x=1.2196–1.2208 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.2196–1.2208 m | Gazebo 3.049 · rel 1e-08<br>MuJoCo 3.052 · rel 1e-08 | missing | 3.049 ✓ | 3.052 ✓ | — |
-| contact · K=10000, x=1.2196–1.2208 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.2196–1.2208 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490499 ✓ | 8.556657 ✓ | 0.06615825 |
-| gap · K=10000, x=1.2196–1.2208 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.73858, 16.73858] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.2836–1.2852 m | [12, 245] · inclusive interval | missing | 139.5154 ✓ | 128.3892 ✓ | 11.1262 |
-| nonblack_frac · K=10000, x=1.2836–1.2852 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.2836–1.2852 m | 10 · inclusive interval | missing | 52.09714 ✓ | 56.29011 ✓ | 4.192963 |
-| lum_span · K=10000, x=1.2836–1.2852 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.2836–1.2852 m | Gazebo 3.209 · rel 1e-08<br>MuJoCo 3.213 · rel 1e-08 | missing | 3.209 ✓ | 3.213 ✓ | — |
-| contact · K=10000, x=1.2836–1.2852 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.2836–1.2852 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.565455 ✓ | 0.07495476 |
-| gap · K=10000, x=1.2836–1.2852 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.75374, 16.75374] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.3476–1.3496 m | [12, 245] · inclusive interval | missing | 139.5134 ✓ | 128.376 ✓ | 11.13735 |
-| nonblack_frac · K=10000, x=1.3476–1.3496 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.3476–1.3496 m | 10 · inclusive interval | missing | 52.0976 ✓ | 56.29895 ✓ | 4.201352 |
-| lum_span · K=10000, x=1.3476–1.3496 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.3476–1.3496 m | Gazebo 3.369 · rel 1e-08<br>MuJoCo 3.374 · rel 1e-08 | missing | 3.369 ✓ | 3.374 ✓ | — |
-| contact · K=10000, x=1.3476–1.3496 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.3476–1.3496 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.534201 ✓ | 0.0437015 |
-| gap · K=10000, x=1.3476–1.3496 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.6999, 16.6999] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.4116–1.4136 m | [12, 245] · inclusive interval | missing | 139.5152 ✓ | 128.3467 ✓ | 11.16852 |
-| nonblack_frac · K=10000, x=1.4116–1.4136 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.4116–1.4136 m | 10 · inclusive interval | missing | 52.09716 ✓ | 56.30281 ✓ | 4.205649 |
-| lum_span · K=10000, x=1.4116–1.4136 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.4116–1.4136 m | Gazebo 3.529 · rel 1e-08<br>MuJoCo 3.534 · rel 1e-08 | missing | 3.529 ✓ | 3.534 ✓ | — |
-| contact · K=10000, x=1.4116–1.4136 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.4116–1.4136 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.53075 ✓ | 0.04025049 |
-| gap · K=10000, x=1.4116–1.4136 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.69396, 16.69396] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.4756–1.478 m | [12, 245] · inclusive interval | missing | 139.5172 ✓ | 128.3162 ✓ | 11.20098 |
-| nonblack_frac · K=10000, x=1.4756–1.478 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.4756–1.478 m | 10 · inclusive interval | missing | 52.09659 ✓ | 56.30415 ✓ | 4.207561 |
-| lum_span · K=10000, x=1.4756–1.478 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.4756–1.478 m | Gazebo 3.689 · rel 1e-08<br>MuJoCo 3.695 · rel 1e-08 | missing | 3.689 ✓ | 3.695 ✓ | — |
-| contact · K=10000, x=1.4756–1.478 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.4756–1.478 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.532915 ✓ | 0.04241514 |
-| gap · K=10000, x=1.4756–1.478 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.69769, 16.69769] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.5396–1.542 m | [12, 245] · inclusive interval | missing | 139.5169 ✓ | 128.2907 ✓ | 11.22621 |
-| nonblack_frac · K=10000, x=1.5396–1.542 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.5396–1.542 m | 10 · inclusive interval | missing | 52.09665 ✓ | 56.30654 ✓ | 4.20989 |
-| lum_span · K=10000, x=1.5396–1.542 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.5396–1.542 m | Gazebo 3.849 · rel 1e-08<br>MuJoCo 3.855 · rel 1e-08 | missing | 3.849 ✓ | 3.855 ✓ | — |
-| contact · K=10000, x=1.5396–1.542 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.5396–1.542 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.549744 ✓ | 0.05924352 |
-| gap · K=10000, x=1.5396–1.542 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.72667, 16.72667] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.6036–1.6064 m | [12, 245] · inclusive interval | missing | 139.5162 ✓ | 128.2672 ✓ | 11.24903 |
-| nonblack_frac · K=10000, x=1.6036–1.6064 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.6036–1.6064 m | 10 · inclusive interval | missing | 52.09693 ✓ | 56.30771 ✓ | 4.210777 |
-| lum_span · K=10000, x=1.6036–1.6064 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.6036–1.6064 m | Gazebo 4.009 · rel 1e-08<br>MuJoCo 4.016 · rel 1e-08 | missing | 4.009 ✓ | 4.016 ✓ | — |
-| contact · K=10000, x=1.6036–1.6064 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.6036–1.6064 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.500053 ✓ | 0.009553348 |
-| gap · K=10000, x=1.6036–1.6064 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.64108, 16.64108] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.6676–1.6708 m | [12, 245] · inclusive interval | missing | 139.5153 ✓ | 128.2407 ✓ | 11.27458 |
-| nonblack_frac · K=10000, x=1.6676–1.6708 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.6676–1.6708 m | 10 · inclusive interval | missing | 52.09712 ✓ | 56.30962 ✓ | 4.212498 |
-| lum_span · K=10000, x=1.6676–1.6708 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.6676–1.6708 m | Gazebo 4.169 · rel 1e-08<br>MuJoCo 4.177 · rel 1e-08 | missing | 4.169 ✓ | 4.177 ✓ | — |
-| contact · K=10000, x=1.6676–1.6708 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.6676–1.6708 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.525202 ✓ | 0.03470168 |
-| gap · K=10000, x=1.6676–1.6708 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.6844, 16.6844] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.7348–1.738 m | [12, 245] · inclusive interval | missing | 139.5154 ✓ | 128.2047 ✓ | 11.31071 |
-| nonblack_frac · K=10000, x=1.7348–1.738 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.7348–1.738 m | 10 · inclusive interval | missing | 52.09715 ✓ | 56.30987 ✓ | 4.212716 |
-| lum_span · K=10000, x=1.7348–1.738 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.7348–1.738 m | Gazebo 4.345 · rel 1e-08<br>MuJoCo 4.337 · rel 1e-08 | missing | 4.345 ✓ | 4.337 ✓ | — |
-| contact · K=10000, x=1.7348–1.738 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.7348–1.738 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.545122 ✓ | 0.0546223 |
-| gap · K=10000, x=1.7348–1.738 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.71871, 16.71871] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.7992–1.802 m | [12, 245] · inclusive interval | missing | 139.5153 ✓ | 128.1524 ✓ | 11.36294 |
-| nonblack_frac · K=10000, x=1.7992–1.802 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.7992–1.802 m | 10 · inclusive interval | missing | 52.09712 ✓ | 56.30819 ✓ | 4.211075 |
-| lum_span · K=10000, x=1.7992–1.802 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| contact · K=10000, x=1.7992–1.802 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.7992–1.802 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.579123 ✓ | 0.08862259 |
-| gap · K=10000, x=1.7992–1.802 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.77728, 16.77728] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.8636–1.866 m | [12, 245] · inclusive interval | missing | 139.5177 ✓ | 128.0927 ✓ | 11.42506 |
-| nonblack_frac · K=10000, x=1.8636–1.866 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.8636–1.866 m | 10 · inclusive interval | missing | 52.0965 ✓ | 56.30784 ✓ | 4.211338 |
-| lum_span · K=10000, x=1.8636–1.866 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.8636–1.866 m | Gazebo 4.665 · rel 1e-08<br>MuJoCo 4.659 · rel 1e-08 | missing | 4.665 ✓ | 4.659 ✓ | — |
-| contact · K=10000, x=1.8636–1.866 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.8636–1.866 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.573997 ✓ | 0.08349661 |
-| gap · K=10000, x=1.8636–1.866 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.76845, 16.76845] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.9276–1.93 m | [12, 245] · inclusive interval | missing | 139.5177 ✓ | 128.0431 ✓ | 11.47455 |
-| nonblack_frac · K=10000, x=1.9276–1.93 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.9276–1.93 m | 10 · inclusive interval | missing | 52.09648 ✓ | 56.31026 ✓ | 4.213781 |
-| lum_span · K=10000, x=1.9276–1.93 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.9276–1.93 m | Gazebo 4.825 · rel 1e-08<br>MuJoCo 4.819 · rel 1e-08 | missing | 4.825 ✓ | 4.819 ✓ | — |
-| contact · K=10000, x=1.9276–1.93 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.9276–1.93 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.583345 ✓ | 0.09284464 |
-| gap · K=10000, x=1.9276–1.93 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.78455, 16.78455] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=10000, x=1.992–1.994 m | [12, 245] · inclusive interval | missing | 139.5139 ✓ | 128.0206 ✓ | 11.49329 |
-| nonblack_frac · K=10000, x=1.992–1.994 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=10000, x=1.992–1.994 m | 10 · inclusive interval | missing | 52.09737 ✓ | 56.31163 ✓ | 4.214254 |
-| lum_span · K=10000, x=1.992–1.994 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=10000, x=1.992–1.994 m | Gazebo 4.985 · rel 1e-08<br>MuJoCo 4.98 · rel 1e-08 | missing | 4.985 ✓ | 4.98 ✓ | — |
-| contact · K=10000, x=1.992–1.994 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=10000, x=1.992–1.994 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.52011 ✓ | 0.02961018 |
-| gap · K=10000, x=1.992–1.994 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.67563, 16.67563] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
-| mean_lum · K=1e+06, x=0–0.00348 m | [12, 245] · inclusive interval | missing | 150.3871 ✓ | 128.5975 ✓ | 21.78963 |
-| nonblack_frac · K=1e+06, x=0–0.00348 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0–0.00348 m | 10 · inclusive interval | missing | 23.63242 ✓ | 56.25159 ✓ | 32.61917 |
-| lum_span · K=1e+06, x=0–0.00348 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| mean_lum · K=1e+06, x=0.06108–0.06424 m | [12, 245] · inclusive interval | missing | 150.3878 ✓ | 128.5702 ✓ | 21.81755 |
-| nonblack_frac · K=1e+06, x=0.06108–0.06424 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.06108–0.06424 m | 10 · inclusive interval | missing | 23.63156 ✓ | 56.24064 ✓ | 32.60909 |
-| lum_span · K=1e+06, x=0.06108–0.06424 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.06108–0.06424 m | Gazebo 0.1527 · rel 1e-08<br>MuJoCo 0.1606 · rel 1e-08 | missing | 0.1527 ✓ | 0.1606 ✓ | — |
-| mean_lum · K=1e+06, x=0.12852–0.13148 m | [12, 245] · inclusive interval | missing | 150.3895 ✓ | 128.5582 ✓ | 21.8313 |
-| nonblack_frac · K=1e+06, x=0.12852–0.13148 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.12852–0.13148 m | 10 · inclusive interval | missing | 23.62923 ✓ | 56.23919 ✓ | 32.60996 |
-| lum_span · K=1e+06, x=0.12852–0.13148 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.12852–0.13148 m | Gazebo 0.3287 · rel 1e-08<br>MuJoCo 0.3213 · rel 1e-08 | missing | 0.3287 ✓ | 0.3213 ✓ | — |
-| mean_lum · K=1e+06, x=0.19276–0.19548 m | [12, 245] · inclusive interval | missing | 150.3896 ✓ | 128.5464 ✓ | 21.84324 |
-| nonblack_frac · K=1e+06, x=0.19276–0.19548 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.19276–0.19548 m | 10 · inclusive interval | missing | 23.62885 ✓ | 56.23638 ✓ | 32.60753 |
-| lum_span · K=1e+06, x=0.19276–0.19548 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.19276–0.19548 m | Gazebo 0.4887 · rel 1e-08<br>MuJoCo 0.4819 · rel 1e-08 | missing | 0.4887 ✓ | 0.4819 ✓ | — |
-| mean_lum · K=1e+06, x=0.25704–0.25948 m | [12, 245] · inclusive interval | missing | 150.3911 ✓ | 128.5343 ✓ | 21.85684 |
-| nonblack_frac · K=1e+06, x=0.25704–0.25948 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.25704–0.25948 m | 10 · inclusive interval | missing | 23.62659 ✓ | 56.2346 ✓ | 32.60801 |
-| lum_span · K=1e+06, x=0.25704–0.25948 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.25704–0.25948 m | Gazebo 0.6487 · rel 1e-08<br>MuJoCo 0.6426 · rel 1e-08 | missing | 0.6487 ✓ | 0.6426 ✓ | — |
-| lag · K=1e+06, x=0.25704–0.25948 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
-| gap · K=1e+06, x=0.25704–0.25948 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.32128–0.32348 m | [12, 245] · inclusive interval | missing | 148.8595 ✓ | 128.5221 ✓ | 20.33741 |
-| nonblack_frac · K=1e+06, x=0.32128–0.32348 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.32128–0.32348 m | 10 · inclusive interval | missing | 31.02992 ✓ | 56.23251 ✓ | 25.2026 |
-| lum_span · K=1e+06, x=0.32128–0.32348 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.32128–0.32348 m | Gazebo 0.8087 · rel 1e-08<br>MuJoCo 0.8032 · rel 1e-08 | missing | 0.8087 ✓ | 0.8032 ✓ | — |
-| lag · K=1e+06, x=0.32128–0.32348 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 5.551115e-14 |
-| gap · K=1e+06, x=0.32128–0.32348 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.38556–0.38748 m | [12, 245] · inclusive interval | missing | 146.3589 ✓ | 128.5106 ✓ | 17.84836 |
-| nonblack_frac · K=1e+06, x=0.38556–0.38748 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.38556–0.38748 m | 10 · inclusive interval | missing | 39.96187 ✓ | 56.23257 ✓ | 16.2707 |
-| lum_span · K=1e+06, x=0.38556–0.38748 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.38556–0.38748 m | Gazebo 0.9687 · rel 1e-08<br>MuJoCo 0.9639 · rel 1e-08 | missing | 0.9687 ✓ | 0.9639 ✓ | — |
-| lag · K=1e+06, x=0.38556–0.38748 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
-| gap · K=1e+06, x=0.38556–0.38748 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.4498–0.453333333 m | [12, 245] · inclusive interval | missing | 144.5318 ✓ | 128.4989 ✓ | 16.03284 |
-| nonblack_frac · K=1e+06, x=0.4498–0.453333333 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.4498–0.453333333 m | 10 · inclusive interval | missing | 45.82599 ✓ | 56.23068 ✓ | 10.40468 |
-| lum_span · K=1e+06, x=0.4498–0.453333333 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| gap · K=1e+06, x=0.4498–0.453333333 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.51408–0.51548 m | [12, 245] · inclusive interval | missing | 142.6946 ✓ | 128.4873 ✓ | 14.20734 |
-| nonblack_frac · K=1e+06, x=0.51408–0.51548 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.51408–0.51548 m | 10 · inclusive interval | missing | 50.72096 ✓ | 56.2304 ✓ | 5.509443 |
-| lum_span · K=1e+06, x=0.51408–0.51548 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.51408–0.51548 m | Gazebo 1.2887 · rel 1e-08<br>MuJoCo 1.2852 · rel 1e-08 | missing | 1.2887 ✓ | 1.2852 ✓ | — |
-| lag · K=1e+06, x=0.51408–0.51548 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 1.110223e-13 |
-| gap · K=1e+06, x=0.51408–0.51548 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.57832–0.57948 m | [12, 245] · inclusive interval | missing | 140.8501 ✓ | 128.4677 ✓ | 12.38238 |
-| nonblack_frac · K=1e+06, x=0.57832–0.57948 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.57832–0.57948 m | 10 · inclusive interval | missing | 51.9746 ✓ | 56.23658 ✓ | 4.261981 |
-| lum_span · K=1e+06, x=0.57832–0.57948 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.57832–0.57948 m | Gazebo 1.4487 · rel 1e-08<br>MuJoCo 1.4458 · rel 1e-08 | missing | 1.4487 ✓ | 1.4458 ✓ | — |
-| lag · K=1e+06, x=0.57832–0.57948 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
-| gap · K=1e+06, x=0.57832–0.57948 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.6426–0.64348 m | [12, 245] · inclusive interval | missing | 139.0083 ✓ | 128.4344 ✓ | 10.57392 |
-| nonblack_frac · K=1e+06, x=0.6426–0.64348 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.6426–0.64348 m | 10 · inclusive interval | missing | 51.98663 ✓ | 56.23603 ✓ | 4.249403 |
-| lum_span · K=1e+06, x=0.6426–0.64348 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.6426–0.64348 m | Gazebo 1.6087 · rel 1e-08<br>MuJoCo 1.6065 · rel 1e-08 | missing | 1.6087 ✓ | 1.6065 ✓ | — |
-| lag · K=1e+06, x=0.6426–0.64348 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 3.330669e-13 |
-| gap · K=1e+06, x=0.6426–0.64348 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.70684–0.70748 m | [12, 245] · inclusive interval | missing | 138.0121 ✓ | 128.4411 ✓ | 9.571057 |
-| nonblack_frac · K=1e+06, x=0.70684–0.70748 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.70684–0.70748 m | 10 · inclusive interval | missing | 51.98895 ✓ | 56.2446 ✓ | 4.25565 |
-| lum_span · K=1e+06, x=0.70684–0.70748 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.70684–0.70748 m | Gazebo 1.7687 · rel 1e-08<br>MuJoCo 1.7671 · rel 1e-08 | missing | 1.7687 ✓ | 1.7671 ✓ | — |
-| lag · K=1e+06, x=0.70684–0.70748 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
-| gap · K=1e+06, x=0.70684–0.70748 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=0.77108–0.77148 m | [12, 245] · inclusive interval | missing | 138.8352 ✓ | 128.3948 ✓ | 10.44037 |
-| nonblack_frac · K=1e+06, x=0.77108–0.77148 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.77108–0.77148 m | 10 · inclusive interval | missing | 52.01886 ✓ | 56.27165 ✓ | 4.252788 |
-| lum_span · K=1e+06, x=0.77108–0.77148 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.77108–0.77148 m | Gazebo 1.9287 · rel 1e-08<br>MuJoCo 1.9277 · rel 1e-08 | missing | 1.9287 ✓ | 1.9277 ✓ | — |
-| mean_lum · K=1e+06, x=0.83536–0.83548 m | [12, 245] · inclusive interval | missing | 139.9418 ✓ | 128.3823 ✓ | 11.55948 |
-| nonblack_frac · K=1e+06, x=0.83536–0.83548 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.83536–0.83548 m | 10 · inclusive interval | missing | 52.01813 ✓ | 56.28459 ✓ | 4.266468 |
-| lum_span · K=1e+06, x=0.83536–0.83548 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
-| sample_time · K=1e+06, x=0.83536–0.83548 m | Gazebo 2.0887 · rel 1e-08<br>MuJoCo 2.0884 · rel 1e-08 | missing | 2.0887 ✓ | 2.0884 ✓ | — |
-| mean_lum · K=1e+06, x=0.89948–0.9 m | [12, 245] · inclusive interval | missing | 139.9414 ✓ | 128.4114 ✓ | 11.52997 |
-| nonblack_frac · K=1e+06, x=0.89948–0.9 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.89948–0.9 m | 10 · inclusive interval | missing | 52.01814 ✓ | 56.28447 ✓ | 4.266324 |
-| lum_span · K=1e+06, x=0.89948–0.9 m | [40, 255] · inclusive interval | missing | 119 ✓ | 173 ✓ | 54 |
-| mean_lum · K=1e+06, x=0.96348–0.96388 m | [12, 245] · inclusive interval | missing | 139.9439 ✓ | 128.435 ✓ | 11.50888 |
-| nonblack_frac · K=1e+06, x=0.96348–0.96388 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=0.96348–0.96388 m | 10 · inclusive interval | missing | 52.01749 ✓ | 56.28565 ✓ | 4.268167 |
-| lum_span · K=1e+06, x=0.96348–0.96388 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=0.96348–0.96388 m | Gazebo 2.4087 · rel 1e-08<br>MuJoCo 2.4097 · rel 1e-08 | missing | 2.4087 ✓ | 2.4097 ✓ | — |
-| mean_lum · K=1e+06, x=1.02748–1.02812 m | [12, 245] · inclusive interval | missing | 139.9462 ✓ | 128.4377 ✓ | 11.50851 |
-| nonblack_frac · K=1e+06, x=1.02748–1.02812 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.02748–1.02812 m | 10 · inclusive interval | missing | 52.01688 ✓ | 56.2875 ✓ | 4.270625 |
-| lum_span · K=1e+06, x=1.02748–1.02812 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.02748–1.02812 m | Gazebo 2.5687 · rel 1e-08<br>MuJoCo 2.5703 · rel 1e-08 | missing | 2.5687 ✓ | 2.5703 ✓ | — |
-| contact · K=1e+06, x=1.02748–1.02812 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.02748–1.02812 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8023361 ✓ | 0.002568854 |
-| gap · K=1e+06, x=1.02748–1.02812 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.09148–1.0924 m | [12, 245] · inclusive interval | missing | 139.9423 ✓ | 128.4289 ✓ | 11.51343 |
-| nonblack_frac · K=1e+06, x=1.09148–1.0924 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.09148–1.0924 m | 10 · inclusive interval | missing | 52.0179 ✓ | 56.28229 ✓ | 4.264393 |
-| lum_span · K=1e+06, x=1.09148–1.0924 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.09148–1.0924 m | Gazebo 2.7287 · rel 1e-08<br>MuJoCo 2.731 · rel 1e-08 | missing | 2.7287 ✓ | 2.731 ✓ | — |
-| contact · K=1e+06, x=1.09148–1.0924 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.09148–1.0924 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8031471 ✓ | 0.001757852 |
-| gap · K=1e+06, x=1.09148–1.0924 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.15548–1.15664 m | [12, 245] · inclusive interval | missing | 139.9419 ✓ | 128.4164 ✓ | 11.52549 |
-| nonblack_frac · K=1e+06, x=1.15548–1.15664 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.15548–1.15664 m | 10 · inclusive interval | missing | 52.018 ✓ | 56.28321 ✓ | 4.265213 |
-| lum_span · K=1e+06, x=1.15548–1.15664 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.15548–1.15664 m | Gazebo 2.8887 · rel 1e-08<br>MuJoCo 2.8916 · rel 1e-08 | missing | 2.8887 ✓ | 2.8916 ✓ | — |
-| contact · K=1e+06, x=1.15548–1.15664 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.15548–1.15664 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8021758 ✓ | 0.002729168 |
-| gap · K=1e+06, x=1.15548–1.15664 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.21948–1.22092 m | [12, 245] · inclusive interval | missing | 139.942 ✓ | 128.4036 ✓ | 11.53839 |
-| nonblack_frac · K=1e+06, x=1.21948–1.22092 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.21948–1.22092 m | 10 · inclusive interval | missing | 52.01803 ✓ | 56.28592 ✓ | 4.267888 |
-| lum_span · K=1e+06, x=1.21948–1.22092 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.21948–1.22092 m | Gazebo 3.0487 · rel 1e-08<br>MuJoCo 3.0523 · rel 1e-08 | missing | 3.0487 ✓ | 3.0523 ✓ | — |
-| contact · K=1e+06, x=1.21948–1.22092 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.21948–1.22092 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8133017 ✓ | 0.008396715 |
-| gap · K=1e+06, x=1.21948–1.22092 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.28348–1.28516 m | [12, 245] · inclusive interval | missing | 139.9423 ✓ | 128.3862 ✓ | 11.55606 |
-| nonblack_frac · K=1e+06, x=1.28348–1.28516 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.28348–1.28516 m | 10 · inclusive interval | missing | 52.01797 ✓ | 56.29224 ✓ | 4.274265 |
-| lum_span · K=1e+06, x=1.28348–1.28516 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.28348–1.28516 m | Gazebo 3.2087 · rel 1e-08<br>MuJoCo 3.2129 · rel 1e-08 | missing | 3.2087 ✓ | 3.2129 ✓ | — |
-| contact · K=1e+06, x=1.28348–1.28516 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.28348–1.28516 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8013981 ✓ | 0.003506948 |
-| gap · K=1e+06, x=1.28348–1.28516 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.34748–1.3494 m | [12, 245] · inclusive interval | missing | 139.9425 ✓ | 128.3712 ✓ | 11.57127 |
-| nonblack_frac · K=1e+06, x=1.34748–1.3494 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.34748–1.3494 m | 10 · inclusive interval | missing | 52.0178 ✓ | 56.2986 ✓ | 4.2808 |
-| lum_span · K=1e+06, x=1.34748–1.3494 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.34748–1.3494 m | Gazebo 3.3687 · rel 1e-08<br>MuJoCo 3.3735 · rel 1e-08 | missing | 3.3687 ✓ | 3.3735 ✓ | — |
-| contact · K=1e+06, x=1.34748–1.3494 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.34748–1.3494 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.804082 ✓ | 0.000823001 |
-| gap · K=1e+06, x=1.34748–1.3494 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.41148–1.41368 m | [12, 245] · inclusive interval | missing | 139.9452 ✓ | 128.3428 ✓ | 11.60239 |
-| nonblack_frac · K=1e+06, x=1.41148–1.41368 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.41148–1.41368 m | 10 · inclusive interval | missing | 52.01708 ✓ | 56.30389 ✓ | 4.286802 |
-| lum_span · K=1e+06, x=1.41148–1.41368 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.41148–1.41368 m | Gazebo 3.5287 · rel 1e-08<br>MuJoCo 3.5342 · rel 1e-08 | missing | 3.5287 ✓ | 3.5342 ✓ | — |
-| contact · K=1e+06, x=1.41148–1.41368 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.41148–1.41368 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8024099 ✓ | 0.002495124 |
-| gap · K=1e+06, x=1.41148–1.41368 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.47548–1.47792 m | [12, 245] · inclusive interval | missing | 139.9451 ✓ | 128.3137 ✓ | 11.63143 |
-| nonblack_frac · K=1e+06, x=1.47548–1.47792 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.47548–1.47792 m | 10 · inclusive interval | missing | 52.01721 ✓ | 56.30264 ✓ | 4.285427 |
-| lum_span · K=1e+06, x=1.47548–1.47792 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.47548–1.47792 m | Gazebo 3.6887 · rel 1e-08<br>MuJoCo 3.6948 · rel 1e-08 | missing | 3.6887 ✓ | 3.6948 ✓ | — |
-| contact · K=1e+06, x=1.47548–1.47792 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.47548–1.47792 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8040242 ✓ | 0.0008807773 |
-| gap · K=1e+06, x=1.47548–1.47792 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.53948–1.5422 m | [12, 245] · inclusive interval | missing | 139.9407 ✓ | 128.287 ✓ | 11.65366 |
-| nonblack_frac · K=1e+06, x=1.53948–1.5422 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.53948–1.5422 m | 10 · inclusive interval | missing | 52.01832 ✓ | 56.30706 ✓ | 4.288743 |
-| lum_span · K=1e+06, x=1.53948–1.5422 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.53948–1.5422 m | Gazebo 3.8487 · rel 1e-08<br>MuJoCo 3.8555 · rel 1e-08 | missing | 3.8487 ✓ | 3.8555 ✓ | — |
-| contact · K=1e+06, x=1.53948–1.5422 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.53948–1.5422 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8024249 ✓ | 0.002480131 |
-| gap · K=1e+06, x=1.53948–1.5422 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.60348–1.60644 m | [12, 245] · inclusive interval | missing | 139.941 ✓ | 128.2642 ✓ | 11.67686 |
-| nonblack_frac · K=1e+06, x=1.60348–1.60644 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.60348–1.60644 m | 10 · inclusive interval | missing | 52.01829 ✓ | 56.30713 ✓ | 4.288839 |
-| lum_span · K=1e+06, x=1.60348–1.60644 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.60348–1.60644 m | Gazebo 4.0087 · rel 1e-08<br>MuJoCo 4.0161 · rel 1e-08 | missing | 4.0087 ✓ | 4.0161 ✓ | — |
-| contact · K=1e+06, x=1.60348–1.60644 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.60348–1.60644 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8021543 ✓ | 0.002750679 |
-| gap · K=1e+06, x=1.60348–1.60644 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.67072–1.67388 m | [12, 245] · inclusive interval | missing | 139.944 ✓ | 128.2377 ✓ | 11.70633 |
-| nonblack_frac · K=1e+06, x=1.67072–1.67388 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.67072–1.67388 m | 10 · inclusive interval | missing | 52.01745 ✓ | 56.30902 ✓ | 4.291567 |
-| lum_span · K=1e+06, x=1.67072–1.67388 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.67072–1.67388 m | Gazebo 4.1847 · rel 1e-08<br>MuJoCo 4.1768 · rel 1e-08 | missing | 4.1847 ✓ | 4.1768 ✓ | — |
-| contact · K=1e+06, x=1.67072–1.67388 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.67072–1.67388 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8023977 ✓ | 0.002507346 |
-| gap · K=1e+06, x=1.67072–1.67388 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.73496–1.73788 m | [12, 245] · inclusive interval | missing | 139.9444 ✓ | 128.1985 ✓ | 11.74583 |
-| nonblack_frac · K=1e+06, x=1.73496–1.73788 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.73496–1.73788 m | 10 · inclusive interval | missing | 52.01737 ✓ | 56.3093 ✓ | 4.291934 |
-| lum_span · K=1e+06, x=1.73496–1.73788 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.73496–1.73788 m | Gazebo 4.3447 · rel 1e-08<br>MuJoCo 4.3374 · rel 1e-08 | missing | 4.3447 ✓ | 4.3374 ✓ | — |
-| contact · K=1e+06, x=1.73496–1.73788 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.73496–1.73788 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8041711 ✓ | 0.0007339451 |
-| gap · K=1e+06, x=1.73496–1.73788 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.79924–1.80188 m | [12, 245] · inclusive interval | missing | 139.944 ✓ | 128.1452 ✓ | 11.79877 |
-| nonblack_frac · K=1e+06, x=1.79924–1.80188 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.79924–1.80188 m | 10 · inclusive interval | missing | 52.01747 ✓ | 56.30799 ✓ | 4.29052 |
-| lum_span · K=1e+06, x=1.79924–1.80188 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| contact · K=1e+06, x=1.79924–1.80188 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.79924–1.80188 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8022705 ✓ | 0.002634494 |
-| gap · K=1e+06, x=1.79924–1.80188 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.86348–1.86588 m | [12, 245] · inclusive interval | missing | 139.9431 ✓ | 128.0831 ✓ | 11.86006 |
-| nonblack_frac · K=1e+06, x=1.86348–1.86588 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.86348–1.86588 m | 10 · inclusive interval | missing | 52.01769 ✓ | 56.30899 ✓ | 4.291306 |
-| lum_span · K=1e+06, x=1.86348–1.86588 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.86348–1.86588 m | Gazebo 4.6647 · rel 1e-08<br>MuJoCo 4.6587 · rel 1e-08 | missing | 4.6647 ✓ | 4.6587 ✓ | — |
-| contact · K=1e+06, x=1.86348–1.86588 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.86348–1.86588 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8097494 ✓ | 0.004844371 |
-| gap · K=1e+06, x=1.86348–1.86588 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.92776–1.92988 m | [12, 245] · inclusive interval | missing | 139.9421 ✓ | 128.0391 ✓ | 11.90299 |
-| nonblack_frac · K=1e+06, x=1.92776–1.92988 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.92776–1.92988 m | 10 · inclusive interval | missing | 52.01798 ✓ | 56.3104 ✓ | 4.292423 |
-| lum_span · K=1e+06, x=1.92776–1.92988 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.92776–1.92988 m | Gazebo 4.8247 · rel 1e-08<br>MuJoCo 4.8194 · rel 1e-08 | missing | 4.8247 ✓ | 4.8194 ✓ | — |
-| contact · K=1e+06, x=1.92776–1.92988 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.92776–1.92988 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8092133 ✓ | 0.004308283 |
-| gap · K=1e+06, x=1.92776–1.92988 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| mean_lum · K=1e+06, x=1.992–1.99388 m | [12, 245] · inclusive interval | missing | 139.9406 ✓ | 128.018 ✓ | 11.92259 |
-| nonblack_frac · K=1e+06, x=1.992–1.99388 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
-| channel_std · K=1e+06, x=1.992–1.99388 m | 10 · inclusive interval | missing | 52.01834 ✓ | 56.31131 ✓ | 4.292973 |
-| lum_span · K=1e+06, x=1.992–1.99388 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
-| sample_time · K=1e+06, x=1.992–1.99388 m | Gazebo 4.9847 · rel 1e-08<br>MuJoCo 4.98 · rel 1e-08 | missing | 4.9847 ✓ | 4.98 ✓ | — |
-| contact · K=1e+06, x=1.992–1.99388 m | True · required | missing | True ✓ | True ✓ | — |
-| lag · K=1e+06, x=1.992–1.99388 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8022752 ✓ | 0.002629847 |
-| gap · K=1e+06, x=1.992–1.99388 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=10000, x=0.964–0.9668 m | [12, 245] · inclusive interval | missing | 139.5211 ✓ | 128.4328 ✓ | 11.08827 |
+| nonblack_frac · K=10000, x=0.964–0.9668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=0.964–0.9668 m | 10 · inclusive interval | missing | 52.10571 ✓ | 56.28661 ✓ | 4.180907 |
+| lum_span · K=10000, x=0.964–0.9668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=0.964–0.9668 m | Gazebo 2.417 · rel 1e-08<br>MuJoCo 2.41 · rel 1e-08 | missing | 2.417 ✓ | 2.41 ✓ | — |
+| mean_lum · K=10000, x=1.0268–1.028 m | [12, 245] · inclusive interval | missing | 139.5181 ✓ | 128.4403 ✓ | 11.07785 |
+| nonblack_frac · K=10000, x=1.0268–1.028 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.0268–1.028 m | 10 · inclusive interval | missing | 52.10662 ✓ | 56.28713 ✓ | 4.180508 |
+| lum_span · K=10000, x=1.0268–1.028 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.0268–1.028 m | Gazebo 2.567 · rel 1e-08<br>MuJoCo 2.57 · rel 1e-08 | missing | 2.567 ✓ | 2.57 ✓ | — |
+| contact · K=10000, x=1.0268–1.028 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.0268–1.028 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490396 ✓ | 8.511431 ✓ | 0.02103537 |
+| gap · K=10000, x=1.0268–1.028 m | Gazebo [11.74434, 15.74434] · inclusive interval<br>MuJoCo [12.66068, 16.66068] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.0924–1.0936 m | [12, 245] · inclusive interval | missing | 139.5186 ✓ | 128.4309 ✓ | 11.08773 |
+| nonblack_frac · K=10000, x=1.0924–1.0936 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.0924–1.0936 m | 10 · inclusive interval | missing | 52.1065 ✓ | 56.28314 ✓ | 4.176642 |
+| lum_span · K=10000, x=1.0924–1.0936 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.0924–1.0936 m | Gazebo 2.734 · rel 1e-08<br>MuJoCo 2.731 · rel 1e-08 | missing | 2.734 ✓ | 2.731 ✓ | — |
+| contact · K=10000, x=1.0924–1.0936 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.0924–1.0936 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490481 ✓ | 8.571312 ✓ | 0.08083179 |
+| gap · K=10000, x=1.0924–1.0936 m | Gazebo [11.74448, 15.74448] · inclusive interval<br>MuJoCo [12.76383, 16.76383] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.1536–1.1568 m | [12, 245] · inclusive interval | missing | 139.5176 ✓ | 128.4184 ✓ | 11.09917 |
+| nonblack_frac · K=10000, x=1.1536–1.1568 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.1536–1.1568 m | 10 · inclusive interval | missing | 52.10676 ✓ | 56.28437 ✓ | 4.177611 |
+| lum_span · K=10000, x=1.1536–1.1568 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.1536–1.1568 m | Gazebo 2.884 · rel 1e-08<br>MuJoCo 2.892 · rel 1e-08 | missing | 2.884 ✓ | 2.892 ✓ | — |
+| contact · K=10000, x=1.1536–1.1568 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.1536–1.1568 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490496 ✓ | 8.536373 ✓ | 0.04587748 |
+| gap · K=10000, x=1.1536–1.1568 m | Gazebo [11.7445, 15.7445] · inclusive interval<br>MuJoCo [12.70364, 16.70364] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.22–1.2208 m | [12, 245] · inclusive interval | missing | 139.5196 ✓ | 128.4055 ✓ | 11.1141 |
+| nonblack_frac · K=10000, x=1.22–1.2208 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.22–1.2208 m | 10 · inclusive interval | missing | 52.10619 ✓ | 56.28625 ✓ | 4.180063 |
+| lum_span · K=10000, x=1.22–1.2208 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.22–1.2208 m | Gazebo 3.05 · rel 1e-08<br>MuJoCo 3.052 · rel 1e-08 | missing | 3.05 ✓ | 3.052 ✓ | — |
+| contact · K=10000, x=1.22–1.2208 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.22–1.2208 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.490499 ✓ | 8.556657 ✓ | 0.06615824 |
+| gap · K=10000, x=1.22–1.2208 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.73858, 16.73858] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.2852–1.2868 m | [12, 245] · inclusive interval | missing | 139.5212 ✓ | 128.3892 ✓ | 11.13204 |
+| nonblack_frac · K=10000, x=1.2852–1.2868 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.2852–1.2868 m | 10 · inclusive interval | missing | 52.10577 ✓ | 56.29011 ✓ | 4.184338 |
+| lum_span · K=10000, x=1.2852–1.2868 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.2852–1.2868 m | Gazebo 3.217 · rel 1e-08<br>MuJoCo 3.213 · rel 1e-08 | missing | 3.217 ✓ | 3.213 ✓ | — |
+| contact · K=10000, x=1.2852–1.2868 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.2852–1.2868 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.565455 ✓ | 0.07495475 |
+| gap · K=10000, x=1.2852–1.2868 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.75374, 16.75374] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.3468–1.3496 m | [12, 245] · inclusive interval | missing | 139.5164 ✓ | 128.376 ✓ | 11.14041 |
+| nonblack_frac · K=10000, x=1.3468–1.3496 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.3468–1.3496 m | 10 · inclusive interval | missing | 52.10698 ✓ | 56.29895 ✓ | 4.191977 |
+| lum_span · K=10000, x=1.3468–1.3496 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.3468–1.3496 m | Gazebo 3.367 · rel 1e-08<br>MuJoCo 3.374 · rel 1e-08 | missing | 3.367 ✓ | 3.374 ✓ | — |
+| contact · K=10000, x=1.3468–1.3496 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.3468–1.3496 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.534201 ✓ | 0.0437015 |
+| gap · K=10000, x=1.3468–1.3496 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.6999, 16.6999] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.4136–1.4136 m | [12, 245] · inclusive interval | missing | 139.5212 ✓ | 128.3467 ✓ | 11.1745 |
+| nonblack_frac · K=10000, x=1.4136–1.4136 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.4136–1.4136 m | 10 · inclusive interval | missing | 52.10581 ✓ | 56.30281 ✓ | 4.197001 |
+| lum_span · K=10000, x=1.4136–1.4136 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.4136–1.4136 m | 3.534 · rel 1e-08 | missing | 3.534 ✓ | 3.534 ✓ | — |
+| contact · K=10000, x=1.4136–1.4136 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.4136–1.4136 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.53075 ✓ | 0.04025049 |
+| gap · K=10000, x=1.4136–1.4136 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.69396, 16.69396] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.478–1.48 m | [12, 245] · inclusive interval | missing | 139.5188 ✓ | 128.3162 ✓ | 11.20261 |
+| nonblack_frac · K=10000, x=1.478–1.48 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.478–1.48 m | 10 · inclusive interval | missing | 52.10643 ✓ | 56.30415 ✓ | 4.197723 |
+| lum_span · K=10000, x=1.478–1.48 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.478–1.48 m | Gazebo 3.7 · rel 1e-08<br>MuJoCo 3.695 · rel 1e-08 | missing | 3.7 ✓ | 3.695 ✓ | — |
+| contact · K=10000, x=1.478–1.48 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.478–1.48 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.532915 ✓ | 0.04241514 |
+| gap · K=10000, x=1.478–1.48 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.69769, 16.69769] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.54–1.542 m | [12, 245] · inclusive interval | missing | 139.5201 ✓ | 128.2907 ✓ | 11.22939 |
+| nonblack_frac · K=10000, x=1.54–1.542 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.54–1.542 m | 10 · inclusive interval | missing | 52.10612 ✓ | 56.30654 ✓ | 4.200424 |
+| lum_span · K=10000, x=1.54–1.542 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.54–1.542 m | Gazebo 3.85 · rel 1e-08<br>MuJoCo 3.855 · rel 1e-08 | missing | 3.85 ✓ | 3.855 ✓ | — |
+| contact · K=10000, x=1.54–1.542 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.54–1.542 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.549744 ✓ | 0.05924352 |
+| gap · K=10000, x=1.54–1.542 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.72667, 16.72667] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.6064–1.6068 m | [12, 245] · inclusive interval | missing | 139.5187 ✓ | 128.2672 ✓ | 11.25155 |
+| nonblack_frac · K=10000, x=1.6064–1.6068 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.6064–1.6068 m | 10 · inclusive interval | missing | 52.10651 ✓ | 56.30771 ✓ | 4.2012 |
+| lum_span · K=10000, x=1.6064–1.6068 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.6064–1.6068 m | Gazebo 4.017 · rel 1e-08<br>MuJoCo 4.016 · rel 1e-08 | missing | 4.017 ✓ | 4.016 ✓ | — |
+| contact · K=10000, x=1.6064–1.6068 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.6064–1.6068 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.500053 ✓ | 0.009553348 |
+| gap · K=10000, x=1.6064–1.6068 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.64108, 16.64108] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.6708–1.6736 m | [12, 245] · inclusive interval | missing | 139.5179 ✓ | 128.2407 ✓ | 11.27724 |
+| nonblack_frac · K=10000, x=1.6708–1.6736 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.6708–1.6736 m | 10 · inclusive interval | missing | 52.10659 ✓ | 56.30962 ✓ | 4.20303 |
+| lum_span · K=10000, x=1.6708–1.6736 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.6708–1.6736 m | Gazebo 4.184 · rel 1e-08<br>MuJoCo 4.177 · rel 1e-08 | missing | 4.184 ✓ | 4.177 ✓ | — |
+| contact · K=10000, x=1.6708–1.6736 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.6708–1.6736 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.525202 ✓ | 0.03470168 |
+| gap · K=10000, x=1.6708–1.6736 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.6844, 16.6844] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.7336–1.7348 m | [12, 245] · inclusive interval | missing | 139.5202 ✓ | 128.2047 ✓ | 11.31552 |
+| nonblack_frac · K=10000, x=1.7336–1.7348 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.7336–1.7348 m | 10 · inclusive interval | missing | 52.10605 ✓ | 56.30987 ✓ | 4.203817 |
+| lum_span · K=10000, x=1.7336–1.7348 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.7336–1.7348 m | Gazebo 4.334 · rel 1e-08<br>MuJoCo 4.337 · rel 1e-08 | missing | 4.334 ✓ | 4.337 ✓ | — |
+| contact · K=10000, x=1.7336–1.7348 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.7336–1.7348 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.545122 ✓ | 0.0546223 |
+| gap · K=10000, x=1.7336–1.7348 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.71871, 16.71871] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.7992–1.8 m | [12, 245] · inclusive interval | missing | 139.5161 ✓ | 128.1524 ✓ | 11.36376 |
+| nonblack_frac · K=10000, x=1.7992–1.8 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.7992–1.8 m | 10 · inclusive interval | missing | 52.10716 ✓ | 56.30819 ✓ | 4.20103 |
+| lum_span · K=10000, x=1.7992–1.8 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| contact · K=10000, x=1.7992–1.8 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.7992–1.8 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.579123 ✓ | 0.08862259 |
+| gap · K=10000, x=1.7992–1.8 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.77728, 16.77728] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.8636–1.8668 m | [12, 245] · inclusive interval | missing | 139.5208 ✓ | 128.0927 ✓ | 11.42817 |
+| nonblack_frac · K=10000, x=1.8636–1.8668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.8636–1.8668 m | 10 · inclusive interval | missing | 52.10592 ✓ | 56.30784 ✓ | 4.201912 |
+| lum_span · K=10000, x=1.8636–1.8668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.8636–1.8668 m | Gazebo 4.667 · rel 1e-08<br>MuJoCo 4.659 · rel 1e-08 | missing | 4.667 ✓ | 4.659 ✓ | — |
+| contact · K=10000, x=1.8636–1.8668 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.8636–1.8668 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.573997 ✓ | 0.08349661 |
+| gap · K=10000, x=1.8636–1.8668 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.76845, 16.76845] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.9268–1.9276 m | [12, 245] · inclusive interval | missing | 139.5187 ✓ | 128.0431 ✓ | 11.47554 |
+| nonblack_frac · K=10000, x=1.9268–1.9276 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.9268–1.9276 m | 10 · inclusive interval | missing | 52.10647 ✓ | 56.31026 ✓ | 4.203792 |
+| lum_span · K=10000, x=1.9268–1.9276 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.9268–1.9276 m | Gazebo 4.817 · rel 1e-08<br>MuJoCo 4.819 · rel 1e-08 | missing | 4.817 ✓ | 4.819 ✓ | — |
+| contact · K=10000, x=1.9268–1.9276 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.9268–1.9276 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.583345 ✓ | 0.09284464 |
+| gap · K=10000, x=1.9268–1.9276 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.78455, 16.78455] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=10000, x=1.992–1.9936 m | [12, 245] · inclusive interval | missing | 139.5175 ✓ | 128.0206 ✓ | 11.49689 |
+| nonblack_frac · K=10000, x=1.992–1.9936 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=10000, x=1.992–1.9936 m | 10 · inclusive interval | missing | 52.10672 ✓ | 56.31163 ✓ | 4.204902 |
+| lum_span · K=10000, x=1.992–1.9936 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=10000, x=1.992–1.9936 m | Gazebo 4.984 · rel 1e-08<br>MuJoCo 4.98 · rel 1e-08 | missing | 4.984 ✓ | 4.98 ✓ | — |
+| contact · K=10000, x=1.992–1.9936 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=10000, x=1.992–1.9936 m | Gazebo 8.4905 · rel 0.03<br>MuJoCo 8.4985 · rel 0.03 | missing | 8.4905 ✓ | 8.52011 ✓ | 0.02961018 |
+| gap · K=10000, x=1.992–1.9936 m | Gazebo [11.74451, 15.74451] · inclusive interval<br>MuJoCo [12.67563, 16.67563] · inclusive interval | missing | 13 ✓ | 14 ✓ | 1 |
+| mean_lum · K=1e+06, x=0 m | [12, 245] · inclusive interval | missing | 150.4431 ✓ | 128.5975 ✓ | 21.84567 |
+| nonblack_frac · K=1e+06, x=0 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0 m | 10 · inclusive interval | missing | 23.6079 ✓ | 56.25159 ✓ | 32.64369 |
+| lum_span · K=1e+06, x=0 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| mean_lum · K=1e+06, x=0.06424–0.06668 m | [12, 245] · inclusive interval | missing | 150.4043 ✓ | 128.5702 ✓ | 21.83406 |
+| nonblack_frac · K=1e+06, x=0.06424–0.06668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.06424–0.06668 m | 10 · inclusive interval | missing | 23.63028 ✓ | 56.24064 ✓ | 32.61037 |
+| lum_span · K=1e+06, x=0.06424–0.06668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.06424–0.06668 m | Gazebo 0.1667 · rel 1e-08<br>MuJoCo 0.1606 · rel 1e-08 | missing | 0.1667 ✓ | 0.1606 ✓ | — |
+| mean_lum · K=1e+06, x=0.12668–0.12852 m | [12, 245] · inclusive interval | missing | 150.4077 ✓ | 128.5582 ✓ | 21.84952 |
+| nonblack_frac · K=1e+06, x=0.12668–0.12852 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.12668–0.12852 m | 10 · inclusive interval | missing | 23.6254 ✓ | 56.23919 ✓ | 32.61379 |
+| lum_span · K=1e+06, x=0.12668–0.12852 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.12668–0.12852 m | Gazebo 0.3167 · rel 1e-08<br>MuJoCo 0.3213 · rel 1e-08 | missing | 0.3167 ✓ | 0.3213 ✓ | — |
+| mean_lum · K=1e+06, x=0.19276–0.19336 m | [12, 245] · inclusive interval | missing | 150.4036 ✓ | 128.5464 ✓ | 21.85716 |
+| nonblack_frac · K=1e+06, x=0.19276–0.19336 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.19276–0.19336 m | 10 · inclusive interval | missing | 23.63144 ✓ | 56.23638 ✓ | 32.60494 |
+| lum_span · K=1e+06, x=0.19276–0.19336 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.19276–0.19336 m | Gazebo 0.4834 · rel 1e-08<br>MuJoCo 0.4819 · rel 1e-08 | missing | 0.4834 ✓ | 0.4819 ✓ | — |
+| mean_lum · K=1e+06, x=0.25704–0.26 m | [12, 245] · inclusive interval | missing | 150.407 ✓ | 128.5343 ✓ | 21.87273 |
+| nonblack_frac · K=1e+06, x=0.25704–0.26 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.25704–0.26 m | 10 · inclusive interval | missing | 23.62644 ✓ | 56.2346 ✓ | 32.60816 |
+| lum_span · K=1e+06, x=0.25704–0.26 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.25704–0.26 m | Gazebo 0.65 · rel 1e-08<br>MuJoCo 0.6426 · rel 1e-08 | missing | 0.65 ✓ | 0.6426 ✓ | — |
+| lag · K=1e+06, x=0.25704–0.26 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
+| gap · K=1e+06, x=0.25704–0.26 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.32–0.32128 m | [12, 245] · inclusive interval | missing | 149.007 ✓ | 128.5221 ✓ | 20.4849 |
+| nonblack_frac · K=1e+06, x=0.32–0.32128 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.32–0.32128 m | 10 · inclusive interval | missing | 30.49761 ✓ | 56.23251 ✓ | 25.7349 |
+| lum_span · K=1e+06, x=0.32–0.32128 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.32–0.32128 m | Gazebo 0.8 · rel 1e-08<br>MuJoCo 0.8032 · rel 1e-08 | missing | 0.8 ✓ | 0.8032 ✓ | — |
+| lag · K=1e+06, x=0.32–0.32128 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 5.551115e-14 |
+| gap · K=1e+06, x=0.32–0.32128 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.38556–0.38668 m | [12, 245] · inclusive interval | missing | 146.4006 ✓ | 128.5106 ✓ | 17.89006 |
+| nonblack_frac · K=1e+06, x=0.38556–0.38668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.38556–0.38668 m | 10 · inclusive interval | missing | 39.85198 ✓ | 56.23257 ✓ | 16.38059 |
+| lum_span · K=1e+06, x=0.38556–0.38668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.38556–0.38668 m | Gazebo 0.9667 · rel 1e-08<br>MuJoCo 0.9639 · rel 1e-08 | missing | 0.9667 ✓ | 0.9639 ✓ | — |
+| lag · K=1e+06, x=0.38556–0.38668 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
+| gap · K=1e+06, x=0.38556–0.38668 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.44668–0.4498 m | [12, 245] · inclusive interval | missing | 144.6789 ✓ | 128.4989 ✓ | 16.17992 |
+| nonblack_frac · K=1e+06, x=0.44668–0.4498 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.44668–0.4498 m | 10 · inclusive interval | missing | 45.47913 ✓ | 56.23068 ✓ | 10.75155 |
+| lum_span · K=1e+06, x=0.44668–0.4498 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.44668–0.4498 m | Gazebo 1.1167 · rel 1e-08<br>MuJoCo 1.1245 · rel 1e-08 | missing | 1.1167 ✓ | 1.1245 ✓ | — |
+| lag · K=1e+06, x=0.44668–0.4498 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 1.110223e-13 |
+| gap · K=1e+06, x=0.44668–0.4498 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.51336–0.51408 m | [12, 245] · inclusive interval | missing | 142.7666 ✓ | 128.4873 ✓ | 14.27935 |
+| nonblack_frac · K=1e+06, x=0.51336–0.51408 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.51336–0.51408 m | 10 · inclusive interval | missing | 50.58391 ✓ | 56.2304 ✓ | 5.646492 |
+| lum_span · K=1e+06, x=0.51336–0.51408 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.51336–0.51408 m | Gazebo 1.2834 · rel 1e-08<br>MuJoCo 1.2852 · rel 1e-08 | missing | 1.2834 ✓ | 1.2852 ✓ | — |
+| lag · K=1e+06, x=0.51336–0.51408 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 2.220446e-13 |
+| gap · K=1e+06, x=0.51336–0.51408 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.57832–0.58 m | [12, 245] · inclusive interval | missing | 140.8435 ✓ | 128.4677 ✓ | 12.37577 |
+| nonblack_frac · K=1e+06, x=0.57832–0.58 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.57832–0.58 m | 10 · inclusive interval | missing | 51.98364 ✓ | 56.23658 ✓ | 4.252943 |
+| lum_span · K=1e+06, x=0.57832–0.58 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.57832–0.58 m | Gazebo 1.45 · rel 1e-08<br>MuJoCo 1.4458 · rel 1e-08 | missing | 1.45 ✓ | 1.4458 ✓ | — |
+| lag · K=1e+06, x=0.57832–0.58 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
+| gap · K=1e+06, x=0.57832–0.58 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.64–0.6426 m | [12, 245] · inclusive interval | missing | 139.1076 ✓ | 128.4344 ✓ | 10.67325 |
+| nonblack_frac · K=1e+06, x=0.64–0.6426 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.64–0.6426 m | 10 · inclusive interval | missing | 51.99717 ✓ | 56.23603 ✓ | 4.238856 |
+| lum_span · K=1e+06, x=0.64–0.6426 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.64–0.6426 m | Gazebo 1.6 · rel 1e-08<br>MuJoCo 1.6065 · rel 1e-08 | missing | 1.6 ✓ | 1.6065 ✓ | — |
+| lag · K=1e+06, x=0.64–0.6426 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 2.220446e-13 |
+| gap · K=1e+06, x=0.64–0.6426 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.70668–0.70684 m | [12, 245] · inclusive interval | missing | 138.0034 ✓ | 128.4411 ✓ | 9.562347 |
+| nonblack_frac · K=1e+06, x=0.70668–0.70684 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.70668–0.70684 m | 10 · inclusive interval | missing | 51.99903 ✓ | 56.2446 ✓ | 4.24557 |
+| lum_span · K=1e+06, x=0.70668–0.70684 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.70668–0.70684 m | Gazebo 1.7667 · rel 1e-08<br>MuJoCo 1.7671 · rel 1e-08 | missing | 1.7667 ✓ | 1.7671 ✓ | — |
+| lag · K=1e+06, x=0.70668–0.70684 m | 0.8 · rel 0.03 | missing | 0.8 ✓ | 0.8 ✓ | 0 |
+| gap · K=1e+06, x=0.70668–0.70684 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=0.77108–0.77336 m | [12, 245] · inclusive interval | missing | 138.9153 ✓ | 128.3948 ✓ | 10.52047 |
+| nonblack_frac · K=1e+06, x=0.77108–0.77336 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.77108–0.77336 m | 10 · inclusive interval | missing | 52.02496 ✓ | 56.27165 ✓ | 4.246686 |
+| lum_span · K=1e+06, x=0.77108–0.77336 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.77108–0.77336 m | Gazebo 1.9334 · rel 1e-08<br>MuJoCo 1.9277 · rel 1e-08 | missing | 1.9334 ✓ | 1.9277 ✓ | — |
+| mean_lum · K=1e+06, x=0.83336–0.83536 m | [12, 245] · inclusive interval | missing | 139.9484 ✓ | 128.3823 ✓ | 11.56605 |
+| nonblack_frac · K=1e+06, x=0.83336–0.83536 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.83336–0.83536 m | 10 · inclusive interval | missing | 52.02593 ✓ | 56.28459 ✓ | 4.258661 |
+| lum_span · K=1e+06, x=0.83336–0.83536 m | [40, 255] · inclusive interval | missing | 119 ✓ | 152 ✓ | 33 |
+| sample_time · K=1e+06, x=0.83336–0.83536 m | Gazebo 2.0834 · rel 1e-08<br>MuJoCo 2.0884 · rel 1e-08 | missing | 2.0834 ✓ | 2.0884 ✓ | — |
+| mean_lum · K=1e+06, x=0.8996–0.9 m | [12, 245] · inclusive interval | missing | 139.9457 ✓ | 128.4114 ✓ | 11.53425 |
+| nonblack_frac · K=1e+06, x=0.8996–0.9 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.8996–0.9 m | 10 · inclusive interval | missing | 52.02654 ✓ | 56.28447 ✓ | 4.257923 |
+| lum_span · K=1e+06, x=0.8996–0.9 m | [40, 255] · inclusive interval | missing | 119 ✓ | 173 ✓ | 54 |
+| mean_lum · K=1e+06, x=0.96388–0.96668 m | [12, 245] · inclusive interval | missing | 139.945 ✓ | 128.435 ✓ | 11.50998 |
+| nonblack_frac · K=1e+06, x=0.96388–0.96668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=0.96388–0.96668 m | 10 · inclusive interval | missing | 52.02676 ✓ | 56.28565 ✓ | 4.258892 |
+| lum_span · K=1e+06, x=0.96388–0.96668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=0.96388–0.96668 m | Gazebo 2.4167 · rel 1e-08<br>MuJoCo 2.4097 · rel 1e-08 | missing | 2.4167 ✓ | 2.4097 ✓ | — |
+| mean_lum · K=1e+06, x=1.02668–1.02812 m | [12, 245] · inclusive interval | missing | 139.9483 ✓ | 128.4377 ✓ | 11.51054 |
+| nonblack_frac · K=1e+06, x=1.02668–1.02812 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.02668–1.02812 m | 10 · inclusive interval | missing | 52.0259 ✓ | 56.2875 ✓ | 4.261604 |
+| lum_span · K=1e+06, x=1.02668–1.02812 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.02668–1.02812 m | Gazebo 2.5667 · rel 1e-08<br>MuJoCo 2.5703 · rel 1e-08 | missing | 2.5667 ✓ | 2.5703 ✓ | — |
+| contact · K=1e+06, x=1.02668–1.02812 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.02668–1.02812 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8023361 ✓ | 0.002568854 |
+| gap · K=1e+06, x=1.02668–1.02812 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.0924–1.09336 m | [12, 245] · inclusive interval | missing | 139.9431 ✓ | 128.4289 ✓ | 11.51422 |
+| nonblack_frac · K=1e+06, x=1.0924–1.09336 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.0924–1.09336 m | 10 · inclusive interval | missing | 52.02729 ✓ | 56.28229 ✓ | 4.255009 |
+| lum_span · K=1e+06, x=1.0924–1.09336 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.0924–1.09336 m | Gazebo 2.7334 · rel 1e-08<br>MuJoCo 2.731 · rel 1e-08 | missing | 2.7334 ✓ | 2.731 ✓ | — |
+| contact · K=1e+06, x=1.0924–1.09336 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.0924–1.09336 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8031471 ✓ | 0.001757852 |
+| gap · K=1e+06, x=1.0924–1.09336 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.15336–1.15664 m | [12, 245] · inclusive interval | missing | 139.9477 ✓ | 128.4164 ✓ | 11.53124 |
+| nonblack_frac · K=1e+06, x=1.15336–1.15664 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.15336–1.15664 m | 10 · inclusive interval | missing | 52.02602 ✓ | 56.28321 ✓ | 4.257193 |
+| lum_span · K=1e+06, x=1.15336–1.15664 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.15336–1.15664 m | Gazebo 2.8834 · rel 1e-08<br>MuJoCo 2.8916 · rel 1e-08 | missing | 2.8834 ✓ | 2.8916 ✓ | — |
+| contact · K=1e+06, x=1.15336–1.15664 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.15336–1.15664 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8021758 ✓ | 0.002729168 |
+| gap · K=1e+06, x=1.15336–1.15664 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.22–1.22092 m | [12, 245] · inclusive interval | missing | 139.9461 ✓ | 128.4036 ✓ | 11.54249 |
+| nonblack_frac · K=1e+06, x=1.22–1.22092 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.22–1.22092 m | 10 · inclusive interval | missing | 52.02648 ✓ | 56.28592 ✓ | 4.259436 |
+| lum_span · K=1e+06, x=1.22–1.22092 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.22–1.22092 m | Gazebo 3.05 · rel 1e-08<br>MuJoCo 3.0523 · rel 1e-08 | missing | 3.05 ✓ | 3.0523 ✓ | — |
+| contact · K=1e+06, x=1.22–1.22092 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.22–1.22092 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8133017 ✓ | 0.008396715 |
+| gap · K=1e+06, x=1.22–1.22092 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.28516–1.28668 m | [12, 245] · inclusive interval | missing | 139.9467 ✓ | 128.3862 ✓ | 11.56043 |
+| nonblack_frac · K=1e+06, x=1.28516–1.28668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.28516–1.28668 m | 10 · inclusive interval | missing | 52.02637 ✓ | 56.29224 ✓ | 4.265869 |
+| lum_span · K=1e+06, x=1.28516–1.28668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.28516–1.28668 m | Gazebo 3.2167 · rel 1e-08<br>MuJoCo 3.2129 · rel 1e-08 | missing | 3.2167 ✓ | 3.2129 ✓ | — |
+| contact · K=1e+06, x=1.28516–1.28668 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.28516–1.28668 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8013981 ✓ | 0.003506948 |
+| gap · K=1e+06, x=1.28516–1.28668 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.34668–1.3494 m | [12, 245] · inclusive interval | missing | 139.9448 ✓ | 128.3712 ✓ | 11.57356 |
+| nonblack_frac · K=1e+06, x=1.34668–1.3494 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.34668–1.3494 m | 10 · inclusive interval | missing | 52.02682 ✓ | 56.2986 ✓ | 4.271781 |
+| lum_span · K=1e+06, x=1.34668–1.3494 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.34668–1.3494 m | Gazebo 3.3667 · rel 1e-08<br>MuJoCo 3.3735 · rel 1e-08 | missing | 3.3667 ✓ | 3.3735 ✓ | — |
+| contact · K=1e+06, x=1.34668–1.3494 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.34668–1.3494 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.804082 ✓ | 0.000823001 |
+| gap · K=1e+06, x=1.34668–1.3494 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.41336–1.41368 m | [12, 245] · inclusive interval | missing | 139.9457 ✓ | 128.3428 ✓ | 11.6029 |
+| nonblack_frac · K=1e+06, x=1.41336–1.41368 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.41336–1.41368 m | 10 · inclusive interval | missing | 52.02656 ✓ | 56.30389 ✓ | 4.277323 |
+| lum_span · K=1e+06, x=1.41336–1.41368 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.41336–1.41368 m | Gazebo 3.5334 · rel 1e-08<br>MuJoCo 3.5342 · rel 1e-08 | missing | 3.5334 ✓ | 3.5342 ✓ | — |
+| contact · K=1e+06, x=1.41336–1.41368 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.41336–1.41368 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8024099 ✓ | 0.002495124 |
+| gap · K=1e+06, x=1.41336–1.41368 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.47792–1.48 m | [12, 245] · inclusive interval | missing | 139.9494 ✓ | 128.3137 ✓ | 11.63571 |
+| nonblack_frac · K=1e+06, x=1.47792–1.48 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.47792–1.48 m | 10 · inclusive interval | missing | 52.02562 ✓ | 56.30264 ✓ | 4.277019 |
+| lum_span · K=1e+06, x=1.47792–1.48 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.47792–1.48 m | Gazebo 3.7 · rel 1e-08<br>MuJoCo 3.6948 · rel 1e-08 | missing | 3.7 ✓ | 3.6948 ✓ | — |
+| contact · K=1e+06, x=1.47792–1.48 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.47792–1.48 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8040242 ✓ | 0.0008807773 |
+| gap · K=1e+06, x=1.47792–1.48 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.54–1.5422 m | [12, 245] · inclusive interval | missing | 139.9433 ✓ | 128.287 ✓ | 11.65633 |
+| nonblack_frac · K=1e+06, x=1.54–1.5422 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.54–1.5422 m | 10 · inclusive interval | missing | 52.02721 ✓ | 56.30706 ✓ | 4.279854 |
+| lum_span · K=1e+06, x=1.54–1.5422 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.54–1.5422 m | Gazebo 3.85 · rel 1e-08<br>MuJoCo 3.8555 · rel 1e-08 | missing | 3.85 ✓ | 3.8555 ✓ | — |
+| contact · K=1e+06, x=1.54–1.5422 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.54–1.5422 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8024249 ✓ | 0.002480131 |
+| gap · K=1e+06, x=1.54–1.5422 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.60644–1.60668 m | [12, 245] · inclusive interval | missing | 139.9485 ✓ | 128.2642 ✓ | 11.68438 |
+| nonblack_frac · K=1e+06, x=1.60644–1.60668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.60644–1.60668 m | 10 · inclusive interval | missing | 52.02586 ✓ | 56.30713 ✓ | 4.281277 |
+| lum_span · K=1e+06, x=1.60644–1.60668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.60644–1.60668 m | Gazebo 4.0167 · rel 1e-08<br>MuJoCo 4.0161 · rel 1e-08 | missing | 4.0167 ✓ | 4.0161 ✓ | — |
+| contact · K=1e+06, x=1.60644–1.60668 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.60644–1.60668 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8021543 ✓ | 0.002750679 |
+| gap · K=1e+06, x=1.60644–1.60668 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.67072–1.67336 m | [12, 245] · inclusive interval | missing | 139.9467 ✓ | 128.2377 ✓ | 11.70904 |
+| nonblack_frac · K=1e+06, x=1.67072–1.67336 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.67072–1.67336 m | 10 · inclusive interval | missing | 52.0263 ✓ | 56.30902 ✓ | 4.282722 |
+| lum_span · K=1e+06, x=1.67072–1.67336 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.67072–1.67336 m | Gazebo 4.1834 · rel 1e-08<br>MuJoCo 4.1768 · rel 1e-08 | missing | 4.1834 ✓ | 4.1768 ✓ | — |
+| contact · K=1e+06, x=1.67072–1.67336 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.67072–1.67336 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8023977 ✓ | 0.002507346 |
+| gap · K=1e+06, x=1.67072–1.67336 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.73336–1.73496 m | [12, 245] · inclusive interval | missing | 139.9467 ✓ | 128.1985 ✓ | 11.74817 |
+| nonblack_frac · K=1e+06, x=1.73336–1.73496 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.73336–1.73496 m | 10 · inclusive interval | missing | 52.02636 ✓ | 56.3093 ✓ | 4.282946 |
+| lum_span · K=1e+06, x=1.73336–1.73496 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.73336–1.73496 m | Gazebo 4.3334 · rel 1e-08<br>MuJoCo 4.3374 · rel 1e-08 | missing | 4.3334 ✓ | 4.3374 ✓ | — |
+| contact · K=1e+06, x=1.73336–1.73496 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.73336–1.73496 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8041711 ✓ | 0.0007339454 |
+| gap · K=1e+06, x=1.73336–1.73496 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.79924–1.8 m | [12, 245] · inclusive interval | missing | 139.9464 ✓ | 128.1452 ✓ | 11.80124 |
+| nonblack_frac · K=1e+06, x=1.79924–1.8 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.79924–1.8 m | 10 · inclusive interval | missing | 52.02638 ✓ | 56.30799 ✓ | 4.281614 |
+| lum_span · K=1e+06, x=1.79924–1.8 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| contact · K=1e+06, x=1.79924–1.8 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.79924–1.8 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8022705 ✓ | 0.002634494 |
+| gap · K=1e+06, x=1.79924–1.8 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.86348–1.86668 m | [12, 245] · inclusive interval | missing | 139.9449 ✓ | 128.0831 ✓ | 11.86185 |
+| nonblack_frac · K=1e+06, x=1.86348–1.86668 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.86348–1.86668 m | 10 · inclusive interval | missing | 52.02675 ✓ | 56.30899 ✓ | 4.282238 |
+| lum_span · K=1e+06, x=1.86348–1.86668 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.86348–1.86668 m | Gazebo 4.6667 · rel 1e-08<br>MuJoCo 4.6587 · rel 1e-08 | missing | 4.6667 ✓ | 4.6587 ✓ | — |
+| contact · K=1e+06, x=1.86348–1.86668 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.86348–1.86668 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8097494 ✓ | 0.004844371 |
+| gap · K=1e+06, x=1.86348–1.86668 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.92668–1.92776 m | [12, 245] · inclusive interval | missing | 139.9489 ✓ | 128.0391 ✓ | 11.90972 |
+| nonblack_frac · K=1e+06, x=1.92668–1.92776 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.92668–1.92776 m | 10 · inclusive interval | missing | 52.02577 ✓ | 56.3104 ✓ | 4.28463 |
+| lum_span · K=1e+06, x=1.92668–1.92776 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.92668–1.92776 m | Gazebo 4.8167 · rel 1e-08<br>MuJoCo 4.8194 · rel 1e-08 | missing | 4.8167 ✓ | 4.8194 ✓ | — |
+| contact · K=1e+06, x=1.92668–1.92776 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.92668–1.92776 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8092133 ✓ | 0.004308283 |
+| gap · K=1e+06, x=1.92668–1.92776 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| mean_lum · K=1e+06, x=1.992–1.99336 m | [12, 245] · inclusive interval | missing | 139.9434 ✓ | 128.018 ✓ | 11.92544 |
+| nonblack_frac · K=1e+06, x=1.992–1.99336 m | [0.5, 1] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
+| channel_std · K=1e+06, x=1.992–1.99336 m | 10 · inclusive interval | missing | 52.02715 ✓ | 56.31131 ✓ | 4.284163 |
+| lum_span · K=1e+06, x=1.992–1.99336 m | [40, 255] · inclusive interval | missing | 119 ✓ | 175 ✓ | 56 |
+| sample_time · K=1e+06, x=1.992–1.99336 m | Gazebo 4.9834 · rel 1e-08<br>MuJoCo 4.98 · rel 1e-08 | missing | 4.9834 ✓ | 4.98 ✓ | — |
+| contact · K=1e+06, x=1.992–1.99336 m | True · required | missing | True ✓ | True ✓ | — |
+| lag · K=1e+06, x=1.992–1.99336 m | Gazebo 0.804905 · rel 0.03<br>MuJoCo 0.804985 · rel 0.03 | missing | 0.804905 ✓ | 0.8022752 ✓ | 0.002629847 |
+| gap · K=1e+06, x=1.992–1.99336 m | [-1, 2] · inclusive interval | missing | 1 ✓ | 1 ✓ | 0 |
 | Law verdict | | **FAIL** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.l25-viz-trace.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/D1-viz.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/D1-viz.md) · [gazebo video](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/artifacts/D1-side-by-side.mp4) · [gazebo frame](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/artifacts/D1-10000-08.png) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/D1-viz.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/D1-viz.md) · [mujoco video](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/artifacts/D1-viz.mp4) · [mujoco frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/artifacts/D1-frames/D1-1e+04-00.png)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.l25-viz-trace.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/D1-viz.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/D1-viz.md) · [gazebo video](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/artifacts/D1-side-by-side.mp4) · [gazebo frame](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/artifacts/D1-10000-08.png) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/D1-viz.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/D1-viz.md) · [mujoco video](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/artifacts/D1-viz.mp4) · [mujoco frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/artifacts/D1-frames/D1-1e+04-00.png)
 
 ## #209 · Visual and metric acceptance
 
@@ -1235,9 +1245,9 @@ Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend 
 | pose_base | [0, 0.002] · inclusive interval | 0 ✓ | 0 ✓ | 0 ✓ | 0 |
 | dims_base | [0, 0.01] · inclusive interval | 1.192093e-08 ✓ | 0 ✓ | 0 ✓ | 1.192093e-08 |
 | ndc_base | True · required | True ✓ | True ✓ | True ✓ | — |
-| mean_lum | [12, 245] · inclusive interval | 147.2198 ✓ | 161.9856 ✓ | 88.74539 ✓ | 73.24017 |
+| mean_lum | [12, 245] · inclusive interval | 147.2198 ✓ | 162.0797 ✓ | 88.74539 ✓ | 73.33434 |
 | nonblack_frac | [0.5, 1] · inclusive interval | 1 ✓ | 1 ✓ | 0.5986198 ✓ | 0.4013802 |
-| channel_std | 10 · inclusive interval | 32.83087 ✓ | 26.73142 ✓ | 84.10057 ✓ | 57.36915 |
+| channel_std | 10 · inclusive interval | 32.83087 ✓ | 26.85481 ✓ | 84.10057 ✓ | 57.24576 |
 | lum_span | [40, 255] · inclusive interval | 177.6798 ✓ | 137 ✓ | 221.8068 ✓ | 84.8068 |
 | pose_mast | [0, 0.002] · inclusive interval | missing | 0 ✓ | 0 ✓ | 0 |
 | dims_mast | [0, 0.01] · inclusive interval | missing | 0 ✓ | 0 ✓ | 0 |
@@ -1250,7 +1260,7 @@ Ogre2 scene ambient substitutes for the Isaac dome. Colour and luminance depend 
 | ndc_fork_right | True · required | missing | True ✓ | True ✓ | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/209-visual-metric.json) · [isaac frame](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/visual_metric_frame.png) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/209.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/209.md) · [gazebo frame](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/artifacts/209-frame.png) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/209.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/209.md) · [mujoco frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/artifacts/209-frame.png)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/209-visual-metric.json) · [isaac frame](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/visual_metric_frame.png) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/209.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/209.md) · [gazebo frame](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/artifacts/209-frame.png) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/209.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/209.md) · [mujoco frame](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/artifacts/209-frame.png)
 
 ## #94 · Model A primitive stability
 
@@ -1281,7 +1291,7 @@ The primitive fixed-link assembly models the unavailable Isaac USD. The pallet m
 | stable | True · required | True ✓ | True ✓ | True ✓ | — |
 | Law verdict | | **PASS** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/94-modela-stability.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/94.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/94.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/94.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/94.md)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/94-modela-stability.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/94.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/94.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/94.json) · [mujoco line charts](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/94.md)
 
 ## C-221-artic · Articulated seam at 60 Hz
 
@@ -1305,7 +1315,7 @@ Stable follow ratio near 1, with rigid internal links.
 | rigid_internal_link | — | missing | missing | — ✓ | — |
 | Law verdict | | **ERROR** | **N/A (informational)** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/C-221-artic.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/C-221-artic.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/C-221-artic.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/C-221-artic.json)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/C-221-artic.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/C-221-artic.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/C-221-artic.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/C-221-artic.json)
 
 ## A-212-load · Load precision (#184)
 
@@ -1317,19 +1327,21 @@ Droop = (10.1 kg)g/k and mean contact force = (10 kg)g, both within 2%.
 |---|---|---|---|---|---|
 | droop_100000 | 0.99081 · rel 0.02 | 0.9923756 ✓ | 0.99081 ✓ | 0.99081 ✓ | 0.001565612 |
 | droop_5000 | 19.8162 · rel 0.02 | 19.72141 ✓ | 19.8162 ✓ | 19.8162 ✓ | 0.0947933 |
-| contact_force_100000 | 98.1 · rel 0.02 | missing | 98.1 ✓ | 98.1 ✓ | 2.842171e-14 |
-| contact_force_5000 | 98.1 · rel 0.02 | missing | 98.1 ✓ | 98.1 ✓ | 1.421085e-14 |
+| contact_force_100000 | 98.1 · rel 0.02 | missing | 98.1 ✓ | 98.1 ✓ | 2.984279e-13 |
+| contact_force_5000 | 98.1 · rel 0.02 | missing | 98.1 ✓ | 98.1 ✓ | 2.131628e-13 |
 | steady_abs_payload_gap_100000 | [0, 1] · inclusive interval | missing | 4.827387e-06 ✓ | missing | — |
 | steady_abs_payload_gap_5000 | [0, 1] · inclusive interval | missing | 2.525983e-06 ✓ | missing | — |
+| payload_gap_100000 | -4.95405 · rel 0.02 | missing | missing | -4.95405 ✓ | — |
+| payload_gap_5000 | -4.95405 · rel 0.02 | missing | missing | -4.95405 ✓ | — |
 | Law verdict | | **PASS (droop only)** | **PASS** | **PASS** | |
 
-[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/184-precision-load.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/A-212-load.json) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/A-212-load.json)
+[isaac JSON](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/test/.reval-6.2.0/184-precision-load.json) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/A-212-load.json) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/A-212-load.json)
 
 ## planar-drive · Planar chassis twist
 
 Integrate the world-frame straight and body-frame arc twists for four seconds at 60 Hz. Position error ≤ 1 cm, heading error ≤ 1 µrad.
 
-**Agreement** no Isaac record — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).
+**Agreement** Isaac data pending (paused) — Isaac supplies a straight-command implementation, but the pinned evidence supplies no time-stamped poses or timed endpoint. Gazebo integrates the exact planar increment and the MuJoCo arc uses discrete increments (hypothesis for the observed endpoint gap).
 
 | Measurement | Law prediction · tolerance | Isaac | Gazebo | MuJoCo | Max − min |
 |---|---|---|---|---|---|
@@ -1343,13 +1355,13 @@ Integrate the world-frame straight and body-frame arc twists for four seconds at
 | body_arc_angular_error_radps | [0, 1e-06] · inclusive interval | missing | 2.05e-08 ✓ | 5.551115e-17 ✓ | 2.05e-08 |
 | Law verdict | | **N/A** | **PASS** | **PASS** | |
 
-[isaac command source](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/planar-drive.json) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/planar-drive.json)
+[isaac command source](https://github.com/ycpss91255-lab/isaac_physics_test/blob/30e83246d4ae3f4180a3a04cd5131c16c0aa5f4f/src/script/cmd_vel_planar_standalone_l2.py) · [gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/planar-drive.json) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/planar-drive.json)
 
 ## planar-cmd-vel · Planar chassis ROS command path
 
 Track the straight and arc ROS commands at 60 Hz for four seconds and apply each engine’s recorded bounds for position, heading, and its additional observables.
 
-**Agreement** no Isaac record — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.
+**Agreement** Isaac data pending (paused) — Isaac has no timed ROS tracking trace in the pinned evidence. Gazebo and MuJoCo pass their own ROS bounds. Gazebo measures vertical drift and MuJoCo measures linear and angular velocity errors.
 
 | Measurement | Law prediction · tolerance | Isaac | Gazebo | MuJoCo | Max − min |
 |---|---|---|---|---|---|
@@ -1377,4 +1389,4 @@ Track the straight and arc ROS commands at 60 Hz for four seconds and apply each
 | body_arc_angular_error_radps | [0, 1e-06] · inclusive interval | missing | missing | 5.551115e-17 ✓ | — |
 | Law verdict | | **N/A** | **PASS** | **PASS** | |
 
-[gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/test/results/planar-cmd-vel.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/87412bcc6975d671d465322cfe73eb12cf49bd1b/doc/experiments/charts/planar-cmd-vel.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/test/results/planar-cmd-vel.json) · [MuJoCo line chart](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/90d37c1aed3e7787ba81a27195b890f877758bca/doc/experiments/charts/planar-cmd-vel.svg)
+[gazebo JSON](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/test/results/planar-cmd-vel.json) · [gazebo line charts](https://github.com/ycpss91255-lab/gazebo_physics_test/blob/0e60b50c5f3069e461a5481d7ab65af372b36667/doc/experiments/charts/planar-cmd-vel.md) · [mujoco JSON](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/test/results/planar-cmd-vel.json) · [MuJoCo line chart](https://github.com/ycpss91255-lab/mujoco_physics_test/blob/3bb3b2360645a34744800297b6d9762818f9b862/doc/experiments/charts/planar-cmd-vel.svg)
