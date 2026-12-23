@@ -5,6 +5,8 @@ from pathlib import Path
 
 from src.script.common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 ASSETS = ("pallet", "o3dyn_pallet", "pallet_holder", "small_KLT", "small_KLT_visual_collision")
 
 

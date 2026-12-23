@@ -17,6 +17,10 @@ if __package__:
 else:
     from common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 240
+MODEL_FREE_LANES = (("sag-import-modes",),)
+
 
 DT = 1 / 60
 STEPS = 400

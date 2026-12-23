@@ -101,191 +101,6 @@ mj_run -m src.script.exp_planar_drive --out test/results/planar-drive.json --vid
 
 The PR attaches `.demo-artifacts/demo.mp4`. Run `script/ci/record_demo.sh B-218` to capture the sliding, teleport, and tipping cases at the same rate.
 
-## OpenBase wheel velocity readback (#150)
-
-Set `ISAAC_TEST_MODELS` to the local staging root (default `~/isaac_test_models`).
-The local-only builder reads GuiRitter/OpenBase at 05dfe70f from
-`upstream/OpenBase/ROS/open_base`. It maps the URDF link frames, inertias and
-collision meshes to a free base and 27 passive hinges over a plane. Only
-robot–floor collisions are enabled. Use MuJoCo 4.1.0 and EGL. Regenerate
-the temporary model before running the experiment or its staged unit test.
-
-```sh
-stage="${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}/tmp/mujoco_physics_test-150"
-python "$stage/build.py"
-sha256sum "$stage/openbase.xml"
-MUJOCO_GL=egl python -m src.script.exp_openbase_velocity \
-  --out 150.json --video openbase-velocity.mp4
-python -m tools.plot_results 150.json --out-dir charts
-ffprobe -v error -select_streams v:0 -count_frames \
-  -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate,duration,nb_read_frames \
-  -of default=noprint_wrappers=1 openbase-velocity.mp4
-ffmpeg -i openbase-velocity.mp4 -vf 'mpdecimate=hi=0:lo=0:frac=0' \
-  -fps_mode vfr -f null -
-unlink "$stage/openbase.xml"
-```
-
-The four grounded trials start from independent two-second zero-target warmups.
-The non-driven rims are passive during single-rim commands. The fixed control
-holds the chassis above the floor. Each trial records 4,000 physics steps at
-600 Hz and renders every tenth step. The JSON includes every wheel and chassis
-velocity sample and the hashes of the raw render and encoder input per frame.
-
-The final second supplies the mean body twist for both no-slip checks.
-Compare each component against predictions from the command and the measured
-rim speeds, with absolute limits of 0.006 m/s per axis and 0.12 rad/s in yaw.
-For the contact diagnostic, average the signed moment arm of each wheel's
-floor contacts about the base along the drive tangent, counting each contact
-point once per step. Replace the hub offsets with these means and solve again
-using mean rim speeds. Both law checks retain the original hub geometry.
-
-The Isaac angular damping of 1000 N·m·s/degree converts to 1000 × 180/π
-N·m·s/rad. That gain triggered a QACC warning on the first fixed-base
-step. The suspended control uses zero stiffness and a reduced gain of
-1000 N·m·s/rad. This still settles within one physics step (1.67 ms)
-and triggers a QACC warning with ground contact. The grounded trials
-retain 0.02 N·m·s/rad. Settling times depend on these gains and the
-sampling interval. They cannot establish Isaac settling times.
-
-### Jetbot wheel velocity convergence at 240 Hz (#137)
-
-Use MuJoCo 4.1.0 with NumPy, Matplotlib, Pillow and imageio-ffmpeg on a MuJoCo
-experiment host. Set `ISAAC_TEST_MODELS` to the local model root (default
-`~/isaac_test_models`). The runner uses the Jetbot 4.2 conversion from #132
-at `converted/jetbot-4.2.xml`, with its adjacent mesh directory.
-
-```sh
-MPLBACKEND=Agg MUJOCO_GL=egl python -m src.script.exp_jetbot_240hz \
-  --host local-wsl2 --out 137.json --chart 137-jetbot-240hz.png \
-  --video 137-jetbot-240hz.mp4
-```
-
-Each case steps from rest to 10 rad/s after a one-second settling interval. The
-PI loop updates at 240 Hz and holds torque through one or ten integration
-steps. Compare the 10–15 s and 60–80 s windows using measured minus commanded
-velocity for each wheel. Each window excludes its left endpoint and includes
-its right endpoint. The first peak is the maximum in the first 15 s
-for each wheel, using its earliest occurrence in case of ties.
-
-The spectrum uses the mean of the two wheel traces over all 80 seconds and a Hann window. Its strongest bin in
-the 12–30 second period band must reach 0.01 rad/s to be reported. A peak in
-this full-run spectrum can describe a decaying transient.
-
-For a slow spectral amplitude of at least 0.5 rad/s, the runner also measures
-the mean interval between above-target maxima of the wheel average. Each
-maximum must be the highest sample within six seconds on either side, with
-both sides fully observed. Peak timestamps have 1/240 s resolution.
-
-The ten-substep Newton/implicitfast case at 0.1 kg·m² also runs with
-Kp = 0.5 and Ki = 2.0, up from 0.005 and 0.02. Each trial records its gains
-and the left and right wheel mass matrix diagonals (`dof_M0`) at the reference
-pose after updating armature. These include the added inertia. Isaac measured
-effective inertia from torque and acceleration in air.
-
-### Jetbot wheel velocity readback (#146)
-
-Use the pinned `MUJOCO_IMAGE` from section 1 with rootless Docker on WSL2.
-Point `ISAAC_TEST_MODELS` at the directory containing
-`converted/jetbot-4.2.xml` and its meshes from #132. This variant of
-`mj_run` exposes D3D12 and checks the EGL renderer before recording.
-The temporary output directory holds the chart, summary, full step trace
-and four seconds of both jointvel readings at one frame per simulation tick.
-
-```bash
-ISAAC_TEST_MODELS=${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}
-OUT=$(mktemp -d)
-echo "$OUT"
-docker run --rm --label ws=gazebo_ws --label owner=mujoco_physics_test-146 \
-  --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 \
-  -e LD_LIBRARY_PATH="/usr/lib/wsl/lib:${LD_LIBRARY_PATH:-}" -e MUJOCO_GL=egl \
-  -e PHYSICS_IMAGE="$MUJOCO_IMAGE" -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)" \
-  -e PHYSICS_HOST=local-WSL2 -e PHYSICS_GPU="NVIDIA GeForce RTX 5070 Ti" \
-  -e ISAAC_TEST_MODELS=/models -v "$ISAAC_TEST_MODELS:/models:ro" \
-  -v "$PWD:/work:ro" -w /work -v "$OUT:/out" -e PYTHONDONTWRITEBYTECODE=1 \
-  -e PYTHONPATH=/tmp/deps --user 0:0 --entrypoint bash "$MUJOCO_IMAGE" -euc '
-  py=/opt/mujoco-venv/bin/python
-  $py -m pip install --target /tmp/deps matplotlib==3.11.2 Pillow==13.0.0 imageio-ffmpeg==0.8.2 pytest==9.2.0 PyOpenGL==4.0.0
-  PHYSICS_RENDERER=$($py -c "import mujoco; ctx=mujoco.GLContext(64,64); ctx.make_current(); from OpenGL import GL; print(GL.glGetString(GL.GL_RENDERER).decode()); ctx.free()")
-  export PHYSICS_RENDERER
-  echo "$PHYSICS_RENDERER"
-  test "$PHYSICS_RENDERER" = "D3D12 ($PHYSICS_GPU)"
-  $py -m pytest -q -p no:cacheprovider test/unit/test_jetbot_wheel_readback.py
-  $py -m src.script.exp_jetbot_wheel_readback --out /out/146.json \
-    --chart /out/146-jetbot-wheel-readback.png --video /out/jetbot-146.mp4 \
-    --trace /out/jetbot-146-trace.json.gz
-  '
-```
-
-### Jetbot wheel armature sweep (#143)
-
-Use the staged NVIDIA 4.2 Jetbot conversion at `converted/jetbot-4.2.xml` under
-`ISAAC_TEST_MODELS` (defaults to `~/isaac_test_models`). Use the rc2 image pinned in section 1
-with NumPy and Matplotlib. Video also needs EGL, Pillow and imageio-ffmpeg.
-Mount the model root read-only and export `PHYSICS_IMAGE` with the pinned digest,
-`PHYSICS_GIT_SHA` with the checkout revision, and `PHYSICS_GPU` and
-`PHYSICS_RENDERER` with the detected device and GL renderer inside the container.
-
-```bash
-MUJOCO_GL=egl MPLBACKEND=Agg python -m src.script.exp_jetbot_armature --video jetbot-143.mp4
-ffprobe -v error -select_streams v:0 -count_frames \
-  -show_entries stream=codec_name,avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
-  -of json jetbot-143.mp4
-ffmpeg -hide_banner -i jetbot-143.mp4 -vf mpdecimate=hi=0:lo=0:frac=0,showinfo -f null -
-```
-
-The PI loop targets 10 rad/s at 60 Hz and holds effort across ten physics steps.
-The sweep applies 0, 0.001 and 0.1 kg·m² to both wheel joints. It reports each wheel
-separately over the final five seconds of a 15-second command. The 60 Hz readback
-gives 0.2 Hz FFT bins up to 30 Hz. The recorded Newton/implicitfast zero-armature
-lane plays that same five-second window at simulation speed. Two more trials
-change only the friction cone to elliptic or the iteration cap from 100 to 200.
-[Isaac ripple evidence](https://github.com/ycpss91255-lab/isaac/issues/419#issuecomment-7040166895)
-
-## Jetbot actuator speed (#142)
-
-| Experiment | Local model under `ISAAC_TEST_MODELS` | Result |
-| --- | --- | --- |
-| 10 rad/s wheel step, Newton/CG/PGS, air and ground starts | `converted/jetbot-4.2.xml` | [142.json](../../test/results/142.json) and [chart](charts/142-jetbot-actuator-speed.png) |
-
-The capture used local WSL2, NVIDIA GeForce RTX 5070 Ti and EGL with
-`D3D12 (NVIDIA GeForce RTX 5070 Ti)` in
-`ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c`.
-Mount the conversion root read-only at `/models` and set
-`ISAAC_TEST_MODELS=/models`. Use the image's Python environment with
-Matplotlib, Pillow and imageio-ffmpeg. Set `PHYSICS_IMAGE` to the pinned
-reference, `PHYSICS_GPU` and `PHYSICS_RENDERER` to the measured device and
-GL renderer, and `PHYSICS_GIT_SHA` to the driver revision.
-
-```bash
-MUJOCO_GL=egl python -m src.script.exp_jetbot_actuator_speed --out 142.json --chart 142.png --video jetbot-142.mp4
-```
-
-The command exits zero when the configured controls reproduce their expected
-outcomes. Continuous contact and an upright chassis qualify the zero-armature
-ground, reduced-friction and frictionless-caster lanes for loaded speed
-measurements. At μ = 1, standard and uncapped 0.1 kg·m² DrivePID ground
-lanes are diagnostics. Their sweep check
-requires an upright chassis and simultaneous wheel contact during part of each
-complete window. The authored ground runs must launch above 1 m, invert, and
-have zero wheel contact in both complete windows.
-
-The MP4 and raw-frame SHA-256 hashes are specific to the reference rendering
-and encoding stack. On other stacks, compare simulation ticks, time and wheel
-angles for the source frames and verify the new clip’s cadence and frame count.
-
-The clip follows Newton DrivePID with 0.1 kg·m² armature on the ground.
-Compare the 7–12 s mean (`isaac_window_mean_rad_s`) to the archived Isaac
-trial. Contact is intermittent, so this mean includes airborne samples.
-The 35–40 s mean and the continuous-contact controls help separate slow
-acceleration from sustained load.
-
-The Newton DrivePID ground sweep varies sliding friction (μ) from 1 to 0.01
-at zero armature and from 1 to 0.5 at default armature. Isaac Newton combines
-wheel friction 1 and caster friction 0 with the ground using the maximum.
-The converted geoms have higher priority than the plane, so the sweep sets
-the plane and casters to μ and leaves wheel friction at 1. Both wheels
-maintained contact throughout both windows in every reduced-friction run.
-
 ## #132 Jetbot control frequency ceiling
 
 On a MuJoCo test host, stage the converted NVIDIA Isaac 4.2 Jetbot at
@@ -360,3 +175,188 @@ Each pass spans the first rate below real time and the last rate at or above
 real time, ordered from low to high to include rebounds. For each solver and substep count,
 the lowest and highest endpoints describe what we observed across 3 passes on this host.
 The overall verdict includes all laws and all checks.
+
+## #137 Jetbot wheel velocity convergence at 240 Hz
+
+Use MuJoCo 4.1.0 with NumPy, Matplotlib, Pillow and imageio-ffmpeg on a MuJoCo
+experiment host. Set `ISAAC_TEST_MODELS` to the local model root (default
+`~/isaac_test_models`). The runner uses the Jetbot 4.2 conversion from #132
+at `converted/jetbot-4.2.xml`, with its adjacent mesh directory.
+
+```sh
+MPLBACKEND=Agg MUJOCO_GL=egl python -m src.script.exp_jetbot_240hz \
+  --host local-wsl2 --out 137.json --chart 137-jetbot-240hz.png \
+  --video 137-jetbot-240hz.mp4
+```
+
+Each case steps from rest to 10 rad/s after a one-second settling interval. The
+PI loop updates at 240 Hz and holds torque through one or ten integration
+steps. Compare the 10–15 s and 60–80 s windows using measured minus commanded
+velocity for each wheel. Each window excludes its left endpoint and includes
+its right endpoint. The first peak is the maximum in the first 15 s
+for each wheel, using its earliest occurrence in case of ties.
+
+The spectrum uses the mean of the two wheel traces over all 80 seconds and a Hann window. Its strongest bin in
+the 12–30 second period band must reach 0.01 rad/s to be reported. A peak in
+this full-run spectrum can describe a decaying transient.
+
+For a slow spectral amplitude of at least 0.5 rad/s, the runner also measures
+the mean interval between above-target maxima of the wheel average. Each
+maximum must be the highest sample within six seconds on either side, with
+both sides fully observed. Peak timestamps have 1/240 s resolution.
+
+The ten-substep Newton/implicitfast case at 0.1 kg·m² also runs with
+Kp = 0.5 and Ki = 2.0, up from 0.005 and 0.02. Each trial records its gains
+and the left and right wheel mass matrix diagonals (`dof_M0`) at the reference
+pose after updating armature. These include the added inertia. Isaac measured
+effective inertia from torque and acceleration in air.
+
+## #142 Jetbot actuator speed
+
+| Experiment | Local model under `ISAAC_TEST_MODELS` | Result |
+| --- | --- | --- |
+| 10 rad/s wheel step, Newton/CG/PGS, air and ground starts | `converted/jetbot-4.2.xml` | [142.json](../../test/results/142.json) and [chart](charts/142-jetbot-actuator-speed.png) |
+
+The capture used local WSL2, NVIDIA GeForce RTX 5070 Ti and EGL with
+`D3D12 (NVIDIA GeForce RTX 5070 Ti)` in
+`ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c`.
+Mount the conversion root read-only at `/models` and set
+`ISAAC_TEST_MODELS=/models`. Use the image's Python environment with
+Matplotlib, Pillow and imageio-ffmpeg. Set `PHYSICS_IMAGE` to the pinned
+reference, `PHYSICS_GPU` and `PHYSICS_RENDERER` to the measured device and
+GL renderer, and `PHYSICS_GIT_SHA` to the driver revision.
+
+```bash
+MUJOCO_GL=egl python -m src.script.exp_jetbot_actuator_speed --out 142.json --chart 142.png --video jetbot-142.mp4
+```
+
+The command exits zero when the configured controls reproduce their expected
+outcomes. Continuous contact and an upright chassis qualify the zero-armature
+ground, reduced-friction and frictionless-caster lanes for loaded speed
+measurements. At μ = 1, standard and uncapped 0.1 kg·m² DrivePID ground
+lanes are diagnostics. Their sweep check
+requires an upright chassis and simultaneous wheel contact during part of each
+complete window. The authored ground runs must launch above 1 m, invert, and
+have zero wheel contact in both complete windows.
+
+The MP4 and raw-frame SHA-256 hashes are specific to the reference rendering
+and encoding stack. On other stacks, compare simulation ticks, time and wheel
+angles for the source frames and verify the new clip’s cadence and frame count.
+
+The clip follows Newton DrivePID with 0.1 kg·m² armature on the ground.
+Compare the 7–12 s mean (`isaac_window_mean_rad_s`) to the archived Isaac
+trial. Contact is intermittent, so this mean includes airborne samples.
+The 35–40 s mean and the continuous-contact controls help separate slow
+acceleration from sustained load.
+
+The Newton DrivePID ground sweep varies sliding friction (μ) from 1 to 0.01
+at zero armature and from 1 to 0.5 at default armature. Isaac Newton combines
+wheel friction 1 and caster friction 0 with the ground using the maximum.
+The converted geoms have higher priority than the plane, so the sweep sets
+the plane and casters to μ and leaves wheel friction at 1. Both wheels
+maintained contact throughout both windows in every reduced-friction run.
+
+## #143 Jetbot wheel armature sweep
+
+Use the staged NVIDIA 4.2 Jetbot conversion at `converted/jetbot-4.2.xml` under
+`ISAAC_TEST_MODELS` (defaults to `~/isaac_test_models`). Use the rc2 image pinned in section 1
+with NumPy and Matplotlib. Video also needs EGL, Pillow and imageio-ffmpeg.
+Mount the model root read-only and export `PHYSICS_IMAGE` with the pinned digest,
+`PHYSICS_GIT_SHA` with the checkout revision, and `PHYSICS_GPU` and
+`PHYSICS_RENDERER` with the detected device and GL renderer inside the container.
+
+```bash
+MUJOCO_GL=egl MPLBACKEND=Agg python -m src.script.exp_jetbot_armature --video jetbot-143.mp4
+ffprobe -v error -select_streams v:0 -count_frames \
+  -show_entries stream=codec_name,avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json jetbot-143.mp4
+ffmpeg -hide_banner -i jetbot-143.mp4 -vf mpdecimate=hi=0:lo=0:frac=0,showinfo -f null -
+```
+
+The PI loop targets 10 rad/s at 60 Hz and holds effort across ten physics steps.
+The sweep applies 0, 0.001 and 0.1 kg·m² to both wheel joints. It reports each wheel
+separately over the final five seconds of a 15-second command. The 60 Hz readback
+gives 0.2 Hz FFT bins up to 30 Hz. The recorded Newton/implicitfast zero-armature
+lane plays that same five-second window at simulation speed. Two more trials
+change only the friction cone to elliptic or the iteration cap from 100 to 200.
+[Isaac ripple evidence](https://github.com/ycpss91255-lab/isaac/issues/419#issuecomment-7040166895)
+
+## #146 Jetbot wheel velocity readback
+
+Use the pinned `MUJOCO_IMAGE` from section 1 with rootless Docker on WSL2.
+Point `ISAAC_TEST_MODELS` at the directory containing
+`converted/jetbot-4.2.xml` and its meshes from #132. This variant of
+`mj_run` exposes D3D12 and checks the EGL renderer before recording.
+The temporary output directory holds the chart, summary, full step trace
+and four seconds of both jointvel readings at one frame per simulation tick.
+
+```bash
+ISAAC_TEST_MODELS=${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}
+OUT=$(mktemp -d)
+echo "$OUT"
+docker run --rm --label ws=gazebo_ws --label owner=mujoco_physics_test-146 \
+  --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 \
+  -e LD_LIBRARY_PATH="/usr/lib/wsl/lib:${LD_LIBRARY_PATH:-}" -e MUJOCO_GL=egl \
+  -e PHYSICS_IMAGE="$MUJOCO_IMAGE" -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)" \
+  -e PHYSICS_HOST=local-WSL2 -e PHYSICS_GPU="NVIDIA GeForce RTX 5070 Ti" \
+  -e ISAAC_TEST_MODELS=/models -v "$ISAAC_TEST_MODELS:/models:ro" \
+  -v "$PWD:/work:ro" -w /work -v "$OUT:/out" -e PYTHONDONTWRITEBYTECODE=1 \
+  -e PYTHONPATH=/tmp/deps --user 0:0 --entrypoint bash "$MUJOCO_IMAGE" -euc '
+  py=/opt/mujoco-venv/bin/python
+  $py -m pip install --target /tmp/deps matplotlib==3.11.2 Pillow==13.0.0 imageio-ffmpeg==0.8.2 pytest==9.2.0 PyOpenGL==4.0.0
+  PHYSICS_RENDERER=$($py -c "import mujoco; ctx=mujoco.GLContext(64,64); ctx.make_current(); from OpenGL import GL; print(GL.glGetString(GL.GL_RENDERER).decode()); ctx.free()")
+  export PHYSICS_RENDERER
+  echo "$PHYSICS_RENDERER"
+  test "$PHYSICS_RENDERER" = "D3D12 ($PHYSICS_GPU)"
+  $py -m pytest -q -p no:cacheprovider test/unit/test_jetbot_wheel_readback.py
+  $py -m src.script.exp_jetbot_wheel_readback --out /out/146.json \
+    --chart /out/146-jetbot-wheel-readback.png --video /out/jetbot-146.mp4 \
+    --trace /out/jetbot-146-trace.json.gz
+  '
+```
+
+## #150 OpenBase wheel velocity readback
+
+Set `ISAAC_TEST_MODELS` to the local staging root (default `~/isaac_test_models`).
+The local-only builder reads GuiRitter/OpenBase at 05dfe70f from
+`upstream/OpenBase/ROS/open_base`. It maps the URDF link frames, inertias and
+collision meshes to a free base and 27 passive hinges over a plane. Only
+robot–floor collisions are enabled. Use MuJoCo 4.1.0 and EGL. Regenerate
+the temporary model before running the experiment or its staged unit test.
+
+```sh
+stage="${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}/tmp/mujoco_physics_test-150"
+python "$stage/build.py"
+sha256sum "$stage/openbase.xml"
+MUJOCO_GL=egl python -m src.script.exp_openbase_velocity \
+  --out 150.json --video openbase-velocity.mp4
+python -m tools.plot_results 150.json --out-dir charts
+ffprobe -v error -select_streams v:0 -count_frames \
+  -show_entries stream=codec_name,width,height,r_frame_rate,avg_frame_rate,duration,nb_read_frames \
+  -of default=noprint_wrappers=1 openbase-velocity.mp4
+ffmpeg -i openbase-velocity.mp4 -vf 'mpdecimate=hi=0:lo=0:frac=0' \
+  -fps_mode vfr -f null -
+unlink "$stage/openbase.xml"
+```
+
+The four grounded trials start from independent two-second zero-target warmups.
+The non-driven rims are passive during single-rim commands. The fixed control
+holds the chassis above the floor. Each trial records 4,000 physics steps at
+600 Hz and renders every tenth step. The JSON includes every wheel and chassis
+velocity sample and the hashes of the raw render and encoder input per frame.
+
+The final second supplies the mean body twist for both no-slip checks.
+Compare each component against predictions from the command and the measured
+rim speeds, with absolute limits of 0.006 m/s per axis and 0.12 rad/s in yaw.
+For the contact diagnostic, average the signed moment arm of each wheel's
+floor contacts about the base along the drive tangent, counting each contact
+point once per step. Replace the hub offsets with these means and solve again
+using mean rim speeds. Both law checks retain the original hub geometry.
+
+The Isaac angular damping of 1000 N·m·s/degree converts to 1000 × 180/π
+N·m·s/rad. That gain triggered a QACC warning on the first fixed-base
+step. The suspended control uses zero stiffness and a reduced gain of
+1000 N·m·s/rad. This still settles within one physics step (1.67 ms)
+and triggers a QACC warning with ground contact. The grounded trials
+retain 0.02 N·m·s/rad. Settling times depend on these gains and the
+sampling interval. They cannot establish Isaac settling times.

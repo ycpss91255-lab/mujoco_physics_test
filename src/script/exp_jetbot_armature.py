@@ -8,6 +8,8 @@ from pathlib import Path
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 HZ = 60
 SUBSTEPS = 10
 SETTLE_S = 1

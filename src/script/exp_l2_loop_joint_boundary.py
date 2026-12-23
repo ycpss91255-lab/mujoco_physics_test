@@ -6,6 +6,13 @@ import sys
 
 from common.experiments import main
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 100
+MODEL_FREE_LANES = (
+    ("C-221",),
+    ("C-221-artic", "--artic"),
+)
+
 
 def artic():
     from common.coexistence import artic as run_artic

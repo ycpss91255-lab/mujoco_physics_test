@@ -1,5 +1,9 @@
 from pathlib import Path
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 250
+MODEL_FREE_LANES = (("sag-livestream",),)
+
 
 def target_at(time_s):
     return 0.3 if time_s % 5 >= 1 else 0.0

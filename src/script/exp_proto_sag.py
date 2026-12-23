@@ -9,6 +9,8 @@ import struct
 
 from src.script.common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = True
+
 TARGET_M = 0.3
 STEPS = 300
 FRAME = struct.Struct("<4sIdIId")

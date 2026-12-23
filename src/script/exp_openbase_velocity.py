@@ -10,6 +10,8 @@ import xml.etree.ElementTree as ET
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 WHEELS = ("left", "back", "right")
 JOINTS = tuple(f"{wheel}_rim_joint" for wheel in WHEELS)
 MODEL = Path("tmp/mujoco_physics_test-150/openbase.xml")

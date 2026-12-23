@@ -13,6 +13,8 @@ import socket
 import subprocess
 import time
 
+REQUIRES_LOCAL_MODELS = True
+
 APP_HZ = 60
 CAPTURE_HZ = 30
 ARMS = (0, 1, 2, 4)

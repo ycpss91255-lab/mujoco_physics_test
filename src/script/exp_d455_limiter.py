@@ -12,6 +12,8 @@ import time
 
 from src.script import exp_d455_render_cost as bench
 
+REQUIRES_LOCAL_MODELS = True
+
 
 REPEATS = 5
 LOAD_LIMIT = 32

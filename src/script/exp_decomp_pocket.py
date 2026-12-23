@@ -11,6 +11,10 @@ if __package__:
 else:
     from common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 210
+MODEL_FREE_LANES = (("decomp-pocket",),)
+
 DT = 1 / 60
 STEPS = 210
 THRESHOLD_M = 0.58

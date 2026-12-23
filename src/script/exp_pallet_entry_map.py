@@ -5,6 +5,8 @@ from pathlib import Path
 
 from src.script.common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = True
+
 VARIANTS = ("boundingCube", "convexHull", "convexDecomposition")
 YS = tuple(i / 100 for i in range(-40, 41, 5))
 ZS = tuple(i / 100 for i in range(13, 0, -1))

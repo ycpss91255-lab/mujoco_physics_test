@@ -9,6 +9,8 @@ if __package__:
 else:
     from common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = True
+
 
 def fixture_path():
     root = Path(os.environ.get("ISAAC_TEST_MODELS", "~/isaac_test_models")).expanduser()

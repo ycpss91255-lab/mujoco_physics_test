@@ -12,6 +12,8 @@ import xml.etree.ElementTree as ET
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 WHEELS = ("left_wheel", "right_wheel")
 FREQUENCIES = (60, 120, 240, 480)
 INTEGRATORS = ("Euler", "implicitfast", "RK4")

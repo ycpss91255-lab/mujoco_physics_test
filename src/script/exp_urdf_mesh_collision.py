@@ -10,6 +10,8 @@ else:
     from common.engine_version import engine_version
     from common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 
 SOURCE = Path("nvidia/6.0/Isaac/Props/Pallet/pallet.usd")
 EXPORT = Path("converted/mujoco/urdf-mesh-collision")

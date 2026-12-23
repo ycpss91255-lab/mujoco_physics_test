@@ -1,4 +1,5 @@
 import argparse
+import ast
 from importlib import import_module
 import json
 import os
@@ -10,48 +11,42 @@ from time import perf_counter
 from .common import laws, schema
 
 
-MODEL_FREE = (
-    ("P0", "probe_velocity_semantics"),
-    ("A-212", "exp_l25_sag_sweep"),
-    ("A-227", "exp_multijoint_sag"),
-    ("A-189", "exp_revolute_gain_scaling"),
-    ("A-216", "exp_traj_tracking"),
-    ("A-219", "exp_drive_limits"),
-    ("B-215", "exp_l2_kinematic_substitution"),
-    ("B-218", "exp_l2_carry_speed_limit"),
-    ("B-220", "exp_l2_push_dynamic"),
-    ("C-221", "exp_l2_loop_joint_boundary"),
-    ("C-221-artic", "exp_l2_loop_joint_boundary", "--artic"),
-    ("C-229", "exp_l2_base_carries_arm"),
-    ("D1", "exp_l25_dynamic_interaction", "--mode", "push"),
-    ("D2", "exp_l25_dynamic_interaction", "--mode", "carry"),
-    ("D2-fine", "exp_l25_dynamic_interaction", "--mode", "carry-fine"),
-    ("D1-viz", "exp_l25_dynamic_interaction", "--mode", "viz"),
-    ("#209", "exp_visual_metric_acceptance"),
-    ("#94", "exp_modela_stability"),
-    ("#184", "exp_drive_precision_load"),
-    ("planar-drive", "exp_planar_drive"),
-    ("decomp-pocket", "exp_decomp_pocket"),
-    ("decomp-rest-gap", "exp_decomp_rest_gap"),
-    ("import-fidelity", "exp_import_fidelity"),
-    ("sag-import-modes", "exp_sag_import_modes"),
-    ("sag-livestream", "exp_sag_livestream"),
-)
+def driver_metadata(path):
+    fields = {}
+    for node in ast.parse(path.read_text(), filename=str(path)).body:
+        if not isinstance(node, ast.Assign) or len(node.targets) != 1:
+            continue
+        target = node.targets[0]
+        if isinstance(target, ast.Name) and target.id in {
+            "REQUIRES_LOCAL_MODELS", "CI_ORDER", "MODEL_FREE_LANES", "LOCAL_VARIANTS",
+        }:
+            fields[target.id] = ast.literal_eval(node.value)
+    if type(fields.get("REQUIRES_LOCAL_MODELS")) is not bool:
+        raise ValueError(f"{path} must declare REQUIRES_LOCAL_MODELS as True or False")
+    return fields
 
-LOCAL_MODELS = (
-    "exp_batch_throughput", "exp_cartpole_solvers", "exp_collision_import",
-    "exp_d455_limiter", "exp_d455_render_cost", "exp_franka_effort_pd",
-    "exp_jetbot_240hz", "exp_jetbot_actuator_speed", "exp_jetbot_armature",
-    "exp_jetbot_control_ceiling",
-    "exp_jetbot_straight",
-    "exp_jetbot_wheel_readback", "exp_mixed_lidar_d455",
-    "exp_openbase_fixed_twist", "exp_openbase_velocity",
-    "exp_pallet_entry_map", "exp_pallet_insertion", "exp_proto_sag",
-    "exp_tb3_open_loop", "exp_tb3_wheel_colliders", "exp_urdf_mesh_collision",
-    "exp_vendor_collision",
-    "exp_vlp16_lidar_cost",
-)
-LOCAL_VARIANTS = ("exp_planar_drive --openbase", "exp_modela_stability --local-model")
+
+def collect_drivers(directory):
+    free = []
+    local = []
+    variants = []
+    for pattern in ("exp_*.py", "probe_*.py"):
+        for path in directory.glob(pattern):
+            fields = driver_metadata(path)
+            if fields["REQUIRES_LOCAL_MODELS"]:
+                local.append(path.stem)
+                continue
+            lanes = fields.get("MODEL_FREE_LANES", ((path.stem,),))
+            free.append((fields.get("CI_ORDER", 1000), path.stem, lanes))
+            for order, args in fields.get("LOCAL_VARIANTS", ()):
+                variants.append((order, f"{path.stem} {args}"))
+
+    runnable = tuple((item, driver, *args) for _, driver, lanes in sorted(free)
+                     for item, *args in lanes)
+    return runnable, tuple(sorted(local)), tuple(name for _, name in sorted(variants))
+
+
+MODEL_FREE, LOCAL_MODELS, LOCAL_VARIANTS = collect_drivers(Path(__file__).parent)
 
 
 def pocket(driver):

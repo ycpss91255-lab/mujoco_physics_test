@@ -13,6 +13,8 @@ from time import perf_counter
 
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 
 MODULE = "src.script.exp_batch_throughput"
 MODES = ("solo", "packed", "parallel")

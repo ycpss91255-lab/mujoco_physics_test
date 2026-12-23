@@ -10,6 +10,10 @@ from scipy.optimize import brentq, linprog
 from src.script.common.schema import run_env
 from src.script.exp_decomp_pocket import DT, LANES, STEPS, build_model
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 220
+MODEL_FREE_LANES = (("decomp-rest-gap",),)
+
 
 def sensitivities(cap):
     import vhacdx

@@ -9,6 +9,8 @@ from src.script.common.engine_version import engine_version
 from src.script.common.laws import integrate_twist
 from src.script.common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 FPS = 60
 DT = 1 / FPS
 STEPS = 4 * FPS

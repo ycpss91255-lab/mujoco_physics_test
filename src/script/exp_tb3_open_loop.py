@@ -10,6 +10,8 @@ import statistics
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 FPS = 60
 RADIUS = 0.033
 TRACK = 0.160

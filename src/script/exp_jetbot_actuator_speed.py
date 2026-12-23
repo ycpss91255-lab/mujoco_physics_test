@@ -11,6 +11,8 @@ import xml.etree.ElementTree as ET
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 DT = 1 / 600
 COMMAND = 10
 DURATION = 40
