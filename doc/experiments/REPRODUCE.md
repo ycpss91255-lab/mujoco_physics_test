@@ -240,3 +240,48 @@ gives 0.2 Hz FFT bins up to 30 Hz. The recorded Newton/implicitfast zero-armatur
 lane plays that same five-second window at simulation speed. Two more trials
 change only the friction cone to elliptic or the iteration cap from 100 to 200.
 [Isaac ripple evidence](https://github.com/ycpss91255-lab/isaac/issues/419#issuecomment-7040166895)
+
+## Jetbot actuator speed (#142)
+
+| Experiment | Local model under `ISAAC_TEST_MODELS` | Result |
+| --- | --- | --- |
+| 10 rad/s wheel step, Newton/CG/PGS, air and ground starts | `converted/jetbot-4.2.xml` | [142.json](../../test/results/142.json) and [chart](charts/142-jetbot-actuator-speed.png) |
+
+The capture used local WSL2, NVIDIA GeForce RTX 5070 Ti and EGL with
+`D3D12 (NVIDIA GeForce RTX 5070 Ti)` in
+`ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c`.
+Mount the conversion root read-only at `/models` and set
+`ISAAC_TEST_MODELS=/models`. Use the image's Python environment with
+Matplotlib, Pillow and imageio-ffmpeg. Set `PHYSICS_IMAGE` to the pinned
+reference, `PHYSICS_GPU` and `PHYSICS_RENDERER` to the measured device and
+GL renderer, and `PHYSICS_GIT_SHA` to the driver revision.
+
+```bash
+MUJOCO_GL=egl python -m src.script.exp_jetbot_actuator_speed --out 142.json --chart 142.png --video jetbot-142.mp4
+```
+
+The command exits zero when the configured controls reproduce their expected
+outcomes. Continuous contact and an upright chassis qualify the zero-armature
+ground, reduced-friction and frictionless-caster lanes for loaded speed
+measurements. At μ = 1, standard and uncapped 0.1 kg·m² DrivePID ground
+lanes are diagnostics. Their sweep check
+requires an upright chassis and simultaneous wheel contact during part of each
+complete window. The authored ground runs must launch above 1 m, invert, and
+have zero wheel contact in both complete windows.
+
+The MP4 and raw-frame SHA-256 hashes are specific to the reference rendering
+and encoding stack. On other stacks, compare simulation ticks, time and wheel
+angles for the source frames and verify the new clip’s cadence and frame count.
+
+The clip follows Newton DrivePID with 0.1 kg·m² armature on the ground.
+Compare the 7–12 s mean (`isaac_window_mean_rad_s`) to the archived Isaac
+trial. Contact is intermittent, so this mean includes airborne samples.
+The 35–40 s mean and the continuous-contact controls help separate slow
+acceleration from sustained load.
+
+The Newton DrivePID ground sweep varies sliding friction (μ) from 1 to 0.01
+at zero armature and from 1 to 0.5 at default armature. Isaac Newton combines
+wheel friction 1 and caster friction 0 with the ground using the maximum.
+The converted geoms have higher priority than the plane, so the sweep sets
+the plane and casters to μ and leaves wheel friction at 1. Both wheels
+maintained contact throughout both windows in every reduced-friction run.
