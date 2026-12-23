@@ -264,7 +264,7 @@ def pallet_entry_charts(result, isaac):
     ]
 
 
-def render(plot, title, path):
+def render(plot, title, path, *, xticks=None, ylim=None):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
 
@@ -280,6 +280,10 @@ def render(plot, title, path):
     for time in plot.case_boundaries:
         axis.axvline(time, color="0.45", alpha=0.35, linewidth=0.7)
     axis.set(title=title, xlabel=plot.xlabel, ylabel=plot.ylabel)
+    if xticks is not None:
+        axis.set_xticks(xticks)
+    if ylim is not None:
+        axis.set_ylim(ylim)
     axis.grid(alpha=0.25)
     if plot.xlabel == "Trial":
         axis.set_xticks(sorted({x for line in plot.series for x in line.x}))

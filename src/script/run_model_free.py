@@ -45,6 +45,7 @@ LOCAL_MODELS = (
     "exp_pallet_entry_map", "exp_pallet_insertion", "exp_proto_sag",
     "exp_tb3_open_loop", "exp_tb3_wheel_colliders", "exp_urdf_mesh_collision",
     "exp_vendor_collision",
+    "exp_vlp16_lidar_cost",
 )
 LOCAL_VARIANTS = ("exp_planar_drive --openbase", "exp_modela_stability --local-model")
 

@@ -77,3 +77,16 @@ def test_pallet_entry_map_plots_archived_open_counts_by_height():
     for plot, counts in zip(plots, [(0, 13), (13, 3), (68, 50)]):
         assert [sum(series.y) for series in plot.series] == list(counts)
         assert all(series.x == tuple(reversed(result["zs"])) for series in plot.series)
+
+
+def test_render_applies_explicit_ticks_and_limits(monkeypatch, tmp_path):
+    pytest.importorskip("matplotlib")
+    from matplotlib.figure import Figure
+    from tools.plot_results import Chart, Series, render
+
+    saved = []
+    monkeypatch.setattr(Figure, "savefig", lambda figure, *args, **kwargs: saved.append(figure.axes[0]))
+    plot = Chart("cadence", "Sensors", "Hz", [Series("Measured", (1, 2, 4), (10, 10, 10))])
+    render(plot, "Cadence", tmp_path / "cadence.png", xticks=(0, 1, 2, 4), ylim=(0, 11))
+    assert list(saved[0].get_xticks()) == [0, 1, 2, 4]
+    assert saved[0].get_ylim() == (0, 11)
