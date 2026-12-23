@@ -41,7 +41,7 @@ MODEL_FREE = (
 LOCAL_MODELS = (
     "exp_batch_throughput", "exp_cartpole_solvers", "exp_collision_import",
     "exp_d455_limiter", "exp_d455_render_cost", "exp_franka_effort_pd",
-    "exp_jetbot_240hz", "exp_openbase_fixed_twist", "exp_openbase_velocity",
+    "exp_jetbot_240hz", "exp_jetbot_wheel_readback", "exp_openbase_fixed_twist", "exp_openbase_velocity",
     "exp_pallet_entry_map", "exp_pallet_insertion", "exp_proto_sag",
     "exp_tb3_open_loop", "exp_tb3_wheel_colliders", "exp_urdf_mesh_collision",
     "exp_vendor_collision",
