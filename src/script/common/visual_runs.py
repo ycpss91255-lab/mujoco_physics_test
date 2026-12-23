@@ -142,7 +142,9 @@ class PushCapture:
 
 
 def viz(output, reference=None):
-    from imageio_ffmpeg import write_frames
+    from .video_dependencies import video_writer
+
+    write_frames = video_writer()
     from PIL import Image
 
     captures = [PushCapture(k, output / "D1-frames", reference) for k in (10000,1000000)]

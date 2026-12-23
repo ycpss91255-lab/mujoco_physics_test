@@ -16,7 +16,9 @@ def scenario_caption(label, speed, critical, height):
 
 
 def record(path):
-    from imageio_ffmpeg import write_frames
+    from .video_dependencies import video_writer
+
+    write_frames = video_writer()
     from PIL import Image, ImageDraw
 
     width, height = 640, 360
