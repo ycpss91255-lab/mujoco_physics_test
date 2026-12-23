@@ -2,6 +2,7 @@ import argparse
 from bisect import bisect_right
 from hashlib import sha256
 import json
+import os
 import subprocess
 import sys
 import time
@@ -48,7 +49,11 @@ def record(path, seconds):
             hashes = tuple(sha256(output).hexdigest() for output in outputs)
             images.append((depth, rgb, hashes))
 
+    before = load()
     result = bench.run(profile, 1, "depth-rgb", 120, seconds * FPS, capture=capture)
+    after = load()
+    env = {key: result["run_env"][key] for key in ("renderer", "gl_backend", "mujoco")}
+    env.update(image=os.environ.get("D455_IMAGE_BASE", "unknown"), load_before=before, load_after=after)
     ready_ns = [start + active for frame, (start, active, _) in enumerate(result["samples"])
                 if bench.capture_due(frame)]
     first_ready = ready_ns[0]
@@ -75,7 +80,7 @@ def record(path, seconds):
                           "source_rgb_sha256": sha256(source).hexdigest()})
             emit(source)
     write_json(path.with_suffix(".source-frames.json"), {
-        "fps": FPS, "capture_wall_s": result["wall_s"], "run_env": result["run_env"],
+        "fps": FPS, "capture_wall_s": result["wall_s"], "run_env": env,
         "capture_ready_ns": ready_ns,
         "sensor_frames": [{"depth_sha256": hashes[0], "rgb_sha256": hashes[1]} for _, _, hashes in images],
         "frames": proof,

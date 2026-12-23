@@ -117,7 +117,15 @@ def gpu_memory():
     return sample
 
 
-def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
+def pace_remaining_ns(start_ns, now_ns, rate):
+    if rate is None:
+        return 0
+    return max(0, start_ns + round(1e9 / rate) - now_ns)
+
+
+def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None,
+        timing=None, cap_hz=APP_HZ, publish=None):
+    entered = time.perf_counter_ns()
     import mujoco
     import numpy as np
 
@@ -133,6 +141,7 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
                       for pair in range(pairs))
     model = mujoco.MjModel.from_xml_string(SCENE.format(width=width, height=height, cameras=cameras))
     data = mujoco.MjData(model)
+    model_ready = time.perf_counter_ns()
     samples = []
     hashes = [[] for _ in streams]
     outputs = [
@@ -153,7 +162,7 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
         if streams:
             from OpenGL import GL
 
-        gpu_before = gpu_memory()
+        gpu_before = gpu_memory() if timing is None else None
         if streams:
             gl = mujoco.GLContext(width, height)
             stack.callback(gl.free)
@@ -170,8 +179,10 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
             rects = [mujoco.MjrRect(0, 0, spec.width, spec.height) for _, spec in streams]
 
         clock = time.perf_counter_ns
-        start = clock()
+        context_ready = clock()
+        start = context_ready
         cpu_start = time.process_time_ns()
+        first_valid = None
         for frame in range(-warmup, frames):
             if frame == 0:
                 start = clock()
@@ -182,7 +193,9 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
                 data.mocap_pos[0, 2] = -3.05 - .002 * tick
                 data.mocap_pos[1, 0] = -.56 + (tick % 32) * .036
             mujoco.mj_step(model, data)
+            physics_ns = clock() - frame_start
             timings = []
+            render_ns = readback_ns = 0
             if capture_due(frame):
                 for (pair, spec), rect, output in zip(streams, rects, outputs):
                     render_start = clock()
@@ -195,6 +208,8 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
                     scene.flags[mujoco.mjtRndFlag.mjRND_SEGMENT] = depth
                     scene.flags[mujoco.mjtRndFlag.mjRND_IDCOLOR] = depth
                     mujoco.mjr_render(rect, scene, context)
+                    readback_start = clock()
+                    render_ns += readback_start - render_start
                     if depth:
                         mujoco.mjr_readPixels(None, output, rect, context)
                         valid = output > 0
@@ -204,20 +219,48 @@ def run(profile, pairs, mode, warmup, frames, *, moving=True, capture=None):
                         output[~valid] = np.inf
                     else:
                         mujoco.mjr_readPixels(output, None, rect, context)
-                    timings.append(clock() - render_start)
+                    stream_end = clock()
+                    readback_ns += stream_end - readback_start
+                    timings.append(stream_end - render_start)
 
-                if frame >= 0:
+                if timing is not None and first_valid is None and streams:
+                    if all(np.isfinite(output).any() if spec.kind == "depth" else output.any()
+                           for (_, spec), output in zip(streams, outputs)):
+                        first_valid = clock()
+
+            active_end = clock()
+            cap_end = active_end
+            if timing is not None:
+                remaining = pace_remaining_ns(frame_start, active_end, cap_hz)
+                if remaining > 0:
+                    time.sleep(remaining / 1e9)
+                    cap_end = clock()
+            if frame >= 0:
+                if timings:
                     for stream_hashes, probe in zip(hashes, probes):
                         stream_hashes.append(sha256(probe.tobytes()).hexdigest())
-            if frame >= 0:
-                samples.append((frame_start - start, clock() - frame_start, timings))
+                    if publish is not None:
+                        publish(len(hashes[0]))
+                ready = clock()
+                samples.append((frame_start - start, ready - frame_start, timings))
                 if capture is not None:
                     capture(frame, outputs)
-            elapsed = frame + 1 if frame >= 0 else tick + 1
-            remaining = start + elapsed * 1e9 / APP_HZ - clock()
-            if remaining > 0:
-                time.sleep(remaining / 1e9)
-        wall_s = (clock() - start) / 1e9
+                if timing is not None:
+                    timing["frames"].append((frame_start - start, physics_ns, render_ns,
+                                             readback_ns, cap_end - active_end,
+                                             ready - cap_end, len(hashes[0])))
+            if timing is None:
+                elapsed = frame + 1 if frame >= 0 else tick + 1
+                remaining = start + elapsed * 1e9 / APP_HZ - clock()
+                if remaining > 0:
+                    time.sleep(remaining / 1e9)
+        end = clock()
+        if timing is not None:
+            if first_valid is None:
+                raise RuntimeError("No valid depth and RGB frame")
+            timing.update(start_ns=start, end_ns=end, entered_ns=entered, model_ready_ns=model_ready,
+                          context_ready_ns=context_ready, first_valid_ns=first_valid)
+        wall_s = (end - start) / 1e9
         cpu_s = (time.process_time_ns() - cpu_start) / 1e9
         gpu_sample = gpu_memory()
     return {
