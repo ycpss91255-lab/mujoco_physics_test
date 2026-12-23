@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/src/script/exp_planar_drive.py", line 124, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/work/src/script/exp_planar_drive.py", line 105, in main
+    emit = stack.enter_context(context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 526, in enter_context
+    result = _enter(cm)
+             ^^^^^^^^^^
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/work/tools/record_law_videos.py", line 365, in encoder
+    from imageio_ffmpeg import write_frames
+ModuleNotFoundError: No module named 'imageio_ffmpeg'
