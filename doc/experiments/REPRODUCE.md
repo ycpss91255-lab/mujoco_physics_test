@@ -181,3 +181,37 @@ Kp = 0.5 and Ki = 2.0, up from 0.005 and 0.02. Each trial records its gains
 and the left and right wheel mass matrix diagonals (`dof_M0`) at the reference
 pose after updating armature. These include the added inertia. Isaac measured
 effective inertia from torque and acceleration in air.
+
+### Jetbot wheel velocity readback (#146)
+
+Use the pinned `MUJOCO_IMAGE` from section 1 with rootless Docker on WSL2.
+Point `ISAAC_TEST_MODELS` at the directory containing
+`converted/jetbot-4.2.xml` and its meshes from #132. This variant of
+`mj_run` exposes D3D12 and checks the EGL renderer before recording.
+The temporary output directory holds the chart, summary, full step trace
+and four seconds of both jointvel readings at one frame per simulation tick.
+
+```bash
+ISAAC_TEST_MODELS=${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}
+OUT=$(mktemp -d)
+echo "$OUT"
+docker run --rm --label ws=gazebo_ws --label owner=mujoco_physics_test-146 \
+  --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 \
+  -e LD_LIBRARY_PATH="/usr/lib/wsl/lib:${LD_LIBRARY_PATH:-}" -e MUJOCO_GL=egl \
+  -e PHYSICS_IMAGE="$MUJOCO_IMAGE" -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)" \
+  -e PHYSICS_HOST=local-WSL2 -e PHYSICS_GPU="NVIDIA GeForce RTX 5070 Ti" \
+  -e ISAAC_TEST_MODELS=/models -v "$ISAAC_TEST_MODELS:/models:ro" \
+  -v "$PWD:/work:ro" -w /work -v "$OUT:/out" -e PYTHONDONTWRITEBYTECODE=1 \
+  -e PYTHONPATH=/tmp/deps --user 0:0 --entrypoint bash "$MUJOCO_IMAGE" -euc '
+  py=/opt/mujoco-venv/bin/python
+  $py -m pip install --target /tmp/deps matplotlib==3.11.2 Pillow==13.0.0 imageio-ffmpeg==0.8.2 pytest==9.2.0 PyOpenGL==4.0.0
+  PHYSICS_RENDERER=$($py -c "import mujoco; ctx=mujoco.GLContext(64,64); ctx.make_current(); from OpenGL import GL; print(GL.glGetString(GL.GL_RENDERER).decode()); ctx.free()")
+  export PHYSICS_RENDERER
+  echo "$PHYSICS_RENDERER"
+  test "$PHYSICS_RENDERER" = "D3D12 ($PHYSICS_GPU)"
+  $py -m pytest -q -p no:cacheprovider test/unit/test_jetbot_wheel_readback.py
+  $py -m src.script.exp_jetbot_wheel_readback --out /out/146.json \
+    --chart /out/146-jetbot-wheel-readback.png --video /out/jetbot-146.mp4 \
+    --trace /out/jetbot-146-trace.json.gz
+  '
+```
