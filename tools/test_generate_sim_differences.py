@@ -104,6 +104,17 @@ class ReportTest(unittest.TestCase):
                 self.assertTrue(row[4].endswith("✗" if gain == "1e+07" else "✓"))
         self.assertIn("| D1 | FAIL | PASS | FAIL |", report)
 
+    def test_ordering_and_height_evidence(self):
+        import generate_sim_differences as report
+
+        snapshot = report.snapshot()
+        self.assertIn("14 full trajectories and 30 CLI runs gave 8", snapshot)
+        self.assertIn("Reverse name order gave a different trace in 24/24", snapshot)
+        self.assertIn("−44.344 mm", snapshot)
+        self.assertIn("Isaac data pending (paused) for the individual terms", snapshot)
+        for path, sha in report.GAZEBO_EVIDENCE.items():
+            self.assertIn(f"/blob/{sha}/{path}", snapshot)
+
     def test_records_may_have_an_explicit_verdict(self):
         self.assertEqual(summarize({"verdict": "ERROR", "pass": False}), "ERROR")
 
