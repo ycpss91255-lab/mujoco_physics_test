@@ -1,0 +1,244 @@
+{
+  "item": "155",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "ros_domain_id": 155,
+    "ros_automatic_discovery_range": "SUBNET",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "mujoco": "3.12.0",
+    "dockerfile": "docker/155.Dockerfile",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "ros_distro": "jazzy",
+    "ros_localhost_only": true,
+    "load_1min_before": 9.44,
+    "load_1min_after": 5.91
+  },
+  "model_sha256": "ef4a9cec6ce7f7dd66b22f2a2138150a7857295abc711371605a919f9f3e15c7",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "step_hz": 30,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "cases": {
+    "lidar_3d": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.7094,
+          13.131465,
+          11.810342,
+          11.562833,
+          11.60157
+        ],
+        "enabled_block_ms": [
+          111.168236,
+          111.14996,
+          109.378967,
+          111.276159,
+          117.35483
+        ],
+        "delta_ms": 0.8341875700000001,
+        "loadavg": [
+          3.94921875,
+          6.3603515625,
+          6.97314453125
+        ],
+        "delivery": {
+          "lidar_3d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999716258051178,
+            "receive_hz": 9.999716258051178,
+            "mean_ms": 3.604997155,
+            "p95_ms": 4.128412
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.853421,
+          11.607842,
+          11.630604,
+          11.886749,
+          13.100257
+        ],
+        "enabled_block_ms": [
+          113.30954,
+          108.910814,
+          111.596976,
+          111.187114,
+          111.72477
+        ],
+        "delta_ms": 0.8277505683333333,
+        "loadavg": [
+          3.50732421875,
+          5.48876953125,
+          6.5947265625
+        ],
+        "delivery": {
+          "lidar_3d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999716610531186,
+            "receive_hz": 9.999716610531186,
+            "mean_ms": 3.58035906,
+            "p95_ms": 4.036821
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          13.421716,
+          11.452172,
+          12.348469,
+          12.921248,
+          12.142655
+        ],
+        "enabled_block_ms": [
+          110.017582,
+          111.521106,
+          111.619521,
+          113.325346,
+          110.191104
+        ],
+        "delta_ms": 0.8239806650000001,
+        "loadavg": [
+          1.4443359375,
+          4.27099609375,
+          6.046875
+        ],
+        "delivery": {
+          "lidar_3d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999717224496425,
+            "receive_hz": 9.999717224496425,
+            "mean_ms": 3.574382665,
+            "p95_ms": 4.066521
+          }
+        }
+      }
+    ],
+    "noise": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          12.830855,
+          13.803264,
+          12.164939,
+          12.067703,
+          15.096183
+        ],
+        "enabled_block_ms": [
+          11.988428,
+          13.407697,
+          12.211226,
+          12.413627,
+          12.388964
+        ],
+        "delta_ms": -0.005921669999999987,
+        "loadavg": [
+          2.3955078125,
+          3.80615234375,
+          5.6962890625
+        ],
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          12.325456,
+          14.151079,
+          12.495328,
+          12.589023,
+          12.749016
+        ],
+        "enabled_block_ms": [
+          12.087261,
+          12.052241,
+          12.211533,
+          12.21817,
+          13.103217
+        ],
+        "delta_ms": -0.004395799999999994,
+        "loadavg": [
+          7.93212890625,
+          5.025390625,
+          5.92041015625
+        ],
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.564044,
+          12.026519,
+          12.472542,
+          11.793261,
+          11.536508
+        ],
+        "enabled_block_ms": [
+          11.786534,
+          12.167613,
+          13.910145,
+          12.679045,
+          11.942609
+        ],
+        "delta_ms": 0.005155119999999999,
+        "loadavg": [
+          5.9052734375,
+          5.2607421875,
+          5.91943359375
+        ],
+        "delivery": {}
+      }
+    ]
+  },
+  "capture_delivery": {},
+  "frame_sha256": []
+}

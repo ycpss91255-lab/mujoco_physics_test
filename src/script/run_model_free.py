@@ -46,6 +46,7 @@ LOCAL_MODELS = (
     "exp_jetbot_straight",
     "exp_jetbot_wheel_readback", "exp_openbase_fixed_twist", "exp_openbase_velocity",
     "exp_pallet_entry_map", "exp_pallet_insertion", "exp_proto_sag",
+    "exp_ros_output_cost",
     "exp_tb3_open_loop", "exp_tb3_wheel_colliders", "exp_urdf_mesh_collision",
     "exp_vendor_collision",
     "exp_vlp16_lidar_cost",

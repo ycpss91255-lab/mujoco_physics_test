@@ -2,6 +2,7 @@ import argparse
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from statistics import fmean
 
 
 @dataclass
@@ -22,6 +23,7 @@ class Chart:
     logarithmic: bool = False
     case_boundaries: tuple = ()
     log_y: bool = True
+    markers: bool = False
 
 
 PANELS = {
@@ -186,6 +188,64 @@ def fine_carry_charts(result, isaac):
         yield Chart(name, "Stiffness (N/m)", ylabel, series, logarithmic=True, log_y=False)
 
 
+def matched_output_chart(directory):
+    archive = {
+        "jsimu200": ("Joints + IMU\n200 Hz", 0.1954),
+        "depth30": ("Depth 640\n30 Hz", 0.8801),
+        "rgb30": ("RGB 640\n30 Hz", 1.1987),
+        "rgb60": ("RGB 640\n60 Hz", 1.6699),
+        "rgb1280": ("RGB 1280\n30 Hz", 5.1635),
+        "lidar2d": ("2D lidar\n30 Hz", None),
+        "lidar3d": ("3D lidar\n30 Hz", None),
+    }
+    prototype = {"jsimu200": 0.040, "depth30": 0.804, "rgb30": 0.448, "rgb1280": 0.630}
+    references = {}
+    labels, means, noise, archived = [], [], [], []
+    for key, (label, reading) in archive.items():
+        path = directory / f"155-matched-{key}.json"
+        if not path.exists():
+            continue
+        cases = json.loads(path.read_text())["cases"]
+        if "noise" not in cases:
+            continue
+        floor = cases.pop("noise")
+        runs, = cases.values()
+        labels.append(label)
+        means.append(fmean(run["delta_ms"] for run in runs))
+        noise.append(fmean(abs(run["delta_ms"]) for run in floor))
+        if reading is not None:
+            archived.append(reading)
+        if key in prototype:
+            references[label] = prototype[key]
+    if labels:
+        return Chart("matched", "Workload and physics rate", "Extra wall time (ms/step)", [
+            Series("MuJoCo ROS 2", tuple(labels), tuple(means)),
+            Series("Isaac OutputHub (shared host)", tuple(labels[:len(archived)]), tuple(archived)),
+            Series("MuJoCo baseline |Δ|", tuple(labels), tuple(noise)),
+            Series("Isaac prototype (#365)", tuple(references), tuple(references.values()), "none"),
+        ], markers=True)
+
+
+def ros_output_cost_charts(result):
+    cases = result["cases"]
+    panels = {
+        "callback-type": ("Callback type", ("joints", "odom_tf", "imu", "camera")),
+        "callback-count": ("Enabled callback count", ("noise", "joints", "count_2", "count_3", "count_4")),
+    }
+    for panel, (xlabel, names) in panels.items():
+        if not all(name in cases for name in names):
+            continue
+        x = names if panel == "callback-type" else tuple(range(len(names)))
+        means = tuple(fmean(run["delta_ms"] for run in cases[name]) for name in names)
+        low = tuple(min(run["delta_ms"] for run in cases[name]) for name in names)
+        high = tuple(max(run["delta_ms"] for run in cases[name]) for name in names)
+        yield Chart(panel, xlabel, "Extra active wall time (ms/step)", [
+            Series("Mean", x, means),
+            Series("Minimum", x, low),
+            Series("Maximum", x, high),
+        ], markers=True)
+
+
 def charts(result, isaac=None):
     if result.get("item") == "94-local":
         return model_a_charts(result)
@@ -196,6 +256,9 @@ def charts(result, isaac=None):
 
     if result.get("item") == "103":
         return pallet_entry_charts(result, isaac)
+    if result.get("item") == "155":
+        return list(ros_output_cost_charts(result))
+
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
     if result.get("item") == "150":
@@ -274,7 +337,7 @@ def render(plot, title, path, *, xticks=None, ylim=None):
     for line in plot.series:
         style = dict(markerfacecolor="none", markersize=9, markeredgewidth=1.6) if line.marker else {}
         axis.plot(line.x, line.y, label=line.label, linestyle=line.linestyle,
-                  marker="." if plot.logarithmic else line.marker, **style)
+                  marker="." if plot.logarithmic or plot.markers else line.marker, **style)
     if plot.logarithmic:
         axis.set(xscale="log", yscale="log" if plot.log_y else "linear")
     for time in plot.case_boundaries:
@@ -308,6 +371,10 @@ def main(argv=None):
         parser.error(str(error))
     args.out_dir.mkdir(parents=True, exist_ok=True)
     stem = "162" if item == "#162" else item
+    if item == "155" and args.result.stem == "155":
+        matched = matched_output_chart(args.result.parent)
+        if matched:
+            figures.append(matched)
     title = item
     if item == "94-local":
         dt = result["params"]["dt_s"]
@@ -321,6 +388,12 @@ def main(argv=None):
     for plot in figures:
         if item == "pallet-entry-map":
             title = PALLET_VARIANTS[plot.name]
+        if item == "155":
+            title = {
+                "matched": "Jetbot output cost across seven matched workloads",
+                "callback-type": "Jetbot ROS 2 cost by callback at 60 Hz",
+                "callback-count": "Jetbot ROS 2 cost as callbacks accumulate at 60 Hz",
+            }[plot.name]
         render(plot, title, args.out_dir / f"{stem}-{plot.name}.png")
 
 
