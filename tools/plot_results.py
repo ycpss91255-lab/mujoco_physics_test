@@ -42,6 +42,55 @@ PANELS = {
 }
 
 
+PALLET_VARIANTS = {
+    "boundingCube": "Bounding cube",
+    "convexHull": "Convex hull",
+    "convexDecomposition": "Convex decomposition",
+}
+
+
+def pallet_charts(result, isaac):
+    if isaac is None or any(isaac[axis] != result[axis] for axis in ("ys", "zs")):
+        raise ValueError("Pallet entry maps require an Isaac reference on the same grid")
+
+    heights = tuple(reversed(result["zs"]))
+    plots = []
+    for variant in PALLET_VARIANTS:
+        series = []
+        for engine, data in (("Isaac / PhysX", isaac), ("MuJoCo", result)):
+            rows = data["variants"][variant]["ascii_map_top_to_bottom"]
+            series.append(Series(engine, heights, tuple(row.count(".") for row in reversed(rows))))
+        plots.append(Chart(variant, "Height z (m)", f"Open rays out of {len(result['ys'])}", series))
+    return plots
+
+
+def render_pallet_grid(result, isaac, path):
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.colors import ListedColormap
+    from matplotlib.figure import Figure
+
+    ys = result["ys"]
+    zs = result["zs"]
+    half_width = (ys[1] - ys[0]) / 2
+    half_height = (zs[0] - zs[1]) / 2
+    extent = (ys[0] - half_width, ys[-1] + half_width, zs[-1] - half_height, zs[0] + half_height)
+    colors = ListedColormap(["#33445b", "#58c8aa"])
+    figure = Figure(figsize=(11, 6), layout="constrained")
+    FigureCanvasAgg(figure)
+    axes = figure.subplots(2, 3, sharex=True, sharey=True)
+    for axes_row, (engine, data) in zip(axes, (("Isaac / PhysX", isaac), ("MuJoCo", result))):
+        for axis, (variant, label) in zip(axes_row, PALLET_VARIANTS.items()):
+            rows = data["variants"][variant]["ascii_map_top_to_bottom"]
+            occupancy = [[cell == "." for cell in row] for row in rows]
+            axis.imshow(occupancy, extent=extent, interpolation="nearest",
+                        cmap=colors, vmin=0, vmax=1, aspect="auto")
+            axis.set_title(f"{label} · {sum(map(sum, occupancy))} open")
+            axis.set(xticks=ys[::4], yticks=zs[::-3])
+        axes_row[0].set_ylabel(f"{engine}\nz (m)")
+    figure.supxlabel("Lateral position y (m) · gray = solid, green = open")
+    figure.savefig(path, dpi=150)
+
+
 def sag_chart(result, isaac):
     def measured(label, rows, key):
         points = sorted((row[key], row["droop_mm"]) for row in rows if row["droop_mm"] > 0)
@@ -142,6 +191,8 @@ def charts(result, isaac=None):
         return model_a_charts(result)
     if result.get("item") == "D2-fine":
         return list(fine_carry_charts(result, isaac))
+    if result.get("item") == "pallet-entry-map":
+        return pallet_charts(result, isaac)
 
     if result.get("item") == "A-212" and "measurements" in result:
         return [sag_chart(result, isaac)]
@@ -227,7 +278,11 @@ def main(argv=None):
         title = f"Staged Model A | {dt*1000:.4g} ms step"
         if result["params"].get("lane") == "isaac-matched":
             stem += "-matched"
+    if item == "pallet-entry-map":
+        render_pallet_grid(result, isaac, args.out_dir / f"{item}.png")
     for plot in figures:
+        if item == "pallet-entry-map":
+            title = PALLET_VARIANTS[plot.name]
         render(plot, title, args.out_dir / f"{stem}-{plot.name}.png")
 
 
