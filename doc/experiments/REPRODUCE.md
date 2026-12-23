@@ -6,18 +6,13 @@ The MuJoCo v0.1.0-rc2 image provides Python bindings 3.12.0 in `/opt/mujoco-venv
 
 The committed round-three results and recordings predate rc2. They used simulator revision `065da2adb311` (local image `mujoco-physics-r3:065da2adb311`) on Linux x86-64 with an AMD Ryzen 9 5950X.
 
-From the physics-test repository root, pull the pinned image and define a wrapper. With a rootless daemon that maps container UID 0 to your host UID, export `DOCKER_RUN_USER=0:0` for a writable bind mount.
+From the physics-test repository root, pull the pinned image and define the wrapper below. `script/ci/mj_run.sh` installs Pillow 11.3.0 and imageio-ffmpeg 0.6.0 from a Python package index in a temporary venv and runs the pinned simulator Python. With a rootless daemon that maps container UID 0 to your host UID, export `DOCKER_RUN_USER=0:0` for a writable bind mount.
 
 ```bash
 export MUJOCO_IMAGE=ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c
 docker pull "$MUJOCO_IMAGE"
 mj_run() {
-  docker run --rm --label owner=mujoco_physics_test \
-    --user "${DOCKER_RUN_USER:-$(id -u):$(id -g)}" \
-    -e PHYSICS_IMAGE="$MUJOCO_IMAGE" -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)" \
-    -e MUJOCO_GL=egl -e PYTHONDONTWRITEBYTECODE=1 \
-    -v "$PWD:/work" -w /work --entrypoint /opt/mujoco-venv/bin/python \
-    "$MUJOCO_IMAGE" "$@"
+  script/ci/mj_run.sh "$@"
 }
 mj_run -c 'import mujoco; print(mujoco.__version__)'
 ```
@@ -59,7 +54,7 @@ export ROS_DOMAIN_ID=81
 
 For the C-221 floating multibody, run `mj_run src/script/exp_l2_loop_joint_boundary.py --artic --out test/results/C-221-artic.json`. The dynamic side has a free root and a fixed child at +0.3 m with half the root mass. MuJoCo completes all four mass lanes. The pinned Isaac 6.2.0 record stops at the kinematic-target API error. See the [MuJoCo results](../../test/results/C-221-artic.json), [give versus time](../../test/results/artifacts/C-221-artic.png), and [Isaac run](../../test/isaac_ref/C-221-artic.json).
 
-Run the law suite with `mj_run src/script/run_all.py --out-dir test/results`. PNG output requires Pillow and video output also requires imageio-ffmpeg. For a disposable container with both dependencies, use the script in §3.
+Run the law suite with `mj_run src/script/run_all.py --out-dir test/results`. The wrapper supplies the dependencies for PNG and video output.
 
 ### Isaac-matched lane
 
@@ -95,7 +90,7 @@ The pinned Isaac A-212 6.2.0 log-log fit is −1.156. Its high-stiffness undersh
 
 ## 3. Result video
 
-Run `script/ci/record_demo.sh D1` with the same image and user mapping. A temporary runtime venv adds Pillow and imageio-ffmpeg to the pinned MuJoCo Python environment. The recorder renders the D1 visual comparison at 60 frames per simulated second. Its five-second clip shows the two gains side by side with time and the green command marker.
+Run `script/ci/record_demo.sh D1` with the same image and user mapping. The recorder uses the same wrapper as the experiment commands. The recorder renders the D1 visual comparison at 60 frames per simulated second. Its five-second clip shows the two gains side by side with time and the green command marker.
 
 To record the load-precision and planar experiments, run their module entry points with `--video` and `--out`. The planar experiment records each 60 Hz physics step. Load precision samples every 1/60 simulated second for the first three seconds of each gain. Both clips encode at 60 fps.
 
