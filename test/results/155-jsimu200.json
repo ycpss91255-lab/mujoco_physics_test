@@ -1,0 +1,268 @@
+{
+  "item": "155",
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "ros_domain_id": 155,
+    "ros_automatic_discovery_range": "SUBNET",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "mujoco": "3.12.0",
+    "dockerfile": "docker/155.Dockerfile",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "ros_distro": "jazzy",
+    "ros_localhost_only": true,
+    "load_1min_before": 2.46,
+    "load_1min_after": 2.62
+  },
+  "model_sha256": "ef4a9cec6ce7f7dd66b22f2a2138150a7857295abc711371605a919f9f3e15c7",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "step_hz": 200,
+  "warmup_seconds_per_state": 2.0,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "cases": {
+    "noise": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          7.087525,
+          6.814262,
+          6.218625,
+          10.95376,
+          10.76538
+        ],
+        "enabled_block_ms": [
+          10.277856,
+          6.441056,
+          8.983638,
+          8.731745,
+          9.408521
+        ],
+        "delta_ms": 0.003338773333333324,
+        "loadavg": [
+          2.23291015625,
+          4.7158203125,
+          5.38232421875
+        ],
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.239623,
+          8.959696,
+          8.31696,
+          8.907513,
+          10.214594
+        ],
+        "enabled_block_ms": [
+          6.974707,
+          7.177418,
+          10.530034,
+          9.002608,
+          8.492991
+        ],
+        "delta_ms": -0.005767713333333321,
+        "loadavg": [
+          2.123046875,
+          4.609375,
+          5.34033203125
+        ],
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          7.654022,
+          8.814614,
+          8.080499,
+          10.045041,
+          7.409703
+        ],
+        "enabled_block_ms": [
+          9.422938,
+          8.786467,
+          9.09136,
+          10.854541,
+          7.869988
+        ],
+        "delta_ms": 0.006702358333333341,
+        "loadavg": [
+          2.33203125,
+          4.572265625,
+          5.3203125
+        ],
+        "delivery": {}
+      }
+    ],
+    "joints_imu": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          8.594806,
+          6.838011,
+          6.973086,
+          7.957016,
+          6.218356
+        ],
+        "enabled_block_ms": [
+          51.134584,
+          56.151674,
+          51.440708,
+          52.802422,
+          49.817502
+        ],
+        "delta_ms": 0.37460935833333325,
+        "loadavg": [
+          2.2802734375,
+          4.4873046875,
+          5.2841796875
+        ],
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96748002193812,
+            "receive_hz": 199.96748002193812,
+            "mean_ms": 0.46061923166666663,
+            "p95_ms": 0.645598
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96748002193812,
+            "receive_hz": 199.96748002193812,
+            "mean_ms": 0.7931360183333334,
+            "p95_ms": 1.075072
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          7.868399,
+          10.555577,
+          11.856181,
+          7.877865,
+          8.122313
+        ],
+        "enabled_block_ms": [
+          46.558872,
+          55.22253,
+          67.2467,
+          57.263037,
+          50.034351
+        ],
+        "delta_ms": 0.38340859166666663,
+        "loadavg": [
+          2.64404296875,
+          4.48876953125,
+          5.27587890625
+        ],
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96803317687235,
+            "receive_hz": 199.96803317687235,
+            "mean_ms": 0.48017161499999994,
+            "p95_ms": 0.702718
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96803317687235,
+            "receive_hz": 199.96803317687235,
+            "mean_ms": 0.8280421066666667,
+            "p95_ms": 1.204984
+          }
+        }
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          8.889,
+          8.73698,
+          10.542433,
+          10.617136,
+          8.035162
+        ],
+        "enabled_block_ms": [
+          57.005416,
+          53.623022,
+          69.525398,
+          66.672916,
+          51.083687
+        ],
+        "delta_ms": 0.41848287999999995,
+        "loadavg": [
+          2.625,
+          4.4228515625,
+          5.24560546875
+        ],
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.966906076945,
+            "receive_hz": 199.966906076945,
+            "mean_ms": 0.513503205,
+            "p95_ms": 0.763748
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.966906076945,
+            "receive_hz": 199.966906076945,
+            "mean_ms": 0.8723402599999999,
+            "p95_ms": 1.293275
+          }
+        }
+      }
+    ]
+  },
+  "capture_delivery": {},
+  "frame_sha256": []
+}
