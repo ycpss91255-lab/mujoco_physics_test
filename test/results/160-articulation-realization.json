@@ -1,0 +1,188 @@
+{
+  "schema": "physics_test.result.v1",
+  "item": "160-articulation-realization",
+  "engine": "mujoco",
+  "engine_version": {
+    "mujoco": "3.12.0"
+  },
+  "driver": "src/script/exp_l2_l3_articulation_realization.py",
+  "git_sha": "e4aec6d4f3f896414f968356a1cabb74009c56e4",
+  "image": null,
+  "timestamp_utc": "2026-12-22T08:46:29.036025+00:00",
+  "params": {
+    "outer_dt_s": 0.016666666666666666,
+    "substeps": 10,
+    "drive_steps": 600,
+    "payload_kg": 10,
+    "target_m": 0.3,
+    "gravity_m_per_s2": 9.81,
+    "solver": "Newton",
+    "integrator": "implicitfast",
+    "prismatic_limit_m": [
+      -2.0,
+      0.5
+    ],
+    "limit_target_m": 2.0,
+    "effort_cap_n": 1000000.0,
+    "hybrid_y_amplitude_m": 0.1,
+    "hybrid_yaw_amplitude_rad": 0.4,
+    "contact_slider_mass_kg": 1,
+    "contact_spring_n_per_m": 100,
+    "contact_damping_n_s_per_m": 20,
+    "contact_advance_s": 1,
+    "contact_retreat_s": 2,
+    "hybrid_base_amplitude_m": 0.3,
+    "hybrid_base_period_s": 3,
+    "hybrid_arm_mass_kg": 1
+  },
+  "measurements": {
+    "drives": [
+      {
+        "stiffness_n_per_m": null,
+        "settled_droop_m": 5.551115123125783e-17,
+        "predicted_droop_m": 0.0,
+        "peak_tracking_error_m": 5.551115123125783e-17,
+        "transverse_error_m": 0.0,
+        "peak_limit_violation_m": 0.0,
+        "settled_limit_violation_m": 0.0
+      },
+      {
+        "stiffness_n_per_m": 5000,
+        "settled_droop_m": 0.01961999999999992,
+        "predicted_droop_m": 0.019620000000000002,
+        "peak_tracking_error_m": 0.056862826263140515,
+        "transverse_error_m": 0.0,
+        "peak_limit_violation_m": 0.0,
+        "settled_limit_violation_m": 0.0
+      },
+      {
+        "stiffness_n_per_m": 10000,
+        "settled_droop_m": 0.00981000000000037,
+        "predicted_droop_m": 0.009810000000000001,
+        "peak_tracking_error_m": 0.03510849919727063,
+        "transverse_error_m": 0.0,
+        "peak_limit_violation_m": 0.0,
+        "settled_limit_violation_m": 0.0
+      },
+      {
+        "stiffness_n_per_m": 100000,
+        "settled_droop_m": 0.0009809999999999541,
+        "predicted_droop_m": 0.000981,
+        "peak_tracking_error_m": 0.006219773122079525,
+        "transverse_error_m": 0.0,
+        "peak_limit_violation_m": 0.0,
+        "settled_limit_violation_m": 0.0
+      },
+      {
+        "stiffness_n_per_m": 500000,
+        "settled_droop_m": 0.0001961999999999242,
+        "predicted_droop_m": 0.00019620000000000003,
+        "peak_tracking_error_m": 0.0007977523276693765,
+        "transverse_error_m": 0.0,
+        "peak_limit_violation_m": 0.0,
+        "settled_limit_violation_m": 0.0
+      },
+      {
+        "stiffness_n_per_m": 1000000,
+        "settled_droop_m": 9.810000000004537e-05,
+        "predicted_droop_m": 9.810000000000001e-05,
+        "peak_tracking_error_m": 9.810516235025935e-05,
+        "transverse_error_m": 0.0,
+        "peak_limit_violation_m": 0.0,
+        "settled_limit_violation_m": 0.0
+      }
+    ],
+    "hybrid": {
+      "stiffness_n_per_m": 100000,
+      "settled_droop_m": 0.001079100000000388,
+      "predicted_droop_m": 0.0010791000000000002,
+      "peak_tracking_error_m": 0.006764873633497731,
+      "transverse_error_m": 0.0,
+      "peak_limit_violation_m": 0.0,
+      "settled_limit_violation_m": 0.0,
+      "x_span_m": 0.6,
+      "y_span_m": 0.2,
+      "yaw_span_rad": 0.8,
+      "settled_sub_mm": false,
+      "hinge_excursion_rad": 0.6471232543665617,
+      "hinge_delta_vs_static_rad": 1.1102230246251565e-16,
+      "lift_delta_vs_static_m": 2.220446049250313e-16
+    },
+    "limit": {
+      "stiffness_n_per_m": 100000,
+      "settled_droop_m": 1.4997806113943255,
+      "predicted_droop_m": null,
+      "peak_tracking_error_m": 1.499780616554692,
+      "transverse_error_m": 0.0,
+      "peak_limit_violation_m": 0.003942233525856209,
+      "settled_limit_violation_m": 0.00021938860567422743,
+      "overcommand_m": 1.5,
+      "peak_effort_n": 149978.06932333318,
+      "saturated_steps": 0
+    },
+    "interfaces": [
+      {
+        "interface": "contact",
+        "peak_forward_force_n": 15.685361435046229,
+        "min_normal_force_n": 0.0006234529408270907,
+        "peak_force_balance_error_n": 7.105427357601002e-15,
+        "retreat_peak_force_n": 15.256674894786727,
+        "retreat_min_force_n": 0.0,
+        "separated_retreat_steps": 72,
+        "separated_retreat_force_max_n": 0.0,
+        "peak_penetration_m": 0.00905238198296332
+      },
+      {
+        "interface": "weld",
+        "peak_forward_force_n": 15.662210223773712,
+        "min_normal_force_n": null,
+        "peak_force_balance_error_n": 7.105427357601002e-15,
+        "retreat_peak_force_n": 14.632197670371031,
+        "retreat_min_force_n": -15.316732003802297,
+        "separated_retreat_steps": 116,
+        "separated_retreat_force_max_n": 15.316732003802297,
+        "peak_penetration_m": null
+      }
+    ]
+  },
+  "laws": [
+    {
+      "id": "static_load_over_stiffness",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "prescribed_pose",
+      "pass": true
+    },
+    {
+      "id": "prismatic_axis",
+      "pass": true
+    },
+    {
+      "id": "prismatic_limit",
+      "pass": true
+    },
+    {
+      "id": "unilateral_contact",
+      "pass": true
+    },
+    {
+      "id": "se2_pose_without_inertial_coupling",
+      "pass": true
+    }
+  ],
+  "expected_engine_differences": [
+    "Mocap parenting changes world pose without transmitting inertial load to the hinge."
+  ],
+  "pass": true,
+  "artifacts": {
+    "png": [
+      "doc/experiments/charts/assets/160-articulation-realization.png"
+    ],
+    "mp4": "160-articulation-realization.mp4",
+    "trace": "test/results/artifacts/160-trace.json"
+  },
+  "error": null
+}
