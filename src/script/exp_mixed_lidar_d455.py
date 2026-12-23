@@ -8,6 +8,8 @@ import time
 from src.script import mixed_camera as camera
 from src.script import mixed_lidar as lidar
 
+REQUIRES_LOCAL_MODELS = True
+
 
 ARMS = (1, 4)
 EXTRA_GEOMS = """

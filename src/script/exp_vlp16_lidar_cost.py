@@ -10,6 +10,8 @@ import time
 
 from src.script.common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = True
+
 
 FRAME_HZ = 60
 ARMS = (0, 1, 2, 4)

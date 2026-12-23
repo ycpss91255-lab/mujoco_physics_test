@@ -9,6 +9,8 @@ from pathlib import Path
 from src.script.common.schema import run_env
 from tools.record_law_videos import FPS, SIZE, encoder, frame_times
 
+REQUIRES_LOCAL_MODELS = True
+
 
 @dataclass(frozen=True)
 class Case:

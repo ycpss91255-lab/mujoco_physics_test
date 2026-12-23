@@ -16,6 +16,11 @@ else:
     from common.planar_ros import planar_cmd_vel
     from common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 200
+MODEL_FREE_LANES = (("planar-drive",),)
+LOCAL_VARIANTS = ((10, "--openbase"),)
+
 DT = 1 / 60
 MASS = 0.0786
 SIDE = 0.3

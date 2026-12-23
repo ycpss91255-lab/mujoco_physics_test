@@ -7,6 +7,8 @@ from pathlib import Path
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 HZ = 240
 TARGET = 10.0
 KP, KI = 0.005, 0.02

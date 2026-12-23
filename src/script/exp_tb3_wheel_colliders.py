@@ -9,6 +9,8 @@ import statistics
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 FPS = 60
 SUBSTEPS = 10
 SETTLE = 1

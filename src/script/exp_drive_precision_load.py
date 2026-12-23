@@ -16,6 +16,10 @@ else:
     from common.load_contact import load_checks
     from common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 190
+MODEL_FREE_LANES = (("#184",),)
+
 
 def payload_contact(model, data, platform, payload, force):
     gap = None

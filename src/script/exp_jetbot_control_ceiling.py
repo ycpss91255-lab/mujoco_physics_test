@@ -11,6 +11,8 @@ from time import perf_counter
 from .common.engine_version import engine_version
 from .common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 ISAAC_FREQUENCIES = (480, 1000, 2000, 5000, 10000, 1000000)
 FIT_FREQUENCIES = ISAAC_FREQUENCIES[:-1]
 FREQUENCIES = (*FIT_FREQUENCIES, 12000, 14000, 16000, 50000, 60000, 70000, 80000, 100000, 1000000)

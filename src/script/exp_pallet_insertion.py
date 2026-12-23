@@ -10,6 +10,8 @@ if __package__:
 else:
     from common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = True
+
 LANES = ("free_control", "boundingCube", "convexHull", "convexDecomposition")
 OFFSETS = (-0.15, 0.0, 0.15)
 FRONT_X = -0.605

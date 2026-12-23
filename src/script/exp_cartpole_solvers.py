@@ -10,6 +10,8 @@ if __package__:
 else:
     from common.schema import result, write
 
+REQUIRES_LOCAL_MODELS = True
+
 
 SOURCE_SHA256 = "74036911680682c6d698cc0a46f8913403ee9a0cd2071f1379b9b50a0c980110"
 SOLVERS = ("Newton", "PGS", "CG")

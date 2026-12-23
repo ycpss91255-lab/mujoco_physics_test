@@ -7,6 +7,10 @@ if __package__:
 else:
     from common.schema import run_env
 
+REQUIRES_LOCAL_MODELS = False
+CI_ORDER = 230
+MODEL_FREE_LANES = (("import-fidelity",),)
+
 MASS = 7.5
 INERTIA = (0.021, 0.034, 0.047)
 ORIGIN = (0.3, -0.2, 0.15)
