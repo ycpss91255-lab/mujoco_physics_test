@@ -43,6 +43,7 @@ LOCAL_MODELS = (
     "exp_d455_limiter", "exp_d455_render_cost", "exp_franka_effort_pd",
     "exp_jetbot_240hz", "exp_jetbot_actuator_speed", "exp_jetbot_armature",
     "exp_jetbot_control_ceiling",
+    "exp_jetbot_straight",
     "exp_jetbot_wheel_readback", "exp_openbase_fixed_twist", "exp_openbase_velocity",
     "exp_pallet_entry_map", "exp_pallet_insertion", "exp_proto_sag",
     "exp_tb3_open_loop", "exp_tb3_wheel_colliders", "exp_urdf_mesh_collision",
