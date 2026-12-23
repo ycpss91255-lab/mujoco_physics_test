@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
-image=${MUJOCO_IMAGE:-mujoco:parity-r1-679669}
+image=${MUJOCO_IMAGE:-ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c}
 mode=${1:-B-218}
 case "$mode" in
   B-218)
