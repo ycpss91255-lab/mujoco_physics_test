@@ -215,3 +215,28 @@ docker run --rm --label ws=gazebo_ws --label owner=mujoco_physics_test-146 \
     --trace /out/jetbot-146-trace.json.gz
   '
 ```
+
+### Jetbot wheel armature sweep (#143)
+
+Use the staged NVIDIA 4.2 Jetbot conversion at `converted/jetbot-4.2.xml` under
+`ISAAC_TEST_MODELS` (defaults to `~/isaac_test_models`). Use the rc2 image pinned in section 1
+with NumPy and Matplotlib. Video also needs EGL, Pillow and imageio-ffmpeg.
+Mount the model root read-only and export `PHYSICS_IMAGE` with the pinned digest,
+`PHYSICS_GIT_SHA` with the checkout revision, and `PHYSICS_GPU` and
+`PHYSICS_RENDERER` with the detected device and GL renderer inside the container.
+
+```bash
+MUJOCO_GL=egl MPLBACKEND=Agg python -m src.script.exp_jetbot_armature --video jetbot-143.mp4
+ffprobe -v error -select_streams v:0 -count_frames \
+  -show_entries stream=codec_name,avg_frame_rate,r_frame_rate,nb_read_frames,duration,width,height \
+  -of json jetbot-143.mp4
+ffmpeg -hide_banner -i jetbot-143.mp4 -vf mpdecimate=hi=0:lo=0:frac=0,showinfo -f null -
+```
+
+The PI loop targets 10 rad/s at 60 Hz and holds effort across ten physics steps.
+The sweep applies 0, 0.001 and 0.1 kg·m² to both wheel joints. It reports each wheel
+separately over the final five seconds of a 15-second command. The 60 Hz readback
+gives 0.2 Hz FFT bins up to 30 Hz. The recorded Newton/implicitfast zero-armature
+lane plays that same five-second window at simulation speed. Two more trials
+change only the friction cone to elliptic or the iteration cap from 100 to 200.
+[Isaac ripple evidence](https://github.com/ycpss91255-lab/isaac/issues/419#issuecomment-7040166895)
