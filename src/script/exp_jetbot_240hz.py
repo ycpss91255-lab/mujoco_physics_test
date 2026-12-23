@@ -1,17 +1,13 @@
 import argparse
 from hashlib import sha256
 import math
-import os
 from pathlib import Path
 
 from .common.engine_version import engine_version
+from .common.jetbot import JetbotPI, KI, KP, TARGET, TORQUE_LAG_S, TORQUE_LIMIT, model_path, wheel_dofs
 from .common.schema import result, write
 
 HZ = 240
-TARGET = 10.0
-KP, KI = 0.005, 0.02
-TORQUE_LIMIT = 0.3
-TORQUE_LAG_S = 0.05
 DURATION = 80
 SETTLE_S = 1
 ARMATURE = 0.1
@@ -27,11 +23,6 @@ CASES = [
 PERIOD_BAND_S = (12, 30)
 MIN_PEAK_AMPLITUDE = 0.01
 CHART = "doc/experiments/charts/137-jetbot-240hz.png"
-
-
-def model_path():
-    root = Path(os.environ.get("ISAAC_TEST_MODELS", "~/isaac_test_models")).expanduser()
-    return root / "converted" / "jetbot-4.2.xml"
 
 
 def spectrum(trace):
@@ -82,10 +73,6 @@ def summarize(trace):
                 low_frequency_peak=peak, fft_bin_hz=HZ / len(trace))
 
 
-def wheel_dofs(model):
-    return [int(model.joint(name).dofadr[0]) for name in ("left_wheel", "right_wheel")]
-
-
 def trial(model, solver, integrator, armature, substeps=1, duration=DURATION, on_sample=None,
           *, kp=KP, ki=KI):
     import mujoco
@@ -107,18 +94,10 @@ def trial(model, solver, integrator, armature, substeps=1, duration=DURATION, on
     mujoco.mj_step(model, data, nstep=SETTLE_S * HZ * substeps)
     start_time = data.time
 
-    integral = np.zeros(2)
-    torque = np.zeros(2)
-    blend = -math.expm1(-dt / TORQUE_LAG_S)
+    controller = JetbotPI(HZ, kp, ki, start_tick=0)
     trace = np.empty((round(duration * HZ), 2))
     for tick in range(len(trace)):
-        error = TARGET - data.qvel[dofs]
-        candidate = integral + error * dt
-        requested = kp * error + ki * candidate
-        limited = np.clip(requested, -TORQUE_LIMIT, TORQUE_LIMIT)
-        integral = np.where((requested - limited) * error <= 0, candidate, integral)
-        torque += blend * (limited - torque)
-        data.qfrc_applied[dofs] = torque
+        data.qfrc_applied[dofs] = controller.update(tick, data.qvel[dofs])
         mujoco.mj_step(model, data, nstep=substeps)
         trace[tick] = data.qvel[dofs]
         if on_sample is not None:

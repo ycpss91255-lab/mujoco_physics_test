@@ -4,16 +4,16 @@ import hashlib
 import math
 import os
 from pathlib import Path
+from statistics import mean, median, pstdev
+from time import monotonic, sleep
 
 if __package__:
-    from .common import laws
+    from .common import jetbot, laws, planar_ros
     from .common.engine_version import engine_version
-    from .common.planar_ros import planar_cmd_vel
     from .common.schema import result, write
 else:
-    from common import laws
+    from common import jetbot, laws, planar_ros
     from common.engine_version import engine_version
-    from common.planar_ros import planar_cmd_vel
     from common.schema import result, write
 
 DT = 1 / 60
@@ -203,7 +203,22 @@ def main():
     parser.add_argument("--ros", action="store_true")
     parser.add_argument("--openbase", action="store_true")
     parser.add_argument("--frame-hashes", type=Path)
+    parser.add_argument("--jetbot", action="store_true")
+    parser.add_argument("--chart", type=Path)
+
     args = parser.parse_args()
+    if args.jetbot:
+        if args.openbase or args.frame_hashes or args.ros:
+            parser.error("--jetbot uses its own ROS bridge and frame hashes")
+        path = jetbot.model_path()
+        if not path.is_file():
+            parser.error("needs local models (converted Jetbot MJCF under ISAAC_TEST_MODELS)")
+        domain = os.environ.get("ROS_DOMAIN_ID", "")
+        if not domain.isdigit() or int(domain) == 0 or os.environ.get("ROS_LOCALHOST_ONLY") != "1":
+            parser.error("set an isolated ROS_DOMAIN_ID and ROS_LOCALHOST_ONLY=1")
+        return run_jetbot(path, args.out, args.chart, args.video)
+    if args.chart:
+        parser.error("--chart requires --jetbot")
     path = None
     if args.openbase:
         if not args.ros:
@@ -231,7 +246,7 @@ def main():
     hashes = []
     with ExitStack() as stack:
         writer = stack.enter_context(context)
-        command = stack.enter_context(planar_cmd_vel()) if args.ros else None
+        command = stack.enter_context(planar_ros.planar_cmd_vel()) if args.ros else None
         emit = writer
         if args.openbase and writer:
             def emit(rendered, annotated):
@@ -264,6 +279,207 @@ def main():
                      params, measurements, checks, [],
                      rendered=bool(args.video))
     write(args.out, payload)
+    return 0 if payload["pass"] else 1
+
+
+JETBOT_SECONDS = 8
+JETBOT_CASES = (
+    ("internal", 60, None),
+    ("external", 60, None),
+    ("external_step", 240, None),
+    ("external_timer", 240, 240),
+    ("external_timer_60", 240, 60),
+    ("external_step_120", 120, None),
+)
+
+
+def applied_effort_hz(samples, hz, start, end):
+    changes = sum(a[3:] != b[3:] for a, b in zip(samples, samples[1:])
+                  if start * hz < b[0] <= end * hz)
+    return changes / (end - start)
+
+
+def jetbot_cadence(arrivals, hz):
+    if len(arrivals) < 2 or arrivals[-1][0] <= arrivals[0][0]:
+        raise ValueError("insufficient delivered Jetbot state stamps")
+    sim = [(b[0] - a[0]) / hz for a, b in zip(arrivals, arrivals[1:])]
+    wall = [(b[1] - a[1]) / 1e9 for a, b in zip(arrivals, arrivals[1:])]
+    duplicates = sim.count(0)
+    return {
+        "delivered": len(arrivals), "duplicates": duplicates,
+        "delivered_sim_hz": len(sim) / sum(sim),
+        "unique_sim_hz": (len(sim) - duplicates) / sum(sim),
+        "delivered_wall_hz": len(wall) / sum(wall),
+        "sim_jitter_ms": 1000 * pstdev(sim), "wall_jitter_ms": 1000 * pstdev(wall),
+    }
+
+
+def pace_step(started, tick, hz):
+    delay = started + tick / hz - monotonic()
+    if delay > 0:
+        sleep(delay)
+
+
+def step_response(samples, hz):
+    speeds = [(tick, (left + right) / 2) for tick, left, right, *_ in samples]
+    low, high = (next((tick for tick, speed in speeds if speed >= fraction * jetbot.TARGET), None)
+                 for fraction in (.1, .9))
+
+    def metrics(values, prefix, first_step):
+        peak = max(values, default=None)
+        last_outside = max((i for i, v in enumerate(values) if abs(v - jetbot.TARGET) > .02 * jetbot.TARGET),
+                           default=-1)
+        settled = first_step + last_outside + 1
+        return {
+            prefix + "overshoot_pct": max(0, peak / jetbot.TARGET - 1) * 100 if peak is not None else None,
+            prefix + "settling_ms": settled * 1000 / hz if settled <= len(samples) else None,
+        }
+
+    raw = [speed for _, speed in speeds]
+    window = round(.15 * hz)
+    smooth = [mean(raw[i - window:i]) for i in range(window, len(raw) + 1)]
+    return {"rise_ms": (high - low) * 1000 / hz if high is not None else None,
+            **metrics(raw, "", 1), **metrics(smooth, "smoothed_", window)}
+
+
+def jetbot_trial(path, name, hz, wall_hz, realtime=True, capture=False):
+    import mujoco
+
+    model = mujoco.MjModel.from_xml_path(str(path))
+    model.opt.timestep = 1 / hz
+    model.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_ACTUATION
+    data = mujoco.MjData(model)
+    joints = [model.joint(wheel).id for wheel in planar_ros.WHEEL_NAMES]
+    dofs = jetbot.wheel_dofs(model)
+    positions = model.jnt_qposadr[joints]
+    model.dof_armature[dofs] = 0
+    mujoco.mj_setConst(model, data)
+    controller = jetbot.JetbotPI(hz)
+    external = name != "internal"
+    bridge = planar_ros.jetbot_dds(hz, external, controller, wall_hz) if realtime else nullcontext()
+    samples, frames, command_ages = [], [], []
+    frame_stride = hz // 60
+    source_tick, effort = None, (0., 0.)
+    with bridge as dds:
+        started = monotonic()
+        for tick in range(JETBOT_SECONDS * hz):
+            if realtime:
+                pace_step(started, tick, hz)
+            if external:
+                pending = dds[1]()
+                if pending is not None and pending[0] != source_tick:
+                    source_tick, effort = pending
+                    if source_tick >= hz:
+                        command_ages.append(tick - source_tick + 1)
+            else:
+                effort = controller.update(tick, data.qvel[dofs])
+            data.qfrc_applied[dofs] = effort
+            mujoco.mj_step(model, data)
+            position = tuple(map(float, data.qpos[positions]))
+            velocity = tuple(map(float, data.qvel[dofs]))
+            if dds:
+                dds[0](tick + 1, position, velocity)
+            samples.append((tick + 1, *velocity, *effort))
+            if capture and (tick + 1) % frame_stride == 0:
+                frames.append(data.qpos.copy())
+        if realtime:
+            pace_step(started, JETBOT_SECONDS * hz, hz)
+        elapsed = monotonic() - started
+    baseline = samples[hz - 1][1:3]
+    reaction = next((tick - hz for tick, left, right, _, _ in samples[hz:]
+                     if min(left - baseline[0], right - baseline[1]) >= .05), None)
+    first_effort = next((tick - hz for tick, _, _, left, right in samples[hz:] if max(left, right) > 0), None)
+    late = list(zip(*samples[-2 * hz:]))
+    arrivals = [(tick, wall) for tick, wall in dds[2] if hz <= tick <= (JETBOT_SECONDS - 1) * hz] if dds else []
+    return {
+        "case": name, "physics_hz": hz, "physics_steps_per_batch": 1, "wall_timer_hz": wall_hz,
+        "rtf": JETBOT_SECONDS / elapsed, "reaction_steps": reaction,
+        "first_effort_steps": first_effort, "median_feedback_to_integrated_steps": median(command_ages) if command_ages else None,
+        **step_response(samples[hz:], hz),
+        "pre_step_rad_s": baseline,
+        "applied_effort_hz": applied_effort_hz(samples, hz, 1, JETBOT_SECONDS - 1),
+        "late_error_rad_s": [mean(wheel) - jetbot.TARGET for wheel in late[1:3]],
+        "late_speed_std_rad_s": [pstdev(wheel) for wheel in late[1:3]],
+        "samples": samples, "cadence": jetbot_cadence(arrivals, hz) if dds else None,
+        "arrivals": [(tick, wall - arrivals[0][1]) for tick, wall in arrivals],
+    }, (model, frames)
+
+
+def jetbot_video(path, run, simulation):
+    import mujoco
+    from PIL import Image
+
+    from tools.record_law_videos import encoder, hud
+
+    model, frames = simulation
+    model.vis.global_.offwidth, model.vis.global_.offheight = 768, 432
+    data = mujoco.MjData(model)
+    camera = mujoco.MjvCamera()
+    camera.type = mujoco.mjtCamera.mjCAMERA_TRACKING
+    camera.trackbodyid = model.body("jetbot").id
+    camera.distance, camera.azimuth, camera.elevation = .72, 132, -27
+    model.vis.quality.offsamples = 0
+    model.vis.quality.shadowsize = 256
+    proof = []
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame_stride = run["physics_hz"] // 60
+    with mujoco.Renderer(model, height=432, width=768) as renderer, encoder(path, (768, 432)) as emit:
+        from OpenGL import GL
+
+        print("GL_RENDERER", GL.glGetString(GL.GL_RENDERER).decode(), flush=True)
+        for index, qpos in enumerate(frames):
+            tick, left, right, *_ = run["samples"][(index + 1) * frame_stride - 1]
+            data.qpos[:] = qpos
+            mujoco.mj_forward(model, data)
+            renderer.update_scene(data, camera=camera)
+            raw = renderer.render()
+            proof.append({"tick": tick, "sha256": hashlib.sha256(raw.tobytes()).hexdigest()})
+            emit(hud(Image.fromarray(raw), "Jetbot", "External ROS 2 PI · physics-step publication",
+                     f"Simulation time {tick / 240:.3f} s | physics and joint states 240 Hz",
+                     f"Left {left:.2f} rad/s | right {right:.2f} rad/s").tobytes())
+    return proof
+
+
+def run_jetbot(path, output, chart, video):
+    runs = []
+    recording = None
+    before = float(Path("/proc/loadavg").read_text().split()[0])
+    for name, hz, timer in JETBOT_CASES:
+        capture = video is not None and name == "external_step"
+        run, simulation = jetbot_trial(path, name, hz, timer, capture=capture)
+        runs.append(run)
+        if capture:
+            recording = run, simulation
+    after = float(Path("/proc/loadavg").read_text().split()[0])
+    frames = jetbot_video(video, *recording) if recording else []
+    if chart:
+        from tools.plot_jetbot_loop import plot
+
+        plot(chart, runs)
+    checks = [
+        {"id": run["case"] + "_response_and_delivery",
+         "pass": run["reaction_steps"] is not None and run["cadence"]["unique_sim_hz"] > 0}
+        for run in runs
+    ]
+    expected_hz = 240
+    step_rate = runs[2]["cadence"]["unique_sim_hz"]
+    cadence = [{"id": "physics_step_delivered_cadence", "prediction_hz": expected_hz, "measured_hz": step_rate,
+                "pass": abs(step_rate - expected_hz) <= .02 * expected_hz}]
+    payload = result(
+        "jetbot-loop-placement", "mujoco", engine_version(), "src/script/exp_planar_drive.py",
+        {"model_sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "target_rad_s": jetbot.TARGET,
+         "kp": jetbot.KP, "ki": jetbot.KI, "torque_cap_nm": jetbot.TORQUE_LIMIT, "torque_lag_s": jetbot.TORQUE_LAG_S,
+         "duration_s": JETBOT_SECONDS, "step_s": 1, "nominal_rtf": 1, "armature_kg_m2": 0,
+         "cadence_window_s": [1, JETBOT_SECONDS - 1], "joint_state_depth": 32, "effort_depth": 1,
+         "sample_columns": ["tick", "left_rad_s", "right_rad_s", "left_nm", "right_nm"],
+         "arrival_columns": ["tick", "elapsed_wall_ns"]},
+        {"cases": runs, "video_source_frames": frames}, cadence, checks,
+        rendered=bool(video),
+        environment={"ros_localhost_only": os.getenv("ROS_LOCALHOST_ONLY") == "1",
+                     "ros_distro": os.getenv("ROS_DISTRO", "unknown"),
+                     "load_1min_before": before, "load_1min_after": after},
+        artifacts={"png": [chart.as_posix()] if chart else [], "mp4": video.name if video else None})
+    write(output, payload)
     return 0 if payload["pass"] else 1
 
 
