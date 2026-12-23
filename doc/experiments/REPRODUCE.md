@@ -285,3 +285,78 @@ wheel friction 1 and caster friction 0 with the ground using the maximum.
 The converted geoms have higher priority than the plane, so the sweep sets
 the plane and casters to μ and leaves wheel friction at 1. Both wheels
 maintained contact throughout both windows in every reduced-friction run.
+
+## #132 Jetbot control frequency ceiling
+
+On a MuJoCo test host, stage the converted NVIDIA Isaac 4.2 Jetbot at
+`$ISAAC_TEST_MODELS/converted/jetbot-4.2.xml`. The default model root is
+`~/isaac_test_models`. The MJCF must expose the floating body `jetbot` and the
+two positive-forward wheel torque motors `left_motor` and `right_motor` with
+symmetric control limits of ±0.1 N·m. Keep all USD, meshes, and MJCF on the test host.
+For the WSL2 run set `HEAVY` to the lead's heavy.sh, `PERF_LOCK` to the
+machine-wide perf-measure.lock and `ISAAC_TEST_MODELS` to the host model root.
+Prepare a writable `OUT` directory with Matplotlib 3.11.2 and its dependencies
+(NumPy 2.5.5) installed into `$OUT/lib` for the rc2 Python environment.
+Run from the repository root with the archived recording metadata in place.
+
+```sh
+image=ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c
+converted="$ISAAC_TEST_MODELS/converted"
+"$HEAVY" flock "$PERF_LOCK" docker run --rm --user 0:0 \
+  --label ws=gazebo_ws --label owner=mujoco_physics_test-132 \
+  --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro \
+  -e GALLIUM_DRIVER=d3d12 -e LD_LIBRARY_PATH=/usr/lib/wsl/lib \
+  -e MUJOCO_GL=egl -e PYOPENGL_PLATFORM=egl \
+  -v "$PWD:/repo:ro" -w /repo -v "$OUT:/out" -v "$converted:/models/converted:ro" \
+  -e ISAAC_TEST_MODELS=/models -e PHYSICS_IMAGE="$image" \
+  -e PHYSICS_GPU="NVIDIA GeForce RTX 5070 Ti" -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)" \
+  --entrypoint bash "$image" -ec '
+  export PATH=/opt/mujoco-venv/bin:$PATH PYTHONPATH=/out/lib
+  PHYSICS_RENDERER=$(python -c "
+import mujoco
+from OpenGL import GL
+ctx = mujoco.GLContext(64, 64)
+ctx.make_current()
+print(GL.glGetString(GL.GL_RENDERER).decode())
+ctx.free()")
+  export PHYSICS_RENDERER
+  test "$PHYSICS_RENDERER" = "D3D12 (NVIDIA GeForce RTX 5070 Ti)"
+  python -m src.script.exp_jetbot_control_ceiling --host WSL2 \
+    --out /out/132.json --chart /out/132-jetbot-control-ceiling.png \
+    --reuse-video-result test/results/132.json'
+```
+
+The driver writes the full result before exiting 1 if any law or physics
+check fails. Copy the outputs unchanged to `test/results/132.json` and
+`doc/experiments/charts/132-jetbot-control-ceiling.png`. To record afresh,
+replace `--reuse-video-result test/results/132.json` with
+`--video /out/jetbot-1khz.mp4`. D3D12 pixels can vary between recordings
+even when sampled joint states match.
+
+The sweep uses one joint position and velocity sample per control tick and
+applies PI wheel torque using the previous step's current state. Each control
+tick advances one or ten MuJoCo integrations. The sweep repeats every combination
+for the Newton, PGS, and CG constraint solvers. The measured interval starts at
+the 5 rad/s command after 250 ms of settling. The 1 MHz lane measures 55 ms of
+simulation. Other lanes measure at least 1 s and at least 8,000 control ticks.
+Each of three repeats shuffles all frequency, substep and solver combinations
+using a single random stream seeded with 132. The driver reloads the model and restarts
+the shuffle for each of three full passes. It samples one-minute load
+immediately before and after each sweep and fits each pass independently.
+Reaction is the first integration
+step when both wheel velocities exceed their pre-command values by 0.05 rad/s.
+The loop pairs each sample with a torque write in the same control tick and
+derives stamps from simulation time. These are properties of the in-process
+loop. The renderer runs a separate Newton trial at 1 kHz with one substep
+and displays the measured wheel velocities at 60 frames per simulated second.
+
+The cost fit uses the median RTF at each frequency and substep count from
+480 Hz through 10 kHz. For each solver, the median wall time per tick across
+those frequencies gives one cost for each substep count. Their slope estimates
+the integration step cost and their intercept estimates the fixed tick cost.
+The higher frequencies check the prediction independently of the fit. The
+result checks every median against the unchanged 35% relative error limit.
+Each pass spans the first rate below real time and the last rate at or above
+real time, ordered from low to high to include rebounds. For each solver and substep count,
+the lowest and highest endpoints describe what we observed across 3 passes on this host.
+The overall verdict includes all laws and all checks.
