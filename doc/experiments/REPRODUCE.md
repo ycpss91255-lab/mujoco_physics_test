@@ -4,6 +4,8 @@
 
 The MuJoCo v0.1.0-rc2 image provides Python bindings 3.12.0 in `/opt/mujoco-venv`. The scenes run CPU-only through the raw MuJoCo API.
 
+The committed round-three results and recordings predate rc2. They used simulator revision `065da2adb311` (local image `mujoco-physics-r3:065da2adb311`) on Linux x86-64 with an AMD Ryzen 9 5950X.
+
 From the physics-test repository root, pull the pinned image and define a wrapper. With a rootless daemon that maps container UID 0 to your host UID, export `DOCKER_RUN_USER=0:0` for a writable bind mount.
 
 ```bash
