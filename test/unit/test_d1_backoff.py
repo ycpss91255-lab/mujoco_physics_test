@@ -42,13 +42,16 @@ def test_sweep_rebuilds_d1(monkeypatch):
     from tools import sweep_d1_backoff as sweep
 
     source = json.loads(Path("test/results/D1.json").read_text())
-    rows = [p | {"force_balance": {}} for p in source["measurements"]["points"]]
+    baseline = [{k: v for k, v in p.items() if k != "contact_series"}
+                for p in source["measurements"]["points"]]
+    rows = [p | {"force_balance": {}} for p in baseline]
     monkeypatch.setenv("PHYSICS_GIT_SHA", "producer")
     assert hasattr(sweep, "build_result")
-    record = sweep.build_result(rows)
+    points = [p | {"contact_series": {"sim_time_s": [1.0]}} for p in baseline]
+    record = sweep.build_result([p | {"force_balance": {}} for p in points])
     assert record["git_sha"] == "producer"
     assert record["measurements"]["backoff_investigation"]["sweep"] == rows
-    assert record["measurements"]["points"] == source["measurements"]["points"]
+    assert record["measurements"]["points"] == points
     assert record["pass"] is False
     assert [law["id"] for law in record["laws"] if not law["pass"]] == ["backoff_3", "backoff_7"]
 

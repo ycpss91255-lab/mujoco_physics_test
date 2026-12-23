@@ -92,7 +92,8 @@ def build_result(rows):
         relative_error="Absolute error divided by prediction magnitude, null for zero prediction",
         relative_target_fraction=0.15, late_window_s=[4.5, 5], force_window_s=[3, 5],
         force_sampling="Every solve with pre-integration contact-point velocity",
-        sweep=rows)
+        sweep=[{key: value for key, value in row.items() if key != "contact_series"}
+               for row in rows])
     return schema.result("D1", "mujoco", {"mujoco": mujoco.__version__},
                          "tools/sweep_d1_backoff.py", params, data, laws.grade("D1", params, data), [])
 

@@ -119,6 +119,43 @@ def chart(rows, out):
     fig.savefig(out, dpi=165)
 
 
+def contact_charts(points, directory):
+    import matplotlib.pyplot as plt
+
+    for lane in ("noFF", "FF"):
+        rows = [p for p in points if p["drive_lane"] == lane]
+        fig, axes = plt.subplots(len(rows), 3, figsize=(15, 10), sharex=True, layout="constrained")
+        mode = "With" if lane == "FF" else "Without"
+        fig.suptitle(f"D1   /   {mode} velocity feed-forward     •     Shading marks the steady mean window",
+                     fontsize=17)
+        for point, (lag, backoff, force) in zip(rows, axes):
+            series = point["contact_series"]
+            t = series["sim_time_s"]
+            for ax in lag, backoff, force:
+                ax.axvspan(*series["steady_window_s"], color="#e2efe4")
+                ax.grid(axis="y", alpha=.25)
+                ax.spines[["right", "top"]].set_visible(False)
+                ax.ticklabel_format(axis="y", useOffset=False)
+            lag.set_ylabel(f"{point['stiffness']:,} N/m", weight="bold")
+            lag.plot(t, series["cube_lag_mm"], color="#155490", label="Loaded")
+            lag.plot(t, series["control_lag_mm"], color="#bf4920", label="Control")
+            lag.axhline(series["predicted_lag_mm"], color="#222", ls=":", label="Predicted control")
+            delta = np.subtract(series["cube_lag_mm"], series["control_lag_mm"])
+            backoff.plot(t, 1000 * delta, color="#155490", label="Loaded − control")
+            backoff.axhline(1000 * series["predicted_backoff_mm"], color="#bf4920", ls="--",
+                            label="Predicted")
+            force.plot(t, series["contact_normal_force_N"], color="#00746d", lw=1)
+        titles = ("Plate lag (mm)", "Paired back-off (µm)", "Plate–cube normal force (N)")
+        for ax, title in zip(axes[0], titles):
+            ax.set_title(title, weight="bold")
+        for ax in axes[0, :2]:
+            ax.legend(fontsize=8, loc="upper right")
+        for ax in axes[-1]:
+            ax.set_xlabel("Simulation time (s)")
+        fig.savefig(directory / f"D1-contact-{lane}.png", dpi=145)
+        plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--video", type=Path)
@@ -128,6 +165,7 @@ def main():
     else:
         data = json.loads(Path("test/results/D1.json").read_text())["measurements"]
         investigation = data["backoff_investigation"]
+        contact_charts(data["points"], Path(investigation["chart"]).parent)
         chart(investigation["sweep"], investigation["chart"])
 
 
