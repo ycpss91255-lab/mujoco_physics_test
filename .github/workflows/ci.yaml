@@ -87,9 +87,38 @@ jobs:
             *) python3 tools/check_sim_differences.py "$REPOSITORY" ;;
           esac
 
+  model-free-physics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    env:
+      PHYSICS_IMAGE: ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run model-free physics laws
+        run: |
+          mkdir model-free-results
+          docker run --rm --label ws=gazebo_ws --label owner=mujoco_physics_test-114 \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/repo:ro" -v "$PWD/model-free-results:/out" -w /repo \
+            -e PHYSICS_IMAGE -e GITHUB_RUN_ID -e PHYSICS_GIT_SHA="$GITHUB_SHA" \
+            -e MUJOCO_GL=egl -e LIBGL_ALWAYS_SOFTWARE=true \
+            -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
+            -e PYTHONPATH=/opt/mujoco:/opt/mujoco/framework:/tmp/deps \
+            --entrypoint bash "$PHYSICS_IMAGE" -ec '
+              "$MJ_PYTHON" -m pip install --no-deps --target /tmp/deps scipy==1.15.3 vhacdx==0.1.1 pillow imageio-ffmpeg
+              "$MJ_PYTHON" -m src.script.run_model_free --out-dir /out
+            '
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: model-free-physics
+          path: model-free-results/*.json
+
   ci-rollup:
     if: always()
-    needs: [py-compile, unit, commit-attribution, sim-differences-sync]
+    needs: [py-compile, unit, commit-attribution, sim-differences-sync, model-free-physics]
     runs-on: ubuntu-latest
     steps:
       - name: Require success from every job
@@ -97,4 +126,4 @@ jobs:
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
           echo "Needed job results: $RESULTS"
-          test "$RESULTS" = "success success success success"
+          test "$RESULTS" = "success success success success success"
