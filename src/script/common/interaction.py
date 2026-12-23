@@ -1,6 +1,8 @@
 """Finite-stiffness push and carry experiments."""
 
 
+from math import ceil
+
 import mujoco
 import numpy as np
 
@@ -27,7 +29,7 @@ def command(t, mode, sweep=SWEEP):
 
 def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False, *,
           plate_condim=3, plate_solref=PLATE_SOLREF, plate_solimp=PLATE_SOLIMP, observe_step=None,
-          sweep=SWEEP, step_end_feed_forward=True, payload_linear_damping=0):
+          sweep=SWEEP, step_end_feed_forward=True, payload_linear_damping=0, contact_forces=None):
     dt = drive.stable_step(k, 1) if dt is None else dt
     damping = drive.critical_damping(k, 1)
     carry = mode == "carry"
@@ -75,6 +77,7 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False, *
     errors, disturbances = [], []
     first_contact, contacts = None, 0
     contact_errors = []
+    force = np.zeros(6) if contact_forces is not None else None
     previous = data.body("cube").xpos.copy() if with_cube else None
     peak_speed = 0.0
     sweep_steps = drive.steps(sweep, dt)
@@ -115,6 +118,14 @@ def trial(k, lane, mode, with_cube=True, dt=None, capture=None, matched=False, *
             if matched and not carry:
                 touched = plate_body.xpos[0]+0.05 >= cube.xpos[0]-0.15-0.02
             if touched:
+                if contact_forces is not None:
+                    normal_force = 0.0
+                    for index in range(data.ncon):
+                        contact = data.contact[index]
+                        if {contact.geom1, contact.geom2} == {plate_geom, cube_geom}:
+                            mujoco.mj_contactForce(model, data, index, force)
+                            normal_force += float(force[0])
+                    contact_forces[tick] = normal_force
                 contact_errors.append(abs(errors[-1]))
                 contacts += 1
                 if first_contact is None:
@@ -175,8 +186,9 @@ def window_errors(values, prediction, first, last, edges):
 def push_point(k, lane, dt=None, matched=False, *, observe_step=None,
                plate_condim=3, plate_solref=PLATE_SOLREF, plate_solimp=PLATE_SOLIMP):
     contact = dict(plate_condim=plate_condim, plate_solref=plate_solref, plate_solimp=plate_solimp)
+    contact_forces = None if matched else {}
     row, cube, errors, first, last = trial(k, lane, "push", dt=dt, matched=matched,
-                                          observe_step=observe_step, **contact)
+                                          observe_step=observe_step, contact_forces=contact_forces, **contact)
     _, control, baseline, _, _ = trial(k, lane, "push", with_cube=False, dt=dt, matched=matched,
                                        **contact)
     if matched:
@@ -197,6 +209,27 @@ def push_point(k, lane, dt=None, matched=False, *, observe_step=None,
             start = np.searchsorted(np.arange(last) * row["dt_s"], start_s)
             if start < last:
                 cube[f"{name}_window_backoff_mm"] = float(np.mean(paired[start:last]))
+    if contact_forces is not None:
+        dt = row["dt_s"]
+        warmup_ticks = drive.steps(WARMUP, dt)
+        stride = ceil(1 / (120 * dt))
+        ticks = []
+        if contact_forces:
+            start, end = min(contact_forces), max(contact_forces)
+            ticks = list(range(start, end, stride)) + [end]
+        times = [(warmup_ticks + tick) * dt for tick in ticks]
+        row["contact_series"] = dict(
+            stride_steps=stride,
+            sweep_ticks=ticks,
+            sim_time_s=times,
+            contact_window_s=[times[0], times[-1]] if times else None,
+            steady_window_s=[(warmup_ticks + first) * dt, (warmup_ticks + last) * dt],
+            control_lag_mm=[baseline[tick] for tick in ticks],
+            cube_lag_mm=[errors[tick] for tick in ticks],
+            contact_normal_force_N=[contact_forces.get(tick, 0.0) for tick in ticks],
+            predicted_lag_mm=control["predicted_lag_mm"],
+            predicted_backoff_mm=cube["predicted_backoff_mm"],
+        )
     return row | dict(control=control, cube=cube, window_edges_s=(edges * row["dt_s"]).tolist())
 
 
