@@ -1,0 +1,990 @@
+{
+  "item": "155",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "step_hz": 200,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "capture_delivery": {},
+  "frame_sha256": [],
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "host": "cr-server-004",
+    "ros_domain_id": 155,
+    "ros_automatic_discovery_range": "SUBNET",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "mujoco": "3.12.0",
+    "dockerfile": "tools/jetbot.Dockerfile",
+    "ros_distro": "jazzy",
+    "ros_localhost_only": true,
+    "model_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
+    "sessions": [
+      {
+        "load_1min_before": 2.83,
+        "load_1min_after": 0.32,
+        "repeat_load_1min": {
+          "joints_imu": [
+            1.19,
+            0.66,
+            0.32
+          ]
+        },
+        "repeat_nproc": {
+          "joints_imu": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T06:19:18Z",
+        "launch": {
+          "ended_utc": "2027-01-02T06:22:45Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 3.26,
+          "load_1min_after": 0.37
+        }
+      },
+      {
+        "load_1min_before": 0.1,
+        "load_1min_after": 0.24,
+        "repeat_load_1min": {
+          "joints_imu": [
+            0.32,
+            0.33,
+            0.24
+          ]
+        },
+        "repeat_nproc": {
+          "joints_imu": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T06:37:15Z",
+        "launch": {
+          "ended_utc": "2027-01-02T06:40:40Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.02,
+          "load_1min_after": 0.22
+        }
+      },
+      {
+        "load_1min_before": 0.36,
+        "load_1min_after": 0.18,
+        "repeat_load_1min": {
+          "joints_imu": [
+            0.32,
+            0.23,
+            0.18
+          ]
+        },
+        "repeat_nproc": {
+          "joints_imu": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T06:55:01Z",
+        "launch": {
+          "ended_utc": "2027-01-02T06:58:26Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.3,
+          "load_1min_after": 0.17
+        }
+      },
+      {
+        "load_1min_before": 0.5,
+        "load_1min_after": 0.29,
+        "repeat_load_1min": {
+          "joints_imu": [
+            0.31,
+            0.35,
+            0.29
+          ]
+        },
+        "repeat_nproc": {
+          "joints_imu": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T07:12:42Z",
+        "launch": {
+          "ended_utc": "2027-01-02T07:16:07Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.45,
+          "load_1min_after": 0.29
+        }
+      }
+    ],
+    "retained_run": {
+      "started_utc": "2027-01-02T07:26:23Z",
+      "repeat_nproc": {
+        "noise": [
+          12,
+          12,
+          12
+        ]
+      },
+      "launch": {
+        "ended_utc": "2027-01-02T07:29:48Z",
+        "nproc_before": 12,
+        "nproc_after": 12,
+        "load_1min_before": 0.28,
+        "load_1min_after": 0.03
+      },
+      "load_1min_before": 0.34,
+      "load_1min_after": 0.03,
+      "repeat_load_1min": {
+        "noise": [
+          0.21,
+          0.09,
+          0.03
+        ]
+      }
+    }
+  },
+  "session_summary": {
+    "joints_imu": {
+      "sessions": [
+        {
+          "min_ms": 0.2946098683333333,
+          "median_ms": 0.4050789416666667,
+          "max_ms": 0.4510375183333333,
+          "mean_ms": 0.3835754427777778,
+          "spread": true,
+          "mixed_levels": true,
+          "split_ms": 0.3728236933333333
+        },
+        {
+          "min_ms": 0.3202401516666667,
+          "median_ms": 0.38539248166666673,
+          "max_ms": 0.40991437166666667,
+          "mean_ms": 0.3718490016666667,
+          "spread": false,
+          "mixed_levels": true,
+          "split_ms": 0.3987434541666667
+        },
+        {
+          "min_ms": 0.31156738000000006,
+          "median_ms": 0.38132119499999995,
+          "max_ms": 0.3891970216666667,
+          "mean_ms": 0.3606951988888889,
+          "spread": false,
+          "mixed_levels": true,
+          "split_ms": 0.3766591625
+        },
+        {
+          "min_ms": 0.3808824633333333,
+          "median_ms": 0.3830694216666667,
+          "max_ms": 0.4440142183333333,
+          "mean_ms": 0.4026553677777778,
+          "spread": false,
+          "mixed_levels": true,
+          "split_ms": 0.36332074166666667
+        }
+      ],
+      "medians_ms": [
+        0.4050789416666667,
+        0.38539248166666673,
+        0.38132119499999995,
+        0.3830694216666667
+      ],
+      "envelope_ms": [
+        0.38132119499999995,
+        0.4050789416666667
+      ],
+      "disagreement": false
+    }
+  },
+  "cases": {
+    "noise": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          22.041626,
+          18.745145,
+          18.11326,
+          18.087519,
+          16.856563
+        ],
+        "enabled_block_ms": [
+          16.455531,
+          16.683772,
+          17.243943,
+          17.368251,
+          21.843498
+        ],
+        "delta_ms": -0.007081863333333326,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          16.873143,
+          18.311763,
+          17.746248,
+          17.995596,
+          16.690817
+        ],
+        "enabled_block_ms": [
+          17.324439,
+          22.274668,
+          18.15807,
+          17.918494,
+          21.889719
+        ],
+        "delta_ms": 0.016579705,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.004664,
+          17.096806,
+          17.083115,
+          15.894445,
+          18.163207
+        ],
+        "enabled_block_ms": [
+          16.49025,
+          16.360254,
+          18.346954,
+          16.982181,
+          18.183934
+        ],
+        "delta_ms": 0.00020222666666666573,
+        "delivery": {}
+      }
+    ],
+    "joints_imu": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          20.609295,
+          16.651851,
+          17.93749,
+          21.388616,
+          17.856753
+        ],
+        "enabled_block_ms": [
+          86.577034,
+          77.481371,
+          64.496948,
+          56.476765,
+          80.034398
+        ],
+        "delta_ms": 0.4510375183333333,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96151973841074,
+            "receive_hz": 199.96151973841074,
+            "mean_ms": 0.7778632983333333,
+            "p95_ms": 1.096529
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96151973841074,
+            "receive_hz": 199.96151973841074,
+            "mean_ms": 1.7474807200000002,
+            "p95_ms": 2.529156
+          }
+        },
+        "block_delta_ms": [
+          0.5497311583333333,
+          0.5069126666666667,
+          0.3879954833333334,
+          0.2924012416666667,
+          0.5181470416666667
+        ],
+        "block_levels": [
+          "high",
+          "high",
+          "high",
+          "low",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.667871,
+          20.913384,
+          15.878582,
+          17.968094,
+          22.124657
+        ],
+        "enabled_block_ms": [
+          77.719485,
+          62.954466,
+          60.970443,
+          74.970308,
+          60.985251
+        ],
+        "delta_ms": 0.4050789416666667,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.9589133089819,
+            "receive_hz": 199.9589133089819,
+            "mean_ms": 0.7590356866666667,
+            "p95_ms": 1.139886
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.9589133089819,
+            "receive_hz": 199.9589133089819,
+            "mean_ms": 1.6802107283333334,
+            "p95_ms": 2.575305
+          }
+        },
+        "block_delta_ms": [
+          0.5004301166666667,
+          0.35034234999999997,
+          0.37576550833333333,
+          0.47501845000000004,
+          0.3238382833333333
+        ],
+        "block_levels": [
+          "high",
+          "low",
+          "high",
+          "high",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          16.621242,
+          19.911288,
+          18.135993,
+          18.018696,
+          20.392729
+        ],
+        "enabled_block_ms": [
+          55.214362,
+          51.010104,
+          55.114497,
+          51.040529,
+          57.466377
+        ],
+        "delta_ms": 0.2946098683333333,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96161816723927,
+            "receive_hz": 199.96161816723927,
+            "mean_ms": 0.64384609,
+            "p95_ms": 1.095289
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96161816723927,
+            "receive_hz": 199.96161816723927,
+            "mean_ms": 1.4364486466666666,
+            "p95_ms": 2.217576
+          }
+        },
+        "block_delta_ms": [
+          0.3216093333333333,
+          0.2591568,
+          0.3081542,
+          0.27518194166666665,
+          0.3089470666666667
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "low",
+          "low"
+        ],
+        "level": "low",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.057684,
+          19.298023,
+          18.098667,
+          18.020272,
+          18.031577
+        ],
+        "enabled_block_ms": [
+          57.0079,
+          50.746392,
+          74.107368,
+          83.297895,
+          56.582157
+        ],
+        "delta_ms": 0.38539248166666673,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.9582482511959,
+            "receive_hz": 199.9582482511959,
+            "mean_ms": 0.7518355516666667,
+            "p95_ms": 1.079112
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.9582482511959,
+            "receive_hz": 199.9582482511959,
+            "mean_ms": 1.6377087783333333,
+            "p95_ms": 2.418117
+          }
+        },
+        "block_delta_ms": [
+          0.33291846666666663,
+          0.2620697416666667,
+          0.46673917499999995,
+          0.5439801916666667,
+          0.3212548333333334
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "high",
+          "high",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.916953,
+          16.237544,
+          17.992739,
+          16.552579,
+          20.432748
+        ],
+        "enabled_block_ms": [
+          62.310742,
+          75.021828,
+          67.638448,
+          67.691758,
+          62.41841
+        ],
+        "delta_ms": 0.40991437166666667,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95225060274706,
+            "receive_hz": 199.95225060274706,
+            "mean_ms": 0.76310282,
+            "p95_ms": 1.090085
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95225060274706,
+            "receive_hz": 199.95225060274706,
+            "mean_ms": 1.6992555983333333,
+            "p95_ms": 2.539516
+          }
+        },
+        "block_delta_ms": [
+          0.3699482416666667,
+          0.4898690333333333,
+          0.41371424166666665,
+          0.42615982499999994,
+          0.3498805166666667
+        ],
+        "block_levels": [
+          "low",
+          "high",
+          "high",
+          "high",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.705296,
+          19.051739,
+          17.989253,
+          21.247066,
+          16.812486
+        ],
+        "enabled_block_ms": [
+          59.094562,
+          49.472545,
+          55.543128,
+          56.070147,
+          64.769549
+        ],
+        "delta_ms": 0.3202401516666667,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96381028299655,
+            "receive_hz": 199.96381028299655,
+            "mean_ms": 0.6580716533333333,
+            "p95_ms": 1.094695
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.96381028299655,
+            "receive_hz": 199.96381028299655,
+            "mean_ms": 1.4670364666666666,
+            "p95_ms": 2.521108
+          }
+        },
+        "block_delta_ms": [
+          0.34491055000000004,
+          0.25350671666666663,
+          0.31294895833333336,
+          0.2901923416666667,
+          0.39964219166666665
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "low",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          21.258827,
+          18.024363,
+          17.828458,
+          21.480314,
+          16.914628
+        ],
+        "enabled_block_ms": [
+          58.728068,
+          55.56989,
+          74.395239,
+          70.10448,
+          65.50163
+        ],
+        "delta_ms": 0.38132119499999995,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95969512405233,
+            "receive_hz": 199.95969512405233,
+            "mean_ms": 0.7203083283333334,
+            "p95_ms": 1.098035
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95969512405233,
+            "receive_hz": 199.95969512405233,
+            "mean_ms": 1.6106659266666665,
+            "p95_ms": 2.52027
+          }
+        },
+        "block_delta_ms": [
+          0.312243675,
+          0.3128793916666667,
+          0.4713898416666667,
+          0.4052013833333333,
+          0.40489168333333336
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "high",
+          "high",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          20.637789,
+          17.868094,
+          17.265294,
+          17.810143,
+          16.771742
+        ],
+        "enabled_block_ms": [
+          55.107045,
+          55.917704,
+          57.560035,
+          51.641561,
+          57.067145
+        ],
+        "delta_ms": 0.31156738000000006,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95814789316063,
+            "receive_hz": 199.95814789316063,
+            "mean_ms": 0.6438586716666667,
+            "p95_ms": 1.108516
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95814789316063,
+            "receive_hz": 199.95814789316063,
+            "mean_ms": 1.4397121433333333,
+            "p95_ms": 2.56776
+          }
+        },
+        "block_delta_ms": [
+          0.2872438,
+          0.3170800833333333,
+          0.3357895083333334,
+          0.2819284833333333,
+          0.33579502499999997
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "low",
+          "low"
+        ],
+        "level": "low",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.738455,
+          17.849222,
+          18.169052,
+          17.99269,
+          21.515017
+        ],
+        "enabled_block_ms": [
+          73.779284,
+          69.501276,
+          55.402695,
+          56.945375,
+          71.154019
+        ],
+        "delta_ms": 0.3891970216666667,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95921331946317,
+            "receive_hz": 199.95921331946317,
+            "mean_ms": 0.731105475,
+            "p95_ms": 1.100908
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95921331946317,
+            "receive_hz": 199.95921331946317,
+            "mean_ms": 1.652409315,
+            "p95_ms": 2.544449
+          }
+        },
+        "block_delta_ms": [
+          0.46700690833333336,
+          0.4304337833333334,
+          0.31028035833333334,
+          0.32460570833333335,
+          0.41365835000000006
+        ],
+        "block_levels": [
+          "high",
+          "high",
+          "low",
+          "low",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          21.596045,
+          16.487133,
+          18.086536,
+          17.819308,
+          18.067402
+        ],
+        "enabled_block_ms": [
+          81.40742,
+          66.383121,
+          75.549161,
+          75.390272,
+          59.734981
+        ],
+        "delta_ms": 0.4440142183333333,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.9628613643388,
+            "receive_hz": 199.9628613643388,
+            "mean_ms": 0.79918082,
+            "p95_ms": 1.128798
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.9628613643388,
+            "receive_hz": 199.9628613643388,
+            "mean_ms": 1.7946805016666667,
+            "p95_ms": 2.559184
+          }
+        },
+        "block_delta_ms": [
+          0.498428125,
+          0.4157999,
+          0.47885520833333334,
+          0.4797580333333333,
+          0.347229825
+        ],
+        "block_levels": [
+          "high",
+          "high",
+          "high",
+          "high",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.771712,
+          18.221024,
+          17.948856,
+          16.924484,
+          17.928902
+        ],
+        "enabled_block_ms": [
+          78.265147,
+          76.357491,
+          46.066663,
+          43.628027,
+          73.007128
+        ],
+        "delta_ms": 0.3808824633333333,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95606878521158,
+            "receive_hz": 199.95606878521158,
+            "mean_ms": 0.7132003483333333,
+            "p95_ms": 1.106463
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95606878521158,
+            "receive_hz": 199.95606878521158,
+            "mean_ms": 1.5785841633333333,
+            "p95_ms": 2.557987
+          }
+        },
+        "block_delta_ms": [
+          0.5041119583333333,
+          0.4844705583333333,
+          0.23431505833333333,
+          0.22252952500000003,
+          0.45898521666666664
+        ],
+        "block_levels": [
+          "high",
+          "high",
+          "low",
+          "low",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          16.6319,
+          15.046694,
+          16.829862,
+          17.861327,
+          16.894585
+        ],
+        "enabled_block_ms": [
+          65.210697,
+          63.940523,
+          56.594984,
+          59.014176,
+          68.345641
+        ],
+        "delta_ms": 0.3830694216666667,
+        "delivery": {
+          "joints": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95825098338818,
+            "receive_hz": 199.95825098338818,
+            "mean_ms": 0.690427825,
+            "p95_ms": 1.155697
+          },
+          "imu": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 199.95825098338818,
+            "receive_hz": 199.95825098338818,
+            "mean_ms": 1.53448068,
+            "p95_ms": 2.601278
+          }
+        },
+        "block_delta_ms": [
+          0.4048233083333333,
+          0.407448575,
+          0.33137601666666666,
+          0.34294040833333334,
+          0.4287588
+        ],
+        "block_levels": [
+          "high",
+          "high",
+          "low",
+          "low",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 4
+      }
+    ]
+  }
+}

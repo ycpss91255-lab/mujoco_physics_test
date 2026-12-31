@@ -1,0 +1,1026 @@
+{
+  "item": "155",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "step_hz": 60,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "capture_delivery": {},
+  "frame_sha256": [],
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "host": "cr-server-004",
+    "ros_domain_id": 155,
+    "ros_automatic_discovery_range": "SUBNET",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "mujoco": "3.12.0",
+    "dockerfile": "tools/jetbot.Dockerfile",
+    "ros_distro": "jazzy",
+    "ros_localhost_only": true,
+    "model_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
+    "sessions": [
+      {
+        "load_1min_before": 2.99,
+        "load_1min_after": 3.08,
+        "repeat_load_1min": {
+          "camera": [
+            6.06,
+            3.1,
+            3.08
+          ]
+        },
+        "repeat_nproc": {
+          "camera": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T15:37:54Z",
+        "launch": {
+          "ended_utc": "2027-01-01T15:45:56Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 3.01,
+          "load_1min_after": 3.08
+        }
+      },
+      {
+        "load_1min_before": 5.63,
+        "load_1min_after": 1.69,
+        "repeat_load_1min": {
+          "camera": [
+            3.6,
+            3.28,
+            1.69
+          ]
+        },
+        "repeat_nproc": {
+          "camera": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T16:14:04Z",
+        "launch": {
+          "ended_utc": "2027-01-01T16:21:55Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 5.64,
+          "load_1min_after": 1.69
+        }
+      },
+      {
+        "load_1min_before": 2.6,
+        "load_1min_after": 1.06,
+        "repeat_load_1min": {
+          "camera": [
+            1.37,
+            1.11,
+            1.06
+          ]
+        },
+        "repeat_nproc": {
+          "camera": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T16:59:53Z",
+        "launch": {
+          "ended_utc": "2027-01-01T17:07:27Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 2.3,
+          "load_1min_after": 1.06
+        }
+      },
+      {
+        "load_1min_before": 2.19,
+        "load_1min_after": 1.83,
+        "repeat_load_1min": {
+          "camera": [
+            2.18,
+            2.52,
+            1.83
+          ]
+        },
+        "repeat_nproc": {
+          "camera": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T18:07:58Z",
+        "launch": {
+          "ended_utc": "2027-01-01T18:15:49Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 2.03,
+          "load_1min_after": 1.83
+        }
+      }
+    ],
+    "retained_run": {
+      "started_utc": "2027-01-01T19:11:27Z",
+      "repeat_nproc": {
+        "noise": [
+          12,
+          12,
+          12
+        ]
+      },
+      "launch": {
+        "ended_utc": "2027-01-01T19:15:35Z",
+        "nproc_before": 12,
+        "nproc_after": 12,
+        "load_1min_before": 5.76,
+        "load_1min_after": 6.72
+      },
+      "load_1min_before": 5.54,
+      "load_1min_after": 6.72,
+      "repeat_load_1min": {
+        "noise": [
+          4.25,
+          7.77,
+          6.72
+        ]
+      }
+    }
+  },
+  "session_summary": {
+    "camera": {
+      "sessions": [
+        {
+          "min_ms": 142.02136431666665,
+          "median_ms": 142.54055614166666,
+          "max_ms": 155.25259376833336,
+          "mean_ms": 146.60483807555556,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 136.2354086183333,
+          "median_ms": 140.90767213166666,
+          "max_ms": 142.57824081333334,
+          "mean_ms": 139.90710718777777,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 131.140305205,
+          "median_ms": 131.427662855,
+          "max_ms": 131.58457183,
+          "mean_ms": 131.3841799633333,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 139.47512562166668,
+          "median_ms": 140.77084072500003,
+          "max_ms": 141.4804535016667,
+          "mean_ms": 140.5754732827778,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        }
+      ],
+      "medians_ms": [
+        142.54055614166666,
+        140.90767213166666,
+        131.427662855,
+        140.77084072500003
+      ],
+      "envelope_ms": [
+        131.427662855,
+        142.54055614166666
+      ],
+      "disagreement": false
+    }
+  },
+  "cases": {
+    "noise": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          10.091825,
+          9.309794,
+          9.540886,
+          8.995281,
+          9.760933
+        ],
+        "enabled_block_ms": [
+          9.613158,
+          10.172713,
+          10.132436,
+          10.049592,
+          10.194837
+        ],
+        "delta_ms": 0.004106695000000009,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          10.322873,
+          10.306874,
+          11.153703,
+          10.755173,
+          10.908195
+        ],
+        "enabled_block_ms": [
+          10.153804,
+          9.612102,
+          10.214089,
+          10.718295,
+          10.315803
+        ],
+        "delta_ms": -0.004054541666666663,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.548511,
+          9.190481,
+          9.754048,
+          9.450939,
+          9.868319
+        ],
+        "enabled_block_ms": [
+          9.361794,
+          9.485,
+          9.531647,
+          9.878703,
+          9.557371
+        ],
+        "delta_ms": 3.6950000000028166e-06,
+        "delivery": {}
+      }
+    ],
+    "camera": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          8.456746,
+          10.666371,
+          10.288222,
+          12.343774,
+          12.553343
+        ],
+        "enabled_block_ms": [
+          17328.076924,
+          18525.412254,
+          18559.018959,
+          19219.548752,
+          19573.807828
+        ],
+        "delta_ms": 155.25259376833336,
+        "first_block_sha256": [
+          "7050ddd6be0bdfc1685cc9ae9ef73b38c5411445d0d02e0c7f3255fb38eb0d2d",
+          "82647f70310dc09c5a473954bb48775592462935051e37bf1f8f670d1128b205",
+          "24ca294af72400aaa6a4ba862c6e13b5dde4675150b5627781617ccdf9c23223",
+          "bcf400ca129564e6939b227444e570bf08ade6ac511876a1d488b5ed3806ca49",
+          "e62d04afd8ce3b56e50124be9e2e432204a237ac25152bcd415ed13b28aa97ff",
+          "ad3eeede4ecbb52b1e564a99c3a09df39fc027598079895e2f67965663a633bf",
+          "1f986b1d96b7f3d42eb28ebee37fef0e1059a4d501f6cb762d800e0fe20360f3",
+          "57aa8ecc5da56d4ca240df757a2fa067c0bbbfa6e831c8701df80162723adee2",
+          "83a7b4b83c91710e7a3b505bd295aabd4b524f95f27f0a09c99f775fb9f698e3",
+          "8a40067583142db59f2423e355f3480850b905d0d9a95d8483766f433851c8c8",
+          "c85a852aa052a1f62baf6843cf43f181aa3cdc9919016f57f6c00f0e49662bd9",
+          "2fc7dbb20ed3d87cf54d45209be7bcc9bb24365fc2e25da9f38aeca4cf73e785",
+          "e239a07b1b603ee1a2b14d7c29cbce017bf4a8bf6dc584e086fa9f724e855167",
+          "86fee54728a5ec1a5c6dc364e03fc5e42c5179b37c964381caaa5875fd5f20d7",
+          "668b7c72eb2e4f60ec6b5c7fa3f79afa0eac98411d53db0f71f00e6e758644c0",
+          "d8dc85fd46550c561b785a98f60cccaf50fb7b3a6594602304bce8e6f1c3954e",
+          "f642f873f126bce9de8649edbceeb5219628e1c5a1df4a6da8f86832fe30c88a",
+          "2f48a40a6e24d011737a59dea35c4f85e16e2270ea190b4b02491b976aee248d",
+          "da570926c5b395ac539a1d752c70cdc164909d3b9c406f4b7367019ffcebf89e",
+          "f3b057aaf3509f1470e5d052dcfe503a0178795b4014560a8559cbcbf21559e4",
+          "7ebab7afa8219a56bd83092cd23447c3625bf0da635b5a79f47a2eb8177dbe1f",
+          "1b2b66d7c0678b906302ce25519775e3e5b2d508d3effa6d282453b5427da485",
+          "fca81201e570699f6fced04d9e20b0e9ac61848631034ceb61c45e97e1911c17",
+          "92b933a278b33e730ad460119cfa7517f02618f24e64b02bee87f50c95a86db7",
+          "5613cc0e29af7d535dce56a7527186840412e77f4f5fa363706ebf26324a0b35",
+          "02344ac9700ae7d55b52fa7322b740687dcf9fa97745819d7b5cb9111a58a44d",
+          "ae862fcde5277506cfcff6c0ae558814599608fafea98d8561fd95569fa08c81",
+          "718fa2dccbf4f0da110e6462f88a30b76befbf92c6a4e6e77390955011f2bbd7",
+          "6449f24d32329581add547454a66c97a0a2e633bba96379659da09b1acac59fb",
+          "dfd852a5a550b870aceb5eb9c4813d4d0c31e987504797dbd2036103c241653b",
+          "3b4f8450fdf340c091bf94fdaee878306b8d6f0ebe96f5043eb541afc96a768a",
+          "13de9386e42352de27e497f8f63307f272a3c2cca99a0d906886cf849f2672bb",
+          "757221ca7e22715c16cb63db0dfc87a8b3018b3a95fba48c5b97d30dd4135a29",
+          "02a15b89679001c81f8548e953d6082d706672c7dbfb327d7b9b2f83c1c9a608",
+          "62cf5e08b0133205f389d69b4b40db119b37266f21b5d600c76808e45958f09c",
+          "24914b3c791cab1abba71fbd1b52ef1f4428ba1725648d64ad8dda1640c49d76",
+          "0da308d4bd6475141caf2d6b236d0115acbc0047efc8c301b3262321af3cd5f2",
+          "09bd85a1840e5d7d6a1de9a4e57178620fd230d0f25e6f4ddca2b73a8138710a",
+          "b56d7ebfae119bbaec01be0e5166ae5bcc44116ce1db7ec6bc0cf7d8dbe7a0a8",
+          "2154f472d63b270828f858282c6d804796fb5ae34b258f2ab337dab5272a0339",
+          "c32e185bf73bdf1e3879d3c6ab8d5821ed26848e1ea8c694b7953dfd0b39795c",
+          "47698e451da01b5443736b76561a353ed8380021f9646f8fd118c1f08193de1f",
+          "64057203fef5bb37d613ce4291c102c1f4490b960328acd8c27c61c99fffd116",
+          "546f67f6e303abfbe9d9f46ca44ef315a15699c76b8904bb0398980d3722fb89",
+          "e0b51fdcedae5ab7dc6285278894e9a4bc1bebe6defcbd18a3be787f04b4a0c3",
+          "6f9f8bc21d9178e465656af3a93b1a1fc2010b9fdc8aba0f20744ce4bcbfed14",
+          "9c9ba981fa7bc5d7baab40210f57b8b5daca8e1bbca09747a9fe9e4a90046627",
+          "02c8e05fbf17d7d417beeaed9de6d212ed229d6033f9ddbf2a3a0f1b299018e9",
+          "05262c87d6d9901a38c5de29456fb62fe5e07acafb4f8678f3424f0a1a4212be",
+          "6efb481cfdc3d7ee8e83d423542bb04c3118f9d29b9c45298ea5f2691fae6498",
+          "4b21d2247162ec7d4cd521c5d872b1089886e51ca6057b8742d1393708658e82",
+          "ef33cb460f162de1079420d29d703a4ebd1c54a661da437fccda7368f9670caf",
+          "b68c3f7c9e858a6130111bf4944024ac584f533f5cc854cf5bdcb55a9eb64f93",
+          "232ef6981a3b6a14a25e95ad1be4bdbe4a8937e4fa6259baeba0172a92929671",
+          "20e7765ef6aba9485cb3c1681e5a575e106af2a68c9b6011be001e57c14bab60",
+          "56e85b20c653a1577ce68f5a6bbea33febf78b66a1d5adf9d6a76f4a19d3b688",
+          "de2c31dfefe75a56c40213b3e6f69323498f24dd02865cf235a6130dde9d350e",
+          "d259f494622d31c1b80ecb54733e2c332a9f47ae18f456ee18e601657ae68d88",
+          "60f11bb1b913359a1fd3b46c2860c3a176d1e447651eb8b0261d04b58175307c",
+          "4cf318f6768df4e196b8714acb3becd05789cb6a0fd5687cf51ca8c7f35d5127",
+          "bc5cc61454ff69647f49c2271cd44b14b0a151c01550aefa0298fcbceaf76504",
+          "f3e05b49eab3dfc705cec249a617365b84249a1e4f969cf2216c583562346fb9",
+          "bc0178b8a9148c551345089c6dd4837c63d72700e72856920a073cee958ded13",
+          "61d4d5142f11cc488e0983169e79d13c786e919dd231e81fc6b43440dc50272c",
+          "126353f26ca8eff8d3a513dea87771a481f1fa1d652756dd3be7eb9386659d91",
+          "ef008bbc48c128ef5a418ee212c7e910eb5f559a1b4ca987f97a30b4ec9e7ce8",
+          "9cfd4a0fd3ae10b18f2b548dbd9deab43ddd445849b840b0fd8d46a0239609ee",
+          "d4f09a9417c491ffdf2c14b2d08091e2fcca4b12ca28cb201dd8c38afb496cc3",
+          "29773b7a942e8391b8499f894c2b5a8770e68162b60175c1175a58d72b809a2a",
+          "f0c42e9ac25fbfaf7370fa6846188bf1809d5b1a74c3871339004bc84bf65055",
+          "cbb3a0cc091ec9b27dae91dacd056dd8c5aef22b66c94b9ec8b7f70a427633dc",
+          "2301914d39c3ed3c655bc6a056190f868d131c3105590288847b7b9569b558a4",
+          "54b20621584419ef594530c15b629e33c2a7cb3051ef9679987cea81734e815e",
+          "2f81427b4a2b1a20aed1b7093a51aa4b9e62cf2898d4822bab6c69fa8fcc529e",
+          "5736e8cb034b88d2ac70f9ef53e337f824dd7d8fd81c424d4864346ac3c854aa",
+          "d12dbc6a324300df3ab8cd7f4ea83c12a1ec5a86767d5936720262c1439a7cd8",
+          "1ac37061c4d3503c00b0b076d51c089c87b68ce27d562755c36fc068e10f021d",
+          "9c109725a43b62685d805d2cec9a1deab89c9145f3e6377bf33df6c175235ef0",
+          "0ac084d069072ba81cb40d2787d0c71d7b38c542876bd31fa5f194ceae7fd810",
+          "8ffef0b9ce3968b8d56aacf2cdcb3e75c954915b3bbb5736efbcfd5c1d426f54",
+          "7e255b2dc902d284eb5eea9137709e2afed4d7c080752bb606d891b9ff9fd073",
+          "4ea87b62e8cbb888c6180877b87f7c6005a4e4acd68de53427a2e896429fb79a",
+          "0d53f0b765df13964d7394be7cd9445813b654fc485620a7bf7e5a47d4498cb2",
+          "6030149b80cea1120ee03876e97aabdaaf545222d1836ecc592d7ac216ff320c",
+          "be8689391b51510c35c074cc916d35fb7221499e01017a5a02b117364e5b12d4",
+          "e0241b9859137a05b749d9102f0aad9025bdd8d4c3c1fdf41d604a7621731465",
+          "e23f40290259e799cd17f3b871eeff42f079e801700ad7793882c1965eccd241",
+          "485068b4ee80d626954c5d3d6618a7fc0377e8c176b7f72683273b2edb366604",
+          "4aa36ed6c88cd8540290779926e032ddfea0a65f093c519eeafcd6eb54dc23c6",
+          "29970df74ebadfbab8ed6d47b4582bfd52a372fcf8b3c304e8e2255d8475ce42",
+          "2ee09c14264f4535dc06f5781c16ec68244f4a967123a4f18edf064ae2e8d9b4",
+          "5e8bc7f9916e36c7662e3c6115feb8d9bb21cbda98ab2c41d7023e7b69737101",
+          "ef1bbcf5b2f701b6c2f8d59c42ea45dd6279d8bd99e26990f0772d5f179649ef",
+          "2f594b42160de9ed294db376db327f2f22b6a1205c2cc4b654fd5a3cc72b5c0a",
+          "047fd627ba41d47023402b1e0c44284ba67494ba955356e43029bd0e7a4f9d62",
+          "0974f8d0937c4ce44607544b1b53bf311813d64c12265ea842fb949b243dcea9",
+          "1afb026e9dc98007b321d3844be388afc6ffeb4f8ad42dd145ead88ba74303f1",
+          "69e06cc58860c61afd596778f531b3382329973e1772ad12cb1045ee11686d1d",
+          "9487a994edaf1012d2a5e6a768aeeb87b46bac05622e613a620d2d88d96172f5",
+          "af407e366536a472c37cf23dc4f2725e17731c747e0f9d6315f4d8144e4b32af",
+          "c8d38e297b1bf7ef89fe1ce0478c8efa83ab74567d81246db908ec03fa169b73",
+          "c1075779a7f768d7210ba060181c80a67dd9b152b46396a838f2c3bbd10e13df",
+          "e9c8f2c141eb2cb31cefc2bb0b4f4f2b9cd1d1adc5dedec29fd35dccf7bb3c72",
+          "282dc97003934c76b41cd0c4f2af03afebede89b40c8a4443e420a7eb9305c94",
+          "b913e511d45ac883f33d541bf0ec802018ab1371ea0f9fcf7ecfb824ef1d79c5",
+          "7e4dd9ad2622d6ee7bb22dca9034d68778a6e6d1a7c335baefad5ebdd1c55046",
+          "2d6ff35a10bc24fd1a6228dd2fcd52edd1d019a593eefb490e03e4db714ccb73",
+          "43b7d6b7e18e6f419deff7cdfc351889a4160b00594b842916add42596c6d4e3",
+          "07518a8739939b03d0a106840d36ce979b5b36a810190e4a1eeb1c4c160b9705",
+          "21c54e29dd3d6c3f3a00562a1fe423d17e89caeb4a16f95833bb066772073bba",
+          "e8258151e5bd3f504fda41b62acb6219ef948c6d8145a2c63dfeadd78442b81f",
+          "478c4e065c5ba902d758d2fc96f9a083ff0b9514e7f21b190fff9bea61b013c6",
+          "20488e703ecd14bf053849d3426dc685b35013b3a45cefbe4c4aca5be3ef31af",
+          "419aa570b22e300cb5f927638080069d49cdb9bd2b25f2439a9c5ea73d4962dc",
+          "1214adf731c9d8ced3e4a21c680ac77f17ddf34c91fc3eac414c1afbf7465473",
+          "1d06f57f0f04d63019d90629224e8b4eb5f9173ebd887fd81d5d0f923b39e461",
+          "71511460fa6d9389124740782c33fa8f08dc3dc836829cf87a4b0d32490ca95e",
+          "8b353b7ee0a20f25740453c1b816d6cb362aa1d63b6bc26c67ca2e8053a1162f",
+          "b78160747ff9eae47d7186aadb2885573a3ea1759029504fcf01d6344bd8e1a7",
+          "2098f8bdefc98d4eac71dd33a61855ab502078184abc6afd7366e2418dd56e6c"
+        ],
+        "first_block_delivery": {
+          "camera": {
+            "published": 120,
+            "received": 120,
+            "publish_hz": 6.922160783882995,
+            "receive_hz": 6.922160783882995,
+            "mean_ms": 150.71943055,
+            "p95_ms": 165.245442
+          }
+        },
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 6.43420898953672,
+            "receive_hz": 6.43420898953672,
+            "mean_ms": 160.11985265333334,
+            "p95_ms": 208.863725
+          }
+        },
+        "block_delta_ms": [
+          144.33016815000002,
+          154.28954902499999,
+          154.57275614166667,
+          160.06004148333332,
+          163.0104540416667
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          10.72503,
+          14.626513,
+          9.917638,
+          8.689015,
+          8.920779
+        ],
+        "enabled_block_ms": [
+          17530.00263,
+          17463.176298,
+          16208.360339,
+          16418.004481,
+          17646.153817
+        ],
+        "delta_ms": 142.02136431666665,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.033701930716465,
+            "receive_hz": 7.033701930716465,
+            "mean_ms": 149.22571103500002,
+            "p95_ms": 164.45814
+          }
+        },
+        "block_delta_ms": [
+          145.99398,
+          145.40458154166666,
+          134.98702250833333,
+          136.74429555,
+          146.97694198333332
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.139489,
+          4.825358,
+          5.104622,
+          9.982614,
+          10.275653
+        ],
+        "enabled_block_ms": [
+          17472.806447,
+          17180.303355,
+          16473.213977,
+          17224.839853,
+          17212.497789
+        ],
+        "delta_ms": 142.54055614166666,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.009227398961385,
+            "receive_hz": 7.009227398961385,
+            "mean_ms": 150.09501989666666,
+            "p95_ms": 168.129748
+          }
+        },
+        "block_delta_ms": [
+          145.53055798333332,
+          143.12898330833335,
+          137.234244625,
+          143.45714365833334,
+          143.35185113333333
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.507668,
+          10.457472,
+          12.552879,
+          11.29673,
+          13.724378
+        ],
+        "enabled_block_ms": [
+          17136.455859,
+          16951.572591,
+          17449.289254,
+          16653.97868,
+          17415.187231
+        ],
+        "delta_ms": 142.57824081333334,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.005726325252871,
+            "receive_hz": 7.005726325252871,
+            "mean_ms": 149.21671238166667,
+            "p95_ms": 160.284785
+          }
+        },
+        "block_delta_ms": [
+          142.70790159166668,
+          141.175959325,
+          145.30613645833333,
+          138.68901625,
+          145.01219044166666
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.998342,
+          10.072313,
+          9.764455,
+          9.033233,
+          11.398784
+        ],
+        "enabled_block_ms": [
+          17105.806248,
+          17151.281102,
+          17634.419301,
+          16029.573616,
+          16675.790139
+        ],
+        "delta_ms": 140.90767213166666,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.089338902972027,
+            "receive_hz": 7.089338902972027,
+            "mean_ms": 148.362690885,
+            "p95_ms": 160.494564
+          }
+        },
+        "block_delta_ms": [
+          142.44839921666667,
+          142.843406575,
+          146.87212371666666,
+          133.50450319166666,
+          138.86992795833334
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.593724,
+          11.972879,
+          11.576903,
+          10.930526,
+          10.330367
+        ],
+        "enabled_block_ms": [
+          16326.308783,
+          16238.281287,
+          16296.252722,
+          16600.349532,
+          16336.457246
+        ],
+        "delta_ms": 136.2354086183333,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.3318257063144365,
+            "receive_hz": 7.3318257063144365,
+            "mean_ms": 145.27067150333335,
+            "p95_ms": 155.502678
+          }
+        },
+        "block_delta_ms": [
+          135.955958825,
+          135.21923673333333,
+          135.705631825,
+          138.24515838333335,
+          136.051057325
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.208298,
+          18.036784,
+          18.743361,
+          18.382484,
+          17.948906
+        ],
+        "enabled_block_ms": [
+          15811.878625,
+          15878.68232,
+          15762.124988,
+          15690.938302,
+          15631.878721
+        ],
+        "delta_ms": 131.140305205,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.612966810192612,
+            "receive_hz": 7.612966810192612,
+            "mean_ms": 141.70106546833333,
+            "p95_ms": 146.265629
+          }
+        },
+        "block_delta_ms": [
+          131.61391939166666,
+          132.17204613333334,
+          131.19484689166666,
+          130.60463181666668,
+          130.11608179166666
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.080084,
+          18.691016,
+          16.433136,
+          19.336209,
+          19.819133
+        ],
+        "enabled_block_ms": [
+          15794.945208,
+          15913.761923,
+          15712.367227,
+          15816.115624,
+          15805.912694
+        ],
+        "delta_ms": 131.58457183,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.587114319087032,
+            "receive_hz": 7.587114319087032,
+            "mean_ms": 140.57326969166667,
+            "p95_ms": 148.355577
+          }
+        },
+        "block_delta_ms": [
+          131.47387603333334,
+          132.458924225,
+          130.79945075833334,
+          131.63982845833334,
+          131.550779675
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.412455,
+          19.44706,
+          20.62118,
+          19.361941,
+          19.483735
+        ],
+        "enabled_block_ms": [
+          15772.499127,
+          15798.126171,
+          15703.627222,
+          15865.748359,
+          15812.923205
+        ],
+        "delta_ms": 131.427662855,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.595837185167179,
+            "receive_hz": 7.595837185167179,
+            "mean_ms": 142.12678523666668,
+            "p95_ms": 146.557377
+          }
+        },
+        "block_delta_ms": [
+          131.29238893333334,
+          131.48899259166666,
+          130.69171701666667,
+          132.05322015,
+          131.61199558333334
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.379561,
+          12.485549,
+          10.856292,
+          10.582046,
+          14.583547
+        ],
+        "enabled_block_ms": [
+          16510.961321,
+          17065.127794,
+          17062.599725,
+          17642.821052,
+          16672.649204
+        ],
+        "delta_ms": 141.4804535016667,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.0594381178653896,
+            "receive_hz": 7.0594381178653896,
+            "mean_ms": 149.06582043333333,
+            "p95_ms": 158.996353
+          }
+        },
+        "block_delta_ms": [
+          137.44651466666664,
+          142.10535204166666,
+          142.09786194166665,
+          146.93532505,
+          138.81721380833335
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.047112,
+          8.165396,
+          7.468545,
+          7.224278,
+          7.149509
+        ],
+        "enabled_block_ms": [
+          17534.813247,
+          16565.12298,
+          16580.104446,
+          16585.154552,
+          17244.36405
+        ],
+        "delta_ms": 140.77084072500003,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.096603470093231,
+            "receive_hz": 7.096603470093231,
+            "mean_ms": 148.487770475,
+            "p95_ms": 163.56666
+          }
+        },
+        "block_delta_ms": [
+          145.9813844583333,
+          137.97464653333333,
+          138.105299175,
+          138.14941894999998,
+          143.64345450833335
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          10.868057,
+          9.456021,
+          13.056862,
+          14.034722,
+          17.444793
+        ],
+        "enabled_block_ms": [
+          16706.417552,
+          17314.358044,
+          16417.19674,
+          16443.639877,
+          16868.323615
+        ],
+        "delta_ms": 139.47512562166668,
+        "delivery": {
+          "camera": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 7.160995656967166,
+            "receive_hz": 7.160995656967166,
+            "mean_ms": 148.60818482166667,
+            "p95_ms": 160.536833
+          }
+        },
+        "block_delta_ms": [
+          139.129579125,
+          144.20751685833332,
+          136.70116564999998,
+          136.91337629166668,
+          140.42399018333336
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 4
+      }
+    ]
+  }
+}
