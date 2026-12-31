@@ -458,6 +458,48 @@ peak absolute hinge angle in each acceleration window with the small-angle
 prediction `m L a / (K + m g L)`. The residual is the final absolute angle.
 The video samples simulation time every ten solver steps at 600 Hz.
 
+## #163 OpenBase L2 sensor scene
+
+Use the pinned rc2 image from section 1. Keep the converter and generated
+model outside the repository. Use the [conversion steps and sensor limits](163-openbase-sensor-scene.md)
+with GuiRitter/OpenBase at `05dfe70f`. In the conversion container, resolve
+mesh paths under `/models/upstream/OpenBase/ROS/open_base` and save the
+compiled specification as `/models/converted/openbase-163.xml`.
+
+```bash
+models="${ISAAC_TEST_MODELS:-$HOME/isaac_test_models}"
+stage="$models/tmp/mujoco_physics_test-163"
+out=$(mktemp -d)
+mkdir -p "$stage"
+scene=(docker run --rm --user 0:0 --label ws=gazebo_ws --label owner=mujoco_physics_test-163
+  --entrypoint /opt/mujoco-venv/bin/python -v "$PWD:/work:ro" -w /work
+  -v "$models/upstream:/models/upstream:ro" -e ISAAC_TEST_MODELS=/models
+  -v "$out:/out" -e PYTHONPATH=/out/deps -e HOME=/tmp
+  -e PHYSICS_IMAGE="$MUJOCO_IMAGE" -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)")
+"${scene[@]}" -v "$stage:/models/converted" "$MUJOCO_IMAGE" /models/converted/build.py
+"${scene[@]}" "$MUJOCO_IMAGE" -m pip install --target /out/deps \
+  numpy==1.26.4 pillow==11.3.0 imageio-ffmpeg==0.6.0 matplotlib
+capture=("${scene[@]}" -v "$stage:/models/converted:ro" --device /dev/dxg
+  -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12
+  -e LD_LIBRARY_PATH=/usr/lib/wsl/lib -e MUJOCO_GL=egl
+  -e PHYSICS_GPU="NVIDIA GeForce RTX 5070 Ti"
+  "$MUJOCO_IMAGE" -m tools.openbase_sensor_evidence /out)
+"$HEAVY" flock "$PERF_LOCK" bash -ec '
+  test ! -e "$MEASURING"
+  awk "\$1 > 8 {exit 1}" /proc/loadavg
+  exec "$@"
+' bash "${capture[@]}"
+unlink "$stage/openbase-163.xml"
+```
+
+Before running, set `HEAVY` to the workspace heavy slot wrapper, `PERF_LOCK`
+to the shared perf-measure.lock path and export `MEASURING` with the shared
+GPU window marker path. Prepare the temporary `build.py` in the staging
+directory before the conversion command. On a busy host wait five minutes
+before retrying. Verify the actual renderer and both one-minute loads in
+`run_env`. The result JSON, source frame manifest, three charts and MP4
+appear together in `$out`.
+
 ## #167 OpenBase ROS true L2
 
 Use the local-only converter with GuiRitter/OpenBase at `05dfe70f` under
