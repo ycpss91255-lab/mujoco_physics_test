@@ -45,7 +45,8 @@ EXPECTED_LOCAL = (
     "exp_vendor_collision",
     "exp_vlp16_lidar_cost",
 )
-EXPECTED_VARIANTS = ("exp_planar_drive --openbase", "exp_modela_stability --local-model")
+EXPECTED_VARIANTS = ("exp_planar_drive --openbase", "exp_modela_stability --local-model",
+                     "exp_planar_drive --jetbot")
 
 
 def test_model_free_runner_entry_point():
