@@ -1,0 +1,60 @@
+{
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "renderer": "D3D12 (NVIDIA GeForce RTX 5070 Ti)",
+    "mujoco": "3.12.0"
+  },
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 640,
+        "height": 360,
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "duration": "14.500000",
+        "nb_frames": "870",
+        "nb_read_frames": "870"
+      }
+    ]
+  },
+  "mpdecimate_filter": "mpdecimate=hi=0:lo=0:frac=0",
+  "mpdecimate_retained_frames": 870,
+  "lanes": {
+    "L2 mocap": {
+      "source_frames": 60,
+      "unique_source_frames": 60
+    },
+    "Drive 5000 N/m": {
+      "source_frames": 60,
+      "unique_source_frames": 60
+    },
+    "Drive 1e+06 N/m": {
+      "source_frames": 60,
+      "unique_source_frames": 60
+    },
+    "Mocap base and dynamic chain": {
+      "source_frames": 180,
+      "unique_source_frames": 180
+    },
+    "Prismatic limit": {
+      "source_frames": 60,
+      "unique_source_frames": 51
+    },
+    "Contact": {
+      "source_frames": 180,
+      "unique_source_frames": 180
+    },
+    "Weld": {
+      "source_frames": 180,
+      "unique_source_frames": 180
+    },
+    "Held hinge K=1000 a=5": {
+      "source_frames": 90,
+      "unique_source_frames": 90
+    }
+  },
+  "video_sha256": "5de7dea557f7ab334cc36f41e226013f4470c8bdadc339562daddd4fdbd3bf91"
+}
