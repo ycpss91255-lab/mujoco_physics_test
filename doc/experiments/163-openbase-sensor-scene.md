@@ -10,7 +10,7 @@ The CPU rays omit RTX returns, noise, and motion distortion within a sweep. Rast
 
 Prepare `converted/openbase-163.xml` under `ISAAC_TEST_MODELS` (default `~/isaac_test_models`) outside the repository. Use `upstream/OpenBase/ROS/open_base/urdf/description.urdf` from the pinned checkout. In a temporary converter, resolve the `package://open_base/` mesh paths inside that package and set the URDF's MuJoCo compiler attributes `strippath=false`, `fusestatic=false` and `discardvisual=false`. Load it with `mujoco.MjSpec.from_string`, compile it and write `spec.to_xml()` with the mesh references still pointing to the staged tree.
 
-Use the [rc2 Docker commands](REPRODUCE.md#163-openbase-l2-sensor-scene) for conversion and capture. Check the resulting video with FFmpeg.
+Use the [rc2 Docker commands](../reproduce/163.md) for conversion and capture. Check the resulting video with FFmpeg.
 
 ```sh
 cd "$out"

@@ -20,6 +20,7 @@ Use a [MuJoCo simulator image](https://github.com/ycpss91255-lab/mujoco) with Py
 | [test/results](test/results) | Measured MuJoCo JSON results |
 | [test/isaac_ref](test/isaac_ref) | Pinned Isaac measurements and source SHA |
 | [tools](tools) | Isaac result adapter and comparison generator |
+| [doc/reproduce](doc/reproduce) | For each new experiment, add reproduction instructions in `doc/reproduce/<issue>.md` only. |
 
 ## Run and inspect
 

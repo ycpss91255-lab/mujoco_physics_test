@@ -4,7 +4,7 @@ The experiment drives the staged Model A forklift through approach, insertion, l
 
 ## Local scene
 
-Use the [#84 Model A conversion](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/87) from `converted/mujoco/model-a.xml` under `ISAAC_TEST_MODELS`. Prepare `converted/mujoco/forklift-blocky-driver.xml` in the temporary staging directory described in [the run instructions](REPRODUCE.md#166-forklift-blocky-pickup-and-release). The container mounts that directory read-only as `ISAAC_TEST_MODELS`.
+Use the [#84 Model A conversion](https://github.com/ycpss91255-lab/mujoco_physics_test/pull/87) from `converted/mujoco/model-a.xml` under `ISAAC_TEST_MODELS`. Prepare `converted/mujoco/forklift-blocky-driver.xml` in the temporary staging directory described in [the run instructions](../reproduce/166.md). The container mounts that directory read-only as `ISAAC_TEST_MODELS`.
 
 - Replace the chassis free joint with X and Y slides and a Z hinge named `drive_x`, `drive_y`, and `drive_yaw`.
 - Parent the carriage and fork geoms to a gravity-compensated `fork_frame` body at `1.5 0 0.075` relative to the chassis. Offset the geom positions by the negative of that translation to preserve their positions at rest. Add a Z slide named `lift`.
