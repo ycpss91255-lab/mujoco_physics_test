@@ -457,3 +457,64 @@ a horizontal force on the slide accelerates the combined 102 kg mass for
 peak absolute hinge angle in each acceleration window with the small-angle
 prediction `m L a / (K + m g L)`. The residual is the final absolute angle.
 The video samples simulation time every ten solver steps at 600 Hz.
+
+## #167 OpenBase ROS true L2
+
+Use the local-only converter with GuiRitter/OpenBase at `05dfe70f` under
+`$ISAAC_TEST_MODELS/upstream/OpenBase/ROS/open_base`. The input is
+`urdf/description.urdf` (SHA-256
+`8226a3da5ac76cbfa9227e3a1c8755a726f0f732635cdee9b96aca8ce344cc72`).
+Stage the temporary MJCF as `tmp/mujoco_physics_test-167/openbase-167.xml`
+under the same model root. Preserve URDF link poses, joint axes, inertias
+and STL meshes. Use a free chassis at z = 0.020 m, rim and passive roller
+damping of 1e-6 and 1e-8 respectively, and armature 1e-8 on all hinges.
+Use three rim velocity servos named for their joints (gain 0.01 N·m·s/rad,
+torque limits ±0.035 N·m). Enable only base and roller contacts with the
+floor, with sliding friction 1, condim 3 and an elliptic cone. Use implicitfast
+at 1/1200 s with 50 solver iterations. Keep the conversion and assets local.
+
+Build from the repository root. Set `ISAAC_TEST_MODELS` to the absolute
+staging root so the read-only mount preserves the local mesh paths.
+Run with the workspace heavy-job wrapper on WSL2.
+
+```sh
+owner=mujoco_physics_test-167
+tag="gzws/$owner:rc2"
+docker buildx build --builder gazebo_ws --load --label ws=gazebo_ws \
+  --label owner="$owner" -t "$tag" -f docker/167.Dockerfile docker
+mkdir -p out
+python3 -m pip install --only-binary=:all: --python-version 3.12 --target out/deps \
+  pytest==9.2.0 pyyaml Pillow==11.3.0 imageio-ffmpeg==0.6.0 matplotlib==3.10.8 numpy==2.2.6
+docker run --rm --network none --label ws=gazebo_ws --label owner="$owner" \
+  --device /dev/dxg -v /usr/lib/wsl:/usr/lib/wsl:ro -e GALLIUM_DRIVER=d3d12 \
+  -e LD_LIBRARY_PATH=/usr/lib/wsl/lib -e MUJOCO_GL=egl -e MPLBACKEND=Agg \
+  -e ROS_DOMAIN_ID=167 -e ROS_LOCALHOST_ONLY=1 -e ISAAC_TEST_MODELS \
+  -v "$ISAAC_TEST_MODELS:$ISAAC_TEST_MODELS:ro" -v "$PWD:/work:ro" \
+  -v "$PWD/out:/out" -w /work -e PHYSICS_GIT_SHA="$(git rev-parse HEAD)" \
+  -e PHYSICS_IMAGE="$(awk 'NR==2{print $2}' docker/167.Dockerfile)" \
+  -e 'PHYSICS_GPU=NVIDIA GeForce RTX 5070 Ti' --entrypoint bash "$tag" -ec '
+  source /opt/ros/jazzy/setup.bash
+  export PYTHONPATH=/out/deps:$PYTHONPATH
+  topics=$(ros2 topic list --no-daemon)
+  test "$topics" = "$(printf "/parameter_events\\n/rosout")"
+  PHYSICS_RENDERER=$(python -c "import mujoco
+ctx = mujoco.GLContext(768, 432)
+ctx.make_current()
+from OpenGL.GL import GL_RENDERER, glGetString
+print(glGetString(GL_RENDERER).decode())
+ctx.free()")
+  export PHYSICS_RENDERER
+  test "$PHYSICS_RENDERER" = "D3D12 ($PHYSICS_GPU)"
+  python -m src.script.exp_openbase_ros_true_l2 --out /out/openbase-ros-true-l2.json \
+    --chart /out/openbase-ros-true-l2.png --video /out/openbase-ros-true-l2.mp4'
+```
+
+Each case settles for one second before one ROS Twist sets the three
+rim targets for two seconds. The forward check limits each XY displacement
+error to 0.05 m. The chart compares motion to the integrated body command.
+Rolling slip uses the roller point velocity along the wheel tangent at
+active floor contacts. Average squared speeds first within each sampled
+frame and then across frames with contact before taking the square root.
+The video uses one frame per 20 physics steps. The two SHA-256 arrays
+cover RGB frames before and after the HUD. Remove the temporary MJCF
+after verification.
