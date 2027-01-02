@@ -1,0 +1,894 @@
+{
+  "item": "155",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "step_hz": 30,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "capture_delivery": {},
+  "frame_sha256": [],
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "host": "cr-server-004",
+    "ros_domain_id": 155,
+    "ros_automatic_discovery_range": "SUBNET",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "mujoco": "3.12.0",
+    "dockerfile": "tools/jetbot.Dockerfile",
+    "ros_distro": "jazzy",
+    "ros_localhost_only": true,
+    "model_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
+    "sessions": [
+      {
+        "load_1min_before": 0.44,
+        "load_1min_after": 0.02,
+        "repeat_load_1min": {
+          "lidar_2d": [
+            0.1,
+            0.11,
+            0.02
+          ]
+        },
+        "repeat_nproc": {
+          "lidar_2d": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T06:22:54Z",
+        "launch": {
+          "ended_utc": "2027-01-02T06:28:04Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.34,
+          "load_1min_after": 0.02
+        }
+      },
+      {
+        "load_1min_before": 0.28,
+        "load_1min_after": 0.04,
+        "repeat_load_1min": {
+          "lidar_2d": [
+            0.07,
+            0.01,
+            0.04
+          ]
+        },
+        "repeat_nproc": {
+          "lidar_2d": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T06:40:40Z",
+        "launch": {
+          "ended_utc": "2027-01-02T06:45:47Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.22,
+          "load_1min_after": 0.04
+        }
+      },
+      {
+        "load_1min_before": 0.24,
+        "load_1min_after": 0.05,
+        "repeat_load_1min": {
+          "lidar_2d": [
+            0.04,
+            0.04,
+            0.05
+          ]
+        },
+        "repeat_nproc": {
+          "lidar_2d": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T06:58:26Z",
+        "launch": {
+          "ended_utc": "2027-01-02T07:03:33Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.17,
+          "load_1min_after": 0.05
+        }
+      },
+      {
+        "load_1min_before": 0.35,
+        "load_1min_after": 0.08,
+        "repeat_load_1min": {
+          "lidar_2d": [
+            0.28,
+            0.07,
+            0.08
+          ]
+        },
+        "repeat_nproc": {
+          "lidar_2d": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-02T07:16:07Z",
+        "launch": {
+          "ended_utc": "2027-01-02T07:21:14Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 0.29,
+          "load_1min_after": 0.08
+        }
+      }
+    ],
+    "retained_run": {
+      "started_utc": "2027-01-02T07:29:48Z",
+      "repeat_nproc": {
+        "noise": [
+          12,
+          12,
+          12
+        ]
+      },
+      "launch": {
+        "ended_utc": "2027-01-02T07:34:55Z",
+        "nproc_before": 12,
+        "nproc_after": 12,
+        "load_1min_before": 0.03,
+        "load_1min_after": 1.8
+      },
+      "load_1min_before": 0.11,
+      "load_1min_after": 1.8,
+      "repeat_load_1min": {
+        "noise": [
+          0.14,
+          0.02,
+          1.8
+        ]
+      }
+    }
+  },
+  "session_summary": {
+    "lidar_2d": {
+      "sessions": [
+        {
+          "min_ms": 0.22137905,
+          "median_ms": 0.22405150999999998,
+          "max_ms": 0.22740819333333334,
+          "mean_ms": 0.22427958444444443,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 0.22253455833333333,
+          "median_ms": 0.22295869166666668,
+          "max_ms": 0.22548775666666668,
+          "mean_ms": 0.22366033555555556,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 0.22098519833333335,
+          "median_ms": 0.22132088,
+          "max_ms": 0.22339089166666667,
+          "mean_ms": 0.22189899000000002,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 0.21688891000000002,
+          "median_ms": 0.21832058666666665,
+          "max_ms": 0.22272457000000004,
+          "mean_ms": 0.21931135555555556,
+          "spread": false,
+          "mixed_levels": true,
+          "split_ms": 0.22636131666666665
+        }
+      ],
+      "medians_ms": [
+        0.22405150999999998,
+        0.22295869166666668,
+        0.22132088,
+        0.21832058666666665
+      ],
+      "envelope_ms": [
+        0.21832058666666665,
+        0.22405150999999998
+      ],
+      "disagreement": false
+    }
+  },
+  "cases": {
+    "noise": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          20.225874,
+          18.901444,
+          18.691152,
+          18.412687,
+          18.35276
+        ],
+        "enabled_block_ms": [
+          20.33757,
+          18.405385,
+          18.388901,
+          18.761932,
+          18.566023
+        ],
+        "delta_ms": -0.00020684333333332935,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          19.011012,
+          20.457873,
+          18.813846,
+          18.613494,
+          20.824532
+        ],
+        "enabled_block_ms": [
+          20.632629,
+          20.150655,
+          18.323274,
+          18.368761,
+          19.261062
+        ],
+        "delta_ms": -0.0016406266666666861,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          11.01584,
+          10.786698,
+          15.250496,
+          17.13576,
+          17.862868
+        ],
+        "enabled_block_ms": [
+          10.105024,
+          12.444864,
+          13.805823,
+          15.965233,
+          18.33145
+        ],
+        "delta_ms": -0.0023321133333333204,
+        "delivery": {}
+      }
+    ],
+    "lidar_2d": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.115209,
+          18.264034,
+          18.072237,
+          19.646716,
+          19.807533
+        ],
+        "enabled_block_ms": [
+          45.413744,
+          46.19828,
+          43.826782,
+          45.05008,
+          46.244273
+        ],
+        "delta_ms": 0.22137905,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999658444666403,
+            "receive_hz": 9.999658444666403,
+            "mean_ms": 1.4566956,
+            "p95_ms": 1.605811
+          }
+        },
+        "block_delta_ms": [
+          0.2274877916666667,
+          0.23278538333333332,
+          0.21462120833333334,
+          0.21169469999999999,
+          0.22030616666666666
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          19.866048,
+          19.899366,
+          17.569414,
+          18.197711,
+          18.20126
+        ],
+        "enabled_block_ms": [
+          46.110036,
+          47.380036,
+          46.227665,
+          44.884731,
+          43.562237
+        ],
+        "delta_ms": 0.22405150999999998,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.99963070763819,
+            "receive_hz": 9.99963070763819,
+            "mean_ms": 1.46293374,
+            "p95_ms": 1.583567
+          }
+        },
+        "block_delta_ms": [
+          0.2186999,
+          0.2290055833333333,
+          0.23881875833333335,
+          0.22239183333333334,
+          0.21134147500000003
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.236315,
+          18.058711,
+          18.375934,
+          19.574122,
+          19.58427
+        ],
+        "enabled_block_ms": [
+          45.067093,
+          45.044757,
+          46.769732,
+          46.977171,
+          46.415515
+        ],
+        "delta_ms": 0.22740819333333334,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.99962351367473,
+            "receive_hz": 9.99962351367473,
+            "mean_ms": 1.458174415,
+            "p95_ms": 1.599726
+          }
+        },
+        "block_delta_ms": [
+          0.22358981666666666,
+          0.22488371666666665,
+          0.2366149833333333,
+          0.22835874166666667,
+          0.22359370833333334
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          16.712519,
+          17.623569,
+          18.017981,
+          19.546661,
+          19.54512
+        ],
+        "enabled_block_ms": [
+          43.820298,
+          43.946904,
+          46.572065,
+          44.805434,
+          46.076364
+        ],
+        "delta_ms": 0.22295869166666668,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999646676484192,
+            "receive_hz": 9.999646676484192,
+            "mean_ms": 1.4138562250000002,
+            "p95_ms": 1.554711
+          }
+        },
+        "block_delta_ms": [
+          0.22589815833333335,
+          0.21936112500000002,
+          0.23795070000000001,
+          0.210489775,
+          0.22109369999999998
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          19.374796,
+          17.834863,
+          17.976327,
+          18.769364,
+          17.940431
+        ],
+        "enabled_block_ms": [
+          44.527271,
+          44.584813,
+          45.907732,
+          46.155178,
+          46.013441
+        ],
+        "delta_ms": 0.22548775666666668,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999605836037135,
+            "receive_hz": 9.999605836037135,
+            "mean_ms": 1.42759832,
+            "p95_ms": 1.553872
+          }
+        },
+        "block_delta_ms": [
+          0.2096039583333333,
+          0.22291624999999998,
+          0.23276170833333334,
+          0.22821511666666666,
+          0.23394175
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.210681,
+          20.588973,
+          20.085034,
+          20.39836,
+          20.677726
+        ],
+        "enabled_block_ms": [
+          42.766673,
+          47.00758,
+          49.158111,
+          49.250827,
+          45.298318
+        ],
+        "delta_ms": 0.22253455833333333,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.99962081237887,
+            "receive_hz": 9.99962081237887,
+            "mean_ms": 1.42551874,
+            "p95_ms": 1.573711
+          }
+        },
+        "block_delta_ms": [
+          0.20463326666666665,
+          0.22015505833333332,
+          0.24227564166666665,
+          0.240437225,
+          0.2051716
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.000987,
+          18.355836,
+          19.37732,
+          17.926703,
+          18.525528
+        ],
+        "enabled_block_ms": [
+          43.5974,
+          43.952616,
+          45.463456,
+          45.114502,
+          46.850928
+        ],
+        "delta_ms": 0.22132088,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999673496660792,
+            "receive_hz": 9.999673496660792,
+            "mean_ms": 1.4545131649999998,
+            "p95_ms": 1.568047
+          }
+        },
+        "block_delta_ms": [
+          0.21330344166666668,
+          0.21330649999999998,
+          0.21738446666666666,
+          0.2265649916666667,
+          0.236045
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          20.113481,
+          18.297966,
+          18.546781,
+          20.247827,
+          20.234891
+        ],
+        "enabled_block_ms": [
+          48.168621,
+          44.928819,
+          47.057397,
+          46.844623,
+          44.476021
+        ],
+        "delta_ms": 0.22339089166666667,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999646643486523,
+            "receive_hz": 9.999646643486523,
+            "mean_ms": 1.452684015,
+            "p95_ms": 1.573723
+          }
+        },
+        "block_delta_ms": [
+          0.23379283333333334,
+          0.221923775,
+          0.2375884666666667,
+          0.22163996666666666,
+          0.2020094166666667
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          20.052393,
+          19.099428,
+          19.443785,
+          18.363502,
+          17.95409
+        ],
+        "enabled_block_ms": [
+          47.411959,
+          45.776792,
+          45.935251,
+          44.3222,
+          44.058115
+        ],
+        "delta_ms": 0.22098519833333335,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.99962757237075,
+            "receive_hz": 9.99962757237075,
+            "mean_ms": 1.4590475749999998,
+            "p95_ms": 1.593621
+          }
+        },
+        "block_delta_ms": [
+          0.22799638333333336,
+          0.22231136666666668,
+          0.22076221666666668,
+          0.21632248333333334,
+          0.21753354166666666
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          19.114684,
+          18.31079,
+          19.650396,
+          17.998726,
+          18.366287
+        ],
+        "enabled_block_ms": [
+          44.187362,
+          43.386262,
+          45.868346,
+          49.223271,
+          44.410384
+        ],
+        "delta_ms": 0.22272457000000004,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999629285743415,
+            "receive_hz": 9.999629285743415,
+            "mean_ms": 1.42389357,
+            "p95_ms": 1.591348
+          }
+        },
+        "block_delta_ms": [
+          0.20893898333333333,
+          0.20896226666666667,
+          0.2184829166666667,
+          0.2602045416666666,
+          0.21703414166666668
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "high",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.622446,
+          18.487793,
+          19.954496,
+          18.574798,
+          18.590897
+        ],
+        "enabled_block_ms": [
+          44.563953,
+          41.589964,
+          45.485749,
+          46.590027,
+          46.134083
+        ],
+        "delta_ms": 0.21688891000000002,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999621913295496,
+            "receive_hz": 9.999621913295496,
+            "mean_ms": 1.42960464,
+            "p95_ms": 1.577038
+          }
+        },
+        "block_delta_ms": [
+          0.21617922499999997,
+          0.1925180916666667,
+          0.21276044166666666,
+          0.23346024166666665,
+          0.22952655
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "high",
+          "high"
+        ],
+        "level": "mixed",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.252644,
+          18.603475,
+          19.398863,
+          18.675334,
+          19.528805
+        ],
+        "enabled_block_ms": [
+          43.941631,
+          45.80036,
+          44.583579,
+          45.025308,
+          46.100595
+        ],
+        "delta_ms": 0.21832058666666665,
+        "delivery": {
+          "lidar_2d": {
+            "published": 200,
+            "received": 200,
+            "publish_hz": 9.999622499751181,
+            "receive_hz": 9.999622499751181,
+            "mean_ms": 1.443955415,
+            "p95_ms": 1.550886
+          }
+        },
+        "block_delta_ms": [
+          0.21407489166666668,
+          0.22664070833333333,
+          0.20987263333333334,
+          0.2195831166666667,
+          0.22143158333333332
+        ],
+        "block_levels": [
+          "low",
+          "high",
+          "low",
+          "low",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 4
+      }
+    ]
+  }
+}

@@ -1,0 +1,894 @@
+{
+  "item": "155",
+  "preflight_topics": [
+    "/parameter_events",
+    "/rosout"
+  ],
+  "step_hz": 30,
+  "warmup_seconds_per_state": 30,
+  "steps_per_state": 600,
+  "resolution": [
+    640,
+    480
+  ],
+  "capture_delivery": {},
+  "frame_sha256": [],
+  "run_env": {
+    "image": "ghcr.io/ycpss91255-lab/mujoco:v0.1.0-rc2@sha256:ceb0eb1d04a5e0c07c2b9e7a963ba88fb2b5086d1eceaf5e9d03339d98f7266c",
+    "host": "cr-server-004",
+    "ros_domain_id": 155,
+    "ros_automatic_discovery_range": "SUBNET",
+    "renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "mujoco": "3.12.0",
+    "dockerfile": "tools/jetbot.Dockerfile",
+    "ros_distro": "jazzy",
+    "ros_localhost_only": true,
+    "model_sha256": "44fe7c84a46565cb200f0d27da4b60d99a3c97edaf2df8d4c7b25b22ab1c728c",
+    "sessions": [
+      {
+        "load_1min_before": 3.18,
+        "load_1min_after": 2.28,
+        "repeat_load_1min": {
+          "depth": [
+            3.17,
+            2.47,
+            2.28
+          ]
+        },
+        "repeat_nproc": {
+          "depth": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T15:54:32Z",
+        "launch": {
+          "ended_utc": "2027-01-01T16:01:13Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 3.49,
+          "load_1min_after": 2.28
+        }
+      },
+      {
+        "load_1min_before": 2.28,
+        "load_1min_after": 2.09,
+        "repeat_load_1min": {
+          "depth": [
+            2.2,
+            1.6,
+            2.09
+          ]
+        },
+        "repeat_nproc": {
+          "depth": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T16:33:32Z",
+        "launch": {
+          "ended_utc": "2027-01-01T16:40:08Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 2.39,
+          "load_1min_after": 2.09
+        }
+      },
+      {
+        "load_1min_before": 7.23,
+        "load_1min_after": 4.69,
+        "repeat_load_1min": {
+          "depth": [
+            7.44,
+            6.72,
+            4.69
+          ]
+        },
+        "repeat_nproc": {
+          "depth": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T17:43:02Z",
+        "launch": {
+          "ended_utc": "2027-01-01T17:50:02Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 7.83,
+          "load_1min_after": 4.4
+        }
+      },
+      {
+        "load_1min_before": 3.67,
+        "load_1min_after": 6.4,
+        "repeat_load_1min": {
+          "depth": [
+            1.81,
+            2.69,
+            6.4
+          ]
+        },
+        "repeat_nproc": {
+          "depth": [
+            12,
+            12,
+            12
+          ]
+        },
+        "started_utc": "2027-01-01T18:26:27Z",
+        "launch": {
+          "ended_utc": "2027-01-01T18:33:11Z",
+          "nproc_before": 12,
+          "nproc_after": 12,
+          "load_1min_before": 3.73,
+          "load_1min_after": 6.4
+        }
+      }
+    ],
+    "retained_run": {
+      "started_utc": "2027-01-01T19:25:33Z",
+      "repeat_nproc": {
+        "noise": [
+          12,
+          12,
+          12
+        ]
+      },
+      "launch": {
+        "ended_utc": "2027-01-01T19:30:42Z",
+        "nproc_before": 12,
+        "nproc_after": 12,
+        "load_1min_before": 7.19,
+        "load_1min_after": 3.63
+      },
+      "load_1min_before": 7.02,
+      "load_1min_after": 3.51,
+      "repeat_load_1min": {
+        "noise": [
+          4.61,
+          4.15,
+          3.51
+        ]
+      }
+    }
+  },
+  "session_summary": {
+    "depth": {
+      "sessions": [
+        {
+          "min_ms": 83.23329620833333,
+          "median_ms": 84.08425784333333,
+          "max_ms": 84.60074978333333,
+          "mean_ms": 83.972767945,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 81.11856271666666,
+          "median_ms": 81.93984763833333,
+          "max_ms": 83.97432860333333,
+          "mean_ms": 82.34424631944444,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 88.70837618833333,
+          "median_ms": 94.76913692000001,
+          "max_ms": 98.61580405833332,
+          "mean_ms": 94.03110572222222,
+          "spread": false,
+          "mixed_levels": false,
+          "split_ms": null
+        },
+        {
+          "min_ms": 80.55886770166667,
+          "median_ms": 83.83246140499999,
+          "max_ms": 95.79741561499999,
+          "mean_ms": 86.72958157388888,
+          "spread": false,
+          "mixed_levels": true,
+          "split_ms": 90.31697766666666
+        }
+      ],
+      "medians_ms": [
+        84.08425784333333,
+        81.93984763833333,
+        94.76913692000001,
+        83.83246140499999
+      ],
+      "envelope_ms": [
+        81.93984763833333,
+        94.76913692000001
+      ],
+      "disagreement": false
+    }
+  },
+  "cases": {
+    "noise": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          10.455619,
+          9.849925,
+          12.706356,
+          11.063678,
+          11.51372
+        ],
+        "enabled_block_ms": [
+          10.579402,
+          11.443548,
+          10.622099,
+          12.841844,
+          10.005994
+        ],
+        "delta_ms": -0.0001606850000000056,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.407326,
+          9.218127,
+          9.931955,
+          9.767279,
+          9.184014
+        ],
+        "enabled_block_ms": [
+          9.333296,
+          9.006609,
+          9.587202,
+          9.476859,
+          9.355898
+        ],
+        "delta_ms": -0.0012480616666666695,
+        "delivery": {}
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.334378,
+          9.526995,
+          9.437765,
+          8.963505,
+          10.188076
+        ],
+        "enabled_block_ms": [
+          9.357501,
+          9.668586,
+          9.789399,
+          9.813578,
+          8.701791
+        ],
+        "delta_ms": -0.00019977333333333293,
+        "delivery": {}
+      }
+    ],
+    "depth": [
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          13.985954,
+          14.941226,
+          15.773731,
+          13.236405,
+          14.728311
+        ],
+        "enabled_block_ms": [
+          10162.97733,
+          10203.442823,
+          9935.110373,
+          10299.993267,
+          10231.591704
+        ],
+        "delta_ms": 84.60074978333333,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 11.794508686072911,
+            "receive_hz": 11.794508686072911,
+            "mean_ms": 91.98783691333333,
+            "p95_ms": 102.145325
+          }
+        },
+        "block_delta_ms": [
+          84.57492813333333,
+          84.90417997499999,
+          82.66113868333333,
+          85.72297385,
+          85.140528275
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          14.801241,
+          12.918047,
+          17.073507,
+          14.790558,
+          18.74296
+        ],
+        "enabled_block_ms": [
+          10332.87126,
+          10580.34601,
+          9613.762248,
+          10134.356035,
+          9867.545466
+        ],
+        "delta_ms": 84.08425784333333,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 11.865514019620985,
+            "receive_hz": 11.865514019620985,
+            "mean_ms": 91.79413389333334,
+            "p95_ms": 101.868402
+          }
+        },
+        "block_delta_ms": [
+          85.98391682500001,
+          88.06189969166667,
+          79.97240617500002,
+          84.32971230833333,
+          82.07335421666667
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          16.234779,
+          15.669006,
+          18.70425,
+          14.687977,
+          15.27984
+        ],
+        "enabled_block_ms": [
+          9790.630926,
+          9697.832841,
+          10244.096606,
+          9850.338082,
+          10437.655122
+        ],
+        "delta_ms": 83.23329620833333,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 11.98597959166888,
+            "receive_hz": 11.98597959166888,
+            "mean_ms": 91.87716415666667,
+            "p95_ms": 101.56645
+          }
+        },
+        "block_delta_ms": [
+          81.45330122499999,
+          80.684698625,
+          85.21160296666666,
+          81.963750875,
+          86.85312735000001
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 1
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.293207,
+          15.22148,
+          18.344222,
+          11.055109,
+          9.452161
+        ],
+        "enabled_block_ms": [
+          10138.997879,
+          10095.660777,
+          9866.213629,
+          10302.285463,
+          10053.805593
+        ],
+        "delta_ms": 83.97432860333333,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 11.881619934525038,
+            "receive_hz": 11.881619934525038,
+            "mean_ms": 91.24950635333333,
+            "p95_ms": 102.115305
+          }
+        },
+        "block_delta_ms": [
+          84.3392056,
+          84.00366080833332,
+          82.06557839166666,
+          85.76025295,
+          83.70294526666666
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.087412,
+          18.21056,
+          19.484595,
+          11.610999,
+          17.56487
+        ],
+        "enabled_block_ms": [
+          10013.852782,
+          9674.296201,
+          9784.11709,
+          9945.271055,
+          9831.329891
+        ],
+        "delta_ms": 81.93984763833333,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 12.173704608695417,
+            "receive_hz": 12.173704608695417,
+            "mean_ms": 89.55805327166667,
+            "p95_ms": 98.736476
+          }
+        },
+        "block_delta_ms": [
+          83.29804474999999,
+          80.46738034166667,
+          81.37193745833333,
+          82.78050046666665,
+          81.781375175
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          18.343751,
+          15.611138,
+          15.704334,
+          18.560871,
+          18.980482
+        ],
+        "enabled_block_ms": [
+          9356.082663,
+          9642.327824,
+          10029.467421,
+          10102.521023,
+          9627.939275
+        ],
+        "delta_ms": 81.11856271666666,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 12.296183052861824,
+            "receive_hz": 12.296183052861824,
+            "mean_ms": 90.968304925,
+            "p95_ms": 99.198521
+          }
+        },
+        "block_delta_ms": [
+          77.81449093333332,
+          80.22263905,
+          83.448025725,
+          84.03300126666666,
+          80.07465660833333
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 2
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          10.575263,
+          10.813311,
+          10.638685,
+          16.094411,
+          9.715735
+        ],
+        "enabled_block_ms": [
+          12514.821045,
+          11842.252556,
+          12335.342181,
+          11124.70357,
+          11410.200488
+        ],
+        "delta_ms": 98.61580405833332,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 10.123531155371145,
+            "receive_hz": 10.123531155371145,
+            "mean_ms": 103.23052873166667,
+            "p95_ms": 120.16213
+          }
+        },
+        "block_delta_ms": [
+          104.20204818333333,
+          98.59532704166666,
+          102.70586246666667,
+          92.57174299166667,
+          95.00403960833334
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          13.285048,
+          9.964054,
+          9.540404,
+          9.832002,
+          9.424741
+        ],
+        "enabled_block_ms": [
+          11237.534432,
+          11463.69916,
+          11781.737905,
+          11311.659045,
+          11118.897859
+        ],
+        "delta_ms": 94.76913692000001,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 10.535024101388135,
+            "receive_hz": 10.535024101388135,
+            "mean_ms": 99.49934579833334,
+            "p95_ms": 113.700838
+          }
+        },
+        "block_delta_ms": [
+          93.53541153333335,
+          95.44779255,
+          98.10164584166667,
+          94.18189202500001,
+          92.57894265
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.139047,
+          10.361053,
+          9.383113,
+          9.745885,
+          9.58646
+        ],
+        "enabled_block_ms": [
+          10837.110538,
+          10616.93137,
+          10710.3358,
+          10713.798402,
+          10395.065161
+        ],
+        "delta_ms": 88.70837618833333,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 11.254523668003069,
+            "receive_hz": 11.254523668003069,
+            "mean_ms": 94.67797705333334,
+            "p95_ms": 106.847387
+          }
+        },
+        "block_delta_ms": [
+          90.23309575833333,
+          88.388085975,
+          89.174605725,
+          89.20043764166667,
+          86.54565584166667
+        ],
+        "block_levels": [
+          "single",
+          "single",
+          "single",
+          "single",
+          "single"
+        ],
+        "level": "single",
+        "session": 3
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          12.677573,
+          12.749399,
+          12.316601,
+          17.642538,
+          18.708901
+        ],
+        "enabled_block_ms": [
+          10061.549555,
+          10099.583027,
+          9480.566329,
+          9460.586999,
+          9307.129723
+        ],
+        "delta_ms": 80.55886770166667,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 12.384806058987229,
+            "receive_hz": 12.384806058987229,
+            "mean_ms": 90.72850480166666,
+            "p95_ms": 98.007372
+          }
+        },
+        "block_delta_ms": [
+          83.74059985,
+          84.0569469,
+          78.90208106666665,
+          78.69120384166666,
+          77.40350685
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "low",
+          "low"
+        ],
+        "level": "low",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          17.657829,
+          17.544124,
+          17.321443,
+          9.210832,
+          9.262997
+        ],
+        "enabled_block_ms": [
+          9577.802767,
+          9750.170719,
+          9980.052881,
+          10336.707377,
+          10725.740324
+        ],
+        "delta_ms": 83.83246140499999,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 11.902694254207637,
+            "receive_hz": 11.902694254207637,
+            "mean_ms": 92.05902534833334,
+            "p95_ms": 102.444663
+          }
+        },
+        "block_delta_ms": [
+          79.66787448333334,
+          81.105221625,
+          83.02276198333333,
+          86.06247120833333,
+          89.30397772500001
+        ],
+        "block_levels": [
+          "low",
+          "low",
+          "low",
+          "low",
+          "low"
+        ],
+        "level": "low",
+        "session": 4
+      },
+      {
+        "block_steps": [
+          120,
+          120,
+          120,
+          120,
+          120
+        ],
+        "baseline_block_ms": [
+          9.667932,
+          8.995795,
+          9.766142,
+          11.284453,
+          12.318141
+        ],
+        "enabled_block_ms": [
+          12198.704177,
+          11366.813719,
+          12397.41996,
+          11465.47153,
+          10102.072446
+        ],
+        "delta_ms": 95.79741561499999,
+        "delivery": {
+          "depth": {
+            "published": 600,
+            "received": 600,
+            "publish_hz": 10.421563506961347,
+            "receive_hz": 10.421563506961347,
+            "mean_ms": 101.55065804333334,
+            "p95_ms": 131.760688
+          }
+        },
+        "block_delta_ms": [
+          101.57530204166666,
+          94.64848269999999,
+          103.23044848333332,
+          95.451558975,
+          84.081285875
+        ],
+        "block_levels": [
+          "high",
+          "high",
+          "high",
+          "high",
+          "low"
+        ],
+        "level": "mixed",
+        "session": 4
+      }
+    ]
+  }
+}
